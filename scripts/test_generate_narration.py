@@ -81,6 +81,26 @@ class GenerateNarrationTest(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     gn.gemini_tts("Hello", pathlib.Path(tmp) / "x.mp3")
 
+    def test_split_text_respects_limit(self):
+        text = ("A sentence with several words. " * 100).strip()
+        chunks = gn.split_text(text, 200)
+        self.assertGreater(len(chunks), 1)
+        self.assertTrue(all(len(chunk) <= 200 for chunk in chunks))
+        self.assertIn("A sentence", chunks[0])
+
+    def test_gemini_tts_chunked_concatenates(self):
+        text = ("This is a sentence. " * 400).strip()
+        with tempfile.TemporaryDirectory() as tmp:
+            target = pathlib.Path(tmp) / "narration.mp3"
+            with (
+                mock.patch.object(gn, "gemini_tts") as tts,
+                mock.patch.object(gn, "concat_audio") as concat,
+            ):
+                count = gn.gemini_tts_chunked(text, target, "model")
+            self.assertGreater(count, 1)
+            self.assertEqual(tts.call_count, count)
+            concat.assert_called_once()
+
     def test_main_falls_back_to_espeak(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

@@ -66,7 +66,10 @@ python scripts/generate_narration.py
   README also documents the Google OAuth 2.0 Playground as a no-PC route; that
   route uses a Web application client with the
   `https://developers.google.com/oauthplayground` redirect URI, and the refresh
-  token must belong to the same client ID/secret.
+  token must belong to the same client ID/secret. The upload writes `id`, `url`
+  and `privacy` to `output/youtube.json`. A private upload is linked to YouTube
+  Studio in the dashboard because a private watch link asks the viewer to sign
+  in; `YOUTUBE_PRIVACY_STATUS=unlisted` makes the watch link work without login.
 - `scripts/update_newsroom.py` adds `youtube_url` to `videos.json` from
   `output/youtube.json` when an upload succeeded, appends both formats to
   `frontend/data/video-history.json` with the `archive` release URL, and
@@ -94,8 +97,10 @@ python scripts/generate_narration.py
 - `scripts/generate_narration.py` turns the per-edition text into MP3 with Gemini
   TTS (voice `Kore` by default). It tries `GEMINI_TTS_MODEL`, then
   `gemini-2.5-flash-preview-tts` and `gemini-2.5-pro-preview-tts`. Override the
-  voice with `GEMINI_TTS_VOICE`. If the key or all models fail, it falls back to
-  `espeak-ng` so the workflow still publishes.
+  voice with `GEMINI_TTS_VOICE`. Long narration is split into chunks of
+  `GEMINI_TTS_CHUNK_CHARS` (default 1,600) and concatenated so the voice stays
+  consistent at the end of an 8-10 minute bulletin. If the key or all models
+  fail, it falls back to `espeak-ng` so the workflow still publishes.
 - `pipeline/run.py` tries `GEMINI_MODEL`, then `gemini-flash-latest`,
   `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash` for the script.
   If all fail, `main()` catches the error and uses `fallback_script`.

@@ -36,13 +36,16 @@ def main():
     videos = []
     entries = []
     for fmt, filename in formats:
+        yt = youtube.get(fmt) or {}
         common = {
             "id": f"uk-now-{fmt}-{run_id}",
             "title": title,
             "format": fmt,
             "status": "pending",
             "created_at": created,
-            "youtube_url": (youtube.get(fmt) or {}).get("url", ""),
+            "youtube_url": yt.get("url", ""),
+            "youtube_id": yt.get("id", ""),
+            "youtube_privacy": yt.get("privacy", ""),
             "source_summary": "AI-generated draft; review sources and footage before publication.",
         }
         videos.append({**common, "media_url": f"{base}/{filename}?v={run_id}"})

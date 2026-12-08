@@ -47,6 +47,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
+          GEMINI_TTS_CHUNK_CHARS: ${{ vars.GEMINI_TTS_CHUNK_CHARS }}
         run: python scripts/generate_narration.py
       - name: Install Remotion dependencies
         working-directory: remotion

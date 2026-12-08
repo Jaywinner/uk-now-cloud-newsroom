@@ -5,6 +5,7 @@ import pathlib
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 
 import requests
@@ -19,6 +20,10 @@ for _name in (MODEL, "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts
     if _name and _name not in TTS_MODELS:
         TTS_MODELS.append(_name)
 VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Kore").strip()
+try:
+    CHUNK_CHARS = max(400, int(os.environ.get("GEMINI_TTS_CHUNK_CHARS", "1600")))
+except ValueError:
+    CHUNK_CHARS = 1600
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STYLE = (
     "Read this UK news briefing in a warm, confident British English news anchor voice. "
@@ -122,6 +127,90 @@ def espeak_tts(text_path, target):
     source.unlink(missing_ok=True)
 
 
+def split_text(text, limit=None):
+    limit = limit or CHUNK_CHARS
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    chunks = []
+    current = ""
+    for paragraph in paragraphs:
+        if len(paragraph) > limit:
+            pieces = [s.strip() for s in re.split(r"(?<=[.!?])\s+", paragraph) if s.strip()]
+        else:
+            pieces = [paragraph]
+        for piece in pieces:
+            if len(piece) > limit:
+                words = piece.split()
+                parts = []
+                line = ""
+                for word in words:
+                    candidate = f"{line} {word}".strip()
+                    if len(candidate) > limit and line:
+                        parts.append(line)
+                        line = word
+                    else:
+                        line = candidate
+                if line:
+                    parts.append(line)
+            else:
+                parts = [piece]
+            for part in parts:
+                candidate = f"{current}\n\n{part}".strip() if current else part
+                if len(candidate) <= limit:
+                    current = candidate
+                else:
+                    if current:
+                        chunks.append(current)
+                    current = part
+    if current:
+        chunks.append(current)
+    return chunks or [text.strip()]
+
+
+def concat_audio(files, target):
+    list_path = target.with_name(target.stem + "-concat.txt")
+    list_path.write_text(
+        "\n".join(f"file '{path.resolve()}'" for path in files), encoding="utf-8"
+    )
+    try:
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-loglevel",
+                "error",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(list_path),
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "192k",
+                str(target),
+            ],
+            check=True,
+        )
+    finally:
+        list_path.unlink(missing_ok=True)
+
+
+def gemini_tts_chunked(text, target, model=None):
+    chunks = split_text(text)
+    if len(chunks) <= 1:
+        gemini_tts(text, target, model)
+        return 1
+    with tempfile.TemporaryDirectory() as tmp:
+        files = []
+        for index, chunk in enumerate(chunks):
+            part = pathlib.Path(tmp) / f"chunk-{index:03d}.mp3"
+            gemini_tts(chunk, part, model)
+            files.append(part)
+        concat_audio(files, target)
+    return len(chunks)
+
+
 def main():
     PUBLIC.mkdir(parents=True, exist_ok=True)
     results = {}
@@ -136,27 +225,30 @@ def main():
 
         engine = "espeak-ng"
         used_model = ""
+        chunks = 0
         if not KEY:
             print(f"Gemini TTS unavailable for {fmt}: GEMINI_API_KEY is not set")
         else:
             for model in TTS_MODELS:
                 try:
-                    gemini_tts(text, target, model)
+                    chunks = gemini_tts_chunked(text, target, model)
                     engine = "gemini"
                     used_model = model
                     break
                 except Exception as ex:
                     print(f"Gemini TTS unavailable for {fmt} with {model}: {ex}")
         if engine != "gemini":
+            chunks = 0
             espeak_tts(text_path, target)
 
         results[fmt] = {
             "engine": engine,
             "model": used_model,
+            "chunks": chunks,
             "path": str(target.relative_to(ROOT)),
         }
         label = f"{engine}/{used_model}" if used_model else engine
-        print(f"{fmt}: {label} -> {target}")
+        print(f"{fmt}: {label} ({chunks} chunks) -> {target}")
 
     print(json.dumps({"voice": VOICE, "models": TTS_MODELS, "results": results}))
 
