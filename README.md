@@ -1,1 +1,195 @@
-# UK NOW Cloud Newsroom
+# UK NOW — Cloud Newsroom MVP
+
+A mobile-first, approval-gated UK news production system that runs on free GitHub and Netlify services.
+
+## What this does
+
+- GitHub Actions collects UK news, drafts a script, renders a landscape briefing and a vertical short, and publishes them.
+- Netlify hosts the mobile dashboard and a serverless API for login, approvals and production requests.
+- Netlify Blobs stores approval decisions and job records. There is no database to create and no database ID to copy.
+- A force-pushed `media` branch holds the latest two MP4s. `raw.githubusercontent.com` serves them inline, with range requests.
+- The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Netlify deploys.
+- The only required Netlify setting is `ADMIN_TOKEN`, a password you choose.
+- Gemini is optional. Without `GEMINI_API_KEY`, the pipeline writes a headline-based script from the RSS summaries.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[GitHub Actions<br/>daily.yml] --> B[Python pipeline<br/>RSS + optional Gemini]
+  B --> C[Remotion<br/>landscape + vertical]
+  C --> D[media branch<br/>latest MP4s]
+  B --> E[main branch<br/>frontend/data JSON]
+  E --> F[Netlify dashboard]
+  D --> F
+  F --> G[Netlify Function<br/>login + approvals]
+  G --> H[(Netlify Blobs)]
+  E --> G
+```
+
+```text
+.
+├── frontend/            # static dashboard, PWA and data JSON
+├── netlify/functions/   # serverless API (auth, approvals, job records)
+├── pipeline/            # RSS collection + optional Gemini script
+├── remotion/            # landscape + vertical compositions
+├── scripts/             # data updates + approval automation
+├── worker/              # optional Cloudflare Worker backend
+└── .github/workflows/   # daily production, GitHub-mode approvals, CI
+```
+
+## Deploy in four steps
+
+No database, storage bucket, Worker, or resource ID.
+
+1. **Create a Netlify site.** Sign in with GitHub, choose **Add new site → Import an existing project**, and select this repository. Netlify reads `netlify.toml` automatically: it publishes `frontend` and deploys the function from `netlify/functions`. There is no build command.
+2. **Set the admin password.** In Netlify, open **Site configuration → Environment variables** and add `ADMIN_TOKEN` with a long random value.
+3. **Deploy.** Netlify installs `@netlify/blobs` and deploys the site. Open the Netlify URL on your phone and sign in with `ADMIN_TOKEN`.
+4. **Run production.** In GitHub, open **Actions → UK NOW Daily Newsroom → Run workflow**. Optionally add a repository secret `GEMINI_API_KEY` first; without it, the headline fallback is used.
+
+After the first run, the dashboard shows the edition. On Android Chrome use **Add to Home screen**; on iPhone Safari use **Share → Add to Home Screen**.
+
+The first production run creates the `media` branch automatically. Do not delete it.
+
+If you rename the repository or fork it, update `REPO` in `frontend/config.js` to the new `owner/repo`.
+
+## Approving a video
+
+1. Sign in to the dashboard with `ADMIN_TOKEN`.
+2. Tap **Approve** or **Reject** under a video.
+3. The Netlify Function records the decision in Netlify Blobs.
+4. Tap **Refresh**. The status and pending count update.
+
+The API uses a timing-safe comparison and rejects requests without the token. The static page and the JSON files are public; the videos are public too. Do not use sensitive or embargoed footage in this mode.
+
+## How the data and videos move
+
+The daily workflow:
+
+1. Collects RSS stories and writes `output/stories.json`.
+2. Drafts a script with Gemini, or with the headline fallback when no key is set.
+3. Renders `uk-now-landscape.mp4` and `uk-now-vertical.mp4`.
+4. Force-pushes a one-commit `media` branch containing `media/uk-now-landscape.mp4` and `media/uk-now-vertical.mp4`.
+5. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`.
+
+The dashboard fetches:
+
+- `https://raw.githubusercontent.com/<owner>/<repo>/main/frontend/data/stories.json`
+- `https://raw.githubusercontent.com/<owner>/<repo>/main/frontend/data/videos.json`
+- `https://raw.githubusercontent.com/<owner>/<repo>/media/media/uk-now-landscape.mp4`
+
+The JSON fetch is cache-busted with a query string. The `media` branch only keeps the latest edition, so the repository does not accumulate old video files. Earlier JSON versions remain in the `main` history.
+
+`netlify.toml` sets an `ignore` command that skips Netlify builds when only `frontend/data` changes. Daily production therefore does not spend Netlify deploy credits.
+
+## Free-plan notes
+
+- **Netlify Free:** as of late 2026, new accounts receive 300 credits per month. Production deploys cost 15 credits each, bandwidth costs 20 credits/GB, and function compute costs 10 credits/GB-hour. Data-only commits are skipped by the `ignore` command, so a daily pipeline does not consume deploy credits. The initial deploy and code changes do. The videos are served by GitHub, not Netlify, which keeps bandwidth low. Check Netlify's current pricing before relying on the free plan.
+- **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
+- **GitHub raw and the `media` branch:** no extra account or storage charge. GitHub's fair-use and repository limits still apply.
+- **Gemini:** optional. The free tier has quotas. The fallback script needs no key.
+- **`espeak-ng`:** free and local.
+
+Free tiers change. Verify current terms before a production launch.
+
+## Honest MVP limitations
+
+- The dashboard and videos are public in the default Netlify mode. Use the optional Worker backend or a private deployment for embargoed material.
+- `espeak-ng` is intelligible but robotic. Replace the narration step with Piper or a hosted TTS provider.
+- The Remotion composition is a branded studio layout with headlines and lower thirds, not a photorealistic avatar or lip-sync.
+- The pipeline uses RSS metadata and summaries. It does not bypass paywalls or copy complete articles.
+- Approved videos are not published to social platforms. Download the MP4 and upload manually.
+- The `Start news production` button records a job in Netlify Blobs; it does not dispatch GitHub Actions. Use the workflow link or the Actions tab.
+- GitHub Actions scheduled jobs can be delayed. The workflow runs daily at 06:00 UTC.
+- The dashboard shows the latest edition. The `media` branch is replaced on every run.
+
+## Optional modes
+
+### GitHub-only fallback
+
+Set `MODE: "github"` in `frontend/config.js`, enable **Settings → Pages → Deploy from a branch → `main` / `frontend`**, and use GitHub Issues for approvals. In this mode the Approve/Reject buttons open a prefilled issue; `.github/workflows/approval.yml` records the decision and closes it. Only the repository owner's issues are accepted. This mode needs no Netlify account, but it has no login and stores approvals in the JSON file.
+
+### Cloudflare Worker backend
+
+The `worker/` directory contains the original Worker API, D1 schema and route tests. It is optional and is not used by the default workflow. To use it, set `MODE: "worker"` and `API_BASE` in `frontend/config.js`, deploy the Worker, and add an upload step to `.github/workflows/daily.yml`. The Worker tests run in CI.
+
+## Local development
+
+Frontend:
+
+```bash
+python3 -m http.server 12000 --directory frontend
+```
+
+The default Netlify mode reads data from GitHub raw and calls `/api/decisions` on the same origin. For a full local test, use the Netlify CLI:
+
+```bash
+npm install -g netlify-cli
+netlify dev
+```
+
+`netlify dev` serves the static site and the function. Netlify Blobs may require a linked site for local writes; the deployed site is the simplest end-to-end test.
+
+Pipeline (no Worker or API needed):
+
+```bash
+python -m pip install -r pipeline/requirements.txt
+python pipeline/run.py
+```
+
+Without `GEMINI_API_KEY`, the pipeline uses the headline fallback. It writes `output/script.json`, `output/stories.json`, the Remotion props and the narration text.
+
+Update dashboard data locally:
+
+```bash
+GITHUB_REPOSITORY=owner/repo GITHUB_RUN_ID=local python scripts/update_newsroom.py
+```
+
+Approval script tests:
+
+```bash
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+Worker tests and Netlify syntax:
+
+```bash
+cd worker && npm test
+node --check netlify/functions/api.mjs
+```
+
+Remotion:
+
+```bash
+cd remotion
+npm install
+npm run studio
+npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json
+npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json
+```
+
+## How video timing works
+
+`remotion/src/timeline.js` estimates each segment from its narration word count
+(about 2.5 words per second, matching `espeak-ng -s 148`). `calculateMetadata`
+then reads the real narration duration with `getAudioDurationInSeconds` and
+scales every segment proportionally to that duration. The composition length
+therefore matches the voice track instead of leaving a silent tail or cutting
+the narration off.
+
+Each edition has its own narration file:
+
+- `remotion/public/narration-landscape.mp3` for `UKNowLandscape`
+- `remotion/public/narration-vertical.mp3` for `UKNowVertical`
+
+The pipeline writes `output/narration-landscape.txt` and
+`output/narration-vertical.txt`; the workflow turns each into MP3.
+
+## Security
+
+- Keep `ADMIN_TOKEN` and `GEMINI_API_KEY` private. Never commit `.env`, `.dev.vars` or credentials.
+- Use a long random admin token and rotate it if it is exposed.
+- The Netlify function compares tokens in constant time and rejects unauthenticated requests.
+- The default dashboard is public. Do not put sensitive footage in a public repository.
+- The GitHub-only mode accepts approval issues only from the repository owner.
+- The `/media/` files are public by design. Treat the `media` branch as public content.

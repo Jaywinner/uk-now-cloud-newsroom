@@ -1,0 +1,1 @@
+Optional: add a fictional presenter portrait as presenter.png. This MVP currently uses a studio graphic and voiceover; it does not animate a face or lip-sync.
