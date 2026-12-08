@@ -228,8 +228,8 @@ function renderStories(items) {
         const href = safeUrl(story.url);
         return `<article class="item">
           <h3>${esc(story.title)}</h3>
-          <p>${esc(story.source || "Source")} · ${esc(story.published_at || "")}</p>
-          <p>${esc(story.summary || "")}</p>
+          <p>${esc(story.category || "UK News")} · ${esc(story.source || "Source")} · ${esc(story.published_at || "")}</p>
+          ${story.summary ? `<p>${esc(story.summary)}</p>` : ""}
           ${href !== "#" ? `<a class="download" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ""}
         </article>`;
       })

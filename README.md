@@ -8,10 +8,11 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 - Netlify hosts the mobile dashboard and a serverless API for login, approvals and production requests.
 - Netlify Blobs stores approval decisions and job records. There is no database to create and no database ID to copy.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
-- YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working.
+- YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working. The default is two editions per day, private, landscape and marked as synthetic media.
+- RSS images are off by default. The videos use original animated category visuals, and the public stories JSON contains headlines, sources and links only. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images.
 - The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Netlify deploys.
 - The only required Netlify setting is `ADMIN_TOKEN`, a password you choose.
-- Gemini is optional. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS. Without it, the pipeline writes a headline-based script from the RSS summaries and falls back to `espeak-ng`.
+- Gemini is optional. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS. Without it, the pipeline writes a headline-based script and falls back to `espeak-ng`.
 
 ## Architecture
 
@@ -70,10 +71,10 @@ The production workflow:
 1. Collects RSS stories and writes `output/stories.json`.
 2. Drafts a script with Gemini, or with the headline fallback when no key is set.
 3. Generates narration with Gemini TTS, falling back to `espeak-ng` if the key is missing or the TTS call fails.
-4. Renders `uk-now-landscape.mp4` and `uk-now-vertical.mp4` with animated backgrounds, story images, a headline ticker and a waveform.
+4. Renders `uk-now-landscape.mp4` and `uk-now-vertical.mp4` with original animated category visuals, a headline ticker and a waveform. RSS images are off by default.
 5. Uploads `uk-now-landscape.mp4` and `uk-now-vertical.mp4` as assets on the `latest` GitHub Release.
-6. Uploads the rendered videos to YouTube when the OAuth secrets are configured. The step is skipped when they are missing, and a quota error is logged without failing the edition.
-7. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`. The JSON includes a `youtube_url` when an upload succeeded.
+6. Uploads to YouTube when the OAuth secrets are configured. The default is two editions per day, private, landscape and marked as synthetic media. A quota error is logged without failing the edition.
+7. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`. The public stories JSON contains headlines, sources and links only; publisher summaries and images are not republished. The JSON includes a `youtube_url` when an upload succeeded.
 
 The dashboard fetches:
 
@@ -91,7 +92,7 @@ The JSON fetch is cache-busted with a query string. The `latest` release only ke
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
 - **GitHub Releases:** the latest two MP4s are public release assets. No extra account or storage charge. GitHub's fair-use and release limits still apply.
 - **Gemini:** optional. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas. Without the key, the pipeline uses the headline fallback and `espeak-ng`.
-- **YouTube Data API:** free, but the default project quota is 10,000 units per day. Each `videos.insert` upload costs 1,600 units, so about six uploads per day fit. The workflow defaults to uploading every 4 hours to stay inside that limit. Request a quota increase in Google Cloud to upload every 2 hours.
+- **YouTube Data API:** free, but the default project quota is 10,000 units per day. Each `videos.insert` upload costs 1,600 units, so about six uploads per day fit. The workflow defaults to two uploads per day (06:00 and 18:00 UTC) to support a review-first, non-repetitive publishing rhythm. Request a quota increase in Google Cloud if you need more.
 - **`espeak-ng`:** free and local; fallback only. It is intelligible but robotic.
 
 Free tiers change. Verify current terms before a production launch.
@@ -100,12 +101,15 @@ Free tiers change. Verify current terms before a production launch.
 
 - The dashboard and videos are public in the default Netlify mode. Use the optional Worker backend or a private deployment for embargoed material.
 - Without `GEMINI_API_KEY`, narration falls back to `espeak-ng`, which is robotic. Add the key to use Gemini TTS.
-- The Remotion composition uses animated gradients, RSS story images with a slow Ken Burns move, kinetic headlines, a headline ticker and a waveform. It is not a photorealistic avatar or lip-sync.
-- Story images come from RSS `media:thumbnail`, `media:content` or enclosure fields. They remain the publishers' copyright. Review rights before public distribution.
-- The pipeline uses RSS metadata and summaries. It does not bypass paywalls or copy complete articles.
-- Approved videos are not published to other social platforms. They can be uploaded to YouTube when the OAuth secrets are configured. The default is a private upload every 4 hours to fit the YouTube API quota; set `YOUTUBE_PRIVACY_STATUS=public` and adjust `YOUTUBE_UPLOAD_EVERY_HOURS` when you are ready.
+- The Remotion composition uses original animated category visuals, kinetic headlines, a headline ticker and a waveform. It is not a photorealistic avatar or lip-sync.
+- RSS images are off by default. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images; otherwise the videos use original gradients, rings and category graphics.
+- The pipeline uses RSS headlines and summaries as research notes. The public dashboard republishes only headlines, sources and links, not the publisher summaries or images.
+- The YouTube upload is private by default and limited to two editions per day. Publishing is a human step: review the private upload, the sources and the AI disclosure, then make it public in YouTube Studio.
+- The current 1-minute format is a Shorts/traffic format. It is not enough for the 4,000-watch-hour long-form route. For monetisation, add two or three original long-form editions per day with human review. See `docs/youtube-compliance.md`.
+- YouTube does not let an ordinary channel restrict viewing to the UK. Set your country of residence truthfully; target UK viewers with British English, UK topics, GBP and UK times, then measure the UK share in YouTube Analytics. See `docs/youtube-compliance.md`.
+- AI-assisted production is disclosed on screen, in the YouTube description and through the API `containsSyntheticMedia` flag. Keep the disclosure; do not describe the videos as human-written or human-presented.
 - The `Start news production` button records a job in Netlify Blobs; it does not dispatch GitHub Actions. The workflow runs automatically every 2 hours; use the Actions tab only for an immediate edition.
-- GitHub Actions scheduled jobs can be delayed. The workflow runs every 2 hours at 00:00, 02:00 and so on, UTC. YouTube uploads default to every 4 hours.
+- GitHub Actions scheduled jobs can be delayed. The workflow runs every 2 hours at 00:00, 02:00 and so on, UTC. YouTube uploads default to two editions per day at 06:00 and 18:00 UTC.
 - The dashboard shows the latest edition. The `latest` release assets are replaced on every run.
 
 ## Optional modes
@@ -179,12 +183,14 @@ The workflow can upload the landscape video, the vertical Short, or both to a Yo
    Sign in with the Google account that owns the channel. The helper prints a refresh token.
 5. Add repository secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN` in **Settings → Secrets and variables → Actions**.
 6. Add repository variables (optional):
-   - `YOUTUBE_PRIVACY_STATUS`: `private` (default), `unlisted` or `public`.
+   - `YOUTUBE_PRIVACY_STATUS`: `private` (default), `unlisted` or `public`. Keep `private` until your review process is reliable.
    - `YOUTUBE_UPLOAD_FORMATS`: `landscape` (default) or `landscape,vertical`.
-   - `YOUTUBE_UPLOAD_EVERY_HOURS`: `4` (default; about six uploads/day) or `2` after a quota increase. If you upload both formats, use `8` to stay near six uploads/day.
-7. Run the workflow manually once to test. A manual run uploads regardless of the 4-hour cadence; scheduled runs use the cadence.
+   - `YOUTUBE_UPLOAD_HOURS`: `6,18` (default; two editions per day) or a comma list of UTC hours. Set `*` to upload on every scheduled run.
+   - `YOUTUBE_UPLOAD_EVERY_HOURS`: only used with `YOUTUBE_UPLOAD_HOURS=*`; default `2`. Use `4` to reduce.
+   - `YOUTUBE_SYNTHETIC_MEDIA`: `true` (default). Keep it true so the upload sets YouTube's synthetic-media disclosure.
+7. Run the workflow manually once to test. A manual run uploads regardless of the cadence; scheduled runs use the cadence.
 
-The default YouTube quota allows about six uploads per day. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud to upload every 2 hours. RSS images remain the publishers' copyright; YouTube may claim or remove videos that use them. The description includes an AI-assisted summary disclaimer.
+The default YouTube quota allows about six uploads per day; the two-a-day default leaves headroom. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud before uploading every run. The two-a-day default is deliberate: YouTube's inauthentic-content policy treats mass-produced, repetitive uploads as a monetisation risk. The videos are private until you publish them. See `docs/youtube-compliance.md` for the editorial and monetisation rules.
 
 Update dashboard data locally:
 

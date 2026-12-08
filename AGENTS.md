@@ -54,13 +54,29 @@ python scripts/generate_narration.py
   Release. Do not store videos in `main`.
 - `scripts/upload_youtube.py` is optional. It uses `YOUTUBE_CLIENT_ID`,
   `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
-  they are missing. Defaults: landscape only, `private`, every 4 hours. The
-  YouTube Data API quota is 1,600 units per upload, so the default project allows
-  about six uploads/day. The helper `scripts/youtube_auth.py` obtains the refresh
-  token. A manual run bypasses the 4-hour cadence. The upload step is
+  they are missing. Defaults: landscape only, `private`, two editions per day at
+  06:00 and 18:00 UTC. Set `YOUTUBE_UPLOAD_HOURS=*` to upload every scheduled
+  run (then `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence).
+  The upload sets `status.containsSyntheticMedia` and `en-GB` language metadata.
+  The YouTube Data API quota is 1,600 units per upload, so the default project
+  allows about six uploads/day. The helper `scripts/youtube_auth.py` obtains the
+  refresh token. A manual run bypasses the cadence. The upload step is
   `continue-on-error`; a YouTube failure must not block the dashboard.
 - `scripts/update_newsroom.py` adds `youtube_url` to `videos.json` from
-  `output/youtube.json` when an upload succeeded.
+  `output/youtube.json` when an upload succeeded, and publishes only headline,
+  source, URL, date and category in `frontend/data/stories.json`. Do not
+  republish publisher summaries or RSS images in the public dashboard.
+- `USE_RSS_IMAGES` defaults to false. The pipeline leaves `image_url` empty and
+  the Remotion composition uses original category gradients, rings and
+  typography. Set it to true only when the publisher images are licensed.
+- The Remotion story backdrop renders an original category visual when
+  `image_url` is empty, and shows an `AI-ASSISTED` label. Keep the label; the
+  YouTube upload also sets the synthetic-media disclosure.
+- `fallback_script` in `pipeline/run.py` uses the headline and a neutral line,
+  not the RSS summary. Keep the narration original when editing the prompt or
+  fallback.
+- `docs/youtube-compliance.md` documents the channel, copyright, AI disclosure,
+  monetisation and UK-audience rules. Keep it aligned with the code defaults.
 - The Netlify Function stores approval decisions in the `uknow` Blobs store.
   Keep the API contract: `GET /api/decisions`, `POST /api/approve`,
   `POST /api/run`.
@@ -76,12 +92,13 @@ python scripts/generate_narration.py
 - `pipeline/run.py` tries `GEMINI_MODEL`, then `gemini-flash-latest`,
   `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash` for the script.
   If all fail, `main()` catches the error and uses `fallback_script`.
-- `pipeline/run.py` collects story images from RSS `media:thumbnail`,
-  `media:content`, enclosures or inline HTML, validates them, and upgrades BBC
-  thumbnails to 1280px. Remotion uses `image_url` for the Ken Burns background.
+- `pipeline/run.py` can collect story images from RSS `media:thumbnail`,
+  `media:content`, enclosures or inline HTML when `USE_RSS_IMAGES=true`. The
+  default is off; Remotion then uses the original category backdrop.
 - The composition in `remotion/src/news.jsx` uses animated gradients, orbs, a
-  grid, story images, kinetic headlines, a ticker, a waveform, a progress bar
-  and animated intro/outro. Keep the layout safe for 1080x1920 and 1920x1080.
+  grid, original category visuals, kinetic headlines, a ticker, a waveform, a
+  progress bar and animated intro/outro. RSS images are optional and off by
+  default; the `AI-ASSISTED` label stays visible.
 - The production workflow uses CRF 24 and 192 kbps audio.
   The `latest` release keeps only the latest two MP4s.
 - Without `GEMINI_API_KEY`, the pipeline uses `fallback_script` in

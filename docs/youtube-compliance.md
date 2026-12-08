@@ -1,0 +1,280 @@
+# UK NOW: YouTube channel and monetisation guide
+
+This guide covers the rules that matter for an AI-assisted UK news channel: YouTube
+compliance, monetisation, copyright and UK audience targeting. It is not legal advice.
+YouTube's policies change; check the official pages linked at the end before you rely on a
+detail.
+
+## The three goals are separate
+
+1. **YouTube compliance.** AI-generated news is allowed, but it must be disclosed where
+   required and must not mislead, impersonate or infringe.
+2. **Monetisation.** YouTube evaluates whether the channel offers original, authentic
+   value. A high-volume template that rewrites articles is not enough.
+3. **UK audience.** You can make the channel strongly UK-focused. You cannot make a
+   normal YouTube channel viewable only in the UK.
+
+## Key corrections
+
+- **AI content is allowed.** YouTube does not ban AI-generated videos from monetisation.
+  The problem is misleading, mass-produced or repetitive content. Disclose realistic
+  synthetic media.
+- **Disclosure does not automatically demonetise you.** Use YouTube's altered or
+  synthetic content disclosure when the video contains realistic AI-generated scenes or a
+  realistic synthetic presenter. The channel and video descriptions should also say that
+  AI assists production.
+- **You cannot geo-lock a normal channel.** Setting the channel country to the UK does not
+  restrict viewers. Territory blocking is a rights-management feature for certain
+  partners using Content Manager, not an ordinary creator setting. Target UK viewers
+  through content and language, then measure the UK share.
+- **Set your country of residence truthfully.** If you operate from Nigeria, select
+  Nigeria. Do not claim UK residence to look British. The content can still be entirely
+  UK-focused. Check the current YouTube Partner Programme availability list for your
+  country.
+
+## What the pipeline now does
+
+- RSS images are **off by default**. The videos use original animated category visuals:
+  gradients, rings, typography and a category badge. Set `USE_RSS_IMAGES=true` only when
+  you have the rights to the publisher images.
+- The public `frontend/data/stories.json` contains only the headline, source, URL, date and
+  category. Publisher summaries and images are not republished on the dashboard.
+- The fallback script uses the headline and a neutral line, not the RSS summary. The
+  Gemini prompt asks for original British English copy, source attribution, uncertainty
+  labels and no invented quotes.
+- The video shows an `AI-ASSISTED` label. The YouTube upload sets
+  `status.containsSyntheticMedia`, `defaultLanguage` and `defaultAudioLanguage` to
+  `en-GB`, and the description carries the AI disclosure and sources.
+- YouTube uploads default to **private** and **two editions per day** (06:00 and 18:00
+  UTC). Publishing is a human step. Do not switch to public until your review process is
+  reliable.
+
+## Channel setup
+
+Create a dedicated Google account, enable two-step verification, then create the channel.
+
+- **Name:** UK NOW
+- **Handle:** choose an available UK NOW handle, for example `@UKNOWNews`.
+- **Category:** News & Politics.
+- **Language:** English (United Kingdom).
+- **Country of residence:** your actual country. This is not an audience restriction.
+- **Audience:** not made for kids, unless you deliberately target children.
+- **Logo and banner:** original artwork. Do not use BBC, Sky or newspaper branding.
+- **Links:** your site, contact and editorial policy.
+- **Playlists:** Politics, Economy, Local News, Health & Public Services, Weather &
+  Emergencies, Technology & Business.
+
+Suggested channel description:
+
+> UK NOW | Britain, Informed.
+>
+> UK NOW brings you the latest developments in British politics, business, the economy,
+> technology, public services, weather and communities, with clear explanations of what
+> happened and why it matters.
+>
+> UK NOW uses artificial intelligence to assist with research, scriptwriting, narration
+> and video production. Our news content is subject to human editorial review, source
+> verification and accuracy checks before publication. Our presenters are fictional
+> AI-generated characters and do not represent real journalists or public figures.
+>
+> We distinguish verified information, developing reports, allegations and commentary.
+> Subscribe to UK NOW. Britain, informed.
+
+Keep the AI sentence in the channel description. Do not describe the channel as fully
+human-written or human-presented.
+
+## Content strategy
+
+Do not make the channel only politics. Use six categories:
+
+1. UK Politics & Government.
+2. UK Economy & Money.
+3. UK Local News.
+4. Health & Public Services.
+5. Weather & Emergencies.
+6. Technology & Business.
+
+Each video should contain:
+
+- A consistent UK NOW identity and original presentation.
+- Independent research from more than one credible source for important claims.
+- Original explanation: what happened, why it matters and who is affected.
+- Original visuals: maps, charts, timelines, explainers or licensed footage.
+- Human quality control: accuracy, context, sources, thumbnail and description.
+
+The current one-minute briefing is a **Shorts and traffic format**, not the main
+monetisation format. For the long-form route, publish two or three original 8-12 minute
+editions per day or per week, with deeper analysis and human review. Use the short videos
+to bring viewers to the long-form editions.
+
+Avoid:
+
+- Reading BBC, Sky or Guardian articles word for word.
+- Uploading dozens of nearly identical AI videos from the same template.
+- Making up quotes, statistics or eyewitness accounts.
+- Using AI-generated footage to make an event look real when it did not happen.
+- Sensational headlines that misrepresent the story.
+- Treating a licence to use a clip as permission to make a minimally changed compilation.
+  Copyright compliance and reused-content monetisation are separate tests.
+
+## AI disclosure
+
+In YouTube Studio, during upload:
+
+1. Open the video details.
+2. Find the altered or synthetic content question.
+3. Select **Yes** when the video contains realistic AI-generated scenes, a realistic
+   synthetic presenter, or realistic altered footage.
+4. Complete the upload.
+
+The API equivalent is `status.containsSyntheticMedia` on `videos.insert`. The pipeline sets
+it by default. Do not turn it off for realistic synthetic content.
+
+Also:
+
+- Keep the on-screen `AI-ASSISTED` label.
+- Keep the AI sentence in the video description.
+- Keep the AI sentence in the channel description.
+- Do not use a real journalist's name, face or voice without consent.
+- Do not imply a synthetic presenter is a real person.
+- If you add realistic AI imagery of a real event, label it clearly. Better still, use
+  explanatory graphics instead of realistic fabricated scenes.
+
+## Copyright
+
+Facts are not protected by copyright; the expression is. You can report the facts, but do
+not copy the article, photographs, video or audio.
+
+| Material | What to do |
+| --- | --- |
+| Government announcements | Summarise the facts and link to the original. |
+| BBC, Sky and newspaper articles | Research the facts and write original copy. Do not republish the article. |
+| Newspaper and agency photographs | Obtain a commercial licence, or use original graphics. |
+| BBC and Sky video clips | Obtain a licence. Do not use without one. |
+| Government photographs | Check the specific reuse licence. |
+| Stock footage | Use commercially licensed material. |
+| Music | Use the YouTube Audio Library or licensed music. |
+| AI-generated illustrations | Use original prompts; label realistic fabricated scenes. |
+
+Do not rely on "fair use" as automatic protection. UK copyright law and US fair use are
+not the same, and the circumstances matter. Do not assume something is free because it is
+online.
+
+The pipeline avoids RSS images by default and does not publish publisher summaries on the
+dashboard. Keep it that way unless you have a licence.
+
+## News reporting standards
+
+- **Elections:** use verified electoral information. Do not fabricate voting claims.
+- **Politics:** distinguish opinion, allegation and established fact.
+- **Crime:** never describe an accused person as guilty before conviction.
+- **Courts:** check the latest reporting and reporting restrictions.
+- **Health:** prioritise NHS and other authoritative medical sources.
+- **Emergencies:** verify with official emergency services.
+- **Financial news:** attribute figures and separate forecasts from results.
+- **Deaths and disasters:** verify reports and avoid sensational imagery.
+- **Developing stories:** say clearly when information is unconfirmed.
+- **Quotes:** never have the AI presenter invent a quote from the Prime Minister, a
+  minister, a police officer or anyone else.
+
+## Monetisation
+
+YouTube Partner Programme thresholds, as published at the time of writing:
+
+**Early access**
+
+- 500 subscribers.
+- Three public uploads in the last 90 days.
+- 3,000 valid public watch hours in 12 months, or 3 million valid public Shorts views in
+  90 days.
+
+Early access unlocks eligible fan funding and shopping features, not automatic
+advertising revenue.
+
+**Full advertising revenue**
+
+- 1,000 subscribers.
+- 4,000 valid public watch hours in 12 months, or 10 million valid public Shorts views in
+  90 days.
+
+Full access unlocks eligibility for Watch Page ads, Shorts Feed ads and YouTube Premium
+revenue, subject to the remaining requirements and review.
+
+For UK NOW, prioritise the long-form route:
+
+- A genuinely useful 8-12 minute news programme builds watch time.
+- Shorts can introduce new viewers, but Shorts Feed watch time does not count toward the
+  4,000 long-form hours.
+- Do not chase 10 million Shorts views while neglecting the main broadcasts.
+
+YouTube's inauthentic-content policy targets mass-produced and repetitive material. A
+channel that uploads the same template many times a day is a monetisation risk even when
+each video is technically allowed. Reduce volume, add original analysis, and keep human
+review in the loop.
+
+## UK audience targeting
+
+You cannot guarantee that only UK viewers see the channel. You can make it overwhelmingly
+relevant to British viewers:
+
+- British English spelling, grammar and pronunciation.
+- UK politics, economy, public services, weather, business and local developments.
+- UK locations: London, Manchester, Birmingham, Leeds, Liverpool, Glasgow, Cardiff,
+  Belfast.
+- GBP and UK local time, including GMT and BST.
+- Titles that use British terminology and relevant UK places.
+- UK-specific hashtags used honestly. Do not add `#UK` to unrelated videos.
+- Publishing times around UK viewing habits; test 07:00 and 18:00 UK time, plus evening
+  Shorts and a weekend roundup.
+- Community discussion about issues affecting people in Britain.
+
+Measure the share of views and watch time from the United Kingdom in YouTube Analytics,
+not just total views. Adjust the schedule after about 30 days of data.
+
+## Publishing workflow
+
+1. Collect stories from approved feeds and official sources.
+2. Corroborate important claims; record dates and primary evidence.
+3. Generate an original script with AI assistance.
+4. Check names, dates, numbers, quotes, allegations and uncertainty.
+5. Render the video with original visuals and the AI label.
+6. Upload to YouTube as **private**.
+7. A human reviews the video, sources, thumbnail and description.
+8. Publish in YouTube Studio when satisfied.
+9. Keep the dashboard approval record for your own audit trail.
+
+Do not set `YOUTUBE_PRIVACY_STATUS=public` until the review step is reliable. Automatic
+public publishing removes the human gate that YouTube's reused-content and
+inauthentic-content reviews expect.
+
+## Checklist
+
+- [ ] Channel country set truthfully.
+- [ ] Language set to English (United Kingdom).
+- [ ] AI disclosure in the channel description.
+- [ ] AI disclosure in every video description.
+- [ ] `containsSyntheticMedia` set for realistic synthetic content.
+- [ ] On-screen `AI-ASSISTED` label.
+- [ ] No RSS images unless licensed.
+- [ ] No BBC, Sky or newspaper clips without a licence.
+- [ ] No invented quotes or statistics.
+- [ ] Sources listed in the description.
+- [ ] Human review before publishing.
+- [ ] Two or three original long-form editions per day or week.
+- [ ] Shorts used for traffic, not as the whole strategy.
+- [ ] UK analytics reviewed monthly.
+
+## Official links
+
+- YouTube AI disclosure: https://support.google.com/youtube/answer/14328491
+- Inauthentic content policy: https://support.google.com/youtube/answer/1311392
+- YouTube Partner Programme: https://support.google.com/youtube/answer/72851
+- Copyright basics: https://support.google.com/youtube/answer/2797466
+- Community Guidelines: https://www.youtube.com/howyoutubeworks/policies/community-guidelines/
+- Misinformation: https://support.google.com/youtube/answer/10834785
+- Elections: https://support.google.com/youtube/answer/9777243
+- Channel country settings: https://support.google.com/youtube/answer/8767248
+- YouTube Data API quota: https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas
+- YouTube API Services Terms: https://developers.google.com/youtube/terms/api-services-terms-of-service
+
+When a policy and this guide disagree, follow the current official YouTube policy.
