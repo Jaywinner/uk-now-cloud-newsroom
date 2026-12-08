@@ -28,11 +28,14 @@ netlify dev
 # Remotion
 cd remotion && npm install
 npm run studio
-npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json
-npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json
+npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=24 --audio-bitrate=192k
+npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=24 --audio-bitrate=192k
 
 # Pipeline (writes output/, no API required)
 python pipeline/run.py
+
+# Narration (Gemini TTS when GEMINI_API_KEY is set, espeak-ng fallback)
+python scripts/generate_narration.py
 ```
 
 ## Conventions
@@ -56,10 +59,19 @@ python pipeline/run.py
   in sync with the SQL strings in `worker/src/index.js`.
 - Remotion timing lives in `remotion/src/timeline.js`; `calculateMetadata` in
   `remotion/src/index.jsx` overrides `durationInFrames` from the narration audio.
-- The pipeline writes per-edition narration text: `output/narration-landscape.txt`
-  and `output/narration-vertical.txt`. The workflow converts them to
-  `remotion/public/narration-<format>.mp3`.
+- `scripts/generate_narration.py` turns the per-edition text into MP3 with Gemini
+  TTS (`gemini-2.5-flash-preview-tts`, voice `Kore` by default). Override with
+  `GEMINI_TTS_VOICE` and `GEMINI_TTS_MODEL`. If the key or request fails, it
+  falls back to `espeak-ng` so the workflow still publishes.
+- `pipeline/run.py` collects story images from RSS `media:thumbnail`,
+  `media:content`, enclosures or inline HTML, validates them, and upgrades BBC
+  thumbnails to 1280px. Remotion uses `image_url` for the Ken Burns background.
+- The composition in `remotion/src/news.jsx` uses animated gradients, orbs, a
+  grid, story images, kinetic headlines, a ticker, a waveform, a progress bar
+  and animated intro/outro. Keep the layout safe for 1080x1920 and 1920x1080.
+- The daily workflow uses CRF 24 and 192 kbps audio.
+  The `media` branch keeps only the latest two MP4s.
 - Without `GEMINI_API_KEY`, the pipeline uses `fallback_script` in
-  `pipeline/run.py`; keep that path working.
+  `pipeline/run.py` and `espeak-ng` narration; keep that path working.
 - Never commit `.dev.vars`, `output/`, `remotion/out/` or generated narration audio.
 - Keep `README.md` accurate; it documents the real limitations of the MVP.

@@ -2,16 +2,35 @@ import React from "react";
 import {
   AbsoluteFill,
   Audio,
+  Img,
   Sequence,
+  interpolate,
+  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
-  interpolate,
 } from "remotion";
 import {getTimeline} from "./timeline";
 
-const navy = "#101a2b";
+const navy = "#070d17";
 const gold = "#e0ad55";
+const goldLight = "#f2c879";
+const muted = "#8fa2ba";
+const TODAY = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+}).format(new Date());
+
+const clamp01 = (value) => Math.max(0, Math.min(1, value));
+
+const gridStyle = {
+  backgroundImage:
+    "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
+  backgroundSize: "64px 64px",
+  maskImage: "radial-gradient(circle at 50% 50%, black 0%, transparent 78%)",
+  WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 0%, transparent 78%)",
+};
 
 function sourceLabel(story) {
   if (story?.source_name) return story.source_name;
@@ -22,72 +41,676 @@ function sourceLabel(story) {
   }
 }
 
-function Intro({script}) {
-  const f = useCurrentFrame();
+function shortCaption(story) {
+  const text = String(story?.narration || "").replace(/\s+/g, " ").trim();
+  const headline = String(story?.headline || "").trim();
+  let clean = text.replace(/^[A-Z][A-Za-z0-9 .&'’()-]{1,60}\s+reports?:\s*/i, "");
+  if (headline) {
+    clean = clean.replace(new RegExp(`^${escapeRegExp(headline)}[.!:]?\\s*`, "i"), "");
+  }
+  clean = clean.trim();
+  if (!clean) {
+    clean = String(story?.summary || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/^[A-Z][A-Za-z0-9 .&'’()-]{1,60}\s+reports?:\s*/i, "");
+    if (headline) {
+      clean = clean.replace(new RegExp(`^${escapeRegExp(headline)}[.!:]?\\s*`, "i"), "");
+    }
+    clean = clean.trim();
+  }
+  if (!clean) return "";
+  if (clean.length <= 190) return clean;
+  return clean.slice(0, 190).replace(/\s+\S*$/, "") + "…";
+}
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function BrandMark({size = 56}) {
   return (
-    <AbsoluteFill
+    <div
       style={{
-        background: navy,
-        color: "white",
-        justifyContent: "center",
+        width: size,
+        height: size,
+        borderRadius: size * 0.26,
+        background: `linear-gradient(145deg, ${goldLight}, #d99a3d)`,
+        color: navy,
+        display: "flex",
         alignItems: "center",
-        fontFamily: "Arial",
+        justifyContent: "center",
+        fontWeight: 900,
+        fontSize: size * 0.4,
+        letterSpacing: -1,
+        boxShadow: "0 12px 30px rgba(224,173,85,0.28)",
       }}
     >
-      <div style={{fontSize: 34, color: gold, letterSpacing: 12}}>UK NOW</div>
-      <div style={{fontSize: 70, fontWeight: 800, marginTop: 25, textAlign: "center"}}>{script.title}</div>
-      <div style={{fontSize: 27, color: "#c7d3e3", marginTop: 25, textAlign: "center"}}>{script.intro}</div>
+      UK
+    </div>
+  );
+}
+
+function Grid() {
+  return <AbsoluteFill style={{...gridStyle, opacity: 0.65}} />;
+}
+
+function Orbs({vertical, frame}) {
+  const t = frame / 30;
+  const orbs = [
+    {
+      size: vertical ? 540 : 760,
+      x: 18 + Math.sin(t * 0.6) * 9,
+      y: 12 + Math.cos(t * 0.5) * 7,
+      color: "rgba(224,173,85,0.24)",
+    },
+    {
+      size: vertical ? 430 : 590,
+      x: 78 + Math.cos(t * 0.4) * 7,
+      y: 68 + Math.sin(t * 0.7) * 9,
+      color: "rgba(60,130,246,0.18)",
+    },
+    {
+      size: vertical ? 320 : 440,
+      x: 54 + Math.sin(t * 0.8) * 11,
+      y: 36 + Math.cos(t * 0.6) * 8,
+      color: "rgba(255,255,255,0.07)",
+    },
+  ];
+  return (
+    <AbsoluteFill style={{overflow: "hidden"}}>
+      {orbs.map((orb, index) => (
+        <div
+          key={index}
+          style={{
+            position: "absolute",
+            width: orb.size,
+            height: orb.size,
+            borderRadius: "50%",
+            left: `${orb.x}%`,
+            top: `${orb.y}%`,
+            transform: "translate(-50%, -50%)",
+            background: `radial-gradient(circle, ${orb.color} 0%, transparent 70%)`,
+            filter: "blur(30px)",
+          }}
+        />
+      ))}
+    </AbsoluteFill>
+  );
+}
+
+function StoryBackdrop({story, vertical, duration}) {
+  const frame = useCurrentFrame();
+  const [failed, setFailed] = React.useState(false);
+  const image = story?.image_url;
+  const scale = interpolate(frame, [0, Math.max(1, duration)], [1.05, 1.18], {
+    extrapolateRight: "clamp",
+  });
+  const x = interpolate(frame, [0, Math.max(1, duration)], vertical ? [-12, 12] : [-24, 24], {
+    extrapolateRight: "clamp",
+  });
+  const y = interpolate(frame, [0, Math.max(1, duration)], [8, -8], {
+    extrapolateRight: "clamp",
+  });
+
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(circle at 30% 20%, #1a2b45 0%, #0b1424 55%, #070d17 100%)",
+        }}
+      />
+      {image && !failed ? (
+        <Img
+          src={image}
+          onError={() => setFailed(true)}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: `scale(${scale}) translate(${x}px, ${y}px)`,
+            opacity: 0.52,
+            filter: "saturate(0.9) contrast(1.05)",
+          }}
+        />
+      ) : null}
+      <AbsoluteFill
+        style={{
+          background: vertical
+            ? "linear-gradient(180deg, rgba(7,13,23,0.5) 0%, rgba(7,13,23,0.8) 52%, rgba(7,13,23,0.98) 100%)"
+            : "linear-gradient(90deg, rgba(7,13,23,0.96) 0%, rgba(7,13,23,0.76) 48%, rgba(7,13,23,0.32) 100%)",
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(circle at 72% 28%, rgba(224,173,85,0.16), transparent 46%)",
+        }}
+      />
+    </AbsoluteFill>
+  );
+}
+
+function ProgressBar() {
+  const frame = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const width = Math.min(100, (frame / Math.max(1, durationInFrames - 1)) * 100);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        right: 0,
+        height: 6,
+        background: "rgba(255,255,255,0.08)",
+        zIndex: 20,
+      }}
+    >
+      <div
+        style={{
+          height: "100%",
+          width: `${width}%`,
+          background: `linear-gradient(90deg, #d99a3d, ${goldLight})`,
+          boxShadow: "0 0 18px rgba(224,173,85,0.7)",
+        }}
+      />
+    </div>
+  );
+}
+
+function TopBar({vertical, index, total}) {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const slide = spring({frame, fps, config: {damping: 18, mass: 0.7}});
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: vertical ? 70 : 54,
+        left: vertical ? 64 : 80,
+        right: vertical ? 64 : 80,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        transform: `translateY(${interpolate(slide, [0, 1], [-30, 0], {
+          extrapolateRight: "clamp",
+        })}px)`,
+        opacity: clamp01(slide),
+        zIndex: 10,
+      }}
+    >
+      <div style={{display: "flex", alignItems: "center", gap: vertical ? 16 : 18}}>
+        <BrandMark size={vertical ? 54 : 58} />
+        <div>
+          <div style={{fontSize: vertical ? 28 : 30, fontWeight: 800, letterSpacing: 2}}>
+            UK NOW
+          </div>
+          <div
+            style={{
+              fontSize: vertical ? 16 : 15,
+              color: gold,
+              letterSpacing: 4,
+              fontWeight: 700,
+            }}
+          >
+            DAILY BRIEFING
+          </div>
+        </div>
+      </div>
+      <div style={{textAlign: "right"}}>
+        <div style={{fontSize: vertical ? 17 : 16, color: "#d7e1ee", letterSpacing: 1}}>
+          {TODAY}
+        </div>
+        {total ? (
+          <div style={{fontSize: vertical ? 15 : 14, color: muted, marginTop: 6}}>
+            REPORT {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function Waveform({vertical}) {
+  const frame = useCurrentFrame();
+  const bars = vertical ? 28 : 40;
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "flex-end",
+        gap: vertical ? 5 : 6,
+        height: vertical ? 54 : 46,
+        opacity: 0.85,
+      }}
+    >
+      {Array.from({length: bars}).map((_, index) => {
+        const height =
+          8 +
+          Math.abs(Math.sin((frame + index * 9) / 9)) * (vertical ? 38 : 34) +
+          Math.abs(Math.cos((frame + index * 3) / 13)) * 10;
+        return (
+          <div
+            key={index}
+            style={{
+              width: vertical ? 5 : 6,
+              height,
+              borderRadius: 4,
+              background: index % 5 === 0 ? gold : "rgba(255,255,255,0.55)",
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function Ticker({headlines, vertical, duration}) {
+  const frame = useCurrentFrame();
+  const text = (headlines || []).join("  •  ") || "UK NOW Daily Briefing";
+  const distance = Math.max(vertical ? 1400 : 2000, text.length * (vertical ? 10 : 9));
+  const x = interpolate(frame, [0, Math.max(1, duration)], [vertical ? 1080 : 1920, -distance], {
+    extrapolateRight: "clamp",
+  });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        bottom: vertical ? 190 : 118,
+        height: vertical ? 46 : 42,
+        overflow: "hidden",
+        borderTop: "1px solid rgba(224,173,85,0.3)",
+        borderBottom: "1px solid rgba(224,173,85,0.15)",
+        background: "rgba(7,13,23,0.55)",
+        backdropFilter: "blur(10px)",
+      }}
+    >
       <div
         style={{
           position: "absolute",
-          bottom: 55,
-          fontSize: 19,
-          color: gold,
-          opacity: interpolate(f, [0, 25], [0, 1], {extrapolateRight: "clamp"}),
+          whiteSpace: "nowrap",
+          top: vertical ? 10 : 9,
+          transform: `translateX(${x}px)`,
+          fontSize: vertical ? 18 : 17,
+          color: "#dbe6f3",
+          letterSpacing: 0.5,
         }}
       >
-        BRITAIN, INFORMED.
+        <span style={{color: gold, fontWeight: 800, marginRight: 18}}>MORE HEADLINES</span>
+        {text}
+      </div>
+    </div>
+  );
+}
+
+function Intro({script, vertical}) {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const mark = spring({frame, fps, config: {damping: 14, mass: 0.8}});
+  const line = spring({frame: Math.max(0, frame - 20), fps, config: {damping: 20}});
+  const intro = spring({frame: Math.max(0, frame - 24), fps, config: {damping: 18}});
+  const words = String(script.title || "UK NOW Daily News").split(" ");
+
+  return (
+    <AbsoluteFill style={{background: navy, overflow: "hidden", color: "white"}}>
+      <Orbs vertical={vertical} frame={frame} />
+      <Grid />
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: vertical ? "center" : "flex-start",
+          padding: vertical ? 80 : 120,
+          textAlign: vertical ? "center" : "left",
+        }}
+      >
+        <div
+          style={{
+            transform: `scale(${interpolate(mark, [0, 1], [0.6, 1], {
+              extrapolateRight: "clamp",
+            })})`,
+            opacity: clamp01(mark),
+          }}
+        >
+          <BrandMark size={vertical ? 110 : 130} />
+        </div>
+        <div
+          style={{
+            marginTop: vertical ? 50 : 40,
+            fontSize: 22,
+            color: gold,
+            letterSpacing: 8,
+            fontWeight: 800,
+            opacity: clamp01(mark),
+          }}
+        >
+          UK NOW · DAILY BRIEFING
+        </div>
+        <div
+          style={{
+            marginTop: vertical ? 28 : 24,
+            maxWidth: vertical ? 900 : 1300,
+            fontSize: vertical ? 82 : 96,
+            fontWeight: 900,
+            lineHeight: 1.02,
+            letterSpacing: -2,
+          }}
+        >
+          {words.map((word, index) => {
+            const reveal = spring({
+              frame: Math.max(0, frame - 12 - index * 4),
+              fps,
+              config: {damping: 16, mass: 0.7},
+            });
+            return (
+              <span
+                key={index}
+                style={{
+                  display: "inline-block",
+                  marginRight: vertical ? 18 : 22,
+                  opacity: clamp01(reveal),
+                  transform: `translateY(${interpolate(reveal, [0, 1], [60, 0], {
+                    extrapolateRight: "clamp",
+                  })}px)`,
+                }}
+              >
+                {word}
+              </span>
+            );
+          })}
+        </div>
+        <div
+          style={{
+            height: 6,
+            width: interpolate(line, [0, 1], [0, vertical ? 520 : 640], {
+              extrapolateRight: "clamp",
+            }),
+            background: gold,
+            marginTop: vertical ? 38 : 34,
+            borderRadius: 3,
+            boxShadow: "0 0 24px rgba(224,173,85,0.6)",
+          }}
+        />
+        <div
+          style={{
+            marginTop: vertical ? 38 : 34,
+            maxWidth: vertical ? 820 : 1000,
+            fontSize: vertical ? 30 : 32,
+            lineHeight: 1.45,
+            color: "#c9d6e6",
+            opacity: clamp01(intro),
+            transform: `translateY(${interpolate(intro, [0, 1], [24, 0], {
+              extrapolateRight: "clamp",
+            })}px)`,
+          }}
+        >
+          {script.intro}
+        </div>
+      </AbsoluteFill>
+      <div
+        style={{
+          position: "absolute",
+          bottom: vertical ? 80 : 60,
+          left: vertical ? 80 : 120,
+          right: vertical ? 80 : 120,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          color: muted,
+          fontSize: vertical ? 18 : 17,
+          letterSpacing: 3,
+        }}
+      >
+        <span>BRITAIN, INFORMED.</span>
+        <span>{TODAY}</span>
       </div>
     </AbsoluteFill>
   );
 }
 
-function Story({story, index, format}) {
+function Story({story, index, total, format, duration, headlines}) {
   const vertical = format === "vertical";
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const enter = spring({frame, fps, config: {damping: 18, mass: 0.8}});
+  const words = String(story.headline || "").split(" ");
+  const caption = shortCaption(story);
+  const source = sourceLabel(story);
+
   return (
-    <AbsoluteFill
-      style={{
-        background: navy,
-        color: "white",
-        fontFamily: "Arial",
-        padding: vertical ? 65 : 90,
-        justifyContent: "center",
-      }}
-    >
-      <div style={{color: gold, fontSize: vertical ? 25 : 28, letterSpacing: 5, fontWeight: 700}}>
-        UK NOW · NEWS REPORT {index + 1}
-      </div>
-      <div style={{fontSize: vertical ? 54 : 68, fontWeight: 800, lineHeight: 1.12, marginTop: 45}}>
-        {story.headline}
-      </div>
-      <div style={{fontSize: vertical ? 32 : 34, lineHeight: 1.45, color: "#dce4ef", marginTop: 45}}>
-        {story.narration}
-      </div>
+    <AbsoluteFill style={{color: "white", overflow: "hidden"}}>
+      <StoryBackdrop story={story} vertical={vertical} duration={duration} />
+      <Orbs vertical={vertical} frame={frame} />
+      <Grid />
+      <TopBar vertical={vertical} index={index} total={total} />
       <div
         style={{
           position: "absolute",
-          bottom: 60,
-          left: vertical ? 65 : 90,
-          right: vertical ? 65 : 90,
-          borderTop: `3px solid ${gold}`,
-          paddingTop: 18,
-          fontSize: vertical ? 21 : 22,
-          color: "#b9c7d8",
+          left: vertical ? 70 : 100,
+          right: vertical ? 70 : 100,
+          top: vertical ? 300 : 270,
+          bottom: vertical ? 260 : 180,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: vertical ? "flex-end" : "center",
         }}
       >
-        {sourceLabel(story)} · Original reporting linked in video description
+        <div style={{display: "flex", alignItems: "center", gap: 14, opacity: clamp01(enter)}}>
+          <div style={{width: vertical ? 54 : 60, height: 4, background: gold, borderRadius: 2}} />
+          <div
+            style={{
+              fontSize: vertical ? 19 : 18,
+              color: gold,
+              letterSpacing: 5,
+              fontWeight: 800,
+            }}
+          >
+            REPORT {String(index + 1).padStart(2, "0")}
+          </div>
+        </div>
+        <div
+          style={{
+            marginTop: vertical ? 28 : 24,
+            maxWidth: vertical ? 920 : 1280,
+            fontSize: vertical ? 66 : 82,
+            fontWeight: 900,
+            lineHeight: 1.06,
+            letterSpacing: -1.5,
+            textShadow: "0 12px 40px rgba(0,0,0,0.55)",
+          }}
+        >
+          {words.map((word, wordIndex) => {
+            const reveal = spring({
+              frame: Math.max(0, frame - 8 - wordIndex * 3),
+              fps,
+              config: {damping: 16, mass: 0.7},
+            });
+            return (
+              <span
+                key={wordIndex}
+                style={{
+                  display: "inline-block",
+                  marginRight: vertical ? 14 : 16,
+                  opacity: clamp01(reveal),
+                  transform: `translateY(${interpolate(reveal, [0, 1], [50, 0], {
+                    extrapolateRight: "clamp",
+                  })}px)`,
+                }}
+              >
+                {word}
+              </span>
+            );
+          })}
+        </div>
+        {caption ? (
+          <div
+            style={{
+              marginTop: vertical ? 34 : 30,
+              maxWidth: vertical ? 860 : 980,
+              fontSize: vertical ? 30 : 31,
+              lineHeight: 1.45,
+              color: "#d5e0ee",
+              opacity: clamp01(enter),
+              transform: `translateY(${interpolate(enter, [0, 1], [24, 0], {
+                extrapolateRight: "clamp",
+              })}px)`,
+            }}
+          >
+            {caption}
+          </div>
+        ) : null}
+        <div
+          style={{
+            marginTop: vertical ? 38 : 34,
+            display: "flex",
+            alignItems: "center",
+            gap: vertical ? 18 : 20,
+            opacity: clamp01(enter),
+          }}
+        >
+          <div
+            style={{
+              padding: vertical ? "12px 18px" : "10px 16px",
+              borderRadius: 999,
+              background: "rgba(224,173,85,0.14)",
+              border: "1px solid rgba(224,173,85,0.45)",
+              color: gold,
+              fontSize: vertical ? 18 : 17,
+              fontWeight: 800,
+              letterSpacing: 1.5,
+            }}
+          >
+            {source}
+          </div>
+          <Waveform vertical={vertical} />
+        </div>
       </div>
-      <div style={{position: "absolute", top: 55, right: 60, fontSize: 22, color: gold}}>UK NOW</div>
+      <Ticker headlines={headlines} vertical={vertical} duration={duration} />
+      <div
+        style={{
+          position: "absolute",
+          bottom: vertical ? 70 : 42,
+          left: vertical ? 70 : 100,
+          right: vertical ? 70 : 100,
+          display: "flex",
+          justifyContent: "space-between",
+          color: muted,
+          fontSize: vertical ? 16 : 15,
+          letterSpacing: 1,
+        }}
+      >
+        <span>UK NOW · DAILY BRIEFING</span>
+        <span>SOURCE: {source}</span>
+      </div>
+    </AbsoluteFill>
+  );
+}
+
+function Outro({script, vertical}) {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const enter = spring({frame, fps, config: {damping: 16}});
+  const sources = [
+    ...new Set((script.stories || []).map((story) => story.source_name).filter(Boolean)),
+  ];
+
+  return (
+    <AbsoluteFill style={{background: navy, overflow: "hidden", color: "white"}}>
+      <Orbs vertical={vertical} frame={frame} />
+      <Grid />
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          padding: vertical ? 80 : 120,
+          textAlign: "center",
+        }}
+      >
+        <div
+          style={{
+            transform: `scale(${interpolate(enter, [0, 1], [0.7, 1], {
+              extrapolateRight: "clamp",
+            })})`,
+            opacity: clamp01(enter),
+          }}
+        >
+          <BrandMark size={vertical ? 100 : 120} />
+        </div>
+        <div
+          style={{
+            marginTop: vertical ? 40 : 36,
+            fontSize: 22,
+            color: gold,
+            letterSpacing: 8,
+            fontWeight: 800,
+            opacity: clamp01(enter),
+          }}
+        >
+          THAT'S YOUR BRIEFING
+        </div>
+        <div
+          style={{
+            marginTop: vertical ? 26 : 22,
+            maxWidth: vertical ? 900 : 1200,
+            fontSize: vertical ? 62 : 78,
+            fontWeight: 900,
+            lineHeight: 1.08,
+            letterSpacing: -1.5,
+          }}
+        >
+          {script.outro}
+        </div>
+        <div
+          style={{
+            marginTop: vertical ? 30 : 26,
+            fontSize: vertical ? 26 : 28,
+            color: "#c9d6e6",
+            maxWidth: vertical ? 820 : 900,
+            lineHeight: 1.45,
+          }}
+        >
+          Follow UK NOW for the next daily briefing.
+        </div>
+        <div
+          style={{
+            marginTop: vertical ? 40 : 36,
+            display: "flex",
+            gap: vertical ? 18 : 22,
+            flexWrap: "wrap",
+            justifyContent: "center",
+          }}
+        >
+          {sources.slice(0, 4).map((source, index) => (
+            <span
+              key={index}
+              style={{
+                padding: "10px 16px",
+                borderRadius: 999,
+                border: "1px solid rgba(224,173,85,0.35)",
+                color: "#dbe6f3",
+                fontSize: vertical ? 17 : 16,
+                letterSpacing: 1,
+              }}
+            >
+              {source}
+            </span>
+          ))}
+        </div>
+        <div
+          style={{
+            marginTop: vertical ? 50 : 44,
+            fontSize: vertical ? 18 : 17,
+            color: gold,
+            letterSpacing: 5,
+            fontWeight: 800,
+          }}
+        >
+          BRITAIN, INFORMED.
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 }
@@ -97,6 +720,7 @@ export function UKNews({script, format, audioAvailable, audioDurationInSeconds})
   const vertical = format === "vertical";
   const stories = script.stories || [];
   const timeline = getTimeline(script, format, fps, audioDurationInSeconds);
+  const headlines = stories.map((story) => story.headline).filter(Boolean);
 
   let from = timeline.introFrames;
   const starts = timeline.storyFrames.map((duration) => {
@@ -108,33 +732,31 @@ export function UKNews({script, format, audioAvailable, audioDurationInSeconds})
 
   return (
     <AbsoluteFill style={{background: navy}}>
+      <ProgressBar />
       {audioAvailable !== false ? (
-        <Audio src={staticFile(`narration-${format}.mp3`)} volume={0.95} />
+        <Audio src={staticFile(`narration-${format}.mp3`)} volume={0.98} />
       ) : null}
       <Sequence from={0} durationInFrames={timeline.introFrames}>
-        <Intro script={script} />
+        <Intro script={script} vertical={vertical} />
       </Sequence>
-      {stories.map((story, i) => (
-        <Sequence key={i} from={starts[i].start} durationInFrames={starts[i].duration}>
-          <Story story={story} index={i} format={format} />
+      {stories.map((story, index) => (
+        <Sequence
+          key={index}
+          from={starts[index].start}
+          durationInFrames={starts[index].duration}
+        >
+          <Story
+            story={story}
+            index={index}
+            total={stories.length}
+            format={format}
+            duration={starts[index].duration}
+            headlines={headlines.filter((_, headlineIndex) => headlineIndex !== index)}
+          />
         </Sequence>
       ))}
       <Sequence from={outroFrom} durationInFrames={timeline.outroFrames}>
-        <AbsoluteFill
-          style={{
-            background: navy,
-            color: "white",
-            justifyContent: "center",
-            alignItems: "center",
-            fontFamily: "Arial",
-            padding: 60,
-            textAlign: "center",
-          }}
-        >
-          <div style={{fontSize: vertical ? 48 : 64, fontWeight: 800}}>UK NOW</div>
-          <div style={{fontSize: vertical ? 30 : 34, marginTop: 30}}>{script.outro}</div>
-          <div style={{fontSize: 20, color: gold, marginTop: 50}}>BRITAIN, INFORMED.</div>
-        </AbsoluteFill>
+        <Outro script={script} vertical={vertical} />
       </Sequence>
     </AbsoluteFill>
   );

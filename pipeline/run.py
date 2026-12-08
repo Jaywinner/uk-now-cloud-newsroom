@@ -4,6 +4,7 @@ import re
 import time
 import hashlib
 import pathlib
+from urllib.parse import urljoin
 
 import feedparser
 import requests
@@ -27,6 +28,41 @@ FEEDS = [
 
 def clean(value):
     return re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", value or "")).strip()
+
+
+def entry_image(entry, base):
+    def usable(url, kind=""):
+        if not url:
+            return ""
+        if kind and not str(kind).startswith("image/"):
+            return ""
+        return urljoin(base, url)
+
+    for media in entry.get("media_content", []) or []:
+        if str(media.get("medium", "image")).lower() not in ("", "image"):
+            continue
+        url = usable(media.get("url"), media.get("type", ""))
+        if url:
+            return url
+    for thumb in entry.get("media_thumbnail", []) or []:
+        url = usable(thumb.get("url"))
+        if url:
+            return url
+    for enclosure in entry.get("enclosures", []) or []:
+        if not str(enclosure.get("type", "")).startswith("image/"):
+            continue
+        url = usable(enclosure.get("href"))
+        if url:
+            return url
+    for link in entry.get("links", []) or []:
+        if link.get("rel") == "enclosure" and str(link.get("type", "")).startswith("image/"):
+            url = usable(link.get("href"))
+            if url:
+                return url
+    html = "".join((content.get("value", "") or "") for content in entry.get("content", []) or [])
+    html += entry.get("summary", "") or ""
+    match = re.search(r'<img[^>]+src=["\']([^"\']+)', html, re.I)
+    return urljoin(base, match.group(1)) if match else ""
 
 
 def collect():
@@ -54,6 +90,7 @@ def collect():
                         "url": link,
                         "summary": summary,
                         "published_at": published,
+                        "image": entry_image(entry, link),
                     }
                 )
         except Exception as ex:
@@ -94,6 +131,14 @@ def normalise_script(script, stories):
 
     by_url = {s["url"]: s.get("source") for s in stories if s.get("url")}
     by_headline = {s["title"].strip().lower(): s.get("source") for s in stories if s.get("title")}
+    by_url_image = {s["url"]: s.get("image", "") for s in stories if s.get("url")}
+    by_headline_image = {
+        s["title"].strip().lower(): s.get("image", "") for s in stories if s.get("title")
+    }
+    by_url_summary = {s["url"]: s.get("summary", "") for s in stories if s.get("url")}
+    by_headline_summary = {
+        s["title"].strip().lower(): s.get("summary", "") for s in stories if s.get("title")
+    }
 
     def normalise_story(raw):
         if not isinstance(raw, dict):
@@ -115,6 +160,18 @@ def normalise_script(script, stories):
             "source_name": name,
             "source_url": url,
             "caveat": as_text(raw.get("caveat")),
+            "summary": (
+                as_text(raw.get("summary"))
+                or by_url_summary.get(url)
+                or by_headline_summary.get(headline.lower())
+                or ""
+            ),
+            "image_url": (
+                as_text(raw.get("image_url"))
+                or by_url_image.get(url)
+                or by_headline_image.get(headline.lower())
+                or ""
+            ),
         }
 
     story_rows = [s for s in (normalise_story(x) for x in script.get("stories", []) or []) if s]
@@ -151,6 +208,8 @@ def fallback_script(stories, focus=""):
             "source_name": story.get("source", ""),
             "source_url": story.get("url", ""),
             "caveat": "Based on the published RSS headline and summary; verify the source before broadcast.",
+            "summary": story.get("summary", ""),
+            "image_url": story.get("image", ""),
         }
 
     return {
@@ -219,6 +278,48 @@ def narration_text(script):
     return " ".join(part for part in parts if part).strip() + "\n"
 
 
+def image_ok(url):
+    if not url:
+        return ""
+    candidates = []
+    if "ichef.bbci.co.uk" in url:
+        upgraded = re.sub(r"(/standard/)\d+/", r"\g<1>1280/", url)
+        if upgraded != url:
+            candidates.append(upgraded)
+    candidates.append(url)
+
+    for candidate in candidates:
+        try:
+            response = requests.head(
+                candidate, timeout=6, headers={"User-Agent": USER_AGENT}, allow_redirects=True
+            )
+            if response.status_code in (403, 405):
+                response.close()
+                response = requests.get(
+                    candidate, timeout=6, headers={"User-Agent": USER_AGENT}, stream=True
+                )
+            content_type = response.headers.get("content-type", "").lower()
+            looks_like_image = content_type.startswith("image/") or re.search(
+                r"\.(jpe?g|png|webp|gif|avif)(\?|$)", candidate, re.I
+            )
+            ok = response.status_code == 200 and bool(looks_like_image)
+            response.close()
+            if ok:
+                return candidate
+        except Exception as ex:
+            print("Image check failed", candidate, ex)
+    return ""
+
+
+def validate_images(script):
+    cache = {}
+    for story in script.get("stories", []) + script.get("short_clips", []):
+        url = story.get("image_url", "")
+        if url not in cache:
+            cache[url] = image_ok(url)
+        story["image_url"] = cache[url]
+
+
 def main():
     stories = collect()
     if not stories:
@@ -226,6 +327,7 @@ def main():
     save_stories(stories)
 
     script = gemini_script(stories, os.environ.get("UKNOW_FOCUS", ""))
+    validate_images(script)
     vertical = build_vertical(script)
 
     (OUT / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))

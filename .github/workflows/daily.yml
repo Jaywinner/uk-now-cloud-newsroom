@@ -32,7 +32,7 @@ jobs:
           cache-dependency-path: remotion/package-lock.json
       - name: Install pipeline dependencies
         run: pip install -r pipeline/requirements.txt
-      - name: Install free local British English TTS and FFmpeg
+      - name: Install FFmpeg and fallback TTS
         run: |
           sudo apt-get update
           sudo apt-get install -y espeak-ng ffmpeg
@@ -41,12 +41,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           UKNOW_FOCUS: ${{ inputs.focus }}
         run: python pipeline/run.py
-      - name: Generate British English narration for both editions
-        run: |
-          espeak-ng -v en-gb -s 148 -f output/narration-landscape.txt -w remotion/public/narration-landscape.wav
-          ffmpeg -y -loglevel error -i remotion/public/narration-landscape.wav remotion/public/narration-landscape.mp3
-          espeak-ng -v en-gb -s 148 -f output/narration-vertical.txt -w remotion/public/narration-vertical.wav
-          ffmpeg -y -loglevel error -i remotion/public/narration-vertical.wav remotion/public/narration-vertical.mp3
+      - name: Generate narration with Gemini TTS
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
+          GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
+        run: python scripts/generate_narration.py
       - name: Install Remotion dependencies
         working-directory: remotion
         run: npm ci
@@ -54,8 +54,8 @@ jobs:
         working-directory: remotion
         run: |
           mkdir -p out
-          npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json
-          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json
+          npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=24 --audio-bitrate=192k
+          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=24 --audio-bitrate=192k
       - name: Validate rendered videos with FFmpeg
         run: |
           python - <<'PY'
