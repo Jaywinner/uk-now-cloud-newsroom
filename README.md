@@ -43,9 +43,9 @@ flowchart LR
 No database, storage bucket, Worker, or resource ID.
 
 1. **Create a Netlify site.** Sign in with GitHub, choose **Add new site → Import an existing project**, and select this repository. Netlify reads `netlify.toml` automatically: it publishes `frontend` and deploys the function from `netlify/functions`. There is no build command.
-2. **Set the admin password.** In Netlify, open **Site configuration → Environment variables** and add `ADMIN_TOKEN` with a long random value.
+2. **Set the admin password.** In Netlify, open **Site configuration → Environment variables** and add `ADMIN_TOKEN`. A long random value is safest; for a private MVP, `admin` works but is weak.
 3. **Deploy.** Netlify installs `@netlify/blobs` and deploys the site. Open the Netlify URL on your phone and sign in with `ADMIN_TOKEN`.
-4. **Run production.** In GitHub, open **Actions → UK NOW Daily Newsroom → Run workflow**. Add the repository secret `GEMINI_API_KEY` first for the Gemini script and voice; without it, the headline fallback and `espeak-ng` are used.
+4. **Run production.** The workflow runs automatically every 6 hours (00:00, 06:00, 12:00 and 18:00 UTC). To make an immediate edition, open **Actions → UK NOW Daily Newsroom → Run workflow**. Add the repository secret `GEMINI_API_KEY` first for the Gemini script and voice; without it, the headline fallback and `espeak-ng` are used.
 
 After the first run, the dashboard shows the edition. On Android Chrome use **Add to Home screen**; on iPhone Safari use **Share → Add to Home Screen**.
 
@@ -64,7 +64,7 @@ The API uses a timing-safe comparison and rejects requests without the token. Th
 
 ## How the data and videos move
 
-The daily workflow:
+The production workflow:
 
 1. Collects RSS stories and writes `output/stories.json`.
 2. Drafts a script with Gemini, or with the headline fallback when no key is set.
@@ -85,7 +85,7 @@ The JSON fetch is cache-busted with a query string. The `latest` release only ke
 
 ## Free-plan notes
 
-- **Netlify Free:** as of late 2026, new accounts receive 300 credits per month. Production deploys cost 15 credits each, bandwidth costs 20 credits/GB, and function compute costs 10 credits/GB-hour. Data-only commits are skipped by the `ignore` command, so a daily pipeline does not consume deploy credits. The initial deploy and code changes do. The videos are served by GitHub, not Netlify, which keeps bandwidth low. Check Netlify's current pricing before relying on the free plan.
+- **Netlify Free:** as of late 2026, new accounts receive 300 credits per month. Production deploys cost 15 credits each, bandwidth costs 20 credits/GB, and function compute costs 10 credits/GB-hour. Data-only commits are skipped by the `ignore` command, so a scheduled pipeline does not consume deploy credits. The initial deploy and code changes do. The videos are served by GitHub, not Netlify, which keeps bandwidth low. Check Netlify's current pricing before relying on the free plan.
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
 - **GitHub Releases:** the latest two MP4s are public release assets. No extra account or storage charge. GitHub's fair-use and release limits still apply.
 - **Gemini:** optional. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas. Without the key, the pipeline uses the headline fallback and `espeak-ng`.
@@ -101,8 +101,8 @@ Free tiers change. Verify current terms before a production launch.
 - Story images come from RSS `media:thumbnail`, `media:content` or enclosure fields. They remain the publishers' copyright. Review rights before public distribution.
 - The pipeline uses RSS metadata and summaries. It does not bypass paywalls or copy complete articles.
 - Approved videos are not published to social platforms. Download the MP4 and upload manually.
-- The `Start news production` button records a job in Netlify Blobs; it does not dispatch GitHub Actions. Use the workflow link or the Actions tab.
-- GitHub Actions scheduled jobs can be delayed. The workflow runs daily at 06:00 UTC.
+- The `Start news production` button records a job in Netlify Blobs; it does not dispatch GitHub Actions. The workflow runs automatically every 6 hours; use the Actions tab only for an immediate edition.
+- GitHub Actions scheduled jobs can be delayed. The workflow runs every 6 hours at 00:00, 06:00, 12:00 and 18:00 UTC.
 - The dashboard shows the latest edition. The `latest` release assets are replaced on every run.
 
 ## Optional modes

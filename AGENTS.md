@@ -46,11 +46,11 @@ python scripts/generate_narration.py
   - `netlify` (default): static JSON from GitHub raw + `/api/*` Netlify Function.
   - `github`: static JSON + GitHub Issues approvals, no backend.
   - `worker`: optional Cloudflare Worker API; set `API_BASE`.
-- `frontend/data/*.json` is the dashboard data written by the daily workflow.
+- `frontend/data/*.json` is the dashboard data written by the production workflow.
   The Netlify frontend reads it from `raw.githubusercontent.com` on `main`.
 - `netlify.toml` skips builds when only `frontend/data` changes. Keep that
-  behavior so daily production does not spend Netlify deploy credits.
-- The daily workflow uploads only the latest two MP4s to the `latest` GitHub
+  behavior so scheduled production does not spend Netlify deploy credits.
+- The production workflow uploads only the latest two MP4s to the `latest` GitHub
   Release. Do not store videos in `main`.
 - The Netlify Function stores approval decisions in the `uknow` Blobs store.
   Keep the API contract: `GET /api/decisions`, `POST /api/approve`,
@@ -73,7 +73,7 @@ python scripts/generate_narration.py
 - The composition in `remotion/src/news.jsx` uses animated gradients, orbs, a
   grid, story images, kinetic headlines, a ticker, a waveform, a progress bar
   and animated intro/outro. Keep the layout safe for 1080x1920 and 1920x1080.
-- The daily workflow uses CRF 24 and 192 kbps audio.
+- The production workflow uses CRF 24 and 192 kbps audio.
   The `latest` release keeps only the latest two MP4s.
 - Without `GEMINI_API_KEY`, the pipeline uses `fallback_script` in
   `pipeline/run.py` and `espeak-ng` narration; keep that path working.
