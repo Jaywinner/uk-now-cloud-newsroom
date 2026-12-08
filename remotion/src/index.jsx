@@ -9,15 +9,37 @@ const FPS = 30;
 const makeMetadata = (format) => async ({props}) => {
   const script = props?.script ?? {};
   let audioSeconds = null;
+  let audioSegments = null;
   try {
     audioSeconds = await getAudioDurationInSeconds(staticFile(`narration-${format}.mp3`));
   } catch {
     // No narration track (for example in local Studio): fall back to text timing.
   }
-  const timeline = getTimeline(script, format, FPS, audioSeconds);
+  try {
+    const response = await fetch(staticFile(`narration-timings-${format}.json`));
+    if (response.ok) {
+      const data = await response.json();
+      const segments = Array.isArray(data?.segments) ? data.segments : [];
+      const durations = segments
+        .map((segment) => Number(segment?.duration))
+        .filter((value) => Number.isFinite(value) && value > 0);
+      if (durations.length === (script.stories || []).length + 2) {
+        audioSegments = durations;
+      }
+    }
+  } catch {
+    // Timings are optional; the word-count estimate is the fallback.
+  }
+  const timeline = getTimeline(script, format, FPS, audioSeconds, audioSegments);
   return {
     durationInFrames: timeline.total,
-    props: {...props, format, audioDurationInSeconds: audioSeconds, audioAvailable: audioSeconds !== null},
+    props: {
+      ...props,
+      format,
+      audioDurationInSeconds: audioSeconds,
+      audioAvailable: audioSeconds !== null,
+      audioSegments,
+    },
   };
 };
 

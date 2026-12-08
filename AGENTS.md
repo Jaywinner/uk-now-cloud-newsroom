@@ -34,7 +34,7 @@ npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=
 # Pipeline (writes output/, no API required)
 python pipeline/run.py
 
-# Narration (Gemini TTS only; no espeak fallback)
+# Narration (Gemini TTS + Edge neural fallback; no espeak)
 python scripts/generate_narration.py
 ```
 
@@ -110,14 +110,19 @@ python scripts/generate_narration.py
 - `worker/test/worker.test.mjs` uses an in-memory fake for D1/R2. Keep the fake
   in sync with the SQL strings in `worker/src/index.js`.
 - Remotion timing lives in `remotion/src/timeline.js`; `calculateMetadata` in
-  `remotion/src/index.jsx` overrides `durationInFrames` from the narration audio.
+  `remotion/src/index.jsx` uses the exact per-segment durations from
+  `narration-timings-*.json`, falling back to the narration audio duration.
 - `scripts/generate_narration.py` turns the per-edition text into MP3 with Gemini
-  TTS (voice `Kore` by default). It tries `GEMINI_TTS_MODEL`, then
-  `gemini-2.5-flash-preview-tts` and `gemini-2.5-pro-preview-tts`. Override the
-  voice with `GEMINI_TTS_VOICE`. Long narration is split into chunks of
-  `GEMINI_TTS_CHUNK_CHARS` (default 1,600) and concatenated so the voice stays
-  consistent at the end of an 8-10 minute bulletin. If the key or all models
-  fail, the run stops; there is no robotic fallback.
+  TTS (voice `Charon` by default). It tries `GEMINI_TTS_MODEL` (default
+  `gemini-2.5-pro-preview-tts`), then `gemini-2.5-flash-preview-tts`, then the
+  free Edge neural voice `EDGE_TTS_VOICE` (default `en-GB-RyanNeural`) at
+  `EDGE_TTS_RATE` (default `+0%`). Override the Gemini voice with
+  `GEMINI_TTS_VOICE`. Narration is generated per intro,
+  story and outro from `output/narration-segments-*.json`; every chunk is
+  resampled to 24 kHz mono and normalised to `NARRATION_TARGET_WPM` (default 150)
+  with FFmpeg `atempo` so the pace stays even. It writes
+  `remotion/public/narration-timings-*.json` for exact visual timing. If Gemini
+  and Edge both fail, the run stops; there is no robotic fallback.
 - `pipeline/run.py` tries `GEMINI_MODEL`, then `gemini-flash-latest`,
   `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash` for the script.
   If all fail, `main()` catches the error and uses `fallback_script`.

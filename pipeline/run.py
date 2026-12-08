@@ -406,11 +406,19 @@ def build_vertical(script):
     }
 
 
+def narration_segments(script):
+    segments = [{"kind": "intro", "index": None, "text": script.get("intro", "")}]
+    segments += [
+        {"kind": "story", "index": index, "text": story.get("narration", "")}
+        for index, story in enumerate(script.get("stories", []))
+    ]
+    segments.append({"kind": "outro", "index": None, "text": script.get("outro", "")})
+    return [segment for segment in segments if segment["text"].strip()]
+
+
 def narration_text(script):
-    parts = [script.get("intro", "")]
-    parts += [story.get("narration", "") for story in script.get("stories", [])]
-    parts.append(script.get("outro", ""))
-    return " ".join(part for part in parts if part).strip() + "\n"
+    parts = [segment["text"] for segment in narration_segments(script)]
+    return " ".join(parts).strip() + "\n"
 
 
 def image_ok(url):
@@ -483,6 +491,12 @@ def main():
     )
     (OUT / "narration-landscape.txt").write_text(narration_text(script), encoding="utf-8")
     (OUT / "narration-vertical.txt").write_text(narration_text(vertical), encoding="utf-8")
+    (OUT / "narration-segments-landscape.json").write_text(
+        json.dumps(narration_segments(script), indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    (OUT / "narration-segments-vertical.json").write_text(
+        json.dumps(narration_segments(vertical), indent=2, ensure_ascii=False), encoding="utf-8"
+    )
 
     print(
         json.dumps(

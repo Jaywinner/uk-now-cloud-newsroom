@@ -885,11 +885,11 @@ function Outro({script, vertical}) {
   );
 }
 
-export function UKNews({script, format, audioAvailable, audioDurationInSeconds}) {
+export function UKNews({script, format, audioAvailable, audioDurationInSeconds, audioSegments}) {
   const {fps} = useVideoConfig();
   const vertical = format === "vertical";
   const stories = script.stories || [];
-  const timeline = getTimeline(script, format, fps, audioDurationInSeconds);
+  const timeline = getTimeline(script, format, fps, audioDurationInSeconds, audioSegments);
   const headlines = stories.map((story) => story.headline).filter(Boolean);
 
   let from = timeline.introFrames;

@@ -1,4 +1,5 @@
 import base64
+import json
 import pathlib
 import tempfile
 import unittest
@@ -24,15 +25,18 @@ class GenerateNarrationTest(unittest.TestCase):
             self.assertIn(str(target), args)
             self.assertFalse(target.with_suffix(".pcm").exists())
 
-    def test_write_audio_mp3_direct(self):
+    def test_write_audio_mp3_is_resampled(self):
         payload = b"ID3fake"
         inline = {"mimeType": "audio/mpeg", "data": base64.b64encode(payload).decode()}
         with tempfile.TemporaryDirectory() as tmp:
             target = pathlib.Path(tmp) / "narration.mp3"
             with mock.patch.object(gn.subprocess, "run") as run:
                 gn.write_audio(inline, target)
-            self.assertEqual(target.read_bytes(), payload)
-            run.assert_not_called()
+            args = run.call_args[0][0]
+            self.assertIn("-ar", args)
+            self.assertIn("24000", args)
+            self.assertIn(str(target), args)
+            run.assert_called_once()
 
     def test_gemini_payload_uses_audio_modality_and_voice(self):
         class Response:
@@ -101,7 +105,28 @@ class GenerateNarrationTest(unittest.TestCase):
             self.assertEqual(tts.call_count, count)
             concat.assert_called_once()
 
-    def test_main_requires_gemini(self):
+    def test_pace_tempo_slows_fast_chunks(self):
+        self.assertLess(gn.pace_tempo(180, 60), 1.0)
+        self.assertGreater(gn.pace_tempo(120, 60), 1.0)
+        self.assertEqual(gn.pace_tempo(150, 60), 1.0)
+
+    def test_load_segments_reads_pipeline_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = pathlib.Path(tmp)
+            (out / "narration-segments-landscape.json").write_text(
+                json.dumps(
+                    [
+                        {"kind": "intro", "index": None, "text": "Intro"},
+                        {"kind": "story", "index": 0, "text": "Story"},
+                        {"kind": "outro", "index": None, "text": "Outro"},
+                    ]
+                )
+            )
+            with mock.patch.object(gn, "OUT", out):
+                segments = gn.load_segments("landscape", "Fallback")
+        self.assertEqual([s["text"] for s in segments], ["Intro", "Story", "Outro"])
+
+    def test_main_requires_a_working_tts(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             out = root / "output"
@@ -115,6 +140,8 @@ class GenerateNarrationTest(unittest.TestCase):
                 mock.patch.object(gn, "OUT", out),
                 mock.patch.object(gn, "PUBLIC", public),
                 mock.patch.object(gn, "KEY", ""),
+                mock.patch.object(gn, "edge_tts_chunk", side_effect=RuntimeError("no edge")),
+                mock.patch("builtins.print"),
             ):
                 with self.assertRaises(SystemExit):
                     gn.main()
