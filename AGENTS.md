@@ -3,7 +3,7 @@
 UK NOW is an approval-gated UK news video pipeline. GitHub Actions collects RSS
 news and renders two editions with Remotion. Netlify hosts the dashboard and a
 serverless API (Functions + Blobs) for login, approvals and job records. Videos
-live on a force-pushed `media` branch; dashboard JSON lives on `main`.
+live as assets on the `latest` GitHub Release; dashboard JSON lives on `main`.
 
 ## Commands
 
@@ -50,8 +50,8 @@ python scripts/generate_narration.py
   The Netlify frontend reads it from `raw.githubusercontent.com` on `main`.
 - `netlify.toml` skips builds when only `frontend/data` changes. Keep that
   behavior so daily production does not spend Netlify deploy credits.
-- The daily workflow force-pushes the `media` branch with only the latest two
-  MP4s. Do not store videos in `main`.
+- The daily workflow uploads only the latest two MP4s to the `latest` GitHub
+  Release. Do not store videos in `main`.
 - The Netlify Function stores approval decisions in the `uknow` Blobs store.
   Keep the API contract: `GET /api/decisions`, `POST /api/approve`,
   `POST /api/run`.
@@ -60,9 +60,13 @@ python scripts/generate_narration.py
 - Remotion timing lives in `remotion/src/timeline.js`; `calculateMetadata` in
   `remotion/src/index.jsx` overrides `durationInFrames` from the narration audio.
 - `scripts/generate_narration.py` turns the per-edition text into MP3 with Gemini
-  TTS (`gemini-2.5-flash-preview-tts`, voice `Kore` by default). Override with
-  `GEMINI_TTS_VOICE` and `GEMINI_TTS_MODEL`. If the key or request fails, it
-  falls back to `espeak-ng` so the workflow still publishes.
+  TTS (voice `Kore` by default). It tries `GEMINI_TTS_MODEL`, then
+  `gemini-2.5-flash-preview-tts` and `gemini-2.5-pro-preview-tts`. Override the
+  voice with `GEMINI_TTS_VOICE`. If the key or all models fail, it falls back to
+  `espeak-ng` so the workflow still publishes.
+- `pipeline/run.py` tries `GEMINI_MODEL`, then `gemini-flash-latest`,
+  `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash` for the script.
+  If all fail, `main()` catches the error and uses `fallback_script`.
 - `pipeline/run.py` collects story images from RSS `media:thumbnail`,
   `media:content`, enclosures or inline HTML, validates them, and upgrades BBC
   thumbnails to 1280px. Remotion uses `image_url` for the Ken Burns background.
@@ -70,7 +74,7 @@ python scripts/generate_narration.py
   grid, story images, kinetic headlines, a ticker, a waveform, a progress bar
   and animated intro/outro. Keep the layout safe for 1080x1920 and 1920x1080.
 - The daily workflow uses CRF 24 and 192 kbps audio.
-  The `media` branch keeps only the latest two MP4s.
+  The `latest` release keeps only the latest two MP4s.
 - Without `GEMINI_API_KEY`, the pipeline uses `fallback_script` in
   `pipeline/run.py` and `espeak-ng` narration; keep that path working.
 - Never commit `.dev.vars`, `output/`, `remotion/out/` or generated narration audio.

@@ -25,7 +25,7 @@ def main():
     stories = read_json(OUT / "stories.json", [])
     title = script.get("title") or "UK NOW Daily News"
     created = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-    base = f"https://raw.githubusercontent.com/{repo}/media/media"
+    base = f"https://github.com/{repo}/releases/download/latest"
 
     videos = [
         {

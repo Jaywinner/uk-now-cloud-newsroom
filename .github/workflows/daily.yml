@@ -39,6 +39,7 @@ jobs:
       - name: Collect news and write scripts
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           UKNOW_FOCUS: ${{ inputs.focus }}
         run: python pipeline/run.py
       - name: Generate narration with Gemini TTS
@@ -80,21 +81,20 @@ jobs:
               if float(duration or 0) < 1:
                   sys.exit(f"{path} is too short")
           PY
-      - name: Publish latest videos to the media branch
+      - name: Publish latest videos to the latest release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          media_dir=$(mktemp -d)
-          git -C "$media_dir" init -q -b media
-          mkdir -p "$media_dir/media"
-          cp remotion/out/uk-now-landscape.mp4 "$media_dir/media/"
-          cp remotion/out/uk-now-vertical.mp4 "$media_dir/media/"
-          git -C "$media_dir" add .
-          git -C "$media_dir" -c user.name="github-actions[bot]" \
-            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Latest UK NOW media for run $GITHUB_RUN_ID"
-          git -C "$media_dir" push --force \
-            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" media
+          if ! gh release view latest >/dev/null 2>&1; then
+            gh release create latest \
+              --title "Latest edition" \
+              --notes "Latest UK NOW landscape and vertical editions, rendered by GitHub Actions." \
+              --latest
+          fi
+          gh release upload latest \
+            remotion/out/uk-now-landscape.mp4 \
+            remotion/out/uk-now-vertical.mp4 \
+            --clobber
       - name: Update dashboard data
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
