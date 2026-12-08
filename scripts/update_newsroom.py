@@ -46,13 +46,24 @@ def main():
     ]
 
     DATA.mkdir(parents=True, exist_ok=True)
+    public_stories = [
+        {
+            "id": story.get("id", ""),
+            "title": story.get("title", ""),
+            "source": story.get("source", ""),
+            "url": story.get("url", ""),
+            "published_at": story.get("published_at", ""),
+            "category": story.get("category", "UK News"),
+        }
+        for story in stories
+    ]
     (DATA / "stories.json").write_text(
-        json.dumps(stories, indent=2, ensure_ascii=False) + "\n"
+        json.dumps(public_stories, indent=2, ensure_ascii=False) + "\n"
     )
     (DATA / "videos.json").write_text(
         json.dumps(videos, indent=2, ensure_ascii=False) + "\n"
     )
-    print(f"Wrote {len(stories)} stories and {len(videos)} videos for {repo}")
+    print(f"Wrote {len(public_stories)} stories and {len(videos)} videos for {repo}")
 
 
 if __name__ == "__main__":

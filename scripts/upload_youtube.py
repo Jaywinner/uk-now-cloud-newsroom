@@ -9,7 +9,10 @@ REMOTION_OUT = ROOT / "remotion" / "out"
 API_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 CATEGORY_ID = "25"
-DISCLAIMER = "AI-assisted summary. Check the original sources before sharing."
+DISCLAIMER = (
+    "AI-assisted production. The script, narration and graphics are generated with AI "
+    "assistance. Check the original sources before relying on any detail."
+)
 
 
 def env(name, default=""):
@@ -22,7 +25,7 @@ def should_upload(now, interval_hours):
     return now.hour % interval_hours == 0
 
 
-def build_metadata(script, fmt, privacy):
+def build_metadata(script, fmt, privacy, synthetic=True):
     date_label = datetime.now(timezone.utc).strftime("%d %B %Y")
     stories = script.get("short_clips") if fmt == "vertical" else script.get("stories")
     stories = stories or script.get("stories") or []
@@ -43,6 +46,13 @@ def build_metadata(script, fmt, privacy):
         url = (story.get("source_url") or "").strip()
         if url:
             lines.append(url)
+    caveats = []
+    for story in stories:
+        caveat = (story.get("caveat") or "").strip()
+        if caveat and caveat not in caveats:
+            caveats.append(caveat)
+    if caveats:
+        lines += ["", "Editorial notes:"] + [f"- {note}" for note in caveats[:4]]
     lines += ["", DISCLAIMER]
     if fmt == "vertical":
         lines += ["", "#Shorts"]
@@ -60,10 +70,13 @@ def build_metadata(script, fmt, privacy):
             "description": description,
             "tags": tags[:15],
             "categoryId": CATEGORY_ID,
+            "defaultLanguage": "en-GB",
+            "defaultAudioLanguage": "en-GB",
         },
         "status": {
             "privacyStatus": privacy,
             "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": synthetic,
         },
     }
 
@@ -112,19 +125,30 @@ def main():
         )
         return
 
-    try:
-        interval = int(env("YOUTUBE_UPLOAD_EVERY_HOURS", "4") or "4")
-    except ValueError:
-        interval = 4
     now = datetime.now(timezone.utc)
     manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-    if not manual and not should_upload(now, interval):
-        print(f"YouTube upload skipped: UTC hour {now.hour} is not divisible by {interval}")
-        return
+    hours_raw = env("YOUTUBE_UPLOAD_HOURS", "6,18")
+    if hours_raw == "*":
+        hours = set()
+    else:
+        hours = {int(item) for item in hours_raw.split(",") if item.strip().isdigit()}
+    if hours:
+        if not manual and now.hour not in hours:
+            print(f"YouTube upload skipped: UTC hour {now.hour} is not in {sorted(hours)}")
+            return
+    else:
+        try:
+            interval = int(env("YOUTUBE_UPLOAD_EVERY_HOURS", "2") or "2")
+        except ValueError:
+            interval = 2
+        if not manual and not should_upload(now, interval):
+            print(f"YouTube upload skipped: UTC hour {now.hour} is not divisible by {interval}")
+            return
 
     privacy = env("YOUTUBE_PRIVACY_STATUS", "private").lower()
     if privacy not in {"private", "unlisted", "public"}:
         privacy = "private"
+    synthetic = env("YOUTUBE_SYNTHETIC_MEDIA", "true").lower() not in {"0", "false", "no"}
 
     formats = [
         item.strip().lower()
@@ -154,7 +178,7 @@ def main():
         if not path.exists():
             print(f"::warning::YouTube upload skipped: {path} is missing")
             continue
-        metadata = build_metadata(script, fmt, privacy)
+        metadata = build_metadata(script, fmt, privacy, synthetic)
         try:
             video = upload_video(youtube, path, metadata)
         except Exception as ex:

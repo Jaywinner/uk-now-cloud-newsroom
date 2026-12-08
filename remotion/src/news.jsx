@@ -32,6 +32,34 @@ const gridStyle = {
   WebkitMaskImage: "radial-gradient(circle at 50% 50%, black 0%, transparent 78%)",
 };
 
+const CATEGORY_COLORS = {
+  Politics: "#e0ad55",
+  Economy: "#5bc0be",
+  Local: "#f4a261",
+  Health: "#f25f5c",
+  Weather: "#6c8ebf",
+  Technology: "#9b5de5",
+  "UK News": "#8ecae6",
+};
+
+const CATEGORY_RULES = [
+  ["Politics", /\b(parliament|government|minister|mp|election|labour|conservative|westminster|policy|bill|commons|lords|downing street)\b/i],
+  ["Economy", /\b(inflation|econom|bank of england|interest rate|jobs|employment|housing|cost of living|pound|budget|tax|wages|mortgage)\b/i],
+  ["Health", /\b(nhs|health|hospital|doctor|medicine|mental health|ambulance|care)\b/i],
+  ["Weather", /\b(weather|storm|rain|snow|flood|met office|temperature|heatwave|wind)\b/i],
+  ["Technology", /\b(tech|artificial intelligence|\bai\b|software|cyber|google|apple|microsoft|data|online)\b/i],
+  ["Local", /\b(manchester|birmingham|leeds|liverpool|glasgow|cardiff|belfast|london|scotland|wales|northern ireland|city|county|council)\b/i],
+];
+
+function categoryFor(story) {
+  if (story?.category) return story.category;
+  const text = `${story?.headline || ""} ${story?.summary || ""}`;
+  for (const [name, pattern] of CATEGORY_RULES) {
+    if (pattern.test(text)) return name;
+  }
+  return "UK News";
+}
+
 function sourceLabel(story) {
   if (story?.source_name) return story.source_name;
   try {
@@ -49,16 +77,6 @@ function shortCaption(story) {
     clean = clean.replace(new RegExp(`^${escapeRegExp(headline)}[.!:]?\\s*`, "i"), "");
   }
   clean = clean.trim();
-  if (!clean) {
-    clean = String(story?.summary || "")
-      .replace(/\s+/g, " ")
-      .trim()
-      .replace(/^[A-Z][A-Za-z0-9 .&'’()-]{1,60}\s+reports?:\s*/i, "");
-    if (headline) {
-      clean = clean.replace(new RegExp(`^${escapeRegExp(headline)}[.!:]?\\s*`, "i"), "");
-    }
-    clean = clean.trim();
-  }
   if (!clean) return "";
   if (clean.length <= 190) return clean;
   return clean.slice(0, 190).replace(/\s+\S*$/, "") + "…";
@@ -143,6 +161,8 @@ function StoryBackdrop({story, vertical, duration}) {
   const frame = useCurrentFrame();
   const [failed, setFailed] = React.useState(false);
   const image = story?.image_url;
+  const category = categoryFor(story);
+  const accent = CATEGORY_COLORS[category] || gold;
   const scale = interpolate(frame, [0, Math.max(1, duration)], [1.05, 1.18], {
     extrapolateRight: "clamp",
   });
@@ -174,7 +194,66 @@ function StoryBackdrop({story, vertical, duration}) {
             filter: "saturate(0.9) contrast(1.05)",
           }}
         />
-      ) : null}
+      ) : (
+        <>
+          <AbsoluteFill
+            style={{
+              background: `radial-gradient(circle at 74% 26%, ${accent}38 0%, transparent 58%)`,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              right: vertical ? "-6%" : "0%",
+              top: vertical ? "8%" : "5%",
+              fontSize: vertical ? 230 : 280,
+              fontWeight: 900,
+              letterSpacing: -12,
+              lineHeight: 0.78,
+              color: `${accent}1c`,
+              textTransform: "uppercase",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {category}
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              left: vertical ? "8%" : "4%",
+              top: vertical ? "18%" : "15%",
+              width: vertical ? 340 : 460,
+              height: vertical ? 340 : 460,
+              borderRadius: "50%",
+              border: `2px solid ${accent}40`,
+              boxShadow: `inset 0 0 90px ${accent}18`,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: vertical ? "14%" : "8%",
+              top: vertical ? "24%" : "21%",
+              width: vertical ? 150 : 190,
+              height: vertical ? 150 : 190,
+              borderRadius: "50%",
+              border: `1px solid ${accent}70`,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: vertical ? "22%" : "14%",
+              top: vertical ? "29%" : "25%",
+              width: vertical ? 56 : 70,
+              height: vertical ? 56 : 70,
+              borderRadius: "50%",
+              background: `${accent}55`,
+              filter: "blur(2px)",
+            }}
+          />
+        </>
+      )}
       <AbsoluteFill
         style={{
           background: vertical
@@ -184,8 +263,7 @@ function StoryBackdrop({story, vertical, duration}) {
       />
       <AbsoluteFill
         style={{
-          background:
-            "radial-gradient(circle at 72% 28%, rgba(224,173,85,0.16), transparent 46%)",
+          background: `radial-gradient(circle at 72% 28%, ${accent}29, transparent 46%)`,
         }}
       />
     </AbsoluteFill>
@@ -256,6 +334,16 @@ function TopBar({vertical, index, total}) {
             }}
           >
             DAILY BRIEFING
+          </div>
+          <div
+            style={{
+              marginTop: 4,
+              fontSize: vertical ? 13 : 12,
+              color: muted,
+              letterSpacing: 3,
+            }}
+          >
+            AI-ASSISTED
           </div>
         </div>
       </div>
@@ -479,6 +567,8 @@ function Story({story, index, total, format, duration, headlines}) {
   const words = String(story.headline || "").split(" ");
   const caption = shortCaption(story);
   const source = sourceLabel(story);
+  const category = categoryFor(story);
+  const accent = CATEGORY_COLORS[category] || gold;
 
   return (
     <AbsoluteFill style={{color: "white", overflow: "hidden"}}>
@@ -567,10 +657,25 @@ function Story({story, index, total, format, duration, headlines}) {
             marginTop: vertical ? 38 : 34,
             display: "flex",
             alignItems: "center",
-            gap: vertical ? 18 : 20,
+            gap: vertical ? 14 : 16,
+            flexWrap: "wrap",
             opacity: clamp01(enter),
           }}
         >
+          <div
+            style={{
+              padding: vertical ? "12px 18px" : "10px 16px",
+              borderRadius: 999,
+              background: `${accent}22`,
+              border: `1px solid ${accent}66`,
+              color: accent,
+              fontSize: vertical ? 18 : 17,
+              fontWeight: 800,
+              letterSpacing: 1.5,
+            }}
+          >
+            {category}
+          </div>
           <div
             style={{
               padding: vertical ? "12px 18px" : "10px 16px",
@@ -602,7 +707,7 @@ function Story({story, index, total, format, duration, headlines}) {
           letterSpacing: 1,
         }}
       >
-        <span>UK NOW · DAILY BRIEFING</span>
+        <span>UK NOW · AI-ASSISTED</span>
         <span>SOURCE: {source}</span>
       </div>
     </AbsoluteFill>
@@ -650,6 +755,17 @@ function Outro({script, vertical}) {
           }}
         >
           THAT'S YOUR BRIEFING
+        </div>
+        <div
+          style={{
+            marginTop: 16,
+            fontSize: vertical ? 17 : 16,
+            color: muted,
+            letterSpacing: 3,
+            opacity: clamp01(enter),
+          }}
+        >
+          AI-ASSISTED PRODUCTION · SOURCES LISTED
         </div>
         <div
           style={{

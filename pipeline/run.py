@@ -12,6 +12,7 @@ import requests
 API = os.environ.get("UKNOW_API_URL", "").rstrip("/")
 TOKEN = os.environ.get("UKNOW_ADMIN_TOKEN", "")
 GEMINI = os.environ.get("GEMINI_API_KEY", "")
+USE_RSS_IMAGES = os.environ.get("USE_RSS_IMAGES", "").strip().lower() in {"1", "true", "yes"}
 OUT = pathlib.Path("output")
 OUT.mkdir(exist_ok=True)
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
@@ -28,6 +29,24 @@ FEEDS = [
 
 def clean(value):
     return re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", value or "")).strip()
+
+
+CATEGORY_RULES = [
+    ("Politics", re.compile(r"\b(parliament|government|minister|mp|election|labour|conservative|westminster|policy|bill|commons|lords|downing street)\b", re.I)),
+    ("Economy", re.compile(r"\b(inflation|econom|bank of england|interest rate|jobs|employment|housing|cost of living|pound|budget|tax|wages|mortgage)\b", re.I)),
+    ("Health", re.compile(r"\b(nhs|health|hospital|doctor|medicine|mental health|ambulance|care)\b", re.I)),
+    ("Weather", re.compile(r"\b(weather|storm|rain|snow|flood|met office|temperature|heatwave|wind)\b", re.I)),
+    ("Technology", re.compile(r"\b(tech|artificial intelligence|\bai\b|software|cyber|google|apple|microsoft|data|online)\b", re.I)),
+    ("Local", re.compile(r"\b(manchester|birmingham|leeds|liverpool|glasgow|cardiff|belfast|london|scotland|wales|northern ireland|city|county|council)\b", re.I)),
+]
+
+
+def category_for(story):
+    text = f"{story.get('title', '')} {story.get('summary', '')}"
+    for name, pattern in CATEGORY_RULES:
+        if pattern.search(text):
+            return name
+    return "UK News"
 
 
 def entry_image(entry, base):
@@ -82,17 +101,17 @@ def collect():
                 published = entry.get("published", entry.get("updated", ""))
                 summary = clean(entry.get("summary", ""))[:700]
                 sid = hashlib.sha256(link.encode()).hexdigest()[:24]
-                rows.append(
-                    {
-                        "id": sid,
-                        "title": title,
-                        "source": source,
-                        "url": link,
-                        "summary": summary,
-                        "published_at": published,
-                        "image": entry_image(entry, link),
-                    }
-                )
+                row = {
+                    "id": sid,
+                    "title": title,
+                    "source": source,
+                    "url": link,
+                    "summary": summary,
+                    "published_at": published,
+                    "image": entry_image(entry, link) if USE_RSS_IMAGES else "",
+                }
+                row["category"] = category_for(row)
+                rows.append(row)
         except Exception as ex:
             print("Feed error", source, ex)
     return rows
@@ -154,19 +173,24 @@ def normalise_script(script, stories):
             or by_headline.get(headline.lower())
             or ""
         )
+        summary = (
+            as_text(raw.get("summary"))
+            or by_url_summary.get(url)
+            or by_headline_summary.get(headline.lower())
+            or ""
+        )
         return {
             "headline": headline,
             "narration": narration,
             "source_name": name,
             "source_url": url,
             "caveat": as_text(raw.get("caveat")),
-            "summary": (
-                as_text(raw.get("summary"))
-                or by_url_summary.get(url)
-                or by_headline_summary.get(headline.lower())
-                or ""
-            ),
-            "image_url": (
+            "summary": summary,
+            "category": as_text(raw.get("category"))
+            or category_for({"title": headline, "summary": summary}),
+            "image_url": ""
+            if not USE_RSS_IMAGES
+            else (
                 as_text(raw.get("image_url"))
                 or by_url_image.get(url)
                 or by_headline_image.get(headline.lower())
@@ -196,20 +220,21 @@ def fallback_script(stories, focus=""):
     sources = ", ".join(dict.fromkeys(s["source"] for s in selected if s.get("source")))
 
     def story_row(story, short=False):
-        summary = (story.get("summary") or "").strip()
-        narration = f"{story['source']} reports: {story['title']}."
-        if summary and not short:
-            snippet = summary if len(summary) <= 280 else summary[:280].rsplit(" ", 1)[0]
-            if snippet:
-                narration += " " + snippet.rstrip(".") + "."
+        source = story.get("source", "")
+        narration = f"{source} reports: {story['title']}."
+        if not short:
+            narration += (
+                " The original report has the full details; we are checking the latest information."
+            )
         return {
             "headline": story["title"],
             "narration": narration,
-            "source_name": story.get("source", ""),
+            "source_name": source,
             "source_url": story.get("url", ""),
-            "caveat": "Based on the published RSS headline and summary; verify the source before broadcast.",
+            "caveat": "Headline-based draft; verify the original source before publication.",
             "summary": story.get("summary", ""),
-            "image_url": story.get("image", ""),
+            "category": story.get("category") or category_for(story),
+            "image_url": story.get("image", "") if USE_RSS_IMAGES else "",
         }
 
     return {
@@ -268,11 +293,19 @@ def gemini_script(stories, focus=""):
         return fallback_script(stories, focus)
     selected = stories[:7]
     prompt = f"""You are the editorial research assistant for UK NOW, a UK news explainer channel.
-Use ONLY the supplied RSS titles and summaries. Do not invent facts, quotes, statistics, dates or context.
+Use ONLY the supplied RSS titles and summaries as research notes. Do not invent facts, quotes, statistics, dates or context.
 If a summary is insufficient, say so and avoid making a factual claim beyond the headline.
+Write original British English copy. Do not quote or closely paraphrase the supplied summaries, and do not reproduce article text.
 Create an original, concise 5-story news script. Focus: {focus or 'top UK developments'}.
-Return ONLY valid JSON with keys title, intro, stories (array of objects with headline, narration, source_name, source_url, caveat), outro, short_clips (array of 3 objects with headline, narration, source_url).
-Each story must include its source URL. Clearly distinguish allegation from established fact.
+Editorial standards:
+- Attribute every factual claim to its source.
+- Distinguish confirmed facts, allegations, forecasts and developing reports.
+- Never invent quotes, reactions, eyewitnesses or statistics.
+- Do not describe an accused person as guilty before conviction.
+- Do not imply UK NOW has footage or images from the source.
+- Avoid sensational or misleading headlines.
+Return ONLY valid JSON with keys title, intro, stories (array of objects with headline, narration, source_name, source_url, caveat, category), outro, short_clips (array of 3 objects with headline, narration, source_url, category).
+Each story must include its source URL and one of these categories: Politics, Economy, Local, Health, Weather, Technology, UK News.
 INPUT:
 {json.dumps(selected, ensure_ascii=False)}"""
     configured = os.environ.get("GEMINI_MODEL", "").strip()
@@ -381,8 +414,13 @@ def image_ok(url):
 
 
 def validate_images(script):
+    stories = script.get("stories", []) + script.get("short_clips", [])
+    if not USE_RSS_IMAGES:
+        for story in stories:
+            story["image_url"] = ""
+        return
     cache = {}
-    for story in script.get("stories", []) + script.get("short_clips", []):
+    for story in stories:
         url = story.get("image_url", "")
         if url not in cache:
             cache[url] = image_ok(url)

@@ -28,11 +28,18 @@ class YouTubeMetadataTests(unittest.TestCase):
     def test_landscape_metadata(self):
         meta = yt.build_metadata(self.script, "landscape", "private")
         self.assertEqual(meta["status"]["privacyStatus"], "private")
+        self.assertTrue(meta["status"]["containsSyntheticMedia"])
         self.assertEqual(meta["snippet"]["categoryId"], "25")
+        self.assertEqual(meta["snippet"]["defaultLanguage"], "en-GB")
         self.assertIn("Story one", meta["snippet"]["description"])
         self.assertIn("https://example.com/1", meta["snippet"]["description"])
+        self.assertIn("AI-assisted production", meta["snippet"]["description"])
         self.assertNotIn("#Shorts", meta["snippet"]["title"])
         self.assertIn("BBC News", meta["snippet"]["tags"])
+
+    def test_synthetic_disclosure_can_be_disabled(self):
+        meta = yt.build_metadata(self.script, "landscape", "private", synthetic=False)
+        self.assertFalse(meta["status"]["containsSyntheticMedia"])
 
     def test_vertical_short_metadata(self):
         meta = yt.build_metadata(self.script, "vertical", "public")
