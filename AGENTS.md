@@ -34,7 +34,7 @@ npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=
 # Pipeline (writes output/, no API required)
 python pipeline/run.py
 
-# Narration (Gemini TTS when GEMINI_API_KEY is set, espeak-ng fallback)
+# Narration (Gemini TTS only; no espeak fallback)
 python scripts/generate_narration.py
 ```
 
@@ -59,9 +59,13 @@ python scripts/generate_narration.py
   `main`. The archive keeps 500 assets; the workflow prunes the oldest.
 - `scripts/upload_youtube.py` is optional. It uses `YOUTUBE_CLIENT_ID`,
   `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
-  they are missing. Defaults: landscape only, `private`, two editions per day at
-  06:00 and 18:00 UTC. Set `YOUTUBE_UPLOAD_HOURS=*` to upload every scheduled
-  run (then `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence).
+  they are missing. Defaults: `landscape,vertical`, `private`, two editions per
+  day at 06:00 and 18:00 UTC (four uploads: a full landscape video and a vertical
+  Short). Set `YOUTUBE_UPLOAD_HOURS=*` to upload every scheduled run (then
+  `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence). A manual
+  dashboard upload sets `YOUTUBE_VIDEO_URL`, `YOUTUBE_FORMAT`, `YOUTUBE_TITLE`
+  and `YOUTUBE_PRIVACY_STATUS`; the script downloads the archived file and
+  uploads that format. Vertical titles get `#Shorts`.
   The upload sets `status.containsSyntheticMedia` and `en-GB` language metadata.
   The YouTube Data API quota is 1,600 units per upload, so the default project
   allows about six uploads/day. The helper `scripts/youtube_auth.py` obtains the
@@ -74,6 +78,13 @@ python scripts/generate_narration.py
   and `privacy` to `output/youtube.json`. A private upload is linked to YouTube
   Studio in the dashboard because a private watch link asks the viewer to sign
   in; `YOUTUBE_PRIVACY_STATUS=unlisted` makes the watch link work without login.
+- `scripts/sync_feedback.py` merges rejection reasons from the Netlify
+  decisions (`NETLIFY_SITE_URL` + `NETLIFY_ADMIN_TOKEN`) and GitHub rejection
+  issues (`GITHUB_TOKEN` + `GITHUB_REPOSITORY`) into
+  `frontend/data/feedback.json`. `pipeline/run.py` reads that file and adds the
+  reasons to the Gemini prompt as recent editorial rejection feedback. Keep the
+  file committed so the next run sees the notes. The workflow step is
+  `continue-on-error`.
 - `scripts/update_newsroom.py` adds `youtube_url` to `videos.json` from
   `output/youtube.json` when an upload succeeded, appends both formats to
   `frontend/data/video-history.json` with the `archive` release URL, and
@@ -93,6 +104,8 @@ python scripts/generate_narration.py
   monetisation and UK-audience rules. Keep it aligned with the code defaults.
 - The Netlify Function stores approval decisions in the `uknow` Blobs store.
   Keep the API contract: `GET /api/decisions`, `POST /api/approve`,
+  `POST /api/youtube` (dispatch the workflow with `upload_video_url`,
+  `upload_format`, `upload_title` and `upload_privacy`),
   `POST /api/run`.
 - `worker/test/worker.test.mjs` uses an in-memory fake for D1/R2. Keep the fake
   in sync with the SQL strings in `worker/src/index.js`.
@@ -104,7 +117,7 @@ python scripts/generate_narration.py
   voice with `GEMINI_TTS_VOICE`. Long narration is split into chunks of
   `GEMINI_TTS_CHUNK_CHARS` (default 1,600) and concatenated so the voice stays
   consistent at the end of an 8-10 minute bulletin. If the key or all models
-  fail, it falls back to `espeak-ng` so the workflow still publishes.
+  fail, the run stops; there is no robotic fallback.
 - `pipeline/run.py` tries `GEMINI_MODEL`, then `gemini-flash-latest`,
   `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash` for the script.
   If all fail, `main()` catches the error and uses `fallback_script`.
@@ -125,8 +138,8 @@ python scripts/generate_narration.py
 - The production workflow uses CRF 24 and 192 kbps audio.
   The `latest` release keeps the current two MP4s; the `archive` release keeps
   every edition up to 500 assets.
-- Without `GEMINI_API_KEY`, the pipeline uses `fallback_script` in
-  `pipeline/run.py` and `espeak-ng` narration; keep that path working. The
-  fallback is a short headline bulletin; the 8-10 minute long-form needs Gemini.
+- Without `GEMINI_API_KEY`, the script can use `fallback_script` in
+  `pipeline/run.py`, but narration requires Gemini TTS. The 8-10 minute
+  long-form needs Gemini.
 - Never commit `.dev.vars`, `output/`, `remotion/out/` or generated narration audio.
 - Keep `README.md` accurate; it documents the real limitations of the MVP.

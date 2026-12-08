@@ -47,6 +47,10 @@ class YouTubeMetadataTests(unittest.TestCase):
         self.assertIn("Short one", meta["snippet"]["description"])
         self.assertEqual(meta["status"]["privacyStatus"], "public")
 
+    def test_title_override_keeps_shorts(self):
+        meta = yt.build_metadata(self.script, "vertical", "private", title_override="My Short")
+        self.assertTrue(meta["snippet"]["title"].startswith("My Short #Shorts"))
+
     def test_upload_cadence(self):
         at_four = datetime(2026, 12, 8, 4, 5, tzinfo=timezone.utc)
         at_five = datetime(2026, 12, 8, 5, 5, tzinfo=timezone.utc)

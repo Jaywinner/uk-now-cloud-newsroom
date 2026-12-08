@@ -3,7 +3,6 @@ import json
 import os
 import pathlib
 import re
-import shutil
 import subprocess
 import tempfile
 import time
@@ -29,25 +28,6 @@ STYLE = (
     "Read this UK news briefing in a warm, confident British English news anchor voice. "
     "Natural pacing, clear articulation, measured energy, no dramatic pauses."
 )
-
-
-def ffmpeg_convert(source, target):
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-loglevel",
-            "error",
-            "-i",
-            str(source),
-            "-c:a",
-            "libmp3lame",
-            "-b:a",
-            "192k",
-            str(target),
-        ],
-        check=True,
-    )
 
 
 def write_audio(inline, target):
@@ -113,18 +93,6 @@ def gemini_tts(text, target, model=None):
         write_audio(inline, target)
         return
     raise RuntimeError(f"Gemini TTS failed after retries: {last_error}")
-
-
-def espeak_tts(text_path, target):
-    if not shutil.which("espeak-ng"):
-        raise RuntimeError("espeak-ng is not installed")
-    source = target.with_suffix(".wav")
-    subprocess.run(
-        ["espeak-ng", "-v", "en-gb", "-s", "148", "-f", str(text_path), "-w", str(source)],
-        check=True,
-    )
-    ffmpeg_convert(source, target)
-    source.unlink(missing_ok=True)
 
 
 def split_text(text, limit=None):
@@ -223,23 +191,26 @@ def main():
         if not text:
             raise SystemExit(f"{text_path} is empty")
 
-        engine = "espeak-ng"
+        if not KEY:
+            raise SystemExit(
+                f"Gemini TTS is required for {fmt}; GEMINI_API_KEY is not set"
+            )
+
+        engine = ""
         used_model = ""
         chunks = 0
-        if not KEY:
-            print(f"Gemini TTS unavailable for {fmt}: GEMINI_API_KEY is not set")
-        else:
-            for model in TTS_MODELS:
-                try:
-                    chunks = gemini_tts_chunked(text, target, model)
-                    engine = "gemini"
-                    used_model = model
-                    break
-                except Exception as ex:
-                    print(f"Gemini TTS unavailable for {fmt} with {model}: {ex}")
+        for model in TTS_MODELS:
+            try:
+                chunks = gemini_tts_chunked(text, target, model)
+                engine = "gemini"
+                used_model = model
+                break
+            except Exception as ex:
+                print(f"Gemini TTS unavailable for {fmt} with {model}: {ex}")
         if engine != "gemini":
-            chunks = 0
-            espeak_tts(text_path, target)
+            raise SystemExit(
+                f"Gemini TTS failed for {fmt}; refusing to use a robotic fallback"
+            )
 
         results[fmt] = {
             "engine": engine,
@@ -247,8 +218,7 @@ def main():
             "chunks": chunks,
             "path": str(target.relative_to(ROOT)),
         }
-        label = f"{engine}/{used_model}" if used_model else engine
-        print(f"{fmt}: {label} ({chunks} chunks) -> {target}")
+        print(f"{fmt}: gemini/{used_model} ({chunks} chunks) -> {target}")
 
     print(json.dumps({"voice": VOICE, "models": TTS_MODELS, "results": results}))
 

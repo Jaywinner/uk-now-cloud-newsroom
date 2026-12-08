@@ -1,5 +1,6 @@
 import json
 import os
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,13 +26,12 @@ def should_upload(now, interval_hours):
     return now.hour % interval_hours == 0
 
 
-def build_metadata(script, fmt, privacy, synthetic=True):
-    date_label = datetime.now(timezone.utc).strftime("%d %B %Y")
+def build_metadata(script, fmt, privacy, synthetic=True, title_override=""):
     stories = script.get("short_clips") if fmt == "vertical" else script.get("stories")
     stories = stories or script.get("stories") or []
-    base_title = script.get("title") or "UK NOW Daily News"
-    suffix = " #Shorts" if fmt == "vertical" else ""
-    title = f"{base_title}{suffix} | {date_label}"[:100]
+    base_title = title_override or script.get("title") or "UK NOW Daily News"
+    suffix = " #Shorts" if fmt == "vertical" and "#Shorts" not in base_title else ""
+    title = f"{base_title}{suffix}"[:100]
 
     lines = []
     intro = (script.get("intro") or "").strip()
@@ -114,6 +114,18 @@ def upload_video(youtube, path, metadata):
     return response
 
 
+def download_video(url, target):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    request = urllib.request.Request(url, headers={"User-Agent": "UKNOWNewsroomBot/1.0"})
+    with urllib.request.urlopen(request, timeout=120) as response, target.open("wb") as handle:
+        while True:
+            block = response.read(1024 * 1024)
+            if not block:
+                break
+            handle.write(block)
+    print(f"Downloaded {url} -> {target}")
+
+
 def main():
     client_id = env("YOUTUBE_CLIENT_ID")
     client_secret = env("YOUTUBE_CLIENT_SECRET")
@@ -149,12 +161,27 @@ def main():
     if privacy not in {"private", "unlisted", "public"}:
         privacy = "private"
     synthetic = env("YOUTUBE_SYNTHETIC_MEDIA", "true").lower() not in {"0", "false", "no"}
+    title_override = env("YOUTUBE_TITLE")
+    video_url = env("YOUTUBE_VIDEO_URL")
+    forced_format = env("YOUTUBE_FORMAT").lower()
+    if forced_format not in {"landscape", "vertical"}:
+        forced_format = ""
 
-    formats = [
-        item.strip().lower()
-        for item in env("YOUTUBE_UPLOAD_FORMATS", "landscape").split(",")
-        if item.strip()
-    ]
+    if video_url:
+        target_format = forced_format or "landscape"
+        path = REMOTION_OUT / f"uk-now-{target_format}.mp4"
+        try:
+            download_video(video_url, path)
+        except Exception as ex:
+            print(f"::warning::YouTube upload skipped: cannot download {video_url} ({ex})")
+            return
+        formats = [target_format]
+    else:
+        formats = [forced_format] if forced_format else [
+            item.strip().lower()
+            for item in env("YOUTUBE_UPLOAD_FORMATS", "landscape,vertical").split(",")
+            if item.strip()
+        ]
     formats = list(dict.fromkeys(item for item in formats if item in {"landscape", "vertical"}))
     if not formats:
         print("YouTube upload skipped: no valid formats")
@@ -163,8 +190,11 @@ def main():
     try:
         script = json.loads((OUT / "script.json").read_text())
     except (FileNotFoundError, json.JSONDecodeError) as ex:
-        print(f"YouTube upload skipped: cannot read script.json ({ex})")
-        return
+        if video_url:
+            script = {"title": title_override or "UK NOW", "stories": [], "short_clips": []}
+        else:
+            print(f"YouTube upload skipped: cannot read script.json ({ex})")
+            return
 
     try:
         youtube = get_service()
@@ -178,7 +208,7 @@ def main():
         if not path.exists():
             print(f"::warning::YouTube upload skipped: {path} is missing")
             continue
-        metadata = build_metadata(script, fmt, privacy, synthetic)
+        metadata = build_metadata(script, fmt, privacy, synthetic, title_override)
         try:
             video = upload_video(youtube, path, metadata)
         except Exception as ex:

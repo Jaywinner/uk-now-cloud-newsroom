@@ -80,8 +80,31 @@
 
         <section class="panel">
           <div class="section-heading"><div><p class="eyebrow">ARCHIVE</p><h2>Video history</h2></div><a id="archiveLink" class="quiet" href="#" target="_blank" rel="noopener noreferrer">GitHub archive</a></div>
-          <p class="muted small">Every generated edition is kept in the archive release. The YouTube link appears when an upload succeeds.</p>
+          <p class="muted small">Every generated edition is kept in the archive release. Watch any edition here, then upload it to YouTube when you are ready.</p>
           <div id="history" class="stack"><p class="muted">Loading history…</p></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">EDITORIAL FEEDBACK</p><h2>Rejection notes</h2></div></div>
+          <p class="muted small">Rejection reasons are saved and sent to the next script so the same mistake is not repeated.</p>
+          <div id="feedback" class="stack"><p class="muted">Loading feedback…</p></div>
+        </section>
+
+        <section id="youtubePanel" class="panel">
+          <div class="section-heading"><div><p class="eyebrow">YOUTUBE</p><h2>Publish to YouTube</h2></div><a id="youtubeStudioLink" class="quiet" href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">YouTube Studio</a></div>
+          <p class="muted small">Upload the latest landscape edition, the vertical Short, or an archived video. Private is the default; publish in Studio when ready.</p>
+          <label>Privacy
+            <select id="youtubePrivacy">
+              <option value="private">Private</option>
+              <option value="unlisted">Unlisted</option>
+              <option value="public">Public</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button id="uploadLandscapeBtn" class="primary">Upload latest landscape</button>
+            <button id="uploadVerticalBtn" class="download">Upload latest Short</button>
+          </div>
+          <p id="youtubeMessage" class="muted small"></p>
         </section>
 
         <section class="panel">
@@ -91,8 +114,16 @@
         <footer>UK NOW · Verify before publishing · Synthetic media must be disclosed</footer>
       </section>
     </main>
+
+    <dialog id="watchDialog" class="watch-dialog">
+      <div class="watch-head">
+        <h2 id="watchTitle">Watch edition</h2>
+        <button id="watchClose" class="quiet" type="button">Close</button>
+      </div>
+      <video id="watchPlayer" controls playsinline preload="metadata"></video>
+    </dialog>
   </div>
   <script src="config.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

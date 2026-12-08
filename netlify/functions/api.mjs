@@ -91,5 +91,48 @@ export default async (request) => {
     return json({ job_id: jobId, status: "queued" });
   }
 
+  if (request.method === "POST" && route === "youtube") {
+    let payload = {};
+    try {
+      payload = await request.json();
+    } catch {
+      // An empty body is fine for the latest edition.
+    }
+    const repo = process.env.GITHUB_REPO || "Jaywinner/uk-now-cloud-newsroom";
+    const ghToken = process.env.GITHUB_TOKEN || "";
+    if (!ghToken) {
+      return json({ error: "GITHUB_TOKEN is not configured in Netlify" }, 500);
+    }
+    const workflow = process.env.GITHUB_WORKFLOW || "daily.yml";
+    const inputs = {
+      upload_video_url: typeof payload.video_url === "string" ? payload.video_url : "",
+      upload_format: payload.format === "vertical" ? "vertical" : "landscape",
+      upload_title: typeof payload.title === "string" ? payload.title.slice(0, 100) : "",
+      upload_privacy: ["private", "unlisted", "public"].includes(payload.privacy)
+        ? payload.privacy
+        : "private",
+    };
+    const response = await fetch(
+      `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${ghToken}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+        body: JSON.stringify({ ref: "main", inputs }),
+      },
+    );
+    if (!response.ok) {
+      return json(
+        { error: `GitHub dispatch failed: ${response.status} ${await response.text()}` },
+        502,
+      );
+    }
+    return json({ ok: true, queued: true, inputs });
+  }
+
   return json({ error: "Not found" }, 404);
 };

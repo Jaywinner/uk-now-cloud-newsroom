@@ -8,11 +8,11 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 - Netlify hosts the mobile dashboard and a serverless API for login, approvals and production requests.
 - Netlify Blobs stores approval decisions and job records. There is no database to create and no database ID to copy.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
-- YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working. The default is two editions per day, private, landscape and marked as synthetic media.
+- YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media.
 - RSS images are off by default. The videos use original animated category visuals, and the public stories JSON contains headlines, sources and links only. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images.
 - The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Netlify deploys.
 - The only required Netlify setting is `ADMIN_TOKEN`, a password you choose.
-- Gemini is optional. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS. Without it, the pipeline writes a headline-based script and falls back to `espeak-ng`.
+- Gemini is required for narration. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS. Without it, the pipeline can still draft a headline script, but narration requires Gemini TTS.
 
 ## Architecture
 
@@ -47,7 +47,7 @@ No database, storage bucket, Worker, or resource ID.
 1. **Create a Netlify site.** Sign in with GitHub, choose **Add new site → Import an existing project**, and select this repository. Netlify reads `netlify.toml` automatically: it publishes `frontend` and deploys the function from `netlify/functions`. There is no build command.
 2. **Set the admin password.** In Netlify, open **Site configuration → Environment variables** and add `ADMIN_TOKEN`. A long random value is safest; for a private MVP, `admin` works but is weak.
 3. **Deploy.** Netlify installs `@netlify/blobs` and deploys the site. Open the Netlify URL on your phone and sign in with `ADMIN_TOKEN`.
-4. **Run production.** The workflow runs automatically every 2 hours (00:00, 02:00, 04:00 and so on, UTC). To make an immediate edition, open **Actions → UK NOW Daily Newsroom → Run workflow**. Add the repository secret `GEMINI_API_KEY` first for the Gemini script and voice; without it, the headline fallback and `espeak-ng` are used.
+4. **Run production.** The workflow runs automatically every 2 hours (00:00, 02:00, 04:00 and so on, UTC). To make an immediate edition, open **Actions → UK NOW Daily Newsroom → Run workflow**. Add the repository secret `GEMINI_API_KEY` first for the Gemini script and voice; without it, the headline fallback is used but narration will not run.
 
 After the first run, the dashboard shows the edition. On Android Chrome use **Add to Home screen**; on iPhone Safari use **Share → Add to Home Screen**.
 
@@ -70,10 +70,10 @@ The production workflow:
 
 1. Collects RSS stories and writes `output/stories.json`.
 2. Drafts a script with Gemini, or with the headline fallback when no key is set.
-3. Generates narration with Gemini TTS, falling back to `espeak-ng` if the key is missing or the TTS call fails.
+3. Generates narration with Gemini TTS. If the key is missing or the TTS call fails, the run stops; there is no robotic fallback.
 4. Renders `uk-now-landscape.mp4` as an 8-10 minute long-form bulletin with 10 stories, key points and a why-it-matters line, plus `uk-now-vertical.mp4` as the short. Both use the UK NOW logo, the logo palette (navy, red, blue and white), original category visuals, a headline ticker and a waveform. RSS images are off by default.
 5. Uploads `uk-now-landscape.mp4` and `uk-now-vertical.mp4` as assets on the `latest` GitHub Release.
-6. Uploads to YouTube when the OAuth secrets are configured. The default is two editions per day, private, landscape and marked as synthetic media. A quota error is logged without failing the edition.
+6. Uploads to YouTube when the OAuth secrets are configured. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media. A quota error is logged without failing the edition.
 7. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`. The public stories JSON contains headlines, sources and links only; publisher summaries and images are not republished. The JSON includes a `youtube_url` when an upload succeeded.
 
 The dashboard fetches:
@@ -91,16 +91,16 @@ The JSON fetch is cache-busted with a query string. The `latest` release only ke
 - **Netlify Free:** as of late 2026, new accounts receive 300 credits per month. Production deploys cost 15 credits each, bandwidth costs 20 credits/GB, and function compute costs 10 credits/GB-hour. Data-only commits are skipped by the `ignore` command, so a scheduled pipeline does not consume deploy credits. The initial deploy and code changes do. The videos are served by GitHub, not Netlify, which keeps bandwidth low. Check Netlify's current pricing before relying on the free plan.
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
 - **GitHub Releases:** the latest two MP4s are public release assets. No extra account or storage charge. GitHub's fair-use and release limits still apply.
-- **Gemini:** optional. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas. Without the key, the pipeline uses the headline fallback and `espeak-ng`.
-- **YouTube Data API:** free, but the default project quota is 10,000 units per day. Each `videos.insert` upload costs 1,600 units, so about six uploads per day fit. The workflow defaults to two uploads per day (06:00 and 18:00 UTC) to support a review-first, non-repetitive publishing rhythm. Request a quota increase in Google Cloud if you need more.
-- **`espeak-ng`:** free and local; fallback only. It is intelligible but robotic.
+- **Gemini:** required for narration; optional for the script draft. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas. Without the key, narration is unavailable.
+- **YouTube Data API:** free, but the default project quota is 10,000 units per day. Each `videos.insert` upload costs 1,600 units, so about six uploads per day fit. The workflow defaults to four uploads per day (two editions, each with a landscape full video and a vertical Short, at 06:00 and 18:00 UTC) to support a review-first, non-repetitive publishing rhythm. Request a quota increase in Google Cloud if you need more.
+- **`espeak-ng`:** no longer used. The pipeline only uses Gemini TTS.
 
 Free tiers change. Verify current terms before a production launch.
 
 ## Honest MVP limitations
 
 - The dashboard and videos are public in the default Netlify mode. Use the optional Worker backend or a private deployment for embargoed material.
-- Without `GEMINI_API_KEY`, narration falls back to `espeak-ng`, which is robotic, and the script is a short headline bulletin. The 8-10 minute long-form needs the Gemini script and TTS.
+- Without `GEMINI_API_KEY`, narration cannot run. The 8-10 minute long-form needs the Gemini script and TTS.
 - The Remotion composition uses the UK NOW logo, the logo palette (navy, red, blue and white), original animated category visuals, kinetic headlines, a headline ticker and a waveform. The landscape adds key points and a why-it-matters line. It is not a photorealistic avatar or lip-sync.
 - RSS images are off by default. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images; otherwise the videos use original gradients, rings and category graphics.
 - The pipeline uses RSS headlines and summaries as research notes. The public dashboard republishes only headlines, sources and links, not the publisher summaries or images.
@@ -146,7 +146,7 @@ python -m pip install -r pipeline/requirements.txt
 python pipeline/run.py
 ```
 
-Without `GEMINI_API_KEY`, the pipeline uses the headline fallback. It writes `output/script.json`, `output/stories.json`, the Remotion props and the narration text.
+Without `GEMINI_API_KEY`, the pipeline can use the headline fallback for the script. It writes `output/script.json`, `output/stories.json`, the Remotion props and the narration text, but narration will fail without Gemini TTS.
 
 Generate narration from the text files:
 
@@ -154,7 +154,7 @@ Generate narration from the text files:
 python scripts/generate_narration.py
 ```
 
-The script uses Gemini TTS when `GEMINI_API_KEY` is set, otherwise `espeak-ng`. Both paths need `ffmpeg`; install `espeak-ng` and `ffmpeg` first if you use the fallback.
+Narration uses Gemini TTS only. `GEMINI_API_KEY` and `ffmpeg` are required; there is no robotic fallback.
 
 ### Gemini TTS voice
 
@@ -165,7 +165,7 @@ Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Acti
 - `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 1,600) and the audio is concatenated. This keeps the voice consistent through an 8-10 minute bulletin. Lower it if the voice still drifts; raise it to use fewer TTS requests.
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
-If a model is unavailable, the pipeline tries the next one. If the key or all models fail, the workflow falls back to the headline script and `espeak-ng` so the edition still publishes.
+If a model is unavailable, the pipeline tries the next one. If the key or all models fail, the run stops; it does not publish a robotic fallback.
 
 ### YouTube uploads
 
@@ -185,11 +185,31 @@ The workflow can upload the landscape video, the vertical Short, or both to a Yo
 5. Add repository secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN` in **Settings → Secrets and variables → Actions**.
 6. Add repository variables (optional):
    - `YOUTUBE_PRIVACY_STATUS`: `private` (default), `unlisted` or `public`. Keep `private` until your review process is reliable. Set `public` only if you want the workflow to publish without a manual review.
-   - `YOUTUBE_UPLOAD_FORMATS`: `landscape` (default) or `landscape,vertical`.
+   - `YOUTUBE_UPLOAD_FORMATS`: `landscape,vertical` (default; landscape full video plus vertical Short) or `landscape`.
    - `YOUTUBE_UPLOAD_HOURS`: `6,18` (default; two editions per day) or a comma list of UTC hours. Set `*` to upload on every scheduled run.
    - `YOUTUBE_UPLOAD_EVERY_HOURS`: only used with `YOUTUBE_UPLOAD_HOURS=*`; default `2`. Use `4` to reduce.
    - `YOUTUBE_SYNTHETIC_MEDIA`: `true` (default). Keep it true so the upload sets YouTube's synthetic-media disclosure.
 7. Run the workflow manually once to test. A manual run uploads regardless of the cadence; scheduled runs use the cadence. The first upload is private; open YouTube Studio → Content to review and publish it.
+
+### Dashboard YouTube controls
+
+The dashboard has a **Publish to YouTube** panel. Choose **Private**, **Unlisted** or **Public**, then use:
+
+- **Upload latest landscape** to upload the current long-form edition.
+- **Upload latest Short** to upload the current vertical Short.
+- **Upload to YouTube** on any archived edition to upload that specific file.
+
+The dashboard sends the request to the Netlify function, which dispatches the GitHub workflow with the video URL, format, title and privacy. Add `GITHUB_TOKEN` in Netlify (a fine-grained token with **Actions: write** and **Contents: read**) so the function can dispatch the workflow. `GITHUB_REPO` and `GITHUB_WORKFLOW` are optional overrides.
+
+Archived editions also have a **Watch** button that opens the video in a player, and **Open video** remains for a direct download.
+
+### Editorial feedback
+
+When you reject a video with a reason, the reason is stored. The workflow syncs recent rejection notes before writing the next script and includes them in the Gemini prompt under **Recent editorial rejection feedback**, so the same mistake is not repeated.
+
+- In Netlify mode, the reason is stored with the decision. Add the Netlify site URL as the repository variable `NETLIFY_SITE_URL` and the admin token as the secret `NETLIFY_ADMIN_TOKEN` so `scripts/sync_feedback.py` can read it.
+- In GitHub mode, the rejection issue body is parsed. The workflow uses its own `GITHUB_TOKEN`; no extra secret is needed.
+- The dashboard **Rejection notes** panel shows the saved reasons.
 
 #### No-PC alternative: Google OAuth 2.0 Playground
 
@@ -220,11 +240,11 @@ python youtube_auth.py
 
 The helper prompts for the Desktop client ID and secret, opens the browser, and prints the refresh token. The rest of the repository is not required.
 
-The default YouTube quota allows about six uploads per day; the two-a-day default leaves headroom. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud before uploading every run. The two-a-day default is deliberate: YouTube's inauthentic-content policy treats mass-produced, repetitive uploads as a monetisation risk. The videos are private until you publish them. The dashboard links a private upload to **YouTube Studio**, because a private watch link asks the viewer to sign in; set `YOUTUBE_PRIVACY_STATUS=unlisted` if you want the normal watch link to work without a Google login. See `docs/youtube-compliance.md` for the editorial and monetisation rules.
+The default YouTube quota allows about six uploads per day; the four-upload default (two editions, each landscape plus Short) leaves headroom. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud before uploading every run. The four-upload default is deliberate: YouTube's inauthentic-content policy treats mass-produced, repetitive uploads as a monetisation risk. The videos are private until you publish them. The dashboard links a private upload to **YouTube Studio**, because a private watch link asks the viewer to sign in; set `YOUTUBE_PRIVACY_STATUS=unlisted` if you want the normal watch link to work without a Google login. See `docs/youtube-compliance.md` for the editorial and monetisation rules.
 
 ### Video archive and dashboard history
 
-Every run now uploads the landscape and vertical MP4s to the `archive` GitHub Release and appends both to `frontend/data/video-history.json`. The dashboard's **Video history** panel shows the latest 100 editions; the GitHub archive holds the rest. Each entry includes the YouTube link when an upload succeeded.
+Every run now uploads the landscape and vertical MP4s to the `archive` GitHub Release and appends both to `frontend/data/video-history.json`. The dashboard's **Video history** panel shows the full history with a Watch player and a per-edition YouTube upload button; the GitHub archive holds the media. Each entry includes the YouTube link when an upload succeeded.
 
 - The `archive` release keeps 500 assets. At two editions per day that is about 250 days; at twelve a day it is about 41 days. The oldest assets are pruned.
 - The `latest` release still holds the current landscape and vertical files used by the dashboard player.
@@ -282,7 +302,7 @@ Each edition has its own narration file:
 
 The pipeline writes `output/narration-landscape.txt` and
 `output/narration-vertical.txt`; `scripts/generate_narration.py` turns each into
-MP3 with Gemini TTS, falling back to `espeak-ng`.
+MP3 with Gemini TTS only.
 
 ## Security
 
