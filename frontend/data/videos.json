@@ -1,20 +1,20 @@
 [
   {
-    "id": "uk-now-landscape-48048743425",
-    "title": "UK NOW Daily News",
+    "id": "uk-now-landscape-48050393016",
+    "title": "UK NOW: Today's Top Developments",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-08T11:27:50+00:00",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48048743425",
+    "created_at": "2026-12-08T11:38:26+00:00",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48050393016",
     "source_summary": "AI-generated draft; review sources and footage before publication."
   },
   {
-    "id": "uk-now-vertical-48048743425",
-    "title": "UK NOW Daily News",
+    "id": "uk-now-vertical-48050393016",
+    "title": "UK NOW: Today's Top Developments",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-08T11:27:50+00:00",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48048743425",
+    "created_at": "2026-12-08T11:38:26+00:00",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48050393016",
     "source_summary": "AI-generated draft; review sources and footage before publication."
   }
 ]
