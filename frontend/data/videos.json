@@ -1,22 +1,22 @@
 [
   {
-    "id": "uk-now-landscape-48080847147",
-    "title": "UK NOW News Bulletin: BBC Funding, Public Safety, and Policy Shifts",
+    "id": "uk-now-landscape-48153965464",
+    "title": "UK NOW News Bulletin: Top National Developments",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-08T15:14:13+00:00",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48080847147",
+    "created_at": "2026-12-08T20:48:44+00:00",
     "youtube_url": "",
-    "source_summary": "AI-generated draft; review sources and footage before publication."
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48153965464"
   },
   {
-    "id": "uk-now-vertical-48080847147",
-    "title": "UK NOW News Bulletin: BBC Funding, Public Safety, and Policy Shifts",
+    "id": "uk-now-vertical-48153965464",
+    "title": "UK NOW News Bulletin: Top National Developments",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-08T15:14:13+00:00",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48080847147",
+    "created_at": "2026-12-08T20:48:44+00:00",
     "youtube_url": "",
-    "source_summary": "AI-generated draft; review sources and footage before publication."
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48153965464"
   }
 ]
