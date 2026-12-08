@@ -71,6 +71,7 @@ function setModeUi() {
   $("workflowLink").href = `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`;
   $("issuesLink").href = `https://github.com/${REPO}/issues`;
   $("repoLink").href = `https://github.com/${REPO}`;
+  $("archiveLink").href = `https://github.com/${REPO}/releases/tag/archive`;
   if (github) setConnection("● GitHub Pages", true);
 }
 
@@ -89,28 +90,33 @@ function videoPreview(media) {
 
 async function loadGithub() {
   $("videos").innerHTML = "<p class='muted'>Loading newsroom…</p>";
+  $("history").innerHTML = "<p class='muted'>Loading history…</p>";
   $("stories").innerHTML = "<p class='muted'>Loading stories…</p>";
   try {
-    const [stories, videos] = await Promise.all([
+    const [stories, videos, history] = await Promise.all([
       fetchJson("data/stories.json"),
       fetchJson("data/videos.json"),
+      fetchJson("data/video-history.json"),
     ]);
     renderDashboard(
       Array.isArray(stories) ? stories : [],
       Array.isArray(videos) ? videos : [],
+      Array.isArray(history) ? history : [],
     );
     setConnection("● GitHub Pages", true);
   } catch (error) {
     setConnection("● Data unavailable", false);
     $("videos").innerHTML = `<p class="error">Could not load dashboard data: ${esc(error.message)}</p>`;
+    $("history").innerHTML = `<p class="error">Could not load history: ${esc(error.message)}</p>`;
     $("stories").innerHTML = "";
   }
 }
 
 async function loadNetlify() {
-  const [stories, videos, decisionData] = await Promise.all([
+  const [stories, videos, history, decisionData] = await Promise.all([
     fetchJson("stories.json"),
     fetchJson("videos.json"),
+    fetchJson("video-history.json"),
     request("/api/decisions"),
   ]);
   const decisions = decisionData.decisions || {};
@@ -118,7 +124,11 @@ async function loadNetlify() {
     ...video,
     ...(decisions[video.id] || {}),
   }));
-  renderDashboard(Array.isArray(stories) ? stories : [], merged);
+  renderDashboard(
+    Array.isArray(stories) ? stories : [],
+    merged,
+    Array.isArray(history) ? history : [],
+  );
 }
 
 async function request(path, opts = {}) {
@@ -148,11 +158,16 @@ async function request(path, opts = {}) {
 }
 
 async function loadWorker() {
-  const [videos, stories] = await Promise.all([
+  const [videos, stories, history] = await Promise.all([
     request("/api/videos"),
     request("/api/stories"),
+    fetchJson("data/video-history.json"),
   ]);
-  renderDashboard(stories.stories || [], videos.videos || []);
+  renderDashboard(
+    stories.stories || [],
+    videos.videos || [],
+    Array.isArray(history) ? history : [],
+  );
 }
 
 async function reload() {
@@ -160,11 +175,12 @@ async function reload() {
   return loadWorker();
 }
 
-function renderDashboard(stories, videos) {
+function renderDashboard(stories, videos, history = []) {
   $("storyCount").textContent = stories.length;
-  $("videoCount").textContent = videos.length;
+  $("videoCount").textContent = history.length;
   $("pendingCount").textContent = videos.filter((v) => v.status === "pending").length;
   renderVideos(videos);
+  renderHistory(history);
   renderStories(stories);
 }
 
@@ -186,14 +202,19 @@ function renderVideos(items) {
         media !== "#"
           ? `<a class="download" href="${esc(media)}" target="_blank" rel="noopener noreferrer">Open video</a>`
           : "";
+      const youtube = safeUrl(video.youtube_url);
+      const openYouTube =
+        youtube !== "#"
+          ? `<a class="download" href="${esc(youtube)}" target="_blank" rel="noopener noreferrer">YouTube</a>`
+          : "";
       const actions =
         MODE === "github"
-          ? `${openVideo}${
+          ? `${openVideo}${openYouTube}${
               video.status === "pending"
                 ? `<a class="approve" href="${esc(issueUrl(video, "approved"))}" target="_blank" rel="noopener noreferrer">Approve</a><a class="reject" href="${esc(issueUrl(video, "rejected"))}" target="_blank" rel="noopener noreferrer">Reject</a>`
                 : ""
             }`
-          : `${openVideo}${
+          : `${openVideo}${openYouTube}${
               video.status === "pending"
                 ? `<button class="approve" data-approve="${esc(video.id)}">Approve</button><button class="reject" data-reject="${esc(video.id)}">Reject</button>`
                 : ""
@@ -218,6 +239,42 @@ function renderVideos(items) {
       button.onclick = () => rejectVideo(button.dataset.reject);
     });
   }
+}
+
+function renderHistory(items) {
+  const container = $("history");
+  if (!container) return;
+  if (!items.length) {
+    container.innerHTML =
+      "<p class='muted'>No archived editions yet. The next workflow run will start the history.</p>";
+    return;
+  }
+  const visible = items.slice(0, 100);
+  container.innerHTML =
+    visible
+      .map((video) => {
+        const media = safeUrl(video.media_url);
+        const youtube = safeUrl(video.youtube_url);
+        const status = esc(video.status || "pending");
+        const openVideo =
+          media !== "#"
+            ? `<a class="download" href="${esc(media)}" target="_blank" rel="noopener noreferrer">Open video</a>`
+            : "";
+        const openYouTube =
+          youtube !== "#"
+            ? `<a class="download" href="${esc(youtube)}" target="_blank" rel="noopener noreferrer">YouTube</a>`
+            : "";
+        return `<article class="item">
+          <div class="item-top"><span class="tag ${status}">${status}</span><span class="muted small">${esc(video.format || "video")}</span></div>
+          <h3>${esc(video.title)}</h3>
+          <p>${esc(video.created_at || "")}</p>
+          <div class="actions">${openVideo}${openYouTube}</div>
+        </article>`;
+      })
+      .join("") +
+    (items.length > visible.length
+      ? `<p class="muted small">Showing the latest ${visible.length} of ${items.length} editions. Open the GitHub archive for the rest.</p>`
+      : "");
 }
 
 function renderStories(items) {

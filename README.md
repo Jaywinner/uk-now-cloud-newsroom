@@ -171,7 +171,7 @@ If a model is unavailable, the pipeline tries the next one. If the key or all mo
 The workflow can upload the landscape video, the vertical Short, or both to a YouTube channel. It is skipped when the OAuth secrets are missing, so the dashboard and release keep working without it.
 
 1. Create a Google Cloud project and enable **YouTube Data API v3**.
-2. Configure the OAuth consent screen as **External** and add your Google account as a test user. Publish the app if you want a refresh token that does not expire after 7 days.
+2. Configure the OAuth consent screen as **External** and add your Google account as a test user. Publish the app when you are ready: while the app is in testing, refresh tokens expire after 7 days. Add the `.../auth/youtube.upload` scope.
 3. Create an OAuth client ID of type **Desktop app**.
 4. Install the helper dependencies and run the helper locally:
 
@@ -180,17 +180,25 @@ The workflow can upload the landscape video, the vertical Short, or both to a Yo
    YOUTUBE_CLIENT_ID=... YOUTUBE_CLIENT_SECRET=... python scripts/youtube_auth.py
    ```
 
-   Sign in with the Google account that owns the channel. The helper prints a refresh token.
+   Sign in with the Google account that owns the channel. If Google shows a channel chooser, choose the **UK NOW** brand account, not your personal channel. The helper prints a refresh token.
 5. Add repository secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN` in **Settings → Secrets and variables → Actions**.
 6. Add repository variables (optional):
-   - `YOUTUBE_PRIVACY_STATUS`: `private` (default), `unlisted` or `public`. Keep `private` until your review process is reliable.
+   - `YOUTUBE_PRIVACY_STATUS`: `private` (default), `unlisted` or `public`. Keep `private` until your review process is reliable. Set `public` only if you want the workflow to publish without a manual review.
    - `YOUTUBE_UPLOAD_FORMATS`: `landscape` (default) or `landscape,vertical`.
    - `YOUTUBE_UPLOAD_HOURS`: `6,18` (default; two editions per day) or a comma list of UTC hours. Set `*` to upload on every scheduled run.
    - `YOUTUBE_UPLOAD_EVERY_HOURS`: only used with `YOUTUBE_UPLOAD_HOURS=*`; default `2`. Use `4` to reduce.
    - `YOUTUBE_SYNTHETIC_MEDIA`: `true` (default). Keep it true so the upload sets YouTube's synthetic-media disclosure.
-7. Run the workflow manually once to test. A manual run uploads regardless of the cadence; scheduled runs use the cadence.
+7. Run the workflow manually once to test. A manual run uploads regardless of the cadence; scheduled runs use the cadence. The first upload is private; open YouTube Studio → Content to review and publish it.
 
 The default YouTube quota allows about six uploads per day; the two-a-day default leaves headroom. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud before uploading every run. The two-a-day default is deliberate: YouTube's inauthentic-content policy treats mass-produced, repetitive uploads as a monetisation risk. The videos are private until you publish them. See `docs/youtube-compliance.md` for the editorial and monetisation rules.
+
+### Video archive and dashboard history
+
+Every run now uploads the landscape and vertical MP4s to the `archive` GitHub Release and appends both to `frontend/data/video-history.json`. The dashboard's **Video history** panel shows the latest 100 editions; the GitHub archive holds the rest. Each entry includes the YouTube link when an upload succeeded.
+
+- The `archive` release keeps 500 assets. At two editions per day that is about 250 days; at twelve a day it is about 41 days. The oldest assets are pruned.
+- The `latest` release still holds the current landscape and vertical files used by the dashboard player.
+- The previous editions from before this change were pruned by the old `latest` release and overwritten in `videos.json`. They are not in the archive. If a run is within the 7-day Actions artifact window, download `uknow-production-<run_id>` from the run; otherwise the YouTube upload is the only copy.
 
 Update dashboard data locally:
 

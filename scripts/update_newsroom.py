@@ -27,25 +27,41 @@ def main():
     title = script.get("title") or "UK NOW Daily News"
     created = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     base = f"https://github.com/{repo}/releases/download/latest"
+    archive_base = f"https://github.com/{repo}/releases/download/archive"
+    formats = (
+        ("landscape", "uk-now-landscape.mp4"),
+        ("vertical", "uk-now-vertical.mp4"),
+    )
 
-    videos = [
-        {
+    videos = []
+    entries = []
+    for fmt, filename in formats:
+        common = {
             "id": f"uk-now-{fmt}-{run_id}",
             "title": title,
             "format": fmt,
             "status": "pending",
             "created_at": created,
-            "media_url": f"{base}/{filename}?v={run_id}",
             "youtube_url": (youtube.get(fmt) or {}).get("url", ""),
             "source_summary": "AI-generated draft; review sources and footage before publication.",
         }
-        for fmt, filename in (
-            ("landscape", "uk-now-landscape.mp4"),
-            ("vertical", "uk-now-vertical.mp4"),
+        videos.append({**common, "media_url": f"{base}/{filename}?v={run_id}"})
+        entries.append(
+            {
+                **common,
+                "media_url": f"{archive_base}/uk-now-{fmt}-{run_id}.mp4",
+            }
         )
-    ]
 
     DATA.mkdir(parents=True, exist_ok=True)
+    history_path = DATA / "video-history.json"
+    history = read_json(history_path, [])
+    if not isinstance(history, list):
+        history = []
+    new_ids = {entry["id"] for entry in entries}
+    history = entries + [item for item in history if item.get("id") not in new_ids]
+    history = history[:500]
+
     public_stories = [
         {
             "id": story.get("id", ""),
@@ -63,7 +79,13 @@ def main():
     (DATA / "videos.json").write_text(
         json.dumps(videos, indent=2, ensure_ascii=False) + "\n"
     )
-    print(f"Wrote {len(public_stories)} stories and {len(videos)} videos for {repo}")
+    (DATA / "video-history.json").write_text(
+        json.dumps(history, indent=2, ensure_ascii=False) + "\n"
+    )
+    print(
+        f"Wrote {len(public_stories)} stories, {len(videos)} videos "
+        f"and {len(history)} history entries for {repo}"
+    )
 
 
 if __name__ == "__main__":
