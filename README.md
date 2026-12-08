@@ -190,6 +190,35 @@ The workflow can upload the landscape video, the vertical Short, or both to a Yo
    - `YOUTUBE_SYNTHETIC_MEDIA`: `true` (default). Keep it true so the upload sets YouTube's synthetic-media disclosure.
 7. Run the workflow manually once to test. A manual run uploads regardless of the cadence; scheduled runs use the cadence. The first upload is private; open YouTube Studio → Content to review and publish it.
 
+#### No-PC alternative: Google OAuth 2.0 Playground
+
+If you cannot run the helper locally, you can get the refresh token in a browser. You do not need the repository or Python for this route.
+
+1. In the same Google Cloud project, create another OAuth client of type **Web application**. Add `https://developers.google.com/oauthplayground` as an authorised redirect URI. Copy its client ID and client secret.
+2. Open <https://developers.google.com/oauthplayground/>.
+3. Open the settings gear and tick **Use your own OAuth credentials**. Paste the Web client ID and secret.
+4. In Step 1, find **YouTube Data API v3**, select `https://www.googleapis.com/auth/youtube.upload`, and click **Authorize APIs**.
+5. Choose the Google account and the **UK NOW** channel, then allow the scope. If Google says the app is unverified, use **Advanced → Go to …**.
+6. In Step 2, click **Exchange authorization code for tokens**. Copy the `refresh_token` value.
+7. In GitHub, use the **Web client's** ID and secret for `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET`, and the copied value for `YOUTUBE_REFRESH_TOKEN`.
+
+The refresh token must belong to the same client ID and secret that you put in GitHub. A Web client works with the upload script; it does not have to be the Desktop client used by the helper.
+
+#### Running the helper without cloning the repository
+
+The helper is a single file. Download it directly:
+
+<https://raw.githubusercontent.com/Jaywinner/uk-now-cloud-newsroom/main/scripts/youtube_auth.py>
+
+Then run:
+
+```bash
+python -m pip install google-auth-oauthlib
+python youtube_auth.py
+```
+
+The helper prompts for the Desktop client ID and secret, opens the browser, and prints the refresh token. The rest of the repository is not required.
+
 The default YouTube quota allows about six uploads per day; the two-a-day default leaves headroom. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud before uploading every run. The two-a-day default is deliberate: YouTube's inauthentic-content policy treats mass-produced, repetitive uploads as a monetisation risk. The videos are private until you publish them. See `docs/youtube-compliance.md` for the editorial and monetisation rules.
 
 ### Video archive and dashboard history

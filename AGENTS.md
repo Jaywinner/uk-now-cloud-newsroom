@@ -62,7 +62,11 @@ python scripts/generate_narration.py
   The YouTube Data API quota is 1,600 units per upload, so the default project
   allows about six uploads/day. The helper `scripts/youtube_auth.py` obtains the
   refresh token. A manual run bypasses the cadence. The upload step is
-  `continue-on-error`; a YouTube failure must not block the dashboard.
+  `continue-on-error`; a YouTube failure must not block the dashboard. The
+  README also documents the Google OAuth 2.0 Playground as a no-PC route; that
+  route uses a Web application client with the
+  `https://developers.google.com/oauthplayground` redirect URI, and the refresh
+  token must belong to the same client ID/secret.
 - `scripts/update_newsroom.py` adds `youtube_url` to `videos.json` from
   `output/youtube.json` when an upload succeeded, appends both formats to
   `frontend/data/video-history.json` with the `archive` release URL, and
