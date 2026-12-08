@@ -179,6 +179,10 @@ def normalise_script(script, stories):
             or by_headline_summary.get(headline.lower())
             or ""
         )
+        raw_points = raw.get("points")
+        if isinstance(raw_points, str):
+            raw_points = [raw_points]
+        points = [as_text(item) for item in (raw_points or []) if as_text(item)][:3]
         return {
             "headline": headline,
             "narration": narration,
@@ -188,6 +192,8 @@ def normalise_script(script, stories):
             "summary": summary,
             "category": as_text(raw.get("category"))
             or category_for({"title": headline, "summary": summary}),
+            "points": points,
+            "why_it_matters": as_text(raw.get("why_it_matters") or raw.get("why")),
             "image_url": ""
             if not USE_RSS_IMAGES
             else (
@@ -216,7 +222,7 @@ def normalise_script(script, stories):
 
 
 def fallback_script(stories, focus=""):
-    selected = stories[:5]
+    selected = stories[:10]
     sources = ", ".join(dict.fromkeys(s["source"] for s in selected if s.get("source")))
 
     def story_row(story, short=False):
@@ -234,6 +240,8 @@ def fallback_script(stories, focus=""):
             "caveat": "Headline-based draft; verify the original source before publication.",
             "summary": story.get("summary", ""),
             "category": story.get("category") or category_for(story),
+            "points": [],
+            "why_it_matters": "",
             "image_url": story.get("image", "") if USE_RSS_IMAGES else "",
         }
 
@@ -291,12 +299,14 @@ def gemini_models():
 def gemini_script(stories, focus=""):
     if not GEMINI:
         return fallback_script(stories, focus)
-    selected = stories[:7]
+    selected = stories[:12]
     prompt = f"""You are the editorial research assistant for UK NOW, a UK news explainer channel.
 Use ONLY the supplied RSS titles and summaries as research notes. Do not invent facts, quotes, statistics, dates or context.
 If a summary is insufficient, say so and avoid making a factual claim beyond the headline.
 Write original British English copy. Do not quote or closely paraphrase the supplied summaries, and do not reproduce article text.
-Create an original, concise 5-story news script. Focus: {focus or 'top UK developments'}.
+Create an original 8-10 minute landscape news bulletin with 10 stories. Each story needs 110-140 words of narration explaining what happened, the context and why it matters. Write a 30-45 second intro and a 25-35 second outro. Focus: {focus or 'top UK developments'}.
+For each story include points (2-3 short factual bullets, max 18 words each) and why_it_matters (one sentence, max 30 words).
+The short_clips array must contain 3 vertical summaries of 25-35 seconds each.
 Editorial standards:
 - Attribute every factual claim to its source.
 - Distinguish confirmed facts, allegations, forecasts and developing reports.
@@ -304,7 +314,7 @@ Editorial standards:
 - Do not describe an accused person as guilty before conviction.
 - Do not imply UK NOW has footage or images from the source.
 - Avoid sensational or misleading headlines.
-Return ONLY valid JSON with keys title, intro, stories (array of objects with headline, narration, source_name, source_url, caveat, category), outro, short_clips (array of 3 objects with headline, narration, source_url, category).
+Return ONLY valid JSON with keys title, intro, stories (array of objects with headline, narration, source_name, source_url, caveat, category, points, why_it_matters), outro, short_clips (array of 3 objects with headline, narration, source_url, category).
 Each story must include its source URL and one of these categories: Politics, Economy, Local, Health, Weather, Technology, UK News.
 INPUT:
 {json.dumps(selected, ensure_ascii=False)}"""

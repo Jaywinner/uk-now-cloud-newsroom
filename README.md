@@ -4,7 +4,7 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 
 ## What this does
 
-- GitHub Actions collects UK news, drafts a script, renders a landscape briefing and a vertical short, and publishes them.
+- GitHub Actions collects UK news, drafts a script, renders a long-form landscape briefing and a vertical short, and publishes them.
 - Netlify hosts the mobile dashboard and a serverless API for login, approvals and production requests.
 - Netlify Blobs stores approval decisions and job records. There is no database to create and no database ID to copy.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
@@ -71,7 +71,7 @@ The production workflow:
 1. Collects RSS stories and writes `output/stories.json`.
 2. Drafts a script with Gemini, or with the headline fallback when no key is set.
 3. Generates narration with Gemini TTS, falling back to `espeak-ng` if the key is missing or the TTS call fails.
-4. Renders `uk-now-landscape.mp4` and `uk-now-vertical.mp4` with original animated category visuals, a headline ticker and a waveform. RSS images are off by default.
+4. Renders `uk-now-landscape.mp4` as an 8-10 minute long-form bulletin with 10 stories, key points and a why-it-matters line, plus `uk-now-vertical.mp4` as the short. Both use the UK NOW logo, the logo palette (navy, red, blue and white), original category visuals, a headline ticker and a waveform. RSS images are off by default.
 5. Uploads `uk-now-landscape.mp4` and `uk-now-vertical.mp4` as assets on the `latest` GitHub Release.
 6. Uploads to YouTube when the OAuth secrets are configured. The default is two editions per day, private, landscape and marked as synthetic media. A quota error is logged without failing the edition.
 7. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`. The public stories JSON contains headlines, sources and links only; publisher summaries and images are not republished. The JSON includes a `youtube_url` when an upload succeeded.
@@ -100,12 +100,12 @@ Free tiers change. Verify current terms before a production launch.
 ## Honest MVP limitations
 
 - The dashboard and videos are public in the default Netlify mode. Use the optional Worker backend or a private deployment for embargoed material.
-- Without `GEMINI_API_KEY`, narration falls back to `espeak-ng`, which is robotic. Add the key to use Gemini TTS.
-- The Remotion composition uses original animated category visuals, kinetic headlines, a headline ticker and a waveform. It is not a photorealistic avatar or lip-sync.
+- Without `GEMINI_API_KEY`, narration falls back to `espeak-ng`, which is robotic, and the script is a short headline bulletin. The 8-10 minute long-form needs the Gemini script and TTS.
+- The Remotion composition uses the UK NOW logo, the logo palette (navy, red, blue and white), original animated category visuals, kinetic headlines, a headline ticker and a waveform. The landscape adds key points and a why-it-matters line. It is not a photorealistic avatar or lip-sync.
 - RSS images are off by default. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images; otherwise the videos use original gradients, rings and category graphics.
 - The pipeline uses RSS headlines and summaries as research notes. The public dashboard republishes only headlines, sources and links, not the publisher summaries or images.
 - The YouTube upload is private by default and limited to two editions per day. Publishing is a human step: review the private upload, the sources and the AI disclosure, then make it public in YouTube Studio.
-- The current 1-minute format is a Shorts/traffic format. It is not enough for the 4,000-watch-hour long-form route. For monetisation, add two or three original long-form editions per day with human review. See `docs/youtube-compliance.md`.
+- The vertical is the Shorts format. The landscape is now the long-form 8-10 minute bulletin, which is the format that can build 4,000 watch hours. Keep the human review; the long-form script is AI-assisted and must be checked. The two-hour schedule produces more editions than the channel uploads; the YouTube default is two a day. See `docs/youtube-compliance.md`.
 - YouTube does not let an ordinary channel restrict viewing to the UK. Set your country of residence truthfully; target UK viewers with British English, UK topics, GBP and UK times, then measure the UK share in YouTube Analytics. See `docs/youtube-compliance.md`.
 - AI-assisted production is disclosed on screen, in the YouTube description and through the API `containsSyntheticMedia` flag. Keep the disclosure; do not describe the videos as human-written or human-presented.
 - The `Start news production` button records a job in Netlify Blobs; it does not dispatch GitHub Actions. The workflow runs automatically every 2 hours; use the Actions tab only for an immediate edition.
