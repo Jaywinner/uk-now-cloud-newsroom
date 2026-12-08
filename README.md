@@ -154,18 +154,21 @@ Generate narration from the text files:
 python scripts/generate_narration.py
 ```
 
-Narration uses Gemini TTS only. `GEMINI_API_KEY` and `ffmpeg` are required; there is no robotic fallback.
+Narration uses Gemini TTS first (Pro, then Flash), with a free Edge neural TTS fallback. `GEMINI_API_KEY` and `ffmpeg` are required for Gemini; Edge TTS is used when Gemini fails. There is no espeak or other robotic fallback.
 
 ### Gemini TTS voice
 
-Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step tries `GEMINI_TTS_MODEL`, then `gemini-2.5-flash-preview-tts` and `gemini-2.5-pro-preview-tts`, with the `Kore` voice by default. Override it with repository variables:
+Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step tries `GEMINI_TTS_MODEL` (default `gemini-2.5-pro-preview-tts`), then the other Gemini TTS model, with the `Charon` voice by default. Override it with repository variables:
 
-- `GEMINI_TTS_VOICE`: `Kore`, `Puck`, `Charon`, `Aoede`, `Fenrir`, `Leda`, `Orus` or `Zephyr`.
-- `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-flash-preview-tts`.
-- `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 1,600) and the audio is concatenated. This keeps the voice consistent through an 8-10 minute bulletin. Lower it if the voice still drifts; raise it to use fewer TTS requests.
+- `GEMINI_TTS_VOICE`: `Charon` (default), `Orus`, `Sulafat`, `Algieba`, `Kore`, `Puck`, `Aoede`, `Fenrir`, `Leda` or `Zephyr`.
+- `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-pro-preview-tts`.
+- `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 1,600) and the audio is concatenated. Every chunk is resampled to 24 kHz mono and normalised to the same words-per-minute target.
+- `NARRATION_TARGET_WPM`: the steady pace target (default 150). Every chunk is time-stretched with FFmpeg `atempo` to prevent the voice rushing in later parts of a long bulletin.
+- `EDGE_TTS_VOICE`: free Edge neural fallback voice (default `en-GB-RyanNeural`); try `en-GB-SoniaNeural` or `en-GB-ThomasNeural`.
+- `EDGE_TTS_RATE`: Edge speaking rate (default `+0%`). The script still normalises the final pace to `NARRATION_TARGET_WPM`.
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
-If a model is unavailable, the pipeline tries the next one. If the key or all models fail, the run stops; it does not publish a robotic fallback.
+If a model is unavailable, the pipeline tries the next one. If Gemini and the Edge fallback both fail, the run stops; it does not publish a robotic fallback.
 
 ### YouTube uploads
 
@@ -289,20 +292,21 @@ The composition uses a dark navy, red and blue newsroom palette, animated gradie
 
 ## How video timing works
 
-`remotion/src/timeline.js` estimates each segment from its narration word count
-(roughly 2.5 words per second). `calculateMetadata` then reads the real narration
-duration with `getAudioDurationInSeconds` and scales every segment proportionally
-to that duration. The composition length therefore matches the voice track
-instead of leaving a silent tail or cutting the narration off.
+`scripts/generate_narration.py` writes `narration-timings-<format>.json` with the
+exact duration of the intro, every story and the outro. `remotion/src/timeline.js`
+uses those per-segment durations when present, so each visual segment matches its
+own voice segment and the pacing stays even. Without timings, it falls back to a
+word-count estimate scaled to the total narration duration.
 
 Each edition has its own narration file:
 
 - `remotion/public/narration-landscape.mp3` for `UKNowLandscape`
 - `remotion/public/narration-vertical.mp3` for `UKNowVertical`
 
-The pipeline writes `output/narration-landscape.txt` and
-`output/narration-vertical.txt`; `scripts/generate_narration.py` turns each into
-MP3 with Gemini TTS only.
+The pipeline writes `output/narration-landscape.txt`,
+`output/narration-vertical.txt`, and `output/narration-segments-*.json`;
+`scripts/generate_narration.py` turns each into MP3 with Gemini TTS or the Edge
+neural fallback and writes `remotion/public/narration-timings-*.json`.
 
 ## Security
 

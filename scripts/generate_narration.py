@@ -1,3 +1,4 @@
+import asyncio
 import base64
 import json
 import os
@@ -13,21 +14,61 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "output"
 PUBLIC = ROOT / "remotion" / "public"
 API = "https://generativelanguage.googleapis.com/v1beta/models"
-MODEL = (os.environ.get("GEMINI_TTS_MODEL") or "gemini-2.5-flash-preview-tts").strip()
+DEFAULT_MODEL = "gemini-2.5-pro-preview-tts"
+MODEL = (os.environ.get("GEMINI_TTS_MODEL") or DEFAULT_MODEL).strip()
 TTS_MODELS = []
-for _name in (MODEL, "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"):
+for _name in (MODEL, DEFAULT_MODEL, "gemini-2.5-flash-preview-tts"):
     if _name and _name not in TTS_MODELS:
         TTS_MODELS.append(_name)
-VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Kore").strip()
+VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Charon").strip()
+EDGE_VOICE = (os.environ.get("EDGE_TTS_VOICE") or "en-GB-RyanNeural").strip()
+EDGE_TTS_RATE = (os.environ.get("EDGE_TTS_RATE") or "+0%").strip()
+EDGE_VOICES = []
+for _name in (EDGE_VOICE, "en-GB-SoniaNeural", "en-GB-ThomasNeural"):
+    if _name and _name not in EDGE_VOICES:
+        EDGE_VOICES.append(_name)
 try:
     CHUNK_CHARS = max(400, int(os.environ.get("GEMINI_TTS_CHUNK_CHARS", "1600")))
 except ValueError:
     CHUNK_CHARS = 1600
+try:
+    TARGET_WPM = max(100, min(200, int(os.environ.get("NARRATION_TARGET_WPM", "150"))))
+except ValueError:
+    TARGET_WPM = 150
+TEMPO_MIN = 0.70
+TEMPO_MAX = 1.30
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STYLE = (
-    "Read this UK news briefing in a warm, confident British English news anchor voice. "
-    "Natural pacing, clear articulation, measured energy, no dramatic pauses."
+    "You are a professional UK news anchor. Speak in a warm, calm, natural British English "
+    "accent with clear articulation and gentle energy. Keep a steady, measured pace from the "
+    "first word to the last. Never rush or speed up in longer passages, and do not sound "
+    "robotic or over-enunciate. Use natural pauses at sentence boundaries. Read the script "
+    "exactly as written without adding or omitting words."
 )
+
+
+def ffmpeg_mp3(source, target, input_args=()):
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            *input_args,
+            "-i",
+            str(source),
+            "-ar",
+            "24000",
+            "-ac",
+            "1",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "192k",
+            str(target),
+        ],
+        check=True,
+    )
 
 
 def write_audio(inline, target):
@@ -42,19 +83,90 @@ def write_audio(inline, target):
     else:
         suffix = ".pcm"
 
-    temp = target.with_suffix(suffix)
+    temp = target.with_name(f"{target.stem}-raw{suffix}")
     temp.write_bytes(raw)
-    if suffix == ".mp3":
-        temp.replace(target)
-        return
+    try:
+        args = []
+        if suffix == ".pcm":
+            rate = re.search(r"rate=(\d+)", mime)
+            args = ["-f", "s16le", "-ar", rate.group(1) if rate else "24000", "-ac", "1"]
+        ffmpeg_mp3(temp, target, args)
+    finally:
+        temp.unlink(missing_ok=True)
 
-    args = ["ffmpeg", "-y", "-loglevel", "error"]
-    if suffix == ".pcm":
-        rate = re.search(r"rate=(\d+)", mime)
-        args += ["-f", "s16le", "-ar", rate.group(1) if rate else "24000", "-ac", "1"]
-    args += ["-i", str(temp), "-c:a", "libmp3lame", "-b:a", "192k", str(target)]
-    subprocess.run(args, check=True)
-    temp.unlink(missing_ok=True)
+
+def audio_duration(path):
+    result = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=nw=1:nk=1",
+            str(path),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return float(result.stdout.strip() or 0)
+
+
+def word_count(text):
+    return len(re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", text))
+
+
+def pace_tempo(words, seconds):
+    """Return atempo needed to bring a chunk to TARGET_WPM."""
+    if words < 8 or seconds <= 0:
+        return 1.0
+    wpm = words / seconds * 60
+    tempo = TARGET_WPM / wpm
+    return max(TEMPO_MIN, min(TEMPO_MAX, tempo))
+
+
+def normalize_pace(path, text):
+    if not path.exists():
+        return
+    try:
+        duration = audio_duration(path)
+    except Exception as ex:
+        print(f"Could not measure {path}: {ex}")
+        return
+    tempo = pace_tempo(word_count(text), duration)
+    if abs(tempo - 1.0) < 0.03:
+        return
+    temp = path.with_name(f"{path.stem}-tempo{path.suffix}")
+    try:
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-loglevel",
+                "error",
+                "-i",
+                str(path),
+                "-filter:a",
+                f"atempo={tempo:.4f}",
+                "-ar",
+                "24000",
+                "-ac",
+                "1",
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "192k",
+                str(temp),
+            ],
+            check=True,
+        )
+        temp.replace(path)
+        print(f"Pace normalized to {TARGET_WPM} wpm (atempo={tempo:.3f})")
+    except Exception as ex:
+        print(f"Pace normalization failed for {path}: {ex}")
+        temp.unlink(missing_ok=True)
 
 
 def gemini_tts(text, target, model=None):
@@ -93,6 +205,29 @@ def gemini_tts(text, target, model=None):
         write_audio(inline, target)
         return
     raise RuntimeError(f"Gemini TTS failed after retries: {last_error}")
+
+
+def edge_tts_chunk(text, target, voice=None):
+    try:
+        import edge_tts
+    except ImportError as ex:
+        raise RuntimeError(
+            "edge-tts is not installed; run pip install -r pipeline/requirements.txt"
+        ) from ex
+
+    raw = target.with_name(f"{target.stem}-edge.mp3")
+
+    async def run():
+        communicate = edge_tts.Communicate(
+            text, voice or EDGE_VOICE, rate=EDGE_TTS_RATE, volume="+0%", pitch="+0Hz"
+        )
+        await communicate.save(str(raw))
+
+    try:
+        asyncio.run(run())
+        ffmpeg_mp3(raw, target)
+    finally:
+        raw.unlink(missing_ok=True)
 
 
 def split_text(text, limit=None):
@@ -135,48 +270,131 @@ def split_text(text, limit=None):
 
 
 def concat_audio(files, target):
-    list_path = target.with_name(target.stem + "-concat.txt")
-    list_path.write_text(
-        "\n".join(f"file '{path.resolve()}'" for path in files), encoding="utf-8"
+    files = [pathlib.Path(path) for path in files]
+    if not files:
+        raise RuntimeError("No audio chunks to concatenate")
+    if len(files) == 1:
+        ffmpeg_mp3(files[0], target)
+        return
+
+    args = ["ffmpeg", "-y", "-loglevel", "error"]
+    for path in files:
+        args += ["-i", str(path)]
+    filters = [
+        f"[{index}:a]aresample=24000,aformat=sample_fmts=fltp:channel_layouts=mono,"
+        f"asetpts=N/SR/TB[a{index}]"
+        for index in range(len(files))
+    ]
+    filters.append(
+        "".join(f"[a{index}]" for index in range(len(files)))
+        + f"concat=n={len(files)}:v=0:a=1[out]"
     )
-    try:
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-loglevel",
-                "error",
-                "-f",
-                "concat",
-                "-safe",
-                "0",
-                "-i",
-                str(list_path),
-                "-c:a",
-                "libmp3lame",
-                "-b:a",
-                "192k",
-                str(target),
-            ],
-            check=True,
-        )
-    finally:
-        list_path.unlink(missing_ok=True)
+    args += [
+        "-filter_complex",
+        ";".join(filters),
+        "-map",
+        "[out]",
+        "-ar",
+        "24000",
+        "-ac",
+        "1",
+        "-c:a",
+        "libmp3lame",
+        "-b:a",
+        "192k",
+        str(target),
+    ]
+    subprocess.run(args, check=True)
+
+
+def synthesize_chunk(text, target):
+    errors = []
+    if KEY:
+        for model in TTS_MODELS:
+            try:
+                gemini_tts(text, target, model)
+                normalize_pace(target, text)
+                return f"gemini/{model}"
+            except Exception as ex:
+                errors.append(f"gemini/{model}: {ex}")
+                print(f"Gemini TTS unavailable with {model}: {ex}")
+    else:
+        errors.append("GEMINI_API_KEY is not set")
+
+    for voice in EDGE_VOICES:
+        try:
+            edge_tts_chunk(text, target, voice)
+            normalize_pace(target, text)
+            return f"edge/{voice}"
+        except Exception as ex:
+            errors.append(f"edge/{voice}: {ex}")
+            print(f"Edge TTS unavailable with {voice}: {ex}")
+
+    raise RuntimeError("All narration providers failed: " + "; ".join(errors))
+
+
+def render_segment(text, target):
+    chunks = split_text(text)
+    if len(chunks) == 1:
+        engine = synthesize_chunk(text, target)
+        normalize_pace(target, text)
+        return 1, [engine]
+
+    with tempfile.TemporaryDirectory() as tmp:
+        files = []
+        engines = []
+        for index, chunk in enumerate(chunks):
+            part = pathlib.Path(tmp) / f"chunk-{index:03d}.mp3"
+            engines.append(synthesize_chunk(chunk, part))
+            files.append(part)
+        concat_audio(files, target)
+    normalize_pace(target, text)
+    return len(chunks), engines
 
 
 def gemini_tts_chunked(text, target, model=None):
+    """Compatibility wrapper used by tests and older callers."""
     chunks = split_text(text)
     if len(chunks) <= 1:
         gemini_tts(text, target, model)
+        normalize_pace(target, text)
         return 1
     with tempfile.TemporaryDirectory() as tmp:
         files = []
         for index, chunk in enumerate(chunks):
             part = pathlib.Path(tmp) / f"chunk-{index:03d}.mp3"
             gemini_tts(chunk, part, model)
+            normalize_pace(part, chunk)
             files.append(part)
         concat_audio(files, target)
+    normalize_pace(target, text)
     return len(chunks)
+
+
+def load_segments(fmt, fallback_text):
+    path = OUT / f"narration-segments-{fmt}.json"
+    if path.exists():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            data = None
+        if isinstance(data, dict):
+            data = data.get("segments")
+        if isinstance(data, list):
+            segments = []
+            for item in data:
+                text = str(item.get("text", "")).strip() if isinstance(item, dict) else ""
+                if text:
+                    segments.append(
+                        {
+                            "kind": str(item.get("kind", "story")),
+                            "index": item.get("index"),
+                            "text": text,
+                        }
+                    )
+            if segments:
+                return segments
+    return [{"kind": "full", "text": fallback_text}]
 
 
 def main():
@@ -191,36 +409,69 @@ def main():
         if not text:
             raise SystemExit(f"{text_path} is empty")
 
-        if not KEY:
-            raise SystemExit(
-                f"Gemini TTS is required for {fmt}; GEMINI_API_KEY is not set"
+        segments = load_segments(fmt, text)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                files = []
+                timings = []
+                chunks = 0
+                engines = []
+                for index, segment in enumerate(segments):
+                    part = pathlib.Path(tmp) / f"segment-{index:03d}.mp3"
+                    count, used = render_segment(segment["text"], part)
+                    duration = audio_duration(part)
+                    files.append(part)
+                    chunks += count
+                    engines.extend(used)
+                    timings.append(
+                        {
+                            "kind": segment["kind"],
+                            "index": segment["index"],
+                            "duration": round(duration, 3),
+                            "words": word_count(segment["text"]),
+                        }
+                    )
+                concat_audio(files, target)
+            total = audio_duration(target)
+            drift = total - sum(item["duration"] for item in timings)
+            if drift > 0:
+                timings[-1]["duration"] = round(timings[-1]["duration"] + drift, 3)
+            timings_path = PUBLIC / f"narration-timings-{fmt}.json"
+            timings_path.write_text(
+                json.dumps(
+                    {
+                        "format": fmt,
+                        "target_wpm": TARGET_WPM,
+                        "total": round(total, 3),
+                        "segments": timings,
+                    },
+                    indent=2,
+                ),
+                encoding="utf-8",
             )
-
-        engine = ""
-        used_model = ""
-        chunks = 0
-        for model in TTS_MODELS:
-            try:
-                chunks = gemini_tts_chunked(text, target, model)
-                engine = "gemini"
-                used_model = model
-                break
-            except Exception as ex:
-                print(f"Gemini TTS unavailable for {fmt} with {model}: {ex}")
-        if engine != "gemini":
-            raise SystemExit(
-                f"Gemini TTS failed for {fmt}; refusing to use a robotic fallback"
-            )
+        except Exception as ex:
+            raise SystemExit(f"Narration failed for {fmt}: {ex}") from ex
 
         results[fmt] = {
-            "engine": engine,
-            "model": used_model,
+            "engines": sorted(set(engines)),
             "chunks": chunks,
+            "segments": len(segments),
             "path": str(target.relative_to(ROOT)),
+            "timings": str(timings_path.relative_to(ROOT)),
         }
-        print(f"{fmt}: gemini/{used_model} ({chunks} chunks) -> {target}")
+        print(f"{fmt}: {results[fmt]['engines']} ({chunks} chunks) -> {target}")
 
-    print(json.dumps({"voice": VOICE, "models": TTS_MODELS, "results": results}))
+    print(
+        json.dumps(
+            {
+                "voice": VOICE,
+                "models": TTS_MODELS,
+                "edge_voice": EDGE_VOICE,
+                "target_wpm": TARGET_WPM,
+                "results": results,
+            }
+        )
+    )
 
 
 if __name__ == "__main__":
