@@ -28,7 +28,7 @@
     "title": "Woman dies after brick thrown at bus",
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/c98r78ex2l11o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 20:03:18 GMT",
+    "published_at": "Tue, 08 Dec 2026 22:04:10 GMT",
     "category": "UK News"
   },
   {
@@ -448,18 +448,18 @@
     "category": "UK News"
   },
   {
-    "id": "557bda2b84a6b49e8c8e0de5",
-    "title": "Calculating smoothed seasonally adjusted estimates at ONS",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/calculatingsmoothedseasonallyadjustedestimatesatons",
-    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
-    "category": "UK News"
-  },
-  {
     "id": "f893d0a178877c0281671abb",
     "title": "Profitability of UK companies: April to June 2026",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/profitabilityofukcompaniesapriltojune2026",
+    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "557bda2b84a6b49e8c8e0de5",
+    "title": "Calculating smoothed seasonally adjusted estimates at ONS",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/calculatingsmoothedseasonallyadjustedestimatesatons",
     "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
     "category": "UK News"
   },
@@ -480,20 +480,20 @@
     "category": "Weather"
   },
   {
-    "id": "cc2a15cde3a582513e90ffdc",
-    "title": "Experiences of NHS healthcare services in England: 03 December 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/experiencesofnhshealthcareservicesinengland03december2026",
-    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
-    "category": "Health"
-  },
-  {
     "id": "4a5f097b4b6c542a0efb8765",
     "title": "Economic activity and social change in the UK, real-time indicators: 3 December 2026",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/economicactivityandsocialchangeintheukrealtimeindicators3december2026",
     "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
     "category": "Technology"
+  },
+  {
+    "id": "cc2a15cde3a582513e90ffdc",
+    "title": "Experiences of NHS healthcare services in England: 03 December 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/experiencesofnhshealthcareservicesinengland03december2026",
+    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
+    "category": "Health"
   },
   {
     "id": "a214e84b1dfa6dee34f72cbb",
