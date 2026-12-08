@@ -50,8 +50,9 @@ python scripts/generate_narration.py
   The Netlify frontend reads it from `raw.githubusercontent.com` on `main`.
 - `netlify.toml` skips builds when only `frontend/data` changes. Keep that
   behavior so scheduled production does not spend Netlify deploy credits.
-- The production workflow uploads only the latest two MP4s to the `latest` GitHub
-  Release. Do not store videos in `main`.
+- The production workflow uploads the latest two MP4s to the `latest` GitHub
+  Release and every edition to the `archive` Release. Do not store videos in
+  `main`. The archive keeps 500 assets; the workflow prunes the oldest.
 - `scripts/upload_youtube.py` is optional. It uses `YOUTUBE_CLIENT_ID`,
   `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
   they are missing. Defaults: landscape only, `private`, two editions per day at
@@ -63,9 +64,11 @@ python scripts/generate_narration.py
   refresh token. A manual run bypasses the cadence. The upload step is
   `continue-on-error`; a YouTube failure must not block the dashboard.
 - `scripts/update_newsroom.py` adds `youtube_url` to `videos.json` from
-  `output/youtube.json` when an upload succeeded, and publishes only headline,
-  source, URL, date and category in `frontend/data/stories.json`. Do not
-  republish publisher summaries or RSS images in the public dashboard.
+  `output/youtube.json` when an upload succeeded, appends both formats to
+  `frontend/data/video-history.json` with the `archive` release URL, and
+  publishes only headline, source, URL, date and category in
+  `frontend/data/stories.json`. Do not republish publisher summaries or RSS
+  images in the public dashboard.
 - `USE_RSS_IMAGES` defaults to false. The pipeline leaves `image_url` empty and
   the Remotion composition uses original category gradients, rings and
   typography. Set it to true only when the publisher images are licensed.
@@ -107,7 +110,8 @@ python scripts/generate_narration.py
   fallback uses 10 headlines but is shorter; the Gemini path is the long-form
   path.
 - The production workflow uses CRF 24 and 192 kbps audio.
-  The `latest` release keeps only the latest two MP4s.
+  The `latest` release keeps the current two MP4s; the `archive` release keeps
+  every edition up to 500 assets.
 - Without `GEMINI_API_KEY`, the pipeline uses `fallback_script` in
   `pipeline/run.py` and `espeak-ng` narration; keep that path working. The
   fallback is a short headline bulletin; the 8-10 minute long-form needs Gemini.

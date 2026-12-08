@@ -95,6 +95,27 @@ jobs:
             remotion/out/uk-now-landscape.mp4 \
             remotion/out/uk-now-vertical.mp4 \
             --clobber
+      - name: Archive edition videos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view archive >/dev/null 2>&1; then
+            gh release create archive \
+              --title "UK NOW video archive" \
+              --notes "Every generated UK NOW edition. The dashboard history links here." \
+              --latest=false
+          fi
+          cp remotion/out/uk-now-landscape.mp4 "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4"
+          cp remotion/out/uk-now-vertical.mp4 "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4"
+          gh release upload archive \
+            "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4" \
+            "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4"
+          count=$(gh release view archive --json assets --jq '.assets | length')
+          if [ "$count" -gt 500 ]; then
+            gh release view archive --json assets --jq '.assets | sort_by(.createdAt) | .[0:(length-500)] | .[].name' | while read -r name; do
+              gh release delete-asset archive "$name" --yes
+            done
+          fi
       - name: Install YouTube upload dependencies
         continue-on-error: true
         run: pip install -r scripts/requirements-youtube.txt
@@ -119,7 +140,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/data/stories.json frontend/data/videos.json
+          git add frontend/data/stories.json frontend/data/videos.json frontend/data/video-history.json
           if git diff --cached --quiet; then
             echo "No dashboard changes"
           else
