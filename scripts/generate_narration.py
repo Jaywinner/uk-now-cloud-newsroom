@@ -14,6 +14,10 @@ OUT = ROOT / "output"
 PUBLIC = ROOT / "remotion" / "public"
 API = "https://generativelanguage.googleapis.com/v1beta/models"
 MODEL = (os.environ.get("GEMINI_TTS_MODEL") or "gemini-2.5-flash-preview-tts").strip()
+TTS_MODELS = []
+for _name in (MODEL, "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"):
+    if _name and _name not in TTS_MODELS:
+        TTS_MODELS.append(_name)
 VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Kore").strip()
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STYLE = (
@@ -68,10 +72,11 @@ def write_audio(inline, target):
     temp.unlink(missing_ok=True)
 
 
-def gemini_tts(text, target):
+def gemini_tts(text, target, model=None):
+    model = model or MODEL
     if not KEY:
         raise RuntimeError("GEMINI_API_KEY is not set")
-    url = f"{API}/{MODEL}:generateContent?key={KEY}"
+    url = f"{API}/{model}:generateContent?key={KEY}"
     payload = {
         "contents": [{"parts": [{"text": f"{STYLE}\n\n{text}"}]}],
         "generationConfig": {
@@ -81,13 +86,20 @@ def gemini_tts(text, target):
     }
     last_error = None
     for attempt in range(3):
-        response = requests.post(url, json=payload, timeout=180)
+        try:
+            response = requests.post(url, json=payload, timeout=180)
+        except requests.RequestException as ex:
+            last_error = f"{model}: {ex}"
+            time.sleep(2**attempt)
+            continue
         if response.status_code in (429, 500, 502, 503, 504):
-            last_error = f"HTTP {response.status_code}"
+            last_error = f"{model}: HTTP {response.status_code}"
             time.sleep(2**attempt)
             continue
         if response.status_code != 200:
-            raise RuntimeError(f"Gemini TTS HTTP {response.status_code}: {response.text[:300]}")
+            raise RuntimeError(
+                f"Gemini TTS {model} HTTP {response.status_code}: {response.text[:300]}"
+            )
         data = response.json()
         parts = (data.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
         inline = next((part["inlineData"] for part in parts if part.get("inlineData")), None)
@@ -122,18 +134,31 @@ def main():
         if not text:
             raise SystemExit(f"{text_path} is empty")
 
-        engine = "gemini"
-        try:
-            gemini_tts(text, target)
-        except Exception as ex:
-            print(f"Gemini TTS unavailable for {fmt}: {ex}")
-            engine = "espeak-ng"
+        engine = "espeak-ng"
+        used_model = ""
+        if not KEY:
+            print(f"Gemini TTS unavailable for {fmt}: GEMINI_API_KEY is not set")
+        else:
+            for model in TTS_MODELS:
+                try:
+                    gemini_tts(text, target, model)
+                    engine = "gemini"
+                    used_model = model
+                    break
+                except Exception as ex:
+                    print(f"Gemini TTS unavailable for {fmt} with {model}: {ex}")
+        if engine != "gemini":
             espeak_tts(text_path, target)
 
-        results[fmt] = {"engine": engine, "path": str(target.relative_to(ROOT))}
-        print(f"{fmt}: {engine} -> {target}")
+        results[fmt] = {
+            "engine": engine,
+            "model": used_model,
+            "path": str(target.relative_to(ROOT)),
+        }
+        label = f"{engine}/{used_model}" if used_model else engine
+        print(f"{fmt}: {label} -> {target}")
 
-    print(json.dumps({"voice": VOICE, "model": MODEL, "results": results}))
+    print(json.dumps({"voice": VOICE, "models": TTS_MODELS, "results": results}))
 
 
 if __name__ == "__main__":

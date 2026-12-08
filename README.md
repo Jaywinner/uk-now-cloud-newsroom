@@ -7,7 +7,7 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 - GitHub Actions collects UK news, drafts a script, renders a landscape briefing and a vertical short, and publishes them.
 - Netlify hosts the mobile dashboard and a serverless API for login, approvals and production requests.
 - Netlify Blobs stores approval decisions and job records. There is no database to create and no database ID to copy.
-- A force-pushed `media` branch holds the latest two MP4s. `raw.githubusercontent.com` serves them inline, with range requests.
+- A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
 - The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Netlify deploys.
 - The only required Netlify setting is `ADMIN_TOKEN`, a password you choose.
 - Gemini is optional. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS. Without it, the pipeline writes a headline-based script from the RSS summaries and falls back to `espeak-ng`.
@@ -18,7 +18,7 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 flowchart LR
   A[GitHub Actions<br/>daily.yml] --> B[Python pipeline<br/>RSS + optional Gemini]
   B --> C[Remotion<br/>landscape + vertical]
-  C --> D[media branch<br/>latest MP4s]
+  C --> D[latest release<br/>MP4 assets]
   B --> E[main branch<br/>frontend/data JSON]
   E --> F[Netlify dashboard]
   D --> F
@@ -45,11 +45,11 @@ No database, storage bucket, Worker, or resource ID.
 1. **Create a Netlify site.** Sign in with GitHub, choose **Add new site → Import an existing project**, and select this repository. Netlify reads `netlify.toml` automatically: it publishes `frontend` and deploys the function from `netlify/functions`. There is no build command.
 2. **Set the admin password.** In Netlify, open **Site configuration → Environment variables** and add `ADMIN_TOKEN` with a long random value.
 3. **Deploy.** Netlify installs `@netlify/blobs` and deploys the site. Open the Netlify URL on your phone and sign in with `ADMIN_TOKEN`.
-4. **Run production.** In GitHub, open **Actions → UK NOW Daily Newsroom → Run workflow**. Optionally add a repository secret `GEMINI_API_KEY` first; without it, the headline fallback is used.
+4. **Run production.** In GitHub, open **Actions → UK NOW Daily Newsroom → Run workflow**. Add the repository secret `GEMINI_API_KEY` first for the Gemini script and voice; without it, the headline fallback and `espeak-ng` are used.
 
 After the first run, the dashboard shows the edition. On Android Chrome use **Add to Home screen**; on iPhone Safari use **Share → Add to Home Screen**.
 
-The first production run creates the `media` branch automatically. Do not delete it.
+The first production run creates the `latest` GitHub Release automatically. Do not delete it.
 
 If you rename the repository or fork it, update `REPO` in `frontend/config.js` to the new `owner/repo`.
 
@@ -70,16 +70,16 @@ The daily workflow:
 2. Drafts a script with Gemini, or with the headline fallback when no key is set.
 3. Generates narration with Gemini TTS, falling back to `espeak-ng` if the key is missing or the TTS call fails.
 4. Renders `uk-now-landscape.mp4` and `uk-now-vertical.mp4` with animated backgrounds, story images, a headline ticker and a waveform.
-5. Force-pushes a one-commit `media` branch containing `media/uk-now-landscape.mp4` and `media/uk-now-vertical.mp4`.
+5. Uploads `uk-now-landscape.mp4` and `uk-now-vertical.mp4` as assets on the `latest` GitHub Release.
 6. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`.
 
 The dashboard fetches:
 
 - `https://raw.githubusercontent.com/<owner>/<repo>/main/frontend/data/stories.json`
 - `https://raw.githubusercontent.com/<owner>/<repo>/main/frontend/data/videos.json`
-- `https://raw.githubusercontent.com/<owner>/<repo>/media/media/uk-now-landscape.mp4`
+- `https://github.com/<owner>/<repo>/releases/download/latest/uk-now-landscape.mp4`
 
-The JSON fetch is cache-busted with a query string. The `media` branch only keeps the latest edition, so the repository does not accumulate old video files. Earlier JSON versions remain in the `main` history.
+The JSON fetch is cache-busted with a query string. The `latest` release only keeps the latest edition, so the repository does not accumulate old video files. Earlier JSON versions remain in the `main` history.
 
 `netlify.toml` sets an `ignore` command that skips Netlify builds when only `frontend/data` changes. Daily production therefore does not spend Netlify deploy credits.
 
@@ -87,7 +87,7 @@ The JSON fetch is cache-busted with a query string. The `media` branch only keep
 
 - **Netlify Free:** as of late 2026, new accounts receive 300 credits per month. Production deploys cost 15 credits each, bandwidth costs 20 credits/GB, and function compute costs 10 credits/GB-hour. Data-only commits are skipped by the `ignore` command, so a daily pipeline does not consume deploy credits. The initial deploy and code changes do. The videos are served by GitHub, not Netlify, which keeps bandwidth low. Check Netlify's current pricing before relying on the free plan.
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
-- **GitHub raw and the `media` branch:** no extra account or storage charge. GitHub's fair-use and repository limits still apply.
+- **GitHub Releases:** the latest two MP4s are public release assets. No extra account or storage charge. GitHub's fair-use and release limits still apply.
 - **Gemini:** optional. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas. Without the key, the pipeline uses the headline fallback and `espeak-ng`.
 - **`espeak-ng`:** free and local; fallback only. It is intelligible but robotic.
 
@@ -103,7 +103,7 @@ Free tiers change. Verify current terms before a production launch.
 - Approved videos are not published to social platforms. Download the MP4 and upload manually.
 - The `Start news production` button records a job in Netlify Blobs; it does not dispatch GitHub Actions. Use the workflow link or the Actions tab.
 - GitHub Actions scheduled jobs can be delayed. The workflow runs daily at 06:00 UTC.
-- The dashboard shows the latest edition. The `media` branch is replaced on every run.
+- The dashboard shows the latest edition. The `latest` release assets are replaced on every run.
 
 ## Optional modes
 
@@ -151,12 +151,13 @@ The script uses Gemini TTS when `GEMINI_API_KEY` is set, otherwise `espeak-ng`. 
 
 ### Gemini TTS voice
 
-Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step calls `gemini-2.5-flash-preview-tts` with the `Kore` voice by default. Override it with repository variables:
+Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step tries `GEMINI_TTS_MODEL`, then `gemini-2.5-flash-preview-tts` and `gemini-2.5-pro-preview-tts`, with the `Kore` voice by default. Override it with repository variables:
 
 - `GEMINI_TTS_VOICE`: `Kore`, `Puck`, `Charon`, `Aoede`, `Fenrir`, `Leda`, `Orus` or `Zephyr`.
 - `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-flash-preview-tts`.
+- `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
-If the key is missing or the TTS request fails, the workflow falls back to `espeak-ng` so the edition still publishes. The first run without the key used the fallback voice.
+If a model is unavailable, the pipeline tries the next one. If the key or all models fail, the workflow falls back to the headline script and `espeak-ng` so the edition still publishes.
 
 Update dashboard data locally:
 
@@ -215,4 +216,4 @@ MP3 with Gemini TTS, falling back to `espeak-ng`.
 - The Netlify function compares tokens in constant time and rejects unauthenticated requests.
 - The default dashboard is public. Do not put sensitive footage in a public repository.
 - The GitHub-only mode accepts approval issues only from the repository owner.
-- The `/media/` files are public by design. Treat the `media` branch as public content.
+- The release assets are public by design. Treat the `latest` release as public content.

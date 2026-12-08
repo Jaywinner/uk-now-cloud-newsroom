@@ -233,33 +233,56 @@ Return ONLY valid JSON with keys title, intro, stories (array of objects with he
 Each story must include its source URL. Clearly distinguish allegation from established fact.
 INPUT:
 {json.dumps(selected, ensure_ascii=False)}"""
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI}"
+    configured = os.environ.get("GEMINI_MODEL", "").strip()
+    models = []
+    for name in (
+        configured,
+        "gemini-flash-latest",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        "gemini-1.5-flash",
+    ):
+        if name and name not in models:
+            models.append(name)
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2},
     }
 
     last_error = None
-    for attempt in range(3):
-        response = requests.post(url, json=payload, timeout=90)
-        if response.status_code in (429, 500, 502, 503, 504):
-            last_error = f"Gemini HTTP {response.status_code}"
-            time.sleep(2**attempt)
-            continue
-        response.raise_for_status()
-        data = response.json()
-        try:
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
-        except (KeyError, IndexError) as ex:
-            raise RuntimeError(f"Unexpected Gemini response: {data}") from ex
-        try:
-            script = json.loads(strip_fences(text))
-        except json.JSONDecodeError as ex:
-            raise RuntimeError(f"Gemini returned invalid JSON: {ex}") from ex
-        return normalise_script(script, stories)
+    for model in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI}"
+        for attempt in range(3):
+            try:
+                response = requests.post(url, json=payload, timeout=90)
+            except requests.RequestException as ex:
+                last_error = f"{model}: {ex}"
+                time.sleep(2**attempt)
+                continue
+            if response.status_code in (429, 500, 502, 503, 504):
+                last_error = f"{model}: Gemini HTTP {response.status_code}"
+                time.sleep(2**attempt)
+                continue
+            if response.status_code == 404:
+                last_error = f"{model}: model not found"
+                break
+            try:
+                response.raise_for_status()
+            except requests.HTTPError as ex:
+                last_error = f"{model}: {ex}"
+                break
+            data = response.json()
+            try:
+                text = data["candidates"][0]["content"]["parts"][0]["text"]
+            except (KeyError, IndexError) as ex:
+                raise RuntimeError(f"Unexpected Gemini response: {data}") from ex
+            try:
+                script = json.loads(strip_fences(text))
+            except json.JSONDecodeError as ex:
+                raise RuntimeError(f"Gemini returned invalid JSON: {ex}") from ex
+            return normalise_script(script, stories)
 
-    raise RuntimeError(f"Gemini request failed after retries: {last_error}")
+    raise RuntimeError(f"Gemini request failed for all models: {last_error}")
 
 
 def build_vertical(script):
@@ -326,7 +349,11 @@ def main():
         raise RuntimeError("No RSS stories collected")
     save_stories(stories)
 
-    script = gemini_script(stories, os.environ.get("UKNOW_FOCUS", ""))
+    try:
+        script = gemini_script(stories, os.environ.get("UKNOW_FOCUS", ""))
+    except Exception as ex:
+        print("Gemini script unavailable; using fallback:", ex)
+        script = fallback_script(stories, os.environ.get("UKNOW_FOCUS", ""))
     validate_images(script)
     vertical = build_vertical(script)
 
