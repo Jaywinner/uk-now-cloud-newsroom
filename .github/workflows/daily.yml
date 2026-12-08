@@ -9,9 +9,9 @@ on:
         required: false
         default: ""
 permissions:
-  contents: read
+  contents: write
 concurrency:
-  group: uk-now-daily
+  group: uk-now-main-write
   cancel-in-progress: false
 jobs:
   produce:
@@ -19,6 +19,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -35,8 +38,6 @@ jobs:
           sudo apt-get install -y espeak-ng ffmpeg
       - name: Collect news and write scripts
         env:
-          UKNOW_API_URL: ${{ secrets.UKNOW_API_URL }}
-          UKNOW_ADMIN_TOKEN: ${{ secrets.UKNOW_ADMIN_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           UKNOW_FOCUS: ${{ inputs.focus }}
         run: python pipeline/run.py
@@ -75,28 +76,42 @@ jobs:
               ).stdout.strip()
               print(f"{path}: duration={duration}s audio={'yes' if audio else 'no'}")
               if not audio:
-                  sys.exit(f"{path} has no audio track; refusing to queue a silent video")
+                  sys.exit(f"{path} has no audio track; refusing to publish a silent video")
               if float(duration or 0) < 1:
                   sys.exit(f"{path} is too short")
           PY
-      - name: Upload draft videos to Cloudflare R2 through Worker
+      - name: Publish latest videos to the media branch
         env:
-          UKNOW_API_URL: ${{ secrets.UKNOW_API_URL }}
-          UKNOW_ADMIN_TOKEN: ${{ secrets.UKNOW_ADMIN_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          API="${UKNOW_API_URL%/}"
-          for f in remotion/out/*.mp4; do
-            [ -f "$f" ] || continue
-            id=$(basename "$f" .mp4)-$(date +%s)
-            format=landscape
-            [[ "$f" == *vertical* ]] && format=vertical
-            title=$(python -c "import json;print(json.load(open('output/script.json')).get('title','UK NOW News'))")
-            curl --fail -X POST \
-              -H "Authorization: Bearer $UKNOW_ADMIN_TOKEN" \
-              -H "Content-Type: video/mp4" \
-              --data-binary @"$f" \
-              "$API/api/upload?id=$id&title=$(python -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))' "$title")&format=$format"
-          done
+          media_dir=$(mktemp -d)
+          git -C "$media_dir" init -q -b media
+          mkdir -p "$media_dir/media"
+          cp remotion/out/uk-now-landscape.mp4 "$media_dir/media/"
+          cp remotion/out/uk-now-vertical.mp4 "$media_dir/media/"
+          git -C "$media_dir" add .
+          git -C "$media_dir" -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Latest UK NOW media for run $GITHUB_RUN_ID"
+          git -C "$media_dir" push --force \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" media
+      - name: Update dashboard data
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: python scripts/update_newsroom.py
+      - name: Commit dashboard data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/data/stories.json frontend/data/videos.json
+          if git diff --cached --quiet; then
+            echo "No dashboard changes"
+          else
+            git commit -m "Update UK NOW edition $GITHUB_RUN_ID"
+            git pull --rebase origin main
+            git push origin main
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: uknow-production-${{ github.run_id }}

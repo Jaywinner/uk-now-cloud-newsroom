@@ -14,7 +14,13 @@
   <div class="shell">
     <header class="topbar">
       <div class="brand"><span class="brand-mark">UK</span><span>UK <b>NOW</b><small>NEWSROOM</small></span></div>
-      <span id="connection" class="status">● Disconnected</span>
+      <div class="top-actions">
+        <nav id="githubLinks" class="toplinks" hidden>
+          <a id="repoLink" href="#" target="_blank" rel="noopener noreferrer">Repo</a>
+          <a id="issuesLink" href="#" target="_blank" rel="noopener noreferrer">Issues</a>
+        </nav>
+        <span id="connection" class="status">● Disconnected</span>
+      </div>
     </header>
 
     <main>
@@ -39,9 +45,9 @@
           <article class="stat"><span>Awaiting approval</span><strong id="pendingCount">—</strong></article>
         </section>
 
-        <section class="panel create">
-          <div class="section-heading"><div><p class="eyebrow">PRODUCTION</p><h2>Create a broadcast</h2></div><span class="pill">Cloud workflow</span></div>
-          <p class="muted">Request a fresh UK news cycle. The cloud worker will collect stories, draft scripts and render video.</p>
+        <section id="createPanel" class="panel create">
+          <div class="section-heading"><div><p class="eyebrow">PRODUCTION</p><h2>Create a broadcast</h2></div><span class="pill">Serverless</span></div>
+          <p class="muted">Record a production request, then run the GitHub Actions workflow to collect stories, draft scripts and render video.</p>
           <label>Production type
             <select id="productionType">
               <option value="daily">Daily UK news — landscape + vertical</option>
@@ -51,10 +57,19 @@
           <label>Optional editorial focus<input id="focus" placeholder="e.g. UK economy, politics, technology"></label>
           <button id="runBtn" class="primary">Start news production</button>
           <p id="runMessage" class="muted small"></p>
+          <p class="muted small">After recording the request, <a id="workflowLink" href="#" target="_blank" rel="noopener noreferrer">run the GitHub Actions workflow</a>.</p>
+        </section>
+
+        <section id="runPanel" class="panel create" hidden>
+          <div class="section-heading"><div><p class="eyebrow">PRODUCTION</p><h2>Run the daily edition</h2></div><span class="pill">GitHub Actions</span></div>
+          <p class="muted">GitHub Actions collects the news, drafts the script and renders both editions. There is no server to manage.</p>
+          <a id="runLink" class="primary button-link" href="#" target="_blank" rel="noopener noreferrer">Open the production workflow</a>
+          <p class="muted small">Tap “Run workflow” on GitHub. The dashboard updates when the run finishes.</p>
         </section>
 
         <section class="panel">
           <div class="section-heading"><div><p class="eyebrow">EDITORIAL QUEUE</p><h2>Videos for review</h2></div><button id="refreshBtn" class="quiet">Refresh</button></div>
+          <p id="approvalHint" class="muted small" hidden>Approving or rejecting opens a prefilled GitHub issue. Submit it to record the decision, then refresh.</p>
           <div id="videos" class="stack"><p class="muted">Loading newsroom…</p></div>
         </section>
 

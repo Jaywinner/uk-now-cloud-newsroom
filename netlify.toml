@@ -1,0 +1,10 @@
+[build]
+  publish = "frontend"
+  functions = "netlify/functions"
+  ignore = 'git diff --quiet "${CACHED_COMMIT_REF:-HEAD^}" "${COMMIT_REF:-HEAD}" -- . ":(exclude)frontend/data"'
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true

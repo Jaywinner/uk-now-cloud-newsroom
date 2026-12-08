@@ -8,8 +8,8 @@ import pathlib
 import feedparser
 import requests
 
-API = os.environ["UKNOW_API_URL"].rstrip("/")
-TOKEN = os.environ["UKNOW_ADMIN_TOKEN"]
+API = os.environ.get("UKNOW_API_URL", "").rstrip("/")
+TOKEN = os.environ.get("UKNOW_ADMIN_TOKEN", "")
 GEMINI = os.environ.get("GEMINI_API_KEY", "")
 OUT = pathlib.Path("output")
 OUT.mkdir(exist_ok=True)
@@ -62,7 +62,11 @@ def collect():
 
 
 def save_stories(stories):
-    (OUT / "stories.json").write_text(json.dumps(stories, indent=2))
+    (OUT / "stories.json").write_text(json.dumps(stories, indent=2, ensure_ascii=False))
+    if not API:
+        return
+    if not TOKEN:
+        raise RuntimeError("UKNOW_ADMIN_TOKEN is required when UKNOW_API_URL is set")
     response = requests.post(
         API + "/api/stories/ingest",
         headers={**HEADERS, "Content-Type": "application/json"},
@@ -130,9 +134,37 @@ def normalise_script(script, stories):
     }
 
 
+def fallback_script(stories, focus=""):
+    selected = stories[:5]
+    sources = ", ".join(dict.fromkeys(s["source"] for s in selected if s.get("source")))
+
+    def story_row(story, short=False):
+        summary = (story.get("summary") or "").strip()
+        narration = f"{story['source']} reports: {story['title']}."
+        if summary and not short:
+            snippet = summary if len(summary) <= 280 else summary[:280].rsplit(" ", 1)[0]
+            if snippet:
+                narration += " " + snippet.rstrip(".") + "."
+        return {
+            "headline": story["title"],
+            "narration": narration,
+            "source_name": story.get("source", ""),
+            "source_url": story.get("url", ""),
+            "caveat": "Based on the published RSS headline and summary; verify the source before broadcast.",
+        }
+
+    return {
+        "title": "UK NOW Daily News",
+        "intro": f"The latest UK headlines from {sources}." if sources else "The latest UK headlines.",
+        "stories": [story_row(s) for s in selected],
+        "outro": "That is your UK NOW briefing. Check the original sources before sharing.",
+        "short_clips": [story_row(s, short=True) for s in selected[:3]],
+    }
+
+
 def gemini_script(stories, focus=""):
     if not GEMINI:
-        raise RuntimeError("GEMINI_API_KEY is missing")
+        return fallback_script(stories, focus)
     selected = stories[:7]
     prompt = f"""You are the editorial research assistant for UK NOW, a UK news explainer channel.
 Use ONLY the supplied RSS titles and summaries. Do not invent facts, quotes, statistics, dates or context.
