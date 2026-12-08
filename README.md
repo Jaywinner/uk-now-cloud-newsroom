@@ -8,6 +8,7 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 - Netlify hosts the mobile dashboard and a serverless API for login, approvals and production requests.
 - Netlify Blobs stores approval decisions and job records. There is no database to create and no database ID to copy.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
+- YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working.
 - The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Netlify deploys.
 - The only required Netlify setting is `ADMIN_TOKEN`, a password you choose.
 - Gemini is optional. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS. Without it, the pipeline writes a headline-based script from the RSS summaries and falls back to `espeak-ng`.
@@ -45,7 +46,7 @@ No database, storage bucket, Worker, or resource ID.
 1. **Create a Netlify site.** Sign in with GitHub, choose **Add new site → Import an existing project**, and select this repository. Netlify reads `netlify.toml` automatically: it publishes `frontend` and deploys the function from `netlify/functions`. There is no build command.
 2. **Set the admin password.** In Netlify, open **Site configuration → Environment variables** and add `ADMIN_TOKEN`. A long random value is safest; for a private MVP, `admin` works but is weak.
 3. **Deploy.** Netlify installs `@netlify/blobs` and deploys the site. Open the Netlify URL on your phone and sign in with `ADMIN_TOKEN`.
-4. **Run production.** The workflow runs automatically every 6 hours (00:00, 06:00, 12:00 and 18:00 UTC). To make an immediate edition, open **Actions → UK NOW Daily Newsroom → Run workflow**. Add the repository secret `GEMINI_API_KEY` first for the Gemini script and voice; without it, the headline fallback and `espeak-ng` are used.
+4. **Run production.** The workflow runs automatically every 2 hours (00:00, 02:00, 04:00 and so on, UTC). To make an immediate edition, open **Actions → UK NOW Daily Newsroom → Run workflow**. Add the repository secret `GEMINI_API_KEY` first for the Gemini script and voice; without it, the headline fallback and `espeak-ng` are used.
 
 After the first run, the dashboard shows the edition. On Android Chrome use **Add to Home screen**; on iPhone Safari use **Share → Add to Home Screen**.
 
@@ -71,7 +72,8 @@ The production workflow:
 3. Generates narration with Gemini TTS, falling back to `espeak-ng` if the key is missing or the TTS call fails.
 4. Renders `uk-now-landscape.mp4` and `uk-now-vertical.mp4` with animated backgrounds, story images, a headline ticker and a waveform.
 5. Uploads `uk-now-landscape.mp4` and `uk-now-vertical.mp4` as assets on the `latest` GitHub Release.
-6. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`.
+6. Uploads the rendered videos to YouTube when the OAuth secrets are configured. The step is skipped when they are missing, and a quota error is logged without failing the edition.
+7. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`. The JSON includes a `youtube_url` when an upload succeeded.
 
 The dashboard fetches:
 
@@ -81,7 +83,7 @@ The dashboard fetches:
 
 The JSON fetch is cache-busted with a query string. The `latest` release only keeps the latest edition, so the repository does not accumulate old video files. Earlier JSON versions remain in the `main` history.
 
-`netlify.toml` sets an `ignore` command that skips Netlify builds when only `frontend/data` changes. Daily production therefore does not spend Netlify deploy credits.
+`netlify.toml` sets an `ignore` command that skips Netlify builds when only `frontend/data` changes. Scheduled production therefore does not spend Netlify deploy credits.
 
 ## Free-plan notes
 
@@ -89,6 +91,7 @@ The JSON fetch is cache-busted with a query string. The `latest` release only ke
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
 - **GitHub Releases:** the latest two MP4s are public release assets. No extra account or storage charge. GitHub's fair-use and release limits still apply.
 - **Gemini:** optional. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas. Without the key, the pipeline uses the headline fallback and `espeak-ng`.
+- **YouTube Data API:** free, but the default project quota is 10,000 units per day. Each `videos.insert` upload costs 1,600 units, so about six uploads per day fit. The workflow defaults to uploading every 4 hours to stay inside that limit. Request a quota increase in Google Cloud to upload every 2 hours.
 - **`espeak-ng`:** free and local; fallback only. It is intelligible but robotic.
 
 Free tiers change. Verify current terms before a production launch.
@@ -100,9 +103,9 @@ Free tiers change. Verify current terms before a production launch.
 - The Remotion composition uses animated gradients, RSS story images with a slow Ken Burns move, kinetic headlines, a headline ticker and a waveform. It is not a photorealistic avatar or lip-sync.
 - Story images come from RSS `media:thumbnail`, `media:content` or enclosure fields. They remain the publishers' copyright. Review rights before public distribution.
 - The pipeline uses RSS metadata and summaries. It does not bypass paywalls or copy complete articles.
-- Approved videos are not published to social platforms. Download the MP4 and upload manually.
-- The `Start news production` button records a job in Netlify Blobs; it does not dispatch GitHub Actions. The workflow runs automatically every 6 hours; use the Actions tab only for an immediate edition.
-- GitHub Actions scheduled jobs can be delayed. The workflow runs every 6 hours at 00:00, 06:00, 12:00 and 18:00 UTC.
+- Approved videos are not published to other social platforms. They can be uploaded to YouTube when the OAuth secrets are configured. The default is a private upload every 4 hours to fit the YouTube API quota; set `YOUTUBE_PRIVACY_STATUS=public` and adjust `YOUTUBE_UPLOAD_EVERY_HOURS` when you are ready.
+- The `Start news production` button records a job in Netlify Blobs; it does not dispatch GitHub Actions. The workflow runs automatically every 2 hours; use the Actions tab only for an immediate edition.
+- GitHub Actions scheduled jobs can be delayed. The workflow runs every 2 hours at 00:00, 02:00 and so on, UTC. YouTube uploads default to every 4 hours.
 - The dashboard shows the latest edition. The `latest` release assets are replaced on every run.
 
 ## Optional modes
@@ -158,6 +161,30 @@ Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Acti
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
 If a model is unavailable, the pipeline tries the next one. If the key or all models fail, the workflow falls back to the headline script and `espeak-ng` so the edition still publishes.
+
+### YouTube uploads
+
+The workflow can upload the landscape video, the vertical Short, or both to a YouTube channel. It is skipped when the OAuth secrets are missing, so the dashboard and release keep working without it.
+
+1. Create a Google Cloud project and enable **YouTube Data API v3**.
+2. Configure the OAuth consent screen as **External** and add your Google account as a test user. Publish the app if you want a refresh token that does not expire after 7 days.
+3. Create an OAuth client ID of type **Desktop app**.
+4. Install the helper dependencies and run the helper locally:
+
+   ```bash
+   python -m pip install -r scripts/requirements-youtube.txt
+   YOUTUBE_CLIENT_ID=... YOUTUBE_CLIENT_SECRET=... python scripts/youtube_auth.py
+   ```
+
+   Sign in with the Google account that owns the channel. The helper prints a refresh token.
+5. Add repository secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN` in **Settings → Secrets and variables → Actions**.
+6. Add repository variables (optional):
+   - `YOUTUBE_PRIVACY_STATUS`: `private` (default), `unlisted` or `public`.
+   - `YOUTUBE_UPLOAD_FORMATS`: `landscape` (default) or `landscape,vertical`.
+   - `YOUTUBE_UPLOAD_EVERY_HOURS`: `4` (default; about six uploads/day) or `2` after a quota increase. If you upload both formats, use `8` to stay near six uploads/day.
+7. Run the workflow manually once to test. A manual run uploads regardless of the 4-hour cadence; scheduled runs use the cadence.
+
+The default YouTube quota allows about six uploads per day. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud to upload every 2 hours. RSS images remain the publishers' copyright; YouTube may claim or remove videos that use them. The description includes an AI-assisted summary disclaimer.
 
 Update dashboard data locally:
 

@@ -1,0 +1,178 @@
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "output"
+REMOTION_OUT = ROOT / "remotion" / "out"
+API_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+TOKEN_URI = "https://oauth2.googleapis.com/token"
+CATEGORY_ID = "25"
+DISCLAIMER = "AI-assisted summary. Check the original sources before sharing."
+
+
+def env(name, default=""):
+    return (os.environ.get(name) or default).strip()
+
+
+def should_upload(now, interval_hours):
+    if interval_hours <= 1:
+        return True
+    return now.hour % interval_hours == 0
+
+
+def build_metadata(script, fmt, privacy):
+    date_label = datetime.now(timezone.utc).strftime("%d %B %Y")
+    stories = script.get("short_clips") if fmt == "vertical" else script.get("stories")
+    stories = stories or script.get("stories") or []
+    base_title = script.get("title") or "UK NOW Daily News"
+    suffix = " #Shorts" if fmt == "vertical" else ""
+    title = f"{base_title}{suffix} | {date_label}"[:100]
+
+    lines = []
+    intro = (script.get("intro") or "").strip()
+    if intro:
+        lines += [intro, ""]
+    for story in stories:
+        headline = (story.get("headline") or story.get("title") or "").strip()
+        if headline:
+            lines.append(f"- {headline}")
+    lines += ["", "Sources:"]
+    for story in stories:
+        url = (story.get("source_url") or "").strip()
+        if url:
+            lines.append(url)
+    lines += ["", DISCLAIMER]
+    if fmt == "vertical":
+        lines += ["", "#Shorts"]
+    description = "\n".join(lines).strip()[:5000]
+
+    tags = ["UK news", "UK NOW", "news", "daily news"]
+    for story in stories:
+        source = (story.get("source_name") or "").strip()
+        if source and source not in tags:
+            tags.append(source)
+
+    return {
+        "snippet": {
+            "title": title,
+            "description": description,
+            "tags": tags[:15],
+            "categoryId": CATEGORY_ID,
+        },
+        "status": {
+            "privacyStatus": privacy,
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+
+
+def get_service():
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+
+    credentials = Credentials(
+        token=None,
+        refresh_token=env("YOUTUBE_REFRESH_TOKEN"),
+        token_uri=TOKEN_URI,
+        client_id=env("YOUTUBE_CLIENT_ID"),
+        client_secret=env("YOUTUBE_CLIENT_SECRET"),
+        scopes=[API_SCOPE],
+    )
+    return build("youtube", "v3", credentials=credentials, cache_discovery=False)
+
+
+def upload_video(youtube, path, metadata):
+    from googleapiclient.http import MediaFileUpload
+
+    media = MediaFileUpload(str(path), mimetype="video/mp4", resumable=True)
+    request = youtube.videos().insert(
+        part="snippet,status",
+        body=metadata,
+        media_body=media,
+        notifySubscribers=False,
+    )
+    response = None
+    while response is None:
+        status, response = request.next_chunk()
+        if status:
+            print(f"  upload {int(status.progress() * 100)}%")
+    return response
+
+
+def main():
+    client_id = env("YOUTUBE_CLIENT_ID")
+    client_secret = env("YOUTUBE_CLIENT_SECRET")
+    refresh_token = env("YOUTUBE_REFRESH_TOKEN")
+    if not (client_id and client_secret and refresh_token):
+        print(
+            "YouTube upload skipped: set YOUTUBE_CLIENT_ID, "
+            "YOUTUBE_CLIENT_SECRET and YOUTUBE_REFRESH_TOKEN"
+        )
+        return
+
+    try:
+        interval = int(env("YOUTUBE_UPLOAD_EVERY_HOURS", "4") or "4")
+    except ValueError:
+        interval = 4
+    now = datetime.now(timezone.utc)
+    manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    if not manual and not should_upload(now, interval):
+        print(f"YouTube upload skipped: UTC hour {now.hour} is not divisible by {interval}")
+        return
+
+    privacy = env("YOUTUBE_PRIVACY_STATUS", "private").lower()
+    if privacy not in {"private", "unlisted", "public"}:
+        privacy = "private"
+
+    formats = [
+        item.strip().lower()
+        for item in env("YOUTUBE_UPLOAD_FORMATS", "landscape").split(",")
+        if item.strip()
+    ]
+    formats = list(dict.fromkeys(item for item in formats if item in {"landscape", "vertical"}))
+    if not formats:
+        print("YouTube upload skipped: no valid formats")
+        return
+
+    try:
+        script = json.loads((OUT / "script.json").read_text())
+    except (FileNotFoundError, json.JSONDecodeError) as ex:
+        print(f"YouTube upload skipped: cannot read script.json ({ex})")
+        return
+
+    try:
+        youtube = get_service()
+    except Exception as ex:
+        print(f"::warning::YouTube authentication failed: {ex}")
+        return
+
+    results = {}
+    for fmt in formats:
+        path = REMOTION_OUT / f"uk-now-{fmt}.mp4"
+        if not path.exists():
+            print(f"::warning::YouTube upload skipped: {path} is missing")
+            continue
+        metadata = build_metadata(script, fmt, privacy)
+        try:
+            video = upload_video(youtube, path, metadata)
+        except Exception as ex:
+            message = str(ex)
+            if "quotaExceeded" in message or "quota" in message.lower():
+                print(f"::warning::YouTube quota exceeded; {fmt} was not uploaded")
+            else:
+                print(f"::warning::YouTube upload failed for {fmt}: {ex}")
+            continue
+        url = f"https://youtu.be/{video['id']}"
+        results[fmt] = {"id": video["id"], "url": url, "privacy": privacy}
+        print(f"YouTube uploaded {fmt}: {url} ({privacy})")
+
+    if results:
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / "youtube.json").write_text(json.dumps(results, indent=2) + "\n")
+        print(json.dumps(results))
+
+
+if __name__ == "__main__":
+    main()
