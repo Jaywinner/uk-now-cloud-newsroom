@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "uk-now-landscape-48031438460",
+    "title": "UK NOW Daily News",
+    "format": "landscape",
+    "status": "pending",
+    "created_at": "2026-12-08T09:40:57+00:00",
+    "media_url": "https://raw.githubusercontent.com/Jaywinner/uk-now-cloud-newsroom/media/media/uk-now-landscape.mp4?v=48031438460",
+    "source_summary": "AI-generated draft; review sources and footage before publication."
+  },
+  {
+    "id": "uk-now-vertical-48031438460",
+    "title": "UK NOW Daily News",
+    "format": "vertical",
+    "status": "pending",
+    "created_at": "2026-12-08T09:40:57+00:00",
+    "media_url": "https://raw.githubusercontent.com/Jaywinner/uk-now-cloud-newsroom/media/media/uk-now-vertical.mp4?v=48031438460",
+    "source_summary": "AI-generated draft; review sources and footage before publication."
+  }
+]
