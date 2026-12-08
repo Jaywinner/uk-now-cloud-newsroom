@@ -8,6 +8,14 @@
     "category": "Politics"
   },
   {
+    "id": "2fad0f74f37e7e737197a578",
+    "title": "Lauren Laverne to step down as Desert Island Discs host",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 14:33:47 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "baebecd5c441ea59a061abc3",
     "title": "Household levy being considered for BBC funding, minister confirms",
     "source": "BBC News",
@@ -16,19 +24,11 @@
     "category": "Politics"
   },
   {
-    "id": "2fad0f74f37e7e737197a578",
-    "title": "Lauren Laverne to step down as Desert Island Discs host",
+    "id": "63c2cebd5be85971084bc4c7",
+    "title": "Double killer admits murdering security guard",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 14:22:44 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "4213af1e674a6aeff88ffef4",
-    "title": "Police officer who raped girl and woman in Shetland jailed for nine years",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmvg2n81lqpzo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 11:51:16 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/ckregpzn3572o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 12:44:03 GMT",
     "category": "UK News"
   },
   {
@@ -36,7 +36,7 @@
     "title": "TRNSMT organisers axe Scotland's biggest music festival",
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/c9vg2zxj3l3vo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 14:16:18 GMT",
+    "published_at": "Tue, 08 Dec 2026 14:34:49 GMT",
     "category": "Local"
   },
   {
@@ -45,6 +45,14 @@
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/cwrkgp42n6rpo?at_medium=RSS&at_campaign=rss",
     "published_at": "Tue, 08 Dec 2026 13:37:16 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "4213af1e674a6aeff88ffef4",
+    "title": "Police officer who raped girl and woman in Shetland jailed for nine years",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmvg2n81lqpzo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 11:51:16 GMT",
     "category": "UK News"
   },
   {
@@ -72,14 +80,6 @@
     "category": "UK News"
   },
   {
-    "id": "63c2cebd5be85971084bc4c7",
-    "title": "Double killer admits murdering security guard",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/ckregpzn3572o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 12:44:03 GMT",
-    "category": "UK News"
-  },
-  {
     "id": "5b47493aa11365ae2ea8711d",
     "title": "AI told the BBC how to build and detonate a bomb",
     "source": "BBC News",
@@ -93,14 +93,6 @@
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/cm8x07r10gd4o?at_medium=RSS&at_campaign=rss",
     "published_at": "Mon, 07 Dec 2026 22:47:03 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "882d66a6e8f8e958e62b0ace",
-    "title": "Reform politician's Reddit account was banned for hateful content",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c6n4k330g5wko?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 12:02:29 GMT",
     "category": "UK News"
   },
   {
@@ -120,6 +112,14 @@
     "category": "UK News"
   },
   {
+    "id": "93dbd79618ec0009984fe4ba",
+    "title": "The crime that saw 'Dexter' killer handed a life sentence",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/videos/cwx2ep92kmldo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 04 Dec 2026 16:57:58 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "709660a83ff58032ea75b923",
     "title": "Mother of Henry Nowak's killer could be deported after prison sentence ends early",
     "source": "Sky News",
@@ -129,7 +129,7 @@
   },
   {
     "id": "138a6712e323ba80c98f6639",
-    "title": "UK receives first gas tanker loaded since Iran war",
+    "title": "UK receives first gas shipment loaded since Iran war",
     "source": "Sky News",
     "url": "https://news.sky.com/story/uk-receives-first-gas-tanker-loaded-since-iran-war-13621450",
     "published_at": "Tue, 08 Dec 2026 13:40:00 +0000",
@@ -168,11 +168,27 @@
     "category": "Health"
   },
   {
-    "id": "e862eca5ff918543cf39751f",
-    "title": "Man arrested on suspicion of manslaughter over deaths of two small boat migrants",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/35-year-old-man-from-afghanistan-arrested-on-suspicion-of-manslaughter-over-deaths-of-two-small-boat-migrants-13621227",
-    "published_at": "Mon, 07 Dec 2026 14:33:00 +0000",
+    "id": "41ce5f75a7786fb47f9fcb65",
+    "title": "Government and Ofsted turn page to new era of school accountability and improvement",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/government-and-ofsted-turn-page-to-new-era-of-school-accountability-and-improvement",
+    "published_at": "2026-12-08T14:43:00+00:00",
+    "category": "Politics"
+  },
+  {
+    "id": "50e8e00e7ffb07ae842a3cb7",
+    "title": "Current inspections",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/current-inspections",
+    "published_at": "2026-12-08T14:42:48+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "31e20bdfa13b8a840cab86d8",
+    "title": "Inspection announcement: An inspection of the provision of intelligence across the migration and borders system",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/inspection-announcement-an-inspection-of-the-provision-of-intelligence-across-the-migration-and-borders-system",
+    "published_at": "2026-12-08T14:39:30+00:00",
     "category": "UK News"
   },
   {
@@ -272,27 +288,19 @@
     "category": "Politics"
   },
   {
-    "id": "937999c54b8c332e7f35d6b6",
-    "title": "Temporary disruption to some DWP online services",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
-    "published_at": "2026-12-08T09:45:03+00:00",
-    "category": "Technology"
+    "id": "69ff21f9027a7d273f400381",
+    "title": "How Russia could use hybrid warfare against Britain’s financial markets",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/zelensky-russia-warfare-tactics-uk-financial-markets-b3098176.html",
+    "published_at": "Tue, 08 Dec 2026 14:36:20 GMT",
+    "category": "UK News"
   },
   {
-    "id": "3c91311cf266d29f7f6eacb8",
-    "title": "We’re hiring – looking for scientific experts for high-profile roles",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/were-hiring-looking-for-scientific-experts-for-high-profile-roles",
-    "published_at": "2026-12-08T09:32:20+00:00",
-    "category": "Politics"
-  },
-  {
-    "id": "147ae1dadbd730ee008d8ef3",
-    "title": "Government seeks views to help plug gaps in laws for AI chatbots and protect people from illegal content",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/government-seeks-views-to-help-plug-gaps-in-laws-for-ai-chatbots-and-protect-people-from-illegal-content",
-    "published_at": "2026-12-08T09:30:08+00:00",
+    "id": "ef10c49ede24b8a38e427b8f",
+    "title": "Social media companies could avoid ban by creating child-safe versions, minister says",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/social-media-ban-lisa-nandy-uk-australia-b3098535.html",
+    "published_at": "Tue, 08 Dec 2026 14:25:29 GMT",
     "category": "Politics"
   },
   {
@@ -317,14 +325,6 @@
     "source": "The Independent",
     "url": "https://www.independent.co.uk/news/uk/politics/kemi-badenoch-speech-woman-says-no-b3098811.html",
     "published_at": "Tue, 08 Dec 2026 13:29:47 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "ef10c49ede24b8a38e427b8f",
-    "title": "Social media companies could avoid ban by creating child-safe versions, minister says",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/social-media-ban-lisa-nandy-uk-australia-b3098535.html",
-    "published_at": "Tue, 08 Dec 2026 13:27:44 GMT",
     "category": "Politics"
   },
   {
@@ -405,14 +405,6 @@
     "source": "The Independent",
     "url": "https://www.independent.co.uk/news/uk/home-news/kam-babaee-court-one-hyde-park-b3098604.html",
     "published_at": "Tue, 08 Dec 2026 09:32:37 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "f6abb97e3d26f1f39b329de4",
-    "title": "The Independent’s Christmas campaign receives generous pledge of £20,000 from Nationwide",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/project-nest-christmas-campaign-everyyouth-homelessness-nationwide-b3098147.html",
-    "published_at": "Tue, 08 Dec 2026 09:27:40 GMT",
     "category": "UK News"
   },
   {

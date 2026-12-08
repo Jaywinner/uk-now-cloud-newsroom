@@ -1,21 +1,21 @@
 [
   {
-    "id": "uk-now-landscape-48080739822",
-    "title": "UK NOW: AI Security Threats, Tech Regulations, and National Headlines",
+    "id": "uk-now-landscape-48080847147",
+    "title": "UK NOW News Bulletin: BBC Funding, Public Safety, and Policy Shifts",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-08T14:49:16+00:00",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48080739822",
+    "created_at": "2026-12-08T15:14:13+00:00",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48080847147",
     "youtube_url": "",
     "source_summary": "AI-generated draft; review sources and footage before publication."
   },
   {
-    "id": "uk-now-vertical-48080739822",
-    "title": "UK NOW: AI Security Threats, Tech Regulations, and National Headlines",
+    "id": "uk-now-vertical-48080847147",
+    "title": "UK NOW News Bulletin: BBC Funding, Public Safety, and Policy Shifts",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-08T14:49:16+00:00",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48080739822",
+    "created_at": "2026-12-08T15:14:13+00:00",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48080847147",
     "youtube_url": "",
     "source_summary": "AI-generated draft; review sources and footage before publication."
   }
