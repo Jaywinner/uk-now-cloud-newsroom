@@ -16,6 +16,14 @@
     "category": "Politics"
   },
   {
+    "id": "2fad0f74f37e7e737197a578",
+    "title": "Lauren Laverne to step down as Desert Island Discs host",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 14:22:44 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "4213af1e674a6aeff88ffef4",
     "title": "Police officer who raped girl and woman in Shetland jailed for nine years",
     "source": "BBC News",
@@ -24,12 +32,12 @@
     "category": "UK News"
   },
   {
-    "id": "0f46895961c1ede5b718cf58",
-    "title": "Girl's George Cross for Southport attack heroism",
+    "id": "fe1ad808d53c66e651a05ddc",
+    "title": "TRNSMT organisers axe Scotland's biggest music festival",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/ck7v2qy6d2l1o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 00:56:17 GMT",
-    "category": "UK News"
+    "url": "https://www.bbc.co.uk/news/articles/c9vg2zxj3l3vo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 14:16:18 GMT",
+    "category": "Local"
   },
   {
     "id": "55f95a1336324c25aa7b377f",
@@ -48,12 +56,12 @@
     "category": "UK News"
   },
   {
-    "id": "fe1ad808d53c66e651a05ddc",
-    "title": "TRNSMT organisers axe Scotland's biggest music festival",
+    "id": "0f46895961c1ede5b718cf58",
+    "title": "Girl's George Cross for Southport attack heroism",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c9vg2zxj3l3vo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 13:59:17 GMT",
-    "category": "Local"
+    "url": "https://www.bbc.co.uk/news/articles/ck7v2qy6d2l1o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 00:56:17 GMT",
+    "category": "UK News"
   },
   {
     "id": "6442306d6e209f9001e96b40",
@@ -93,14 +101,6 @@
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/c6n4k330g5wko?at_medium=RSS&at_campaign=rss",
     "published_at": "Tue, 08 Dec 2026 12:02:29 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "059e6ca0d191488d3c66e2a5",
-    "title": "Manslaughter inquiry into death of student in France",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/crd61pv73lqlo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 12:05:08 GMT",
     "category": "UK News"
   },
   {
@@ -212,7 +212,7 @@
     "title": "Letter to Ofsted: inspection and accountability reforms",
     "source": "GOV.UK",
     "url": "https://www.gov.uk/government/publications/letter-to-ofsted-inspection-and-accountability-reforms",
-    "published_at": "2026-12-08T12:58:09+00:00",
+    "published_at": "2026-12-08T12:58:00+00:00",
     "category": "UK News"
   },
   {
@@ -293,6 +293,14 @@
     "source": "GOV.UK",
     "url": "https://www.gov.uk/government/news/government-seeks-views-to-help-plug-gaps-in-laws-for-ai-chatbots-and-protect-people-from-illegal-content",
     "published_at": "2026-12-08T09:30:08+00:00",
+    "category": "Politics"
+  },
+  {
+    "id": "4624d98314ebd3aec91dae7d",
+    "title": "Lawmakers will vote on whether to spend billions fixing Britain's crumbling Parliament",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/parliament-britain-house-of-commons-geoffrey-cliftonbrown-andy-burnham-b3098845.html",
+    "published_at": "Tue, 08 Dec 2026 14:14:38 GMT",
     "category": "Politics"
   },
   {
@@ -406,14 +414,6 @@
     "url": "https://www.independent.co.uk/news/uk/home-news/project-nest-christmas-campaign-everyyouth-homelessness-nationwide-b3098147.html",
     "published_at": "Tue, 08 Dec 2026 09:27:40 GMT",
     "category": "UK News"
-  },
-  {
-    "id": "5aa2742c44fc11b8fd57eb83",
-    "title": "The five items that will make your Christmas dinner more expensive this year",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/christmas-dinner-cost-inflation-turkey-b3098586.html",
-    "published_at": "Tue, 08 Dec 2026 09:26:21 GMT",
-    "category": "Economy"
   },
   {
     "id": "4daea63d70b3b99ec27c2c29",
