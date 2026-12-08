@@ -42,6 +42,10 @@ python scripts/generate_narration.py
 
 - Frontend and functions are dependency-light vanilla JavaScript. Do not add a
   framework unless explicitly requested.
+- The dashboard brand is `frontend/uk-now-logo.png` plus the navy/red/blue/white
+  palette in `frontend/styles.css` (navy `#050b2e`, red `#e11d2e`, blue
+  `#2f6bff`). Keep the old gold palette out. The manifest, favicon and theme
+  colour use the navy.
 - `frontend/config.js` selects the mode:
   - `netlify` (default): static JSON from GitHub raw + `/api/*` Netlify Function.
   - `github`: static JSON + GitHub Issues approvals, no backend.

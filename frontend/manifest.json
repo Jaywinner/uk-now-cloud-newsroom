@@ -1,16 +1,23 @@
 {
   "name": "UK NOW Newsroom",
   "short_name": "UK NOW",
+  "description": "UK NOW newsroom control centre",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101a2b",
+  "background_color": "#050b2e",
+  "theme_color": "#050b2e",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "uk-now-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "uk-now-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
