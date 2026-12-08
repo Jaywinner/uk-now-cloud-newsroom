@@ -259,9 +259,13 @@ npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --prop
 npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=24 --audio-bitrate=192k
 ```
 
+## Dashboard look
+
+The dashboard uses the UK NOW logo at `frontend/uk-now-logo.png` and the logo palette: navy `#050b2e`, red `#e11d2e`, blue `#2f6bff` and white. The tokens live at the top of `frontend/styles.css`. The old gold palette is gone. The header, login card, stats, buttons and tags use the brand colours; the manifest, favicon and theme colour use the navy.
+
 ## Video look
 
-The composition uses a dark navy and gold newsroom palette, animated gradient orbs and a grid, RSS story images with a slow Ken Burns move, a word-by-word headline reveal, a source chip, a waveform, a scrolling "more headlines" ticker, a global progress bar and an animated intro/outro. If a story has no usable image, the animated gradient is used instead. The pipeline validates image URLs before rendering and upgrades BBC thumbnails to 1280px.
+The composition uses a dark navy, red and blue newsroom palette, animated gradient orbs and a grid, RSS story images with a slow Ken Burns move, a word-by-word headline reveal, a source chip, a waveform, a scrolling "more headlines" ticker, a global progress bar and an animated intro/outro. If a story has no usable image, the animated gradient is used instead. The pipeline validates image URLs before rendering and upgrades BBC thumbnails to 1280px.
 
 ## How video timing works
 

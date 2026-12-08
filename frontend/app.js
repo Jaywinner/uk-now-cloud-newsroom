@@ -25,8 +25,10 @@ function esc(value) {
 }
 
 function safeUrl(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "#";
   try {
-    const url = new URL(String(value || ""), location.href);
+    const url = new URL(raw, location.href);
     return url.protocol === "http:" || url.protocol === "https:" ? url.href : "#";
   } catch {
     return "#";
