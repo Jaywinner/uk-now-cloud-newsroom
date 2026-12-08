@@ -221,6 +221,48 @@ def fallback_script(stories, focus=""):
     }
 
 
+def gemini_models():
+    if not GEMINI:
+        return []
+    try:
+        response = requests.get(
+            "https://generativelanguage.googleapis.com/v1beta/models",
+            params={"key": GEMINI},
+            timeout=30,
+        )
+        response.raise_for_status()
+        names = []
+        for item in response.json().get("models", []):
+            methods = (
+                item.get("supportedGenerationMethods")
+                or item.get("supported_generation_methods")
+                or []
+            )
+            name = str(item.get("name", "")).removeprefix("models/")
+            if not name or "generateContent" not in methods:
+                continue
+            if any(word in name.lower() for word in ("tts", "embedding", "image", "veo", "aqa")):
+                continue
+            names.append(name)
+        names.sort(
+            key=lambda name: (
+                0
+                if "flash" in name and "lite" not in name
+                else 1
+                if "pro" in name
+                else 2
+                if "flash" in name
+                else 3,
+                0 if "preview" not in name else 1,
+                name,
+            )
+        )
+        return names
+    except Exception as ex:
+        print("Gemini model list unavailable:", type(ex).__name__)
+        return []
+
+
 def gemini_script(stories, focus=""):
     if not GEMINI:
         return fallback_script(stories, focus)
@@ -234,9 +276,13 @@ Each story must include its source URL. Clearly distinguish allegation from esta
 INPUT:
 {json.dumps(selected, ensure_ascii=False)}"""
     configured = os.environ.get("GEMINI_MODEL", "").strip()
+    discovered = gemini_models()
+    if discovered:
+        print("Gemini text models:", ", ".join(discovered))
     models = []
     for name in (
         configured,
+        *discovered,
         "gemini-flash-latest",
         "gemini-2.5-flash",
         "gemini-2.0-flash",
