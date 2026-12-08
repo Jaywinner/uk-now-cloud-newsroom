@@ -84,6 +84,7 @@ jobs:
           UKNOW_API_URL: ${{ secrets.UKNOW_API_URL }}
           UKNOW_ADMIN_TOKEN: ${{ secrets.UKNOW_ADMIN_TOKEN }}
         run: |
+          API="${UKNOW_API_URL%/}"
           for f in remotion/out/*.mp4; do
             [ -f "$f" ] || continue
             id=$(basename "$f" .mp4)-$(date +%s)
@@ -94,7 +95,7 @@ jobs:
               -H "Authorization: Bearer $UKNOW_ADMIN_TOKEN" \
               -H "Content-Type: video/mp4" \
               --data-binary @"$f" \
-              "$UKNOW_API_URL/api/upload?id=$id&title=$(python -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))' "$title")&format=$format"
+              "$API/api/upload?id=$id&title=$(python -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))' "$title")&format=$format"
           done
       - uses: actions/upload-artifact@v4
         with:

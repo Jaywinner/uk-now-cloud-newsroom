@@ -42,9 +42,9 @@ This is a deployable foundation, not a finished premium AI newsroom:
 `remotion/src/timeline.js` estimates each segment from its narration word count
 (about 2.5 words per second, matching `espeak-ng -s 148`). `calculateMetadata`
 then reads the real narration duration with `getAudioDurationInSeconds` and
-stretches every segment proportionally if the audio is longer than the estimate.
-The composition duration therefore matches the voice track instead of leaving a
-silent tail or cutting the narration off.
+scales every segment proportionally to that duration. The composition length
+therefore matches the voice track instead of leaving a silent tail or cutting
+the narration off.
 
 Each edition has its own narration file:
 
@@ -108,9 +108,11 @@ In Cloudflare Pages:
 - Set the root directory to `frontend`.
 - Build command: leave empty.
 - Output directory: `/` (or use direct upload of the folder).
-- Set the environment variable `API_BASE` to your Worker URL, e.g. `https://uk-now-api.YOUR-SUBDOMAIN.workers.dev`.
 
-For the simplest setup, edit `frontend/config.js` and set `API_BASE` to your Worker URL before deployment.
+This is a static site with no build step, so edit `frontend/config.js` and set
+`API_BASE` to your Worker URL before deploying, e.g.
+`https://uk-now-api.YOUR-SUBDOMAIN.workers.dev`. A Pages environment variable is
+not injected into static JavaScript automatically.
 
 Open the Pages URL on your phone. Sign in using the same `ADMIN_TOKEN` set on the Worker. Add the page to your Android home screen using Chrome > menu > Add to Home screen.
 
