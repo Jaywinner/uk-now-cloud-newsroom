@@ -12,9 +12,9 @@ import {
 } from "remotion";
 import {getTimeline} from "./timeline";
 
-const navy = "#070d17";
-const gold = "#e0ad55";
-const goldLight = "#f2c879";
+const navy = "#050b2e";
+const red = "#e11d2e";
+const redLight = "#ff4d5e";
 const muted = "#8fa2ba";
 const TODAY = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -33,13 +33,13 @@ const gridStyle = {
 };
 
 const CATEGORY_COLORS = {
-  Politics: "#e0ad55",
-  Economy: "#5bc0be",
-  Local: "#f4a261",
-  Health: "#f25f5c",
-  Weather: "#6c8ebf",
-  Technology: "#9b5de5",
-  "UK News": "#8ecae6",
+  Politics: "#e11d2e",
+  Economy: "#2f6bff",
+  Local: "#5aa9ff",
+  Health: "#ff4d5e",
+  Weather: "#1e90ff",
+  Technology: "#4b6bff",
+  "UK News": "#bcd4ff",
 };
 
 const CATEGORY_RULES = [
@@ -88,24 +88,17 @@ function escapeRegExp(value) {
 
 function BrandMark({size = 56}) {
   return (
-    <div
+    <Img
+      src={staticFile("uk-now-logo.png")}
       style={{
         width: size,
         height: size,
-        borderRadius: size * 0.26,
-        background: `linear-gradient(145deg, ${goldLight}, #d99a3d)`,
-        color: navy,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontWeight: 900,
-        fontSize: size * 0.4,
-        letterSpacing: -1,
-        boxShadow: "0 12px 30px rgba(224,173,85,0.28)",
+        borderRadius: "50%",
+        objectFit: "cover",
+        flexShrink: 0,
+        boxShadow: "0 12px 30px rgba(225,29,46,0.3)",
       }}
-    >
-      UK
-    </div>
+    />
   );
 }
 
@@ -120,7 +113,7 @@ function Orbs({vertical, frame}) {
       size: vertical ? 540 : 760,
       x: 18 + Math.sin(t * 0.6) * 9,
       y: 12 + Math.cos(t * 0.5) * 7,
-      color: "rgba(224,173,85,0.24)",
+      color: "rgba(225,29,46,0.24)",
     },
     {
       size: vertical ? 430 : 590,
@@ -162,7 +155,7 @@ function StoryBackdrop({story, vertical, duration}) {
   const [failed, setFailed] = React.useState(false);
   const image = story?.image_url;
   const category = categoryFor(story);
-  const accent = CATEGORY_COLORS[category] || gold;
+  const accent = CATEGORY_COLORS[category] || red;
   const scale = interpolate(frame, [0, Math.max(1, duration)], [1.05, 1.18], {
     extrapolateRight: "clamp",
   });
@@ -178,7 +171,7 @@ function StoryBackdrop({story, vertical, duration}) {
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(circle at 30% 20%, #1a2b45 0%, #0b1424 55%, #070d17 100%)",
+            "radial-gradient(circle at 30% 20%, #0b1b4d 0%, #050b2e 55%, #020617 100%)",
         }}
       />
       {image && !failed ? (
@@ -290,8 +283,8 @@ function ProgressBar() {
         style={{
           height: "100%",
           width: `${width}%`,
-          background: `linear-gradient(90deg, #d99a3d, ${goldLight})`,
-          boxShadow: "0 0 18px rgba(224,173,85,0.7)",
+          background: `linear-gradient(90deg, #a80f1f, ${redLight})`,
+          boxShadow: "0 0 18px rgba(225,29,46,0.7)",
         }}
       />
     </div>
@@ -328,7 +321,7 @@ function TopBar({vertical, index, total}) {
           <div
             style={{
               fontSize: vertical ? 16 : 15,
-              color: gold,
+              color: red,
               letterSpacing: 4,
               fontWeight: 700,
             }}
@@ -386,7 +379,7 @@ function Waveform({vertical}) {
               width: vertical ? 5 : 6,
               height,
               borderRadius: 4,
-              background: index % 5 === 0 ? gold : "rgba(255,255,255,0.55)",
+              background: index % 5 === 0 ? red : "rgba(255,255,255,0.55)",
             }}
           />
         );
@@ -411,8 +404,8 @@ function Ticker({headlines, vertical, duration}) {
         bottom: vertical ? 190 : 118,
         height: vertical ? 46 : 42,
         overflow: "hidden",
-        borderTop: "1px solid rgba(224,173,85,0.3)",
-        borderBottom: "1px solid rgba(224,173,85,0.15)",
+        borderTop: "1px solid rgba(225,29,46,0.3)",
+        borderBottom: "1px solid rgba(225,29,46,0.15)",
         background: "rgba(7,13,23,0.55)",
         backdropFilter: "blur(10px)",
       }}
@@ -428,7 +421,7 @@ function Ticker({headlines, vertical, duration}) {
           letterSpacing: 0.5,
         }}
       >
-        <span style={{color: gold, fontWeight: 800, marginRight: 18}}>MORE HEADLINES</span>
+        <span style={{color: red, fontWeight: 800, marginRight: 18}}>MORE HEADLINES</span>
         {text}
       </div>
     </div>
@@ -469,7 +462,7 @@ function Intro({script, vertical}) {
           style={{
             marginTop: vertical ? 50 : 40,
             fontSize: 22,
-            color: gold,
+            color: red,
             letterSpacing: 8,
             fontWeight: 800,
             opacity: clamp01(mark),
@@ -516,10 +509,10 @@ function Intro({script, vertical}) {
             width: interpolate(line, [0, 1], [0, vertical ? 520 : 640], {
               extrapolateRight: "clamp",
             }),
-            background: gold,
+            background: red,
             marginTop: vertical ? 38 : 34,
             borderRadius: 3,
-            boxShadow: "0 0 24px rgba(224,173,85,0.6)",
+            boxShadow: "0 0 24px rgba(225,29,46,0.6)",
           }}
         />
         <div
@@ -553,6 +546,7 @@ function Intro({script, vertical}) {
         }}
       >
         <span>BRITAIN, INFORMED.</span>
+        <span style={{color: red, fontWeight: 800}}>AI-ASSISTED</span>
         <span>{TODAY}</span>
       </div>
     </AbsoluteFill>
@@ -568,7 +562,9 @@ function Story({story, index, total, format, duration, headlines}) {
   const caption = shortCaption(story);
   const source = sourceLabel(story);
   const category = categoryFor(story);
-  const accent = CATEGORY_COLORS[category] || gold;
+  const accent = CATEGORY_COLORS[category] || red;
+  const points = Array.isArray(story.points) ? story.points.filter(Boolean).slice(0, 3) : [];
+  const why = String(story.why_it_matters || "").trim();
 
   return (
     <AbsoluteFill style={{color: "white", overflow: "hidden"}}>
@@ -589,11 +585,11 @@ function Story({story, index, total, format, duration, headlines}) {
         }}
       >
         <div style={{display: "flex", alignItems: "center", gap: 14, opacity: clamp01(enter)}}>
-          <div style={{width: vertical ? 54 : 60, height: 4, background: gold, borderRadius: 2}} />
+          <div style={{width: vertical ? 54 : 60, height: 4, background: red, borderRadius: 2}} />
           <div
             style={{
               fontSize: vertical ? 19 : 18,
-              color: gold,
+              color: red,
               letterSpacing: 5,
               fontWeight: 800,
             }}
@@ -605,7 +601,7 @@ function Story({story, index, total, format, duration, headlines}) {
           style={{
             marginTop: vertical ? 28 : 24,
             maxWidth: vertical ? 920 : 1280,
-            fontSize: vertical ? 66 : 82,
+            fontSize: vertical ? 66 : 74,
             fontWeight: 900,
             lineHeight: 1.06,
             letterSpacing: -1.5,
@@ -635,7 +631,37 @@ function Story({story, index, total, format, duration, headlines}) {
             );
           })}
         </div>
-        {caption ? (
+        {!vertical && points.length ? (
+          <div
+            style={{
+              marginTop: 26,
+              maxWidth: 1040,
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+              opacity: clamp01(enter),
+              transform: `translateY(${interpolate(enter, [0, 1], [24, 0], {
+                extrapolateRight: "clamp",
+              })}px)`,
+            }}
+          >
+            {points.map((point, pointIndex) => (
+              <div key={pointIndex} style={{display: "flex", alignItems: "flex-start", gap: 14}}>
+                <div
+                  style={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: 2,
+                    background: accent,
+                    marginTop: 12,
+                    flexShrink: 0,
+                  }}
+                />
+                <div style={{fontSize: 26, lineHeight: 1.35, color: "#d5e0ee"}}>{point}</div>
+              </div>
+            ))}
+          </div>
+        ) : caption ? (
           <div
             style={{
               marginTop: vertical ? 34 : 30,
@@ -650,6 +676,34 @@ function Story({story, index, total, format, duration, headlines}) {
             }}
           >
             {caption}
+          </div>
+        ) : null}
+        {!vertical && why ? (
+          <div
+            style={{
+              marginTop: 20,
+              maxWidth: 1000,
+              display: "flex",
+              alignItems: "baseline",
+              gap: 14,
+              opacity: clamp01(enter),
+              transform: `translateY(${interpolate(enter, [0, 1], [24, 0], {
+                extrapolateRight: "clamp",
+              })}px)`,
+            }}
+          >
+            <span
+              style={{
+                fontSize: 15,
+                color: accent,
+                letterSpacing: 3,
+                fontWeight: 800,
+                whiteSpace: "nowrap",
+              }}
+            >
+              WHY IT MATTERS
+            </span>
+            <span style={{fontSize: 23, lineHeight: 1.35, color: "#c9d6e6"}}>{why}</span>
           </div>
         ) : null}
         <div
@@ -680,9 +734,9 @@ function Story({story, index, total, format, duration, headlines}) {
             style={{
               padding: vertical ? "12px 18px" : "10px 16px",
               borderRadius: 999,
-              background: "rgba(224,173,85,0.14)",
-              border: "1px solid rgba(224,173,85,0.45)",
-              color: gold,
+              background: "rgba(225,29,46,0.14)",
+              border: "1px solid rgba(225,29,46,0.45)",
+              color: red,
               fontSize: vertical ? 18 : 17,
               fontWeight: 800,
               letterSpacing: 1.5,
@@ -748,7 +802,7 @@ function Outro({script, vertical}) {
           style={{
             marginTop: vertical ? 40 : 36,
             fontSize: 22,
-            color: gold,
+            color: red,
             letterSpacing: 8,
             fontWeight: 800,
             opacity: clamp01(enter),
@@ -805,7 +859,7 @@ function Outro({script, vertical}) {
               style={{
                 padding: "10px 16px",
                 borderRadius: 999,
-                border: "1px solid rgba(224,173,85,0.35)",
+                border: "1px solid rgba(225,29,46,0.35)",
                 color: "#dbe6f3",
                 fontSize: vertical ? 17 : 16,
                 letterSpacing: 1,
@@ -819,7 +873,7 @@ function Outro({script, vertical}) {
           style={{
             marginTop: vertical ? 50 : 44,
             fontSize: vertical ? 18 : 17,
-            color: gold,
+            color: red,
             letterSpacing: 5,
             fontWeight: 800,
           }}

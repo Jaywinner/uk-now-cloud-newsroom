@@ -34,9 +34,12 @@ detail.
 
 ## What the pipeline now does
 
-- RSS images are **off by default**. The videos use original animated category visuals:
-  gradients, rings, typography and a category badge. Set `USE_RSS_IMAGES=true` only when
-  you have the rights to the publisher images.
+- RSS images are **off by default**. The videos use the UK NOW logo, the logo palette
+  (navy, red, blue and white) and original animated category visuals: gradients, rings,
+  typography and a category badge. Set `USE_RSS_IMAGES=true` only when you have the
+  rights to the publisher images.
+- The landscape is an 8-10 minute, 10-story bulletin with key points and a
+  why-it-matters line. The vertical is the short. Both keep the `AI-ASSISTED` label.
 - The public `frontend/data/stories.json` contains only the headline, source, URL, date and
   category. Publisher summaries and images are not republished on the dashboard.
 - The fallback script uses the headline and a neutral line, not the RSS summary. The
@@ -102,10 +105,11 @@ Each video should contain:
 - Original visuals: maps, charts, timelines, explainers or licensed footage.
 - Human quality control: accuracy, context, sources, thumbnail and description.
 
-The current one-minute briefing is a **Shorts and traffic format**, not the main
-monetisation format. For the long-form route, publish two or three original 8-12 minute
-editions per day or per week, with deeper analysis and human review. Use the short videos
-to bring viewers to the long-form editions.
+The vertical is the **Shorts and traffic format**. The landscape is the long-form
+8-10 minute bulletin with 10 stories, key points and a why-it-matters line. That is the
+format that can build watch time. Publish two or three original long-form editions per
+day or per week, with deeper analysis and human review. Use the short videos to bring
+viewers to the long-form editions.
 
 Avoid:
 

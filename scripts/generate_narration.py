@@ -87,7 +87,7 @@ def gemini_tts(text, target, model=None):
     last_error = None
     for attempt in range(3):
         try:
-            response = requests.post(url, json=payload, timeout=180)
+            response = requests.post(url, json=payload, timeout=600)
         except requests.RequestException as ex:
             last_error = f"{model}: {ex}"
             time.sleep(2**attempt)

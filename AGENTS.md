@@ -95,13 +95,21 @@ python scripts/generate_narration.py
 - `pipeline/run.py` can collect story images from RSS `media:thumbnail`,
   `media:content`, enclosures or inline HTML when `USE_RSS_IMAGES=true`. The
   default is off; Remotion then uses the original category backdrop.
-- The composition in `remotion/src/news.jsx` uses animated gradients, orbs, a
-  grid, original category visuals, kinetic headlines, a ticker, a waveform, a
-  progress bar and animated intro/outro. RSS images are optional and off by
-  default; the `AI-ASSISTED` label stays visible.
+- The composition in `remotion/src/news.jsx` uses the UK NOW logo
+  (`remotion/public/uk-now-logo.png`), the logo palette (navy `#050b2e`, red
+  `#e11d2e`, blue `#2f6bff`, white), animated gradients, orbs, a grid, original
+  category visuals, kinetic headlines, a ticker, a waveform, a progress bar and
+  animated intro/outro. The landscape also shows 2-3 key points and a
+  why-it-matters line. RSS images are optional and off by default; the
+  `AI-ASSISTED` label stays visible.
+- `gemini_script` asks for a 10-story, 8-10 minute landscape bulletin with
+  points and a why-it-matters line, plus 3 short vertical summaries. The
+  fallback uses 10 headlines but is shorter; the Gemini path is the long-form
+  path.
 - The production workflow uses CRF 24 and 192 kbps audio.
   The `latest` release keeps only the latest two MP4s.
 - Without `GEMINI_API_KEY`, the pipeline uses `fallback_script` in
-  `pipeline/run.py` and `espeak-ng` narration; keep that path working.
+  `pipeline/run.py` and `espeak-ng` narration; keep that path working. The
+  fallback is a short headline bulletin; the 8-10 minute long-form needs Gemini.
 - Never commit `.dev.vars`, `output/`, `remotion/out/` or generated narration audio.
 - Keep `README.md` accurate; it documents the real limitations of the MVP.
