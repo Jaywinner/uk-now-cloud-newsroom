@@ -40,6 +40,14 @@
     "category": "UK News"
   },
   {
+    "id": "1ce352cefce8210403a0864c",
+    "title": "MPs approve initial £3bn to begin revamp of Parliament",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c3pw4jeellk1o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 20:35:24 GMT",
+    "category": "Politics"
+  },
+  {
     "id": "baebecd5c441ea59a061abc3",
     "title": "Household levy being considered for BBC funding, minister confirms",
     "source": "BBC News",
@@ -72,6 +80,14 @@
     "category": "Local"
   },
   {
+    "id": "af052934888d8cd786060989",
+    "title": "Edwardian building to be replaced by 'glass box'",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c6lywpvvde47o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 19:47:35 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "88a8386716a45ad9463f2528",
     "title": "Men plead guilty to arson over mosque fire",
     "source": "BBC News",
@@ -94,22 +110,6 @@
     "url": "https://www.bbc.co.uk/news/articles/cwrkgp42n6rpo?at_medium=RSS&at_campaign=rss",
     "published_at": "Tue, 08 Dec 2026 13:37:16 GMT",
     "category": "UK News"
-  },
-  {
-    "id": "6442306d6e209f9001e96b40",
-    "title": "Harry wants to reconcile with family but hopes it will not take 10 years",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmkgkpzrkxv5o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 12:24:32 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "3449382b8710123ee88ef51e",
-    "title": "Call to speed up botched insulation repairs over fears it could take 10 years",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c699ekxd7kpzo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 15:47:05 GMT",
-    "category": "Politics"
   },
   {
     "id": "c3c782eb39adc5355dbd4cf4",
@@ -320,6 +320,22 @@
     "category": "Politics"
   },
   {
+    "id": "b62e08876c77f290baac793b",
+    "title": "JCB chief summoned to face MPs over Russia war equipment claims",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/jcb-graeme-macdonald-russia-war-equipment-ukraine-b3099134.html",
+    "published_at": "Tue, 08 Dec 2026 20:49:43 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "01606c4ebd023a27c1b6ddb7",
+    "title": "Members of nationalist group set fire to mosque with worshippers inside",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/crime/mosque-arson-sussex-patriots-peacehaven-ricky-ryder-jack-slowey-b3099123.html",
+    "published_at": "Tue, 08 Dec 2026 20:32:35 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "7ba89fbb3b0c40b0ee6f8ae5",
     "title": "MPs approve £3 billion plan to renovate crumbling Houses of Parliament",
     "source": "The Independent",
@@ -422,22 +438,6 @@
     "url": "https://www.independent.co.uk/news/uk/crime/heathrow-airport-cargo-heist-samsung-b3098923.html",
     "published_at": "Tue, 08 Dec 2026 16:05:46 GMT",
     "category": "Local"
-  },
-  {
-    "id": "3945844b8868bc694cb2e505",
-    "title": "What is the UK social media ban for under-16s?",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/uk-under-16-social-media-ban-b3098557.html",
-    "published_at": "Tue, 08 Dec 2026 16:02:07 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "5d03dcf5847bfc49d8fb6226",
-    "title": "Army plans to demolish parts of Wiltshire ghost town evacuated during WWII",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/imber-village-salisbury-plain-wiltshire-ww2-b3098932.html",
-    "published_at": "Tue, 08 Dec 2026 16:00:55 GMT",
-    "category": "UK News"
   },
   {
     "id": "4daea63d70b3b99ec27c2c29",
