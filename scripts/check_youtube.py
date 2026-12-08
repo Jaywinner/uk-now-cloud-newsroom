@@ -42,14 +42,17 @@ def main():
 
     try:
         youtube = get_service()
-        channel = youtube.channels().list(part="snippet", mine=True).execute()
     except Exception as ex:
         print(f"::error::YouTube authentication failed: {ex}")
         return 1
 
-    items = channel.get("items") or []
-    title = (items[0].get("snippet") or {}).get("title") if items else ""
-    print(f"Authenticated YouTube channel: {title or '(none returned)'}")
+    try:
+        channel = youtube.channels().list(part="snippet", mine=True).execute()
+        items = channel.get("items") or []
+        title = (items[0].get("snippet") or {}).get("title") if items else ""
+        print(f"Authenticated YouTube channel: {title or '(none returned)'}")
+    except Exception as ex:
+        print(f"Channel lookup skipped (the token may only have youtube.upload): {ex}")
 
     with tempfile.TemporaryDirectory() as tmp:
         video = Path(tmp) / "uk-now-youtube-check.mp4"
