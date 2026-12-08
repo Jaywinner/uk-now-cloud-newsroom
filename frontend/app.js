@@ -88,6 +88,19 @@ function videoPreview(media) {
     : `<video class="preview" controls playsinline preload="metadata" src="${esc(media)}"></video>`;
 }
 
+function youtubeLink(video) {
+  const id = String(video.youtube_id || "").trim();
+  const privacy = String(video.youtube_privacy || "").toLowerCase();
+  const watch = safeUrl(video.youtube_url);
+  if (privacy === "private" && id) {
+    return {
+      href: `https://studio.youtube.com/video/${encodeURIComponent(id)}/edit`,
+      label: "YouTube Studio",
+    };
+  }
+  return watch === "#" ? null : {href: watch, label: "YouTube"};
+}
+
 async function loadGithub() {
   $("videos").innerHTML = "<p class='muted'>Loading newsroom…</p>";
   $("history").innerHTML = "<p class='muted'>Loading history…</p>";
@@ -202,11 +215,10 @@ function renderVideos(items) {
         media !== "#"
           ? `<a class="download" href="${esc(media)}" target="_blank" rel="noopener noreferrer">Open video</a>`
           : "";
-      const youtube = safeUrl(video.youtube_url);
-      const openYouTube =
-        youtube !== "#"
-          ? `<a class="download" href="${esc(youtube)}" target="_blank" rel="noopener noreferrer">YouTube</a>`
-          : "";
+      const yt = youtubeLink(video);
+      const openYouTube = yt
+        ? `<a class="download" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`
+        : "";
       const actions =
         MODE === "github"
           ? `${openVideo}${openYouTube}${
@@ -254,16 +266,15 @@ function renderHistory(items) {
     visible
       .map((video) => {
         const media = safeUrl(video.media_url);
-        const youtube = safeUrl(video.youtube_url);
+        const yt = youtubeLink(video);
         const status = esc(video.status || "pending");
         const openVideo =
           media !== "#"
             ? `<a class="download" href="${esc(media)}" target="_blank" rel="noopener noreferrer">Open video</a>`
             : "";
-        const openYouTube =
-          youtube !== "#"
-            ? `<a class="download" href="${esc(youtube)}" target="_blank" rel="noopener noreferrer">YouTube</a>`
-            : "";
+        const openYouTube = yt
+          ? `<a class="download" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`
+          : "";
         return `<article class="item">
           <div class="item-top"><span class="tag ${status}">${status}</span><span class="muted small">${esc(video.format || "video")}</span></div>
           <h3>${esc(video.title)}</h3>

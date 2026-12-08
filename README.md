@@ -162,6 +162,7 @@ Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Acti
 
 - `GEMINI_TTS_VOICE`: `Kore`, `Puck`, `Charon`, `Aoede`, `Fenrir`, `Leda`, `Orus` or `Zephyr`.
 - `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-flash-preview-tts`.
+- `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 1,600) and the audio is concatenated. This keeps the voice consistent through an 8-10 minute bulletin. Lower it if the voice still drifts; raise it to use fewer TTS requests.
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
 If a model is unavailable, the pipeline tries the next one. If the key or all models fail, the workflow falls back to the headline script and `espeak-ng` so the edition still publishes.
@@ -219,7 +220,7 @@ python youtube_auth.py
 
 The helper prompts for the Desktop client ID and secret, opens the browser, and prints the refresh token. The rest of the repository is not required.
 
-The default YouTube quota allows about six uploads per day; the two-a-day default leaves headroom. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud before uploading every run. The two-a-day default is deliberate: YouTube's inauthentic-content policy treats mass-produced, repetitive uploads as a monetisation risk. The videos are private until you publish them. See `docs/youtube-compliance.md` for the editorial and monetisation rules.
+The default YouTube quota allows about six uploads per day; the two-a-day default leaves headroom. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud before uploading every run. The two-a-day default is deliberate: YouTube's inauthentic-content policy treats mass-produced, repetitive uploads as a monetisation risk. The videos are private until you publish them. The dashboard links a private upload to **YouTube Studio**, because a private watch link asks the viewer to sign in; set `YOUTUBE_PRIVACY_STATUS=unlisted` if you want the normal watch link to work without a Google login. See `docs/youtube-compliance.md` for the editorial and monetisation rules.
 
 ### Video archive and dashboard history
 
