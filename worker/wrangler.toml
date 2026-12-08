@@ -1,0 +1,15 @@
+name = "uk-now-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "uk-now-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "uk-now-media"
+
+[vars]
+APP_NAME = "UK NOW"

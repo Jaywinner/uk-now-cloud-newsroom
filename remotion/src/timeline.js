@@ -1,0 +1,41 @@
+// espeak-ng at -s 148 speaks roughly 150 words per minute (2.5 words/second).
+const WORDS_PER_SECOND = 2.5;
+
+function framesForText(text, fps, minFrames, padFrames) {
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(minFrames, Math.round((words / WORDS_PER_SECOND) * fps) + padFrames);
+}
+
+/**
+ * Build a deterministic timeline from the script text. When narration audio is
+ * available, every segment is scaled proportionally to the real audio length so
+ * the visuals stay in sync with the voice instead of leaving a silent tail or
+ * cutting the narration off.
+ */
+export function getTimeline(script, format, fps, audioSeconds) {
+  const vertical = format === "vertical";
+  const stories = Array.isArray(script?.stories) ? script.stories : [];
+  const intro = framesForText(script?.intro, fps, vertical ? 120 : 150, vertical ? 30 : 45);
+  const outro = framesForText(script?.outro, fps, vertical ? 120 : 150, vertical ? 30 : 45);
+  const storyFrames = stories.map((s) =>
+    framesForText(s?.narration, fps, vertical ? 240 : 300, vertical ? 60 : 75),
+  );
+
+  let segments = {introFrames: intro, outroFrames: outro, storyFrames};
+  let content = intro + outro + storyFrames.reduce((a, b) => a + b, 0);
+
+  const audioFrames = audioSeconds ? Math.ceil(audioSeconds * fps) + 15 : 0;
+  if (audioFrames && content > 0) {
+    const scale = audioFrames / content;
+    segments = {
+      introFrames: Math.max(1, Math.round(intro * scale)),
+      outroFrames: Math.max(1, Math.round(outro * scale)),
+      storyFrames: storyFrames.map((f) => Math.max(1, Math.round(f * scale))),
+    };
+    content =
+      segments.introFrames + segments.outroFrames + segments.storyFrames.reduce((a, b) => a + b, 0);
+  }
+
+  const total = Math.max(content, audioFrames, Math.round(fps * 3));
+  return {...segments, total};
+}

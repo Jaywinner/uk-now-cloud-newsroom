@@ -1,0 +1,105 @@
+name: UK NOW Daily Newsroom
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      focus:
+        description: "Optional editorial focus"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: uk-now-daily
+  cancel-in-progress: false
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install pipeline dependencies
+        run: pip install -r pipeline/requirements.txt
+      - name: Install free local British English TTS and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+      - name: Collect news and write scripts
+        env:
+          UKNOW_API_URL: ${{ secrets.UKNOW_API_URL }}
+          UKNOW_ADMIN_TOKEN: ${{ secrets.UKNOW_ADMIN_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          UKNOW_FOCUS: ${{ inputs.focus }}
+        run: python pipeline/run.py
+      - name: Generate British English narration for both editions
+        run: |
+          espeak-ng -v en-gb -s 148 -f output/narration-landscape.txt -w remotion/public/narration-landscape.wav
+          ffmpeg -y -loglevel error -i remotion/public/narration-landscape.wav remotion/public/narration-landscape.mp3
+          espeak-ng -v en-gb -s 148 -f output/narration-vertical.txt -w remotion/public/narration-vertical.wav
+          ffmpeg -y -loglevel error -i remotion/public/narration-vertical.wav remotion/public/narration-vertical.mp3
+      - name: Install Remotion dependencies
+        working-directory: remotion
+        run: npm ci
+      - name: Render landscape and vertical editions
+        working-directory: remotion
+        run: |
+          mkdir -p out
+          npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json
+          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json
+      - name: Validate rendered videos with FFmpeg
+        run: |
+          python - <<'PY'
+          import glob, subprocess, sys
+          files = sorted(glob.glob("remotion/out/*.mp4"))
+          if not files:
+              sys.exit("No videos were rendered")
+          for path in files:
+              audio = subprocess.run(
+                  ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                   "stream=codec_type", "-of", "csv=p=0", path],
+                  capture_output=True, text=True,
+              ).stdout.strip()
+              duration = subprocess.run(
+                  ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                   "-of", "default=nw=1:nk=1", path],
+                  capture_output=True, text=True,
+              ).stdout.strip()
+              print(f"{path}: duration={duration}s audio={'yes' if audio else 'no'}")
+              if not audio:
+                  sys.exit(f"{path} has no audio track; refusing to queue a silent video")
+              if float(duration or 0) < 1:
+                  sys.exit(f"{path} is too short")
+          PY
+      - name: Upload draft videos to Cloudflare R2 through Worker
+        env:
+          UKNOW_API_URL: ${{ secrets.UKNOW_API_URL }}
+          UKNOW_ADMIN_TOKEN: ${{ secrets.UKNOW_ADMIN_TOKEN }}
+        run: |
+          for f in remotion/out/*.mp4; do
+            [ -f "$f" ] || continue
+            id=$(basename "$f" .mp4)-$(date +%s)
+            format=landscape
+            [[ "$f" == *vertical* ]] && format=vertical
+            title=$(python -c "import json;print(json.load(open('output/script.json')).get('title','UK NOW News'))")
+            curl --fail -X POST \
+              -H "Authorization: Bearer $UKNOW_ADMIN_TOKEN" \
+              -H "Content-Type: video/mp4" \
+              --data-binary @"$f" \
+              "$UKNOW_API_URL/api/upload?id=$id&title=$(python -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))' "$title")&format=$format"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uknow-production-${{ github.run_id }}
+          path: |
+            output/
+            remotion/out/
+          retention-days: 7

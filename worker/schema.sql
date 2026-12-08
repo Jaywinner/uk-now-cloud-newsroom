@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS stories (
+  id TEXT PRIMARY KEY, title TEXT NOT NULL, source TEXT, url TEXT UNIQUE,
+  summary TEXT, published_at TEXT, collected_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS jobs (
+  id TEXT PRIMARY KEY, type TEXT, focus TEXT, status TEXT DEFAULT 'queued',
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS videos (
+  id TEXT PRIMARY KEY, job_id TEXT, title TEXT NOT NULL, format TEXT,
+  status TEXT DEFAULT 'pending', object_key TEXT, source_summary TEXT,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS approvals (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, video_id TEXT NOT NULL,
+  decision TEXT NOT NULL, note TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);

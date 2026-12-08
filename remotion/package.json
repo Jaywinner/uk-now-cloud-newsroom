@@ -1,0 +1,17 @@
+{
+  "name": "uk-now-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "render:landscape": "remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4",
+    "render:vertical": "remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.300",
+    "@remotion/media-utils": "^4.0.300",
+    "remotion": "^4.0.300",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
