@@ -51,6 +51,8 @@ After the first run, the dashboard shows the edition. On Android Chrome use **Ad
 
 The first production run creates the `media` branch automatically. Do not delete it.
 
+If you rename the repository or fork it, update `REPO` in `frontend/config.js` to the new `owner/repo`.
+
 ## Approving a video
 
 1. Sign in to the dashboard with `ADMIN_TOKEN`.
