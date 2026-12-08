@@ -296,10 +296,32 @@ def gemini_models():
         return []
 
 
+def load_feedback():
+    path = pathlib.Path("frontend/data/feedback.json")
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+    reasons = []
+    for item in items if isinstance(items, list) else []:
+        reason = str((item or {}).get("reason", "")).strip()
+        if reason:
+            reasons.append(reason)
+    return reasons[:20]
+
+
 def gemini_script(stories, focus=""):
     if not GEMINI:
         return fallback_script(stories, focus)
     selected = stories[:12]
+    feedback = load_feedback()
+    feedback_block = ""
+    if feedback:
+        feedback_block = (
+            "\nRecent editorial rejection feedback. Do not repeat these mistakes:\n"
+            + "\n".join(f"- {reason}" for reason in feedback)
+            + "\n"
+        )
     prompt = f"""You are the editorial research assistant for UK NOW, a UK news explainer channel.
 Use ONLY the supplied RSS titles and summaries as research notes. Do not invent facts, quotes, statistics, dates or context.
 If a summary is insufficient, say so and avoid making a factual claim beyond the headline.
@@ -314,6 +336,7 @@ Editorial standards:
 - Do not describe an accused person as guilty before conviction.
 - Do not imply UK NOW has footage or images from the source.
 - Avoid sensational or misleading headlines.
+{feedback_block}
 Return ONLY valid JSON with keys title, intro, stories (array of objects with headline, narration, source_name, source_url, caveat, category, points, why_it_matters), outro, short_clips (array of 3 objects with headline, narration, source_url, category).
 Each story must include its source URL and one of these categories: Politics, Economy, Local, Health, Weather, Technology, UK News.
 INPUT:

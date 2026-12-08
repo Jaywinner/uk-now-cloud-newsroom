@@ -101,7 +101,7 @@ class GenerateNarrationTest(unittest.TestCase):
             self.assertEqual(tts.call_count, count)
             concat.assert_called_once()
 
-    def test_main_falls_back_to_espeak(self):
+    def test_main_requires_gemini(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             out = root / "output"
@@ -110,21 +110,17 @@ class GenerateNarrationTest(unittest.TestCase):
             (out / "narration-landscape.txt").write_text("Landscape")
             (out / "narration-vertical.txt").write_text("Vertical")
 
-            def fake_espeak(text_path, target):
-                target.write_bytes(b"audio")
-
             with (
                 mock.patch.object(gn, "ROOT", root),
                 mock.patch.object(gn, "OUT", out),
                 mock.patch.object(gn, "PUBLIC", public),
-                mock.patch.object(gn, "gemini_tts", side_effect=RuntimeError("no key")),
-                mock.patch.object(gn, "espeak_tts", side_effect=fake_espeak) as fallback,
+                mock.patch.object(gn, "KEY", ""),
             ):
-                gn.main()
+                with self.assertRaises(SystemExit):
+                    gn.main()
 
-            self.assertEqual(fallback.call_count, 2)
-            self.assertTrue((public / "narration-landscape.mp3").exists())
-            self.assertTrue((public / "narration-vertical.mp3").exists())
+            self.assertFalse((public / "narration-landscape.mp3").exists())
+            self.assertFalse((public / "narration-vertical.mp3").exists())
 
 
 if __name__ == "__main__":

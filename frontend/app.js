@@ -9,6 +9,7 @@ const DATA_BASE =
   String(CONFIG.DATA_BASE || "").replace(/\/$/, "") ||
   `https://raw.githubusercontent.com/${REPO}/${BRANCH}/frontend/data`;
 let token = sessionStorage.getItem("uknow_token") || "";
+const videoIndex = new Map();
 
 class HttpError extends Error {
   constructor(message, status) {
@@ -108,15 +109,17 @@ async function loadGithub() {
   $("history").innerHTML = "<p class='muted'>Loading history…</p>";
   $("stories").innerHTML = "<p class='muted'>Loading stories…</p>";
   try {
-    const [stories, videos, history] = await Promise.all([
+    const [stories, videos, history, feedback] = await Promise.all([
       fetchJson("data/stories.json"),
       fetchJson("data/videos.json"),
       fetchJson("data/video-history.json"),
+      fetchJson("data/feedback.json"),
     ]);
     renderDashboard(
       Array.isArray(stories) ? stories : [],
       Array.isArray(videos) ? videos : [],
       Array.isArray(history) ? history : [],
+      Array.isArray(feedback) ? feedback : [],
     );
     setConnection("● GitHub Pages", true);
   } catch (error) {
@@ -128,10 +131,11 @@ async function loadGithub() {
 }
 
 async function loadNetlify() {
-  const [stories, videos, history, decisionData] = await Promise.all([
+  const [stories, videos, history, feedback, decisionData] = await Promise.all([
     fetchJson("stories.json"),
     fetchJson("videos.json"),
     fetchJson("video-history.json"),
+    fetchJson("feedback.json"),
     request("/api/decisions"),
   ]);
   const decisions = decisionData.decisions || {};
@@ -143,6 +147,7 @@ async function loadNetlify() {
     Array.isArray(stories) ? stories : [],
     merged,
     Array.isArray(history) ? history : [],
+    Array.isArray(feedback) ? feedback : [],
   );
 }
 
@@ -173,15 +178,17 @@ async function request(path, opts = {}) {
 }
 
 async function loadWorker() {
-  const [videos, stories, history] = await Promise.all([
+  const [videos, stories, history, feedback] = await Promise.all([
     request("/api/videos"),
     request("/api/stories"),
     fetchJson("data/video-history.json"),
+    fetchJson("data/feedback.json"),
   ]);
   renderDashboard(
     stories.stories || [],
     videos.videos || [],
     Array.isArray(history) ? history : [],
+    Array.isArray(feedback) ? feedback : [],
   );
 }
 
@@ -190,13 +197,43 @@ async function reload() {
   return loadWorker();
 }
 
-function renderDashboard(stories, videos, history = []) {
+function renderDashboard(stories, videos, history = [], feedback = []) {
   $("storyCount").textContent = stories.length;
   $("videoCount").textContent = history.length;
   $("pendingCount").textContent = videos.filter((v) => v.status === "pending").length;
+  videoIndex.clear();
+  [...videos, ...history].forEach((video) => {
+    if (video && video.id) videoIndex.set(String(video.id), video);
+  });
   renderVideos(videos);
   renderHistory(history);
+  renderFeedback(feedback);
   renderStories(stories);
+}
+
+function renderFeedback(items) {
+  const container = $("feedback");
+  if (!container) return;
+  if (!items.length) {
+    container.innerHTML =
+      "<p class='muted'>No rejection notes yet. Reject a video with a reason to start the feedback loop.</p>";
+    return;
+  }
+  container.innerHTML = items
+    .map(
+      (item) => `<article class="item feedback-item">
+        <p>${esc(item.reason)}</p>
+        <p class="muted small">${esc(item.video_id || "")}${item.decided_at ? " · " + esc(item.decided_at) : ""}</p>
+      </article>`,
+    )
+    .join("");
+}
+
+function youtubeUploadButton(video) {
+  const media = safeUrl(video.media_url);
+  if (media === "#") return "";
+  const format = String(video.format || "landscape").toLowerCase();
+  return `<button class="download" data-youtube="${esc(video.id)}" data-format="${esc(format)}">Upload to YouTube</button>`;
 }
 
 function renderVideos(items) {
@@ -221,14 +258,15 @@ function renderVideos(items) {
       const openYouTube = yt
         ? `<a class="download" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`
         : "";
+      const upload = youtubeUploadButton(video);
       const actions =
         MODE === "github"
-          ? `${openVideo}${openYouTube}${
+          ? `${openVideo}${openYouTube}${upload}${
               video.status === "pending"
                 ? `<a class="approve" href="${esc(issueUrl(video, "approved"))}" target="_blank" rel="noopener noreferrer">Approve</a><a class="reject" href="${esc(issueUrl(video, "rejected"))}" target="_blank" rel="noopener noreferrer">Reject</a>`
                 : ""
             }`
-          : `${openVideo}${openYouTube}${
+          : `${openVideo}${openYouTube}${upload}${
               video.status === "pending"
                 ? `<button class="approve" data-approve="${esc(video.id)}">Approve</button><button class="reject" data-reject="${esc(video.id)}">Reject</button>`
                 : ""
@@ -253,6 +291,9 @@ function renderVideos(items) {
       button.onclick = () => rejectVideo(button.dataset.reject);
     });
   }
+  container.querySelectorAll("[data-youtube]").forEach((button) => {
+    button.onclick = () => uploadToYouTube(button.dataset.youtube, button.dataset.format);
+  });
 }
 
 function renderHistory(items) {
@@ -277,17 +318,31 @@ function renderHistory(items) {
         const openYouTube = yt
           ? `<a class="download" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`
           : "";
+        const watch =
+          media !== "#"
+            ? `<button class="download" data-watch="${esc(video.id)}">Watch</button>`
+            : "";
+        const upload = youtubeUploadButton(video);
         return `<article class="item">
           <div class="item-top"><span class="tag ${status}">${status}</span><span class="muted small">${esc(video.format || "video")}</span></div>
           <h3>${esc(video.title)}</h3>
           <p>${esc(video.created_at || "")}</p>
-          <div class="actions">${openVideo}${openYouTube}</div>
+          <div class="actions">${watch}${openVideo}${openYouTube}${upload}</div>
         </article>`;
       })
       .join("") +
     (items.length > visible.length
       ? `<p class="muted small">Showing the latest ${visible.length} of ${items.length} editions. Open the GitHub archive for the rest.</p>`
       : "");
+  container.querySelectorAll("[data-watch]").forEach((button) => {
+    button.onclick = () => {
+      const video = videoIndex.get(String(button.dataset.watch));
+      if (video) openWatch(video);
+    };
+  });
+  container.querySelectorAll("[data-youtube]").forEach((button) => {
+    button.onclick = () => uploadToYouTube(button.dataset.youtube, button.dataset.format);
+  });
 }
 
 function renderStories(items) {
@@ -304,6 +359,83 @@ function renderStories(items) {
         </article>`;
       })
       .join("") || "<p class='muted'>No stories collected yet.</p>";
+}
+
+function openWatch(video) {
+  const dialog = $("watchDialog");
+  const player = $("watchPlayer");
+  if (!dialog || !player) return;
+  const media = safeUrl(video.media_url);
+  if (media === "#") return;
+  $("watchTitle").textContent = video.title || "Watch edition";
+  player.src = media;
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+  player.play().catch(() => {});
+}
+
+function closeWatch() {
+  const dialog = $("watchDialog");
+  const player = $("watchPlayer");
+  if (player) {
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+  }
+  if (dialog) dialog.close();
+}
+
+async function uploadToYouTube(videoId, format) {
+  const video = videoIndex.get(String(videoId));
+  if (!video) return;
+  const media = safeUrl(video.media_url);
+  if (media === "#") return;
+  const privacy = $("youtubePrivacy")?.value || "private";
+  const fmt = format === "vertical" ? "vertical" : "landscape";
+  if (MODE === "github") {
+    window.open(
+      `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+    return;
+  }
+  if (!confirm(`Upload ${fmt} to YouTube as ${privacy}?`)) return;
+  try {
+    await request("/api/youtube", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({video_url: media, format: fmt, title: video.title || "", privacy}),
+    });
+    const message = $("youtubeMessage");
+    if (message) message.textContent = `YouTube upload queued as ${privacy}. The dashboard updates when it finishes.`;
+    else alert("YouTube upload queued.");
+  } catch (error) {
+    handleError(error);
+  }
+}
+
+async function uploadLatest(format) {
+  const fmt = format === "vertical" ? "vertical" : "landscape";
+  const privacy = $("youtubePrivacy")?.value || "private";
+  if (MODE === "github") {
+    window.open(
+      `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+    return;
+  }
+  try {
+    await request("/api/youtube", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({format: fmt, privacy}),
+    });
+    $("youtubeMessage").textContent = `Latest ${fmt} upload queued as ${privacy}.`;
+  } catch (error) {
+    handleError(error);
+  }
 }
 
 async function approveVideo(videoId) {
@@ -400,6 +532,17 @@ function init() {
   };
   $("logoutBtn").onclick = () => signOut("");
   $("runBtn").onclick = startRun;
+  $("uploadLandscapeBtn").onclick = () => uploadLatest("landscape");
+  $("uploadVerticalBtn").onclick = () => uploadLatest("vertical");
+  $("watchClose").onclick = closeWatch;
+  $("watchDialog").addEventListener("close", () => {
+    const player = $("watchPlayer");
+    if (player) {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+    }
+  });
 
   if (MODE === "github") {
     showApp();

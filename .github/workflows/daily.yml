@@ -8,6 +8,22 @@ on:
         description: "Optional editorial focus"
         required: false
         default: ""
+      upload_video_url:
+        description: "Optional archived video URL to upload instead of the rendered edition"
+        required: false
+        default: ""
+      upload_format:
+        description: "landscape or vertical"
+        required: false
+        default: "landscape"
+      upload_title:
+        description: "Optional YouTube title"
+        required: false
+        default: ""
+      upload_privacy:
+        description: "private, unlisted or public"
+        required: false
+        default: "private"
 permissions:
   contents: write
 concurrency:
@@ -31,18 +47,31 @@ jobs:
           cache: "npm"
           cache-dependency-path: remotion/package-lock.json
       - name: Install pipeline dependencies
+        if: ${{ !inputs.upload_video_url }}
         run: pip install -r pipeline/requirements.txt
-      - name: Install FFmpeg and fallback TTS
+      - name: Install FFmpeg
+        if: ${{ !inputs.upload_video_url }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y espeak-ng ffmpeg
+          sudo apt-get install -y ffmpeg
+      - name: Sync editorial feedback
+        if: ${{ !inputs.upload_video_url }}
+        continue-on-error: true
+        env:
+          NETLIFY_SITE_URL: ${{ vars.NETLIFY_SITE_URL }}
+          NETLIFY_ADMIN_TOKEN: ${{ secrets.NETLIFY_ADMIN_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/sync_feedback.py
       - name: Collect news and write scripts
+        if: ${{ !inputs.upload_video_url }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           UKNOW_FOCUS: ${{ inputs.focus }}
         run: python pipeline/run.py
       - name: Generate narration with Gemini TTS
+        if: ${{ !inputs.upload_video_url }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
@@ -50,15 +79,18 @@ jobs:
           GEMINI_TTS_CHUNK_CHARS: ${{ vars.GEMINI_TTS_CHUNK_CHARS }}
         run: python scripts/generate_narration.py
       - name: Install Remotion dependencies
+        if: ${{ !inputs.upload_video_url }}
         working-directory: remotion
         run: npm ci
       - name: Render landscape and vertical editions
+        if: ${{ !inputs.upload_video_url }}
         working-directory: remotion
         run: |
           mkdir -p out
           npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=24 --audio-bitrate=192k
           npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=24 --audio-bitrate=192k
       - name: Validate rendered videos with FFmpeg
+        if: ${{ !inputs.upload_video_url }}
         run: |
           python - <<'PY'
           import glob, subprocess, sys
@@ -83,6 +115,7 @@ jobs:
                   sys.exit(f"{path} is too short")
           PY
       - name: Publish latest videos to the latest release
+        if: ${{ !inputs.upload_video_url }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -97,6 +130,7 @@ jobs:
             remotion/out/uk-now-vertical.mp4 \
             --clobber
       - name: Archive edition videos
+        if: ${{ !inputs.upload_video_url }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -126,22 +160,27 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS }}
+          YOUTUBE_VIDEO_URL: ${{ inputs.upload_video_url }}
+          YOUTUBE_FORMAT: ${{ inputs.upload_format }}
+          YOUTUBE_TITLE: ${{ inputs.upload_title }}
+          YOUTUBE_PRIVACY_STATUS: ${{ inputs.upload_privacy || vars.YOUTUBE_PRIVACY_STATUS }}
           YOUTUBE_UPLOAD_FORMATS: ${{ vars.YOUTUBE_UPLOAD_FORMATS }}
           YOUTUBE_UPLOAD_HOURS: ${{ vars.YOUTUBE_UPLOAD_HOURS }}
           YOUTUBE_UPLOAD_EVERY_HOURS: ${{ vars.YOUTUBE_UPLOAD_EVERY_HOURS }}
           YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA }}
         run: python scripts/upload_youtube.py
       - name: Update dashboard data
+        if: ${{ !inputs.upload_video_url }}
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: python scripts/update_newsroom.py
       - name: Commit dashboard data
+        if: ${{ !inputs.upload_video_url }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/data/stories.json frontend/data/videos.json frontend/data/video-history.json
+          git add frontend/data/stories.json frontend/data/videos.json frontend/data/video-history.json frontend/data/feedback.json
           if git diff --cached --quiet; then
             echo "No dashboard changes"
           else
