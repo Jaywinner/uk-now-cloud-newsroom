@@ -192,14 +192,6 @@
     "category": "Economy"
   },
   {
-    "id": "4efcdde8bba0f03fc2c75f4f",
-    "title": "Government urged to intervene at UK's most violent prison",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/government-urged-to-intervene-after-serious-failings-found-at-uks-most-violent-prison-13621380",
-    "published_at": "Tue, 08 Dec 2026 02:39:00 +0000",
-    "category": "Politics"
-  },
-  {
     "id": "f977db86ca094bc3e59285ef",
     "title": "The United Kingdom supports an integrated international approach to tackling drug trafficking in Africa: UK statement at the UN Security Council",
     "source": "GOV.UK",
@@ -320,6 +312,14 @@
     "category": "Politics"
   },
   {
+    "id": "752175b02915491134831466",
+    "title": "Prince Harry says circumstances around mother Diana’s death ‘were not innocent’",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/prince-harry-news-princess-diana-death-b3099142.html",
+    "published_at": "Tue, 08 Dec 2026 21:04:13 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "b62e08876c77f290baac793b",
     "title": "JCB chief summoned to face MPs over Russia war equipment claims",
     "source": "The Independent",
@@ -432,14 +432,6 @@
     "category": "Politics"
   },
   {
-    "id": "22c4ecafa95c29441607069d",
-    "title": "Seven jailed after daring £3.8 million Samsung lorry heist",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/crime/heathrow-airport-cargo-heist-samsung-b3098923.html",
-    "published_at": "Tue, 08 Dec 2026 16:05:46 GMT",
-    "category": "Local"
-  },
-  {
     "id": "4daea63d70b3b99ec27c2c29",
     "title": "UK natural capital accounts: 1998 to 2024",
     "source": "ONS",
@@ -456,18 +448,18 @@
     "category": "UK News"
   },
   {
-    "id": "f893d0a178877c0281671abb",
-    "title": "Profitability of UK companies: April to June 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/profitabilityofukcompaniesapriltojune2026",
-    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
-    "category": "UK News"
-  },
-  {
     "id": "557bda2b84a6b49e8c8e0de5",
     "title": "Calculating smoothed seasonally adjusted estimates at ONS",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/calculatingsmoothedseasonallyadjustedestimatesatons",
+    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "f893d0a178877c0281671abb",
+    "title": "Profitability of UK companies: April to June 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/profitabilityofukcompaniesapriltojune2026",
     "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
     "category": "UK News"
   },
@@ -488,20 +480,20 @@
     "category": "Weather"
   },
   {
-    "id": "4a5f097b4b6c542a0efb8765",
-    "title": "Economic activity and social change in the UK, real-time indicators: 3 December 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/economicactivityandsocialchangeintheukrealtimeindicators3december2026",
-    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
-    "category": "Technology"
-  },
-  {
     "id": "cc2a15cde3a582513e90ffdc",
     "title": "Experiences of NHS healthcare services in England: 03 December 2026",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/experiencesofnhshealthcareservicesinengland03december2026",
     "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
     "category": "Health"
+  },
+  {
+    "id": "4a5f097b4b6c542a0efb8765",
+    "title": "Economic activity and social change in the UK, real-time indicators: 3 December 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/economicactivityandsocialchangeintheukrealtimeindicators3december2026",
+    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
+    "category": "Technology"
   },
   {
     "id": "a214e84b1dfa6dee34f72cbb",
