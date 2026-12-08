@@ -1,4 +1,4 @@
-// espeak-ng at -s 148 speaks roughly 150 words per minute (2.5 words/second).
+// A rough starting estimate; calculateMetadata scales each segment to the real narration audio.
 const WORDS_PER_SECOND = 2.5;
 
 function framesForText(text, fps, minFrames, padFrames) {

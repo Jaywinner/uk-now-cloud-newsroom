@@ -10,7 +10,7 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 - A force-pushed `media` branch holds the latest two MP4s. `raw.githubusercontent.com` serves them inline, with range requests.
 - The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Netlify deploys.
 - The only required Netlify setting is `ADMIN_TOKEN`, a password you choose.
-- Gemini is optional. Without `GEMINI_API_KEY`, the pipeline writes a headline-based script from the RSS summaries.
+- Gemini is optional. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS. Without it, the pipeline writes a headline-based script from the RSS summaries and falls back to `espeak-ng`.
 
 ## Architecture
 
@@ -68,9 +68,10 @@ The daily workflow:
 
 1. Collects RSS stories and writes `output/stories.json`.
 2. Drafts a script with Gemini, or with the headline fallback when no key is set.
-3. Renders `uk-now-landscape.mp4` and `uk-now-vertical.mp4`.
-4. Force-pushes a one-commit `media` branch containing `media/uk-now-landscape.mp4` and `media/uk-now-vertical.mp4`.
-5. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`.
+3. Generates narration with Gemini TTS, falling back to `espeak-ng` if the key is missing or the TTS call fails.
+4. Renders `uk-now-landscape.mp4` and `uk-now-vertical.mp4` with animated backgrounds, story images, a headline ticker and a waveform.
+5. Force-pushes a one-commit `media` branch containing `media/uk-now-landscape.mp4` and `media/uk-now-vertical.mp4`.
+6. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`.
 
 The dashboard fetches:
 
@@ -87,16 +88,17 @@ The JSON fetch is cache-busted with a query string. The `media` branch only keep
 - **Netlify Free:** as of late 2026, new accounts receive 300 credits per month. Production deploys cost 15 credits each, bandwidth costs 20 credits/GB, and function compute costs 10 credits/GB-hour. Data-only commits are skipped by the `ignore` command, so a daily pipeline does not consume deploy credits. The initial deploy and code changes do. The videos are served by GitHub, not Netlify, which keeps bandwidth low. Check Netlify's current pricing before relying on the free plan.
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
 - **GitHub raw and the `media` branch:** no extra account or storage charge. GitHub's fair-use and repository limits still apply.
-- **Gemini:** optional. The free tier has quotas. The fallback script needs no key.
-- **`espeak-ng`:** free and local.
+- **Gemini:** optional. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas. Without the key, the pipeline uses the headline fallback and `espeak-ng`.
+- **`espeak-ng`:** free and local; fallback only. It is intelligible but robotic.
 
 Free tiers change. Verify current terms before a production launch.
 
 ## Honest MVP limitations
 
 - The dashboard and videos are public in the default Netlify mode. Use the optional Worker backend or a private deployment for embargoed material.
-- `espeak-ng` is intelligible but robotic. Replace the narration step with Piper or a hosted TTS provider.
-- The Remotion composition is a branded studio layout with headlines and lower thirds, not a photorealistic avatar or lip-sync.
+- Without `GEMINI_API_KEY`, narration falls back to `espeak-ng`, which is robotic. Add the key to use Gemini TTS.
+- The Remotion composition uses animated gradients, RSS story images with a slow Ken Burns move, kinetic headlines, a headline ticker and a waveform. It is not a photorealistic avatar or lip-sync.
+- Story images come from RSS `media:thumbnail`, `media:content` or enclosure fields. They remain the publishers' copyright. Review rights before public distribution.
 - The pipeline uses RSS metadata and summaries. It does not bypass paywalls or copy complete articles.
 - Approved videos are not published to social platforms. Download the MP4 and upload manually.
 - The `Start news production` button records a job in Netlify Blobs; it does not dispatch GitHub Actions. Use the workflow link or the Actions tab.
@@ -139,6 +141,23 @@ python pipeline/run.py
 
 Without `GEMINI_API_KEY`, the pipeline uses the headline fallback. It writes `output/script.json`, `output/stories.json`, the Remotion props and the narration text.
 
+Generate narration from the text files:
+
+```bash
+python scripts/generate_narration.py
+```
+
+The script uses Gemini TTS when `GEMINI_API_KEY` is set, otherwise `espeak-ng`. Both paths need `ffmpeg`; install `espeak-ng` and `ffmpeg` first if you use the fallback.
+
+### Gemini TTS voice
+
+Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step calls `gemini-2.5-flash-preview-tts` with the `Kore` voice by default. Override it with repository variables:
+
+- `GEMINI_TTS_VOICE`: `Kore`, `Puck`, `Charon`, `Aoede`, `Fenrir`, `Leda`, `Orus` or `Zephyr`.
+- `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-flash-preview-tts`.
+
+If the key is missing or the TTS request fails, the workflow falls back to `espeak-ng` so the edition still publishes. The first run without the key used the fallback voice.
+
 Update dashboard data locally:
 
 ```bash
@@ -164,18 +183,21 @@ Remotion:
 cd remotion
 npm install
 npm run studio
-npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json
-npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json
+npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=24 --audio-bitrate=192k
+npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=24 --audio-bitrate=192k
 ```
+
+## Video look
+
+The composition uses a dark navy and gold newsroom palette, animated gradient orbs and a grid, RSS story images with a slow Ken Burns move, a word-by-word headline reveal, a source chip, a waveform, a scrolling "more headlines" ticker, a global progress bar and an animated intro/outro. If a story has no usable image, the animated gradient is used instead. The pipeline validates image URLs before rendering and upgrades BBC thumbnails to 1280px.
 
 ## How video timing works
 
 `remotion/src/timeline.js` estimates each segment from its narration word count
-(about 2.5 words per second, matching `espeak-ng -s 148`). `calculateMetadata`
-then reads the real narration duration with `getAudioDurationInSeconds` and
-scales every segment proportionally to that duration. The composition length
-therefore matches the voice track instead of leaving a silent tail or cutting
-the narration off.
+(roughly 2.5 words per second). `calculateMetadata` then reads the real narration
+duration with `getAudioDurationInSeconds` and scales every segment proportionally
+to that duration. The composition length therefore matches the voice track
+instead of leaving a silent tail or cutting the narration off.
 
 Each edition has its own narration file:
 
@@ -183,7 +205,8 @@ Each edition has its own narration file:
 - `remotion/public/narration-vertical.mp3` for `UKNowVertical`
 
 The pipeline writes `output/narration-landscape.txt` and
-`output/narration-vertical.txt`; the workflow turns each into MP3.
+`output/narration-vertical.txt`; `scripts/generate_narration.py` turns each into
+MP3 with Gemini TTS, falling back to `espeak-ng`.
 
 ## Security
 
