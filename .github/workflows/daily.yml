@@ -1,7 +1,7 @@
 name: UK NOW Daily Newsroom
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
       focus:
@@ -95,6 +95,19 @@ jobs:
             remotion/out/uk-now-landscape.mp4 \
             remotion/out/uk-now-vertical.mp4 \
             --clobber
+      - name: Install YouTube upload dependencies
+        continue-on-error: true
+        run: pip install -r scripts/requirements-youtube.txt
+      - name: Upload to YouTube
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS }}
+          YOUTUBE_UPLOAD_FORMATS: ${{ vars.YOUTUBE_UPLOAD_FORMATS }}
+          YOUTUBE_UPLOAD_EVERY_HOURS: ${{ vars.YOUTUBE_UPLOAD_EVERY_HOURS }}
+        run: python scripts/upload_youtube.py
       - name: Update dashboard data
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}

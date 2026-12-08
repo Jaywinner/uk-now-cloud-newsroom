@@ -52,6 +52,15 @@ python scripts/generate_narration.py
   behavior so scheduled production does not spend Netlify deploy credits.
 - The production workflow uploads only the latest two MP4s to the `latest` GitHub
   Release. Do not store videos in `main`.
+- `scripts/upload_youtube.py` is optional. It uses `YOUTUBE_CLIENT_ID`,
+  `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
+  they are missing. Defaults: landscape only, `private`, every 4 hours. The
+  YouTube Data API quota is 1,600 units per upload, so the default project allows
+  about six uploads/day. The helper `scripts/youtube_auth.py` obtains the refresh
+  token. A manual run bypasses the 4-hour cadence. The upload step is
+  `continue-on-error`; a YouTube failure must not block the dashboard.
+- `scripts/update_newsroom.py` adds `youtube_url` to `videos.json` from
+  `output/youtube.json` when an upload succeeded.
 - The Netlify Function stores approval decisions in the `uknow` Blobs store.
   Keep the API contract: `GET /api/decisions`, `POST /api/approve`,
   `POST /api/run`.

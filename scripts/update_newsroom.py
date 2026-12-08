@@ -23,6 +23,7 @@ def main():
 
     script = read_json(OUT / "script.json", {})
     stories = read_json(OUT / "stories.json", [])
+    youtube = read_json(OUT / "youtube.json", {})
     title = script.get("title") or "UK NOW Daily News"
     created = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     base = f"https://github.com/{repo}/releases/download/latest"
@@ -35,6 +36,7 @@ def main():
             "status": "pending",
             "created_at": created,
             "media_url": f"{base}/{filename}?v={run_id}",
+            "youtube_url": (youtube.get(fmt) or {}).get("url", ""),
             "source_summary": "AI-generated draft; review sources and footage before publication.",
         }
         for fmt, filename in (
