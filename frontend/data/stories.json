@@ -5,7 +5,7 @@
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/cr0jx2pd6yy8o?at_medium=RSS&at_campaign=rss",
     "summary": "Indian national Kiran Kaur faces an immigration hearing as the government looks to deport her.",
-    "published_at": "Tue, 08 Dec 2026 11:28:35 GMT",
+    "published_at": "Tue, 08 Dec 2026 12:08:49 GMT",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f63d/live/8fe0dc80-5aa8-11f1-b277-cd187c78657d.jpg"
   },
   {
@@ -14,8 +14,8 @@
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/cmvg2n81lqpzo?at_medium=RSS&at_campaign=rss",
     "summary": "Carmichael John Williamson, who committed the crimes between 2014 and 2022, will also be supervised for two years after his release.",
-    "published_at": "Tue, 08 Dec 2026 11:11:40 GMT",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9cce/live/cf89dc10-c722-11f1-b881-4391ac746e04.jpg"
+    "published_at": "Tue, 08 Dec 2026 11:51:16 GMT",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b1e1/live/c31ecf60-f2fd-11f1-b77b-4144a083dc41.jpg"
   },
   {
     "id": "5b47493aa11365ae2ea8711d",
@@ -23,8 +23,8 @@
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/ck20v51z3zlzo?at_medium=RSS&at_campaign=rss",
     "summary": "A BBC investigation finds step-by-step details on how to make and detonate a pipe bomb using AI.",
-    "published_at": "Tue, 08 Dec 2026 09:51:06 GMT",
-    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d4d5/live/27d96a90-f2d2-11f1-a094-5fdc692f3e33.jpg"
+    "published_at": "Tue, 08 Dec 2026 11:52:41 GMT",
+    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d723/live/54580440-f300-11f1-99b6-a35a62fa4264.jpg"
   },
   {
     "id": "e5b1688425bf09c6595473f1",
@@ -46,11 +46,11 @@
   },
   {
     "id": "63c2cebd5be85971084bc4c7",
-    "title": "Man admits murdering security guard",
+    "title": "Double killer admits murdering security guard",
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/ckregpzn3572o?at_medium=RSS&at_campaign=rss",
     "summary": "Gary Stanley died in February after he was stabbed at Centre:MK in Milton Keynes.",
-    "published_at": "Tue, 08 Dec 2026 11:14:41 GMT",
+    "published_at": "Tue, 08 Dec 2026 11:45:54 GMT",
     "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/dbff/live/72498b30-1616-11f1-9697-634d5add2261.jpg"
   },
   {
@@ -189,13 +189,22 @@
     "image": "https://e3.365dm.com/26/12/1920x1080/skynews-stonehenge-wiltshire_7426722.jpg?20261207054741"
   },
   {
-    "id": "ee8f5c3033239b6a183f80e3",
-    "title": "Under-fire boss of Poundland owner steps aside as retail charity ambassador",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/under-fire-poundland-boss-steps-aside-as-retail-charity-ambassador-13621197",
-    "summary": "The executive who presided over last month's collapse of Poundland has stepped aside from his post at Britain's leading retail charity after a wave of employee protests.",
-    "published_at": "Mon, 07 Dec 2026 13:15:00 +0000",
-    "image": "https://e3.365dm.com/26/09/1920x1080/skynews-poundland-retail_7364343.jpg?20260929173320"
+    "id": "9a40a114079630e5946e4c70",
+    "title": "Two reappointments to the Board of the Royal Botanic Gardens, Kew",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/two-reappointments-to-the-board-of-the-royal-botanic-gardens-kew",
+    "summary": "David Richardson and Fay Cooke reappointed as Trustees of the Royal Botanic Gardens, Kew.",
+    "published_at": "2026-12-08T12:01:15+00:00",
+    "image": ""
+  },
+  {
+    "id": "11a094418848928ad8aafe30",
+    "title": "APHA to host international wildlife disease modelling conference",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/apha-to-host-international-wildlife-disease-modelling-conference",
+    "summary": "From 6 to 10 September 2027, researchers and practitioners will share how they use models to understand and manage diseases in wild animals.",
+    "published_at": "2026-12-08T11:45:04+00:00",
+    "image": ""
   },
   {
     "id": "02613e24a2a333bd92b87df2",
@@ -297,15 +306,6 @@
     "image": ""
   },
   {
-    "id": "fb5f561a05a84ba200eb0582",
-    "title": "Childhood first: Government raises social media age to 16 from May 2027",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
-    "summary": "UK children will grow up in a safer online world as the age for social media accounts will rise to 16 years old",
-    "published_at": "2026-12-07T22:30:02+00:00",
-    "image": ""
-  },
-  {
     "id": "2487ce0c73ad665d2b1b6304",
     "title": "New domestic abuse courts to protect victims and hold abusers to account",
     "source": "GOV.UK",
@@ -315,21 +315,21 @@
     "image": ""
   },
   {
-    "id": "0285ee4833118b6b38312b93",
-    "title": "The United Kingdom remains committed to a lasting diplomatic solution that ensures Iran never develops or acquires a nuclear weapon: UK statement at the UN Security Council",
+    "id": "fb5f561a05a84ba200eb0582",
+    "title": "Childhood first: Government raises social media age to 16 from May 2027",
     "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/speeches/the-united-kingdom-remains-committed-to-a-lasting-diplomatic-solution-that-ensures-iran-never-develops-or-acquires-a-nuclear-weapon-uk-statement-at-th",
-    "summary": "Statement by Ambassador Sarah MacIntosh, UK Permanent Representative to the UN, at the UN Security Council meeting on Iran.",
-    "published_at": "2026-12-07T21:52:42+00:00",
+    "url": "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
+    "summary": "UK children will grow up in a safer online world as the age for social media accounts will rise to 16 years old",
+    "published_at": "2026-12-07T22:30:00+00:00",
     "image": ""
   },
   {
-    "id": "32da1f6ecbb2b5fbeb82f61a",
-    "title": "Joint Statement on the Human Rights Situation in China",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/speeches/joint-statement-on-the-human-rights-situation-in-china",
-    "summary": "This joint statement is made on behalf of the following countries: Albania, Australia, Canada, Estonia, Israel, Japan, Latvia, Lithuania, Marshall Islands, North Macedonia, Palau, the United Kingdom, and the United States.",
-    "published_at": "2026-12-07T19:59:50+00:00",
+    "id": "4b1ecc6048aab6fd0d638086",
+    "title": "Army plan to demolish buildings in Imber ghost-town abandoned for more than 80 years",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/imber-village-uk-wiltshire-ww2-army-demolish-b3098676.html",
+    "summary": "Residents of the village were evacuated during WW2 so that soldiers could be trained there",
+    "published_at": "Tue, 08 Dec 2026 11:46:52 GMT",
     "image": ""
   },
   {
@@ -459,15 +459,6 @@
     "image": ""
   },
   {
-    "id": "355fa774c725794d8bd61e5c",
-    "title": "MPs back Burnham’s new Brexit EU deal as ministers hail £9bn boost to UK economy",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/brexit-reset-vote-today-andy-burnham-b3098340.html",
-    "summary": "Burnham’s Brexit reset bill passes its first hurdle in the Commons",
-    "published_at": "Tue, 08 Dec 2026 07:47:31 GMT",
-    "image": "https://static.independent.co.uk/2026/12/07/19/35/Screenshot-2026-12-07-191532.png?width=1200&auto=webp&trim=0%2C163%2C0%2C161"
-  },
-  {
     "id": "4daea63d70b3b99ec27c2c29",
     "title": "UK natural capital accounts: 1998 to 2024",
     "source": "ONS",
@@ -486,20 +477,20 @@
     "image": ""
   },
   {
-    "id": "557bda2b84a6b49e8c8e0de5",
-    "title": "Calculating smoothed seasonally adjusted estimates at ONS",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/calculatingsmoothedseasonallyadjustedestimatesatons",
-    "summary": "Outlines the details of calculating a smoothed seasonally adjusted estimate of monthly economic time series, such as GDP. This is to complement existing seasonally adjusted estimates.",
-    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
-    "image": ""
-  },
-  {
     "id": "f893d0a178877c0281671abb",
     "title": "Profitability of UK companies: April to June 2026",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/profitabilityofukcompaniesapriltojune2026",
     "summary": "The net rate of return on capital employed for UK private non-financial corporations related to their UK operations.",
+    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
+    "image": ""
+  },
+  {
+    "id": "557bda2b84a6b49e8c8e0de5",
+    "title": "Calculating smoothed seasonally adjusted estimates at ONS",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/calculatingsmoothedseasonallyadjustedestimatesatons",
+    "summary": "Outlines the details of calculating a smoothed seasonally adjusted estimate of monthly economic time series, such as GDP. This is to complement existing seasonally adjusted estimates.",
     "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
     "image": ""
   },
@@ -522,20 +513,20 @@
     "image": ""
   },
   {
-    "id": "cc2a15cde3a582513e90ffdc",
-    "title": "Experiences of NHS healthcare services in England: 03 December 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/experiencesofnhshealthcareservicesinengland03december2026",
-    "summary": "Patient experiences of accessing healthcare from the ONS Health Insight Survey, funded by NHS England. These are official statistics in development.",
-    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
-    "image": ""
-  },
-  {
     "id": "4a5f097b4b6c542a0efb8765",
     "title": "Economic activity and social change in the UK, real-time indicators: 3 December 2026",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/economicactivityandsocialchangeintheukrealtimeindicators3december2026",
     "summary": "Early experimental data and analysis on economic activity and social change in the UK. These real-time indicators are created using rapid response surveys, novel data sources and experimental methods.",
+    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
+    "image": ""
+  },
+  {
+    "id": "cc2a15cde3a582513e90ffdc",
+    "title": "Experiences of NHS healthcare services in England: 03 December 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/experiencesofnhshealthcareservicesinengland03december2026",
+    "summary": "Patient experiences of accessing healthcare from the ONS Health Insight Survey, funded by NHS England. These are official statistics in development.",
     "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
     "image": ""
   },
