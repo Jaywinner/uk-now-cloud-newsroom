@@ -84,7 +84,7 @@ The dashboard fetches:
 
 The JSON fetch is cache-busted with a query string. The `latest` release only keeps the latest edition, so the repository does not accumulate old video files. Earlier JSON versions remain in the `main` history.
 
-Every edition commits the refreshed dashboard JSON, so Netlify must deploy data-only commits as well. `netlify.toml` has no ignore rule that skips `frontend/data`; the build is a no-op. The workflow also deploys `frontend` through the Netlify CLI so data-only editions reach the live dashboard even when automatic builds are skipped. Set the repository variable `NETLIFY_SITE_NAME` to the Netlify site name (default `newsfromme`).
+Every edition commits the refreshed dashboard JSON, so Netlify must deploy data-only commits as well. `netlify.toml` has no ignore rule that skips `frontend/data`; the build is a no-op and the deploy publishes the new JSON.
 
 ## Free-plan notes
 
