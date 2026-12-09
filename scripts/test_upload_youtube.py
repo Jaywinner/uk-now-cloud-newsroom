@@ -154,6 +154,22 @@ class YouTubeMetadataTests(unittest.TestCase):
         self.assertFalse(added)
         youtube.playlistItems.return_value.insert.assert_not_called()
 
+    def test_archive_metadata_url_is_derived_from_archive_video(self):
+        video_url = (
+            "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/"
+            "archive/uk-now-landscape-48195300487.mp4"
+        )
+        self.assertEqual(
+            yt.metadata_url_for(video_url),
+            "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/"
+            "archive/uk-now-metadata-48195300487.json",
+        )
+        self.assertEqual(yt.metadata_url_for("https://example.com/latest.mp4"), "")
+
+    def test_sidecar_timestamp_is_parsed_as_utc(self):
+        parsed = yt.parse_datetime("2026-12-09T08:30:00Z")
+        self.assertEqual(parsed, datetime(2026, 12, 9, 8, 30, tzinfo=timezone.utc))
+
     def test_upload_cadence(self):
         at_four = datetime(2026, 12, 8, 4, 5, tzinfo=timezone.utc)
         at_five = datetime(2026, 12, 8, 5, 5, tzinfo=timezone.utc)

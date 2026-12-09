@@ -80,15 +80,43 @@ export default async (request) => {
     } catch {
       // An empty body is fine for a manual run request.
     }
+    const repo = process.env.GITHUB_REPO || "Jaywinner/uk-now-cloud-newsroom";
+    const ghToken = process.env.GITHUB_TOKEN || "";
+    if (!ghToken) {
+      return json({ error: "GITHUB_TOKEN is not configured in Netlify" }, 500);
+    }
+    const workflow = process.env.GITHUB_WORKFLOW || "daily.yml";
+    const focus = typeof payload.focus === "string" ? payload.focus.slice(0, 500) : "";
+    const response = await fetch(
+      `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${ghToken}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+        body: JSON.stringify({ ref: "main", inputs: { focus } }),
+      },
+    );
+    if (!response.ok) {
+      return json(
+        { error: `GitHub dispatch failed: ${response.status} ${await response.text()}` },
+        502,
+      );
+    }
     const jobId = `job-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const runUrl = `https://github.com/${repo}/actions/workflows/${workflow}`;
     await store.setJSON(`jobs/${jobId}`, {
       id: jobId,
       type: typeof payload.type === "string" ? payload.type : "daily",
-      focus: typeof payload.focus === "string" ? payload.focus : "",
+      focus,
       created_at: new Date().toISOString(),
-      status: "queued",
+      status: "dispatched",
+      run_url: runUrl,
     });
-    return json({ job_id: jobId, status: "queued" });
+    return json({ job_id: jobId, status: "dispatched", run_url: runUrl });
   }
 
   if (request.method === "POST" && route === "youtube") {
@@ -111,6 +139,8 @@ export default async (request) => {
       upload_privacy: ["private", "unlisted", "public"].includes(payload.privacy)
         ? payload.privacy
         : "private",
+      upload_metadata_url:
+        typeof payload.metadata_url === "string" ? payload.metadata_url.slice(0, 1000) : "",
     };
     const response = await fetch(
       `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`,

@@ -5,7 +5,7 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 ## What this does
 
 - GitHub Actions collects UK news, drafts a script, renders a long-form landscape briefing and a vertical short, and publishes them.
-- Netlify hosts the mobile dashboard and a serverless API for login, approvals and production requests.
+- Netlify hosts the responsive newsroom dashboard and a serverless API for login, approvals, one-click production dispatch and YouTube requests.
 - Netlify Blobs stores approval decisions and job records. There is no database to create and no database ID to copy.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
 - YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media.
@@ -209,7 +209,7 @@ The dashboard has a **Publish to YouTube** panel. Choose **Private**, **Unlisted
 - **Upload latest Short** to upload the current vertical Short.
 - **Upload to YouTube** on any archived edition to upload that specific file.
 
-The dashboard sends the request to the Netlify function, which dispatches the GitHub workflow with the video URL, format, title and privacy. Add `GITHUB_TOKEN` in Netlify (a fine-grained token with **Actions: write** and **Contents: read**) so the function can dispatch the workflow. `GITHUB_REPO` and `GITHUB_WORKFLOW` are optional overrides.
+The dashboard sends the request to the Netlify function, which dispatches the GitHub workflow with the video URL, format, title, privacy and the archive metadata sidecar URL. The sidecar carries the original script and narration timings, so manual archive uploads get the same SEO title, description, chapters, tags and daily playlist as automatic uploads. Add `GITHUB_TOKEN` in Netlify (a fine-grained token with **Actions: write** and **Contents: read**) so the function can dispatch the workflow and start productions. `GITHUB_REPO` and `GITHUB_WORKFLOW` are optional overrides.
 
 Archived editions also have a **Watch** button that opens the video in a player, and **Open video** remains for a direct download.
 When a daily playlist was created, the card also shows a **Daily playlist** link.
@@ -255,7 +255,7 @@ The default YouTube quota allows about six uploads per day; the four-upload defa
 
 ### Video archive and dashboard history
 
-Every run now uploads the landscape and vertical MP4s to the `archive` GitHub Release and appends both to `frontend/data/video-history.json`. The dashboard's **Video history** panel shows the full history with a Watch player and a per-edition YouTube upload button; the GitHub archive holds the media. Each entry includes the YouTube link when an upload succeeded.
+Every run now uploads the landscape and vertical MP4s plus a `uk-now-metadata-<run_id>.json` sidecar to the `archive` GitHub Release and appends both editions to `frontend/data/video-history.json`. The dashboard's **Video history** panel shows the full history with a Watch player and a per-edition YouTube upload button; the GitHub archive holds the media. Each entry includes the YouTube link when an upload succeeded and a `metadata_url` for fully optimised manual uploads. Older archive entries created before sidecars still upload with the edition title, tags and description, but chapters require a sidecar.
 
 - The `archive` release keeps 500 assets. At two editions per day that is about 250 days; at twelve a day it is about 41 days. The oldest assets are pruned.
 - The `latest` release still holds the current landscape and vertical files used by the dashboard player.
@@ -292,7 +292,7 @@ npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=
 
 ## Dashboard look
 
-The dashboard uses the UK NOW logo at `frontend/uk-now-logo.png` and the logo palette: navy `#050b2e`, red `#e11d2e`, blue `#2f6bff` and white. The tokens live at the top of `frontend/styles.css`. The old gold palette is gone. The header, login card, stats, buttons and tags use the brand colours; the manifest, favicon and theme colour use the navy.
+The dashboard uses the UK NOW logo at `frontend/uk-now-logo.png` with a warm editorial palette: paper `#f4f0e8`, ink `#111827`, red `#d92d3a`, navy `#0c1734` and soft green for approvals. The tokens live at the top of `frontend/styles.css`. The layout is a responsive two-column newsroom: a large serif headline, compact stats, a production composer, an editorial queue, an archive with search, and a right-hand YouTube/stories/feedback rail. The login screen is a split brand panel and token form. Approvals update the queue immediately and sync in the background; the desk also refreshes quietly every minute.
 
 ## Video look
 

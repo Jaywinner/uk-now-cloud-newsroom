@@ -48,6 +48,7 @@ def main():
             "youtube_privacy": yt.get("privacy", ""),
             "youtube_playlist_url": yt.get("playlist_url", ""),
             "youtube_playlist_title": yt.get("playlist_title", ""),
+            "metadata_url": f"{archive_base}/uk-now-metadata-{run_id}.json",
             "source_summary": "AI-generated draft; review sources and footage before publication.",
         }
         videos.append({**common, "media_url": f"{base}/{filename}?v={run_id}"})

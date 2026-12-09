@@ -382,6 +382,30 @@ def load_timings(fmt):
         return None
 
 
+def metadata_url_for(video_url):
+    match = re.search(r"/uk-now-(?:landscape|vertical)-(\d+)\.mp4(?:\?|$)", video_url or "")
+    if not match:
+        return ""
+    base = video_url.split("?", 1)[0].rsplit("/", 1)[0]
+    return f"{base}/uk-now-metadata-{match.group(1)}.json"
+
+
+def download_json(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "UKNOWNewsroomBot/1.0"})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        return json.load(response)
+
+
+def parse_datetime(value):
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
 def download_video(url, target):
     target.parent.mkdir(parents=True, exist_ok=True)
     request = urllib.request.Request(url, headers={"User-Agent": "UKNOWNewsroomBot/1.0"})
@@ -459,8 +483,30 @@ def main():
         print("YouTube upload skipped: no valid formats")
         return
 
+    sidecar = {}
+    if video_url:
+        metadata_url = env("YOUTUBE_METADATA_URL") or metadata_url_for(video_url)
+        if metadata_url:
+            try:
+                sidecar = download_json(metadata_url)
+                print(f"Loaded archive metadata: {metadata_url}")
+            except Exception as ex:
+                print(f"::warning::Archive metadata unavailable: {metadata_url} ({ex})")
+        else:
+            print("::warning::No archive metadata sidecar; using current script and no chapters")
+
+    timings_by_format = sidecar.get("timings") if isinstance(sidecar, dict) else {}
+    if not isinstance(timings_by_format, dict):
+        timings_by_format = {}
+    edition_now = parse_datetime(sidecar.get("created_at")) if isinstance(sidecar, dict) else None
+    metadata_now = edition_now or now
+    playlist_now = edition_now or now
+
     try:
-        script = json.loads((OUT / "script.json").read_text())
+        if isinstance(sidecar, dict) and isinstance(sidecar.get("script"), dict):
+            script = sidecar["script"]
+        else:
+            script = json.loads((OUT / "script.json").read_text())
     except (FileNotFoundError, json.JSONDecodeError) as ex:
         if video_url:
             script = {"title": title_override or "UK NOW", "stories": [], "short_clips": []}
@@ -482,7 +528,7 @@ def main():
         if not path.exists():
             print(f"::warning::YouTube upload skipped: {path} is missing")
             continue
-        timings = None if video_url else load_timings(fmt)
+        timings = timings_by_format.get(fmt) if video_url else load_timings(fmt)
         metadata = build_metadata(
             script,
             fmt,
@@ -490,7 +536,7 @@ def main():
             synthetic,
             title_override,
             timings=timings,
-            now=now,
+            now=metadata_now,
         )
         try:
             video = upload_video(youtube, path, metadata)
@@ -503,15 +549,17 @@ def main():
             continue
         url = f"https://youtu.be/{video['id']}"
         result = {"id": video["id"], "url": url, "privacy": privacy}
-        if playlist_enabled and not video_url and not playlist_error:
+        if playlist_enabled and not playlist_error:
             try:
                 if daily_playlist_id is None:
-                    daily_playlist_id = ensure_daily_playlist(youtube, now, playlist_privacy)
+                    daily_playlist_id = ensure_daily_playlist(
+                        youtube, playlist_now, playlist_privacy
+                    )
                 added = add_video_to_playlist(youtube, daily_playlist_id, video["id"])
                 result.update(
                     {
                         "playlist_id": daily_playlist_id,
-                        "playlist_title": playlist_title(now),
+                        "playlist_title": playlist_title(playlist_now),
                         "playlist_url": f"https://www.youtube.com/playlist?list={daily_playlist_id}",
                         "playlist_added": added,
                     }

@@ -273,6 +273,14 @@ The upload script now prepares the YouTube listing before it calls the API:
   playlist with the same title and skips duplicate video IDs, so a rerun does
   not add the same video twice.
 
+Manual archive uploads use the same preparation. Each archive edition has a
+`uk-now-metadata-<run_id>.json` sidecar with the original script and narration
+timings. The dashboard passes its URL as `YOUTUBE_METADATA_URL`; the upload
+script downloads it and derives the title, description, chapters, tags and
+playlist date from the archived edition. Archive entries created before
+sidecars still upload with the edition title and standard description/tags, but
+they cannot have accurate chapters without the original timings.
+
 Chapters and playlists need the full `https://www.googleapis.com/auth/youtube`
 scope. The upload-only scope can upload videos but cannot create playlists. If
 the playlist step logs a permission warning, re-run `scripts/youtube_auth.py`

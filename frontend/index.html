@@ -3,127 +3,230 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#050b2e">
+  <meta name="theme-color" content="#f4f0e8">
   <meta name="description" content="UK NOW newsroom control centre">
   <title>UK NOW — Newsroom</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="uk-now-logo.png" type="image/png">
   <link rel="apple-touch-icon" href="uk-now-logo.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
-<body>
-  <div class="shell">
-    <header class="topbar">
-      <div class="brand">
-        <img class="brand-logo" src="uk-now-logo.png" alt="UK NOW logo">
-        <span class="brand-text"><span class="brand-name">UK <b>NOW</b></span><small>NEWSROOM</small></span>
-      </div>
-      <div class="top-actions">
-        <nav id="githubLinks" class="toplinks" hidden>
-          <a id="repoLink" href="#" target="_blank" rel="noopener noreferrer">Repo</a>
-          <a id="issuesLink" href="#" target="_blank" rel="noopener noreferrer">Issues</a>
-        </nav>
-        <span id="connection" class="status">● Disconnected</span>
+<body class="auth-mode">
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="UK NOW newsroom home">
+        <img class="brand-logo" src="uk-now-logo.png" alt="">
+        <span class="brand-copy"><span class="brand-name">UK <b>NOW</b></span><small>NEWSROOM</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Newsroom sections">
+        <a href="#overview">Overview</a>
+        <a href="#queuePanel">Review</a>
+        <a href="#historyPanel">Archive</a>
+        <a href="#youtubePanel">YouTube</a>
+      </nav>
+      <div class="header-actions">
+        <span id="connection" class="connection-pill"><span class="connection-dot" aria-hidden="true"></span><span class="connection-text">Connecting</span></span>
+        <button id="logoutBtn" class="btn btn-ghost" type="button">Sign out</button>
       </div>
     </header>
 
-    <main>
-      <section id="login" class="panel login">
-        <img class="login-logo" src="uk-now-logo.png" alt="UK NOW logo">
-        <p class="eyebrow">PRIVATE NEWSROOM</p>
-        <h1>Welcome back.</h1>
-        <p class="muted">Sign in to manage research, production and approvals.</p>
-        <label>Admin access token<input id="token" type="password" autocomplete="current-password" placeholder="Enter your newsroom token"></label>
-        <button id="loginBtn" class="primary">Connect to newsroom</button>
-        <p id="loginError" class="error"></p>
+    <main class="page">
+      <section id="login" class="auth">
+        <div class="auth-story">
+          <img class="auth-logo" src="uk-now-logo.png" alt="UK NOW logo">
+          <p class="eyebrow light">UK NOW / PRIVATE NEWSROOM</p>
+          <h1>Britain,<br><em>informed.</em></h1>
+          <p class="auth-lead">A calmer way to shape the daily briefing, review every cut and get the story out with confidence.</p>
+          <div class="auth-points">
+            <span>Original reporting workflow</span>
+            <span>Human review before publish</span>
+            <span>Built for UK newsrooms</span>
+          </div>
+        </div>
+        <div class="auth-form">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>Open the newsroom.</h2>
+          <p class="muted">Use your admin token to pick up where you left off.</p>
+          <form id="loginForm" class="form-stack">
+            <label for="token">Admin access token</label>
+            <input id="token" type="password" autocomplete="current-password" placeholder="Enter your newsroom token" required>
+            <button id="loginBtn" class="btn btn-primary btn-full" type="submit">Enter newsroom</button>
+          </form>
+          <p id="loginError" class="form-error" role="alert"></p>
+          <p class="auth-foot">Private workspace · UK NOW editorial systems</p>
+        </div>
       </section>
 
       <section id="app" hidden>
-        <div class="welcome">
-          <div><p class="eyebrow">CONTROL CENTRE</p><h1>Your newsroom.</h1><p class="muted">Research, produce and review UK news from your phone.</p></div>
-          <button id="logoutBtn" class="quiet">Sign out</button>
+        <section id="overview" class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">UK NOW / NEWSROOM</p>
+            <h1>Make the next edition <em>matter.</em></h1>
+            <p class="hero-sub">One calm place to shape the bulletin, review the cut and get it published — without the busywork.</p>
+            <div class="hero-actions">
+              <a id="heroCreate" class="btn btn-primary" href="#createPanel">Start a broadcast</a>
+              <button id="refreshBtn" class="btn btn-quiet" type="button">Refresh desk</button>
+            </div>
+          </div>
+          <aside class="hero-note" aria-label="Newsroom status">
+            <span class="live-dot" aria-hidden="true"></span>
+            <div>
+              <strong id="heroGreeting">Good morning</strong>
+              <span>Your desk is ready. The next edition starts here.</span>
+            </div>
+          </aside>
+        </section>
+
+        <section class="stat-grid" aria-label="Newsroom overview">
+          <article class="stat-card">
+            <span class="stat-icon">01</span>
+            <div><span class="stat-label">Stories collected</span><strong id="storyCount">—</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">02</span>
+            <div><span class="stat-label">Editions produced</span><strong id="videoCount">—</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">03</span>
+            <div><span class="stat-label">Awaiting review</span><strong id="pendingCount">—</strong></div>
+          </article>
+        </section>
+
+        <div class="workspace">
+          <div class="workspace-main">
+            <section id="createPanel" class="card composer">
+              <div class="card-head">
+                <div><p class="eyebrow">PRODUCTION</p><h2>Create a broadcast</h2></div>
+                <span class="pill">Serverless</span>
+              </div>
+              <p class="card-intro">Set the brief, then let the workflow collect stories, draft the script and render both editions.</p>
+              <div class="field-grid">
+                <label>Production type
+                  <select id="productionType">
+                    <option value="daily">Daily UK news — landscape + vertical</option>
+                    <option value="manual">Manual UK news request</option>
+                  </select>
+                </label>
+                <label>Editorial focus <span class="optional">optional</span>
+                  <input id="focus" placeholder="e.g. UK economy, politics, technology">
+                </label>
+              </div>
+              <div class="composer-actions">
+                <button id="runBtn" class="btn btn-primary" type="button">Queue production</button>
+                <a id="workflowLink" class="text-link" href="#" target="_blank" rel="noopener noreferrer">Open workflow <span aria-hidden="true">↗</span></a>
+              </div>
+              <p id="runMessage" class="inline-message" role="status"></p>
+            </section>
+
+            <section id="runPanel" class="card" hidden>
+              <div class="card-head">
+                <div><p class="eyebrow">PRODUCTION</p><h2>Run the daily edition</h2></div>
+                <span class="pill">GitHub Actions</span>
+              </div>
+              <p class="card-intro">GitHub Actions collects the news, drafts the script and renders both editions. There is no server to manage.</p>
+              <a id="runLink" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Open the production workflow</a>
+              <p class="muted small">Tap “Run workflow” on GitHub. This desk updates when the run finishes.</p>
+            </section>
+
+            <section id="queuePanel" class="card">
+              <div class="card-head queue-head">
+                <div><p class="eyebrow">EDITORIAL QUEUE</p><h2>Videos for review</h2></div>
+                <div class="segmented" id="queueFilter" role="group" aria-label="Filter videos">
+                  <button class="segmented-btn is-active" data-filter="all" type="button">All</button>
+                  <button class="segmented-btn" data-filter="pending" type="button">Pending</button>
+                  <button class="segmented-btn" data-filter="approved" type="button">Approved</button>
+                  <button class="segmented-btn" data-filter="rejected" type="button">Rejected</button>
+                </div>
+              </div>
+              <p id="approvalHint" class="inline-hint" hidden>Approving or rejecting opens a prefilled GitHub issue. Submit it to record the decision, then refresh.</p>
+              <div id="videos" class="stack" aria-live="polite">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+              </div>
+            </section>
+
+            <section id="historyPanel" class="card">
+              <div class="card-head history-head">
+                <div><p class="eyebrow">ARCHIVE</p><h2>Video history</h2></div>
+                <div class="history-tools">
+                  <label class="search-field" for="historySearch">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="historySearch" type="search" placeholder="Search archive" autocomplete="off">
+                  </label>
+                  <a id="archiveLink" class="text-link" href="#" target="_blank" rel="noopener noreferrer">GitHub archive <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <p class="card-intro">Every generated edition is kept in the archive release. Watch any edition here, then upload it to YouTube when you are ready.</p>
+              <div id="history" class="history-list" aria-live="polite">
+                <div class="skeleton-row"></div>
+                <div class="skeleton-row"></div>
+              </div>
+              <button id="historyMore" class="btn btn-quiet btn-full" type="button" hidden>Show more editions</button>
+            </section>
+          </div>
+
+          <aside class="workspace-side">
+            <section id="youtubePanel" class="card youtube-card">
+              <div class="card-head">
+                <div><p class="eyebrow">YOUTUBE</p><h2>Publish</h2></div>
+                <a id="youtubeStudioLink" class="text-link" href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">Studio <span aria-hidden="true">↗</span></a>
+              </div>
+              <p class="card-intro">Upload the latest edition or an archived video. Chapters, search metadata and daily playlists are prepared automatically.</p>
+              <label>Privacy
+                <select id="youtubePrivacy">
+                  <option value="private">Private</option>
+                  <option value="unlisted">Unlisted</option>
+                  <option value="public">Public</option>
+                </select>
+              </label>
+              <div class="button-stack">
+                <button id="uploadLandscapeBtn" class="btn btn-primary btn-full" type="button">Upload latest landscape</button>
+                <button id="uploadVerticalBtn" class="btn btn-quiet btn-full" type="button">Upload latest Short</button>
+              </div>
+              <p id="youtubeMessage" class="inline-message" role="status"></p>
+            </section>
+
+            <section id="storiesPanel" class="card">
+              <div class="card-head"><div><p class="eyebrow">NEWS INTELLIGENCE</p><h2>Latest stories</h2></div></div>
+              <div id="stories" class="story-list" aria-live="polite">
+                <div class="skeleton-row"></div>
+                <div class="skeleton-row"></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head"><div><p class="eyebrow">EDITORIAL FEEDBACK</p><h2>Rejection notes</h2></div></div>
+              <p class="card-intro">Rejection reasons are saved and sent to the next script so the same mistake is not repeated.</p>
+              <div id="feedback" class="feedback-list" aria-live="polite"></div>
+            </section>
+          </aside>
         </div>
 
-        <section class="stats">
-          <article class="stat"><span>Stories collected</span><strong id="storyCount">—</strong></article>
-          <article class="stat"><span>Videos generated</span><strong id="videoCount">—</strong></article>
-          <article class="stat"><span>Awaiting approval</span><strong id="pendingCount">—</strong></article>
-        </section>
-
-        <section id="createPanel" class="panel create">
-          <div class="section-heading"><div><p class="eyebrow">PRODUCTION</p><h2>Create a broadcast</h2></div><span class="pill">Serverless</span></div>
-          <p class="muted">Record a production request, then run the GitHub Actions workflow to collect stories, draft scripts and render video.</p>
-          <label>Production type
-            <select id="productionType">
-              <option value="daily">Daily UK news — landscape + vertical</option>
-              <option value="manual">Manual UK news request</option>
-            </select>
-          </label>
-          <label>Optional editorial focus<input id="focus" placeholder="e.g. UK economy, politics, technology"></label>
-          <button id="runBtn" class="primary">Start news production</button>
-          <p id="runMessage" class="muted small"></p>
-          <p class="muted small">After recording the request, <a id="workflowLink" href="#" target="_blank" rel="noopener noreferrer">run the GitHub Actions workflow</a>.</p>
-        </section>
-
-        <section id="runPanel" class="panel create" hidden>
-          <div class="section-heading"><div><p class="eyebrow">PRODUCTION</p><h2>Run the daily edition</h2></div><span class="pill">GitHub Actions</span></div>
-          <p class="muted">GitHub Actions collects the news, drafts the script and renders both editions. There is no server to manage.</p>
-          <a id="runLink" class="primary button-link" href="#" target="_blank" rel="noopener noreferrer">Open the production workflow</a>
-          <p class="muted small">Tap “Run workflow” on GitHub. The dashboard updates when the run finishes.</p>
-        </section>
-
-        <section class="panel">
-          <div class="section-heading"><div><p class="eyebrow">EDITORIAL QUEUE</p><h2>Videos for review</h2></div><button id="refreshBtn" class="quiet">Refresh</button></div>
-          <p id="approvalHint" class="muted small" hidden>Approving or rejecting opens a prefilled GitHub issue. Submit it to record the decision, then refresh.</p>
-          <div id="videos" class="stack"><p class="muted">Loading newsroom…</p></div>
-        </section>
-
-        <section class="panel">
-          <div class="section-heading"><div><p class="eyebrow">ARCHIVE</p><h2>Video history</h2></div><a id="archiveLink" class="quiet" href="#" target="_blank" rel="noopener noreferrer">GitHub archive</a></div>
-          <p class="muted small">Every generated edition is kept in the archive release. Watch any edition here, then upload it to YouTube when you are ready.</p>
-          <div id="history" class="stack"><p class="muted">Loading history…</p></div>
-        </section>
-
-        <section class="panel">
-          <div class="section-heading"><div><p class="eyebrow">EDITORIAL FEEDBACK</p><h2>Rejection notes</h2></div></div>
-          <p class="muted small">Rejection reasons are saved and sent to the next script so the same mistake is not repeated.</p>
-          <div id="feedback" class="stack"><p class="muted">Loading feedback…</p></div>
-        </section>
-
-        <section id="youtubePanel" class="panel">
-          <div class="section-heading"><div><p class="eyebrow">YOUTUBE</p><h2>Publish to YouTube</h2></div><a id="youtubeStudioLink" class="quiet" href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">YouTube Studio</a></div>
-          <p class="muted small">Upload the latest landscape edition, the vertical Short, or an archived video. Private is the default; publish in Studio when ready.</p>
-          <label>Privacy
-            <select id="youtubePrivacy">
-              <option value="private">Private</option>
-              <option value="unlisted">Unlisted</option>
-              <option value="public">Public</option>
-            </select>
-          </label>
-          <div class="actions">
-            <button id="uploadLandscapeBtn" class="primary">Upload latest landscape</button>
-            <button id="uploadVerticalBtn" class="download">Upload latest Short</button>
-          </div>
-          <p id="youtubeMessage" class="muted small"></p>
-        </section>
-
-        <section class="panel">
-          <div class="section-heading"><div><p class="eyebrow">NEWS INTELLIGENCE</p><h2>Latest collected stories</h2></div></div>
-          <div id="stories" class="stack"><p class="muted">Loading stories…</p></div>
-        </section>
-        <footer>UK NOW · Verify before publishing · Synthetic media must be disclosed</footer>
+        <footer class="site-footer">
+          <span>UK NOW · Britain, informed.</span>
+          <span>Verify before publishing · Synthetic media must be disclosed</span>
+          <nav id="githubLinks" class="footer-links" hidden>
+            <a id="repoLink" href="#" target="_blank" rel="noopener noreferrer">Repository</a>
+            <a id="issuesLink" href="#" target="_blank" rel="noopener noreferrer">Issues</a>
+          </nav>
+        </footer>
       </section>
     </main>
-
-    <dialog id="watchDialog" class="watch-dialog">
-      <div class="watch-head">
-        <h2 id="watchTitle">Watch edition</h2>
-        <button id="watchClose" class="quiet" type="button">Close</button>
-      </div>
-      <video id="watchPlayer" controls playsinline preload="metadata"></video>
-    </dialog>
   </div>
-  <script src="config.js?v=2"></script>
-  <script src="app.js?v=3"></script>
+
+  <dialog id="watchDialog" class="watch-dialog">
+    <div class="watch-head">
+      <div><p class="eyebrow">NOW PLAYING</p><h2 id="watchTitle">Watch edition</h2></div>
+      <button id="watchClose" class="btn btn-quiet" type="button">Close</button>
+    </div>
+    <video id="watchPlayer" controls playsinline preload="metadata"></video>
+  </dialog>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

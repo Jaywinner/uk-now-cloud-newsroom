@@ -1,14 +1,27 @@
 const $ = (id) => document.getElementById(id);
 const CONFIG = window.UKNOW_CONFIG || {};
-const API = String(CONFIG.API_BASE || "").replace(/\/$/, "");
-const MODE = CONFIG.MODE || (API ? "worker" : "github");
+const QUERY = new URLSearchParams(location.search);
+const API = String(QUERY.get("api") || CONFIG.API_BASE || "").replace(/\/$/, "");
+const MODE = QUERY.get("mode") || CONFIG.MODE || (API ? "worker" : "github");
 const REPO = String(CONFIG.REPO || "").replace(/^\/|\/$/g, "");
 const BRANCH = CONFIG.BRANCH || "main";
 const WORKFLOW = CONFIG.WORKFLOW || "daily.yml";
 const DATA_BASE =
+  QUERY.get("data") ||
   String(CONFIG.DATA_BASE || "").replace(/\/$/, "") ||
-  `https://raw.githubusercontent.com/${REPO}/${BRANCH}/frontend/data`;
+  (MODE === "netlify" ? `https://raw.githubusercontent.com/${REPO}/${BRANCH}/frontend/data` : "");
 let token = sessionStorage.getItem("uknow_token") || "";
+
+const state = {
+  stories: [],
+  videos: [],
+  history: [],
+  feedback: [],
+  filter: "all",
+  historyQuery: "",
+  historyLimit: 12,
+  decisions: {},
+};
 const videoIndex = new Map();
 
 class HttpError extends Error {
@@ -47,121 +60,12 @@ async function fetchJson(path) {
   return response.json();
 }
 
-function setConnection(text, ok) {
-  const el = $("connection");
-  el.textContent = text;
-  el.style.color = ok ? "var(--green)" : "";
-}
-
-function showLogin() {
-  $("login").hidden = false;
-  $("app").hidden = true;
-}
-
-function showApp() {
-  $("login").hidden = true;
-  $("app").hidden = false;
-}
-
-function setModeUi() {
-  const github = MODE === "github";
-  $("logoutBtn").hidden = github;
-  $("createPanel").hidden = github;
-  $("runPanel").hidden = !github;
-  $("approvalHint").hidden = !github;
-  $("githubLinks").hidden = false;
-  $("runLink").href = `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`;
-  $("workflowLink").href = `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`;
-  $("issuesLink").href = `https://github.com/${REPO}/issues`;
-  $("repoLink").href = `https://github.com/${REPO}`;
-  $("archiveLink").href = `https://github.com/${REPO}/releases/tag/archive`;
-  if (github) setConnection("● GitHub Pages", true);
-}
-
-function issueUrl(video, decision) {
-  const verb = decision === "approved" ? "Approve" : "Reject";
-  const title = `${verb} ${video.id}`;
-  const body = `Decision: ${decision}\nVideo: ${video.id}\n\nNote: `;
-  return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-}
-
-function videoPreview(media) {
-  return media === "#"
-    ? ""
-    : `<video class="preview" controls playsinline preload="metadata" src="${esc(media)}"></video>`;
-}
-
-function youtubeLink(video) {
-  const id = String(video.youtube_id || "").trim();
-  const privacy = String(video.youtube_privacy || "").toLowerCase();
-  const watch = safeUrl(video.youtube_url);
-  if (privacy === "private" && id) {
-    return {
-      href: `https://studio.youtube.com/video/${encodeURIComponent(id)}/edit`,
-      label: "YouTube Studio",
-    };
-  }
-  return watch === "#" ? null : {href: watch, label: "YouTube"};
-}
-
-function playlistLink(video) {
-  const href = safeUrl(video.youtube_playlist_url || "");
-  if (href === "#") return "";
-  return `<a class="download" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Daily playlist</a>`;
-}
-
-async function loadGithub() {
-  $("videos").innerHTML = "<p class='muted'>Loading newsroom…</p>";
-  $("history").innerHTML = "<p class='muted'>Loading history…</p>";
-  $("stories").innerHTML = "<p class='muted'>Loading stories…</p>";
-  try {
-    const [stories, videos, history, feedback] = await Promise.all([
-      fetchJson("data/stories.json"),
-      fetchJson("data/videos.json"),
-      fetchJson("data/video-history.json"),
-      fetchJson("data/feedback.json"),
-    ]);
-    renderDashboard(
-      Array.isArray(stories) ? stories : [],
-      Array.isArray(videos) ? videos : [],
-      Array.isArray(history) ? history : [],
-      Array.isArray(feedback) ? feedback : [],
-    );
-    setConnection("● GitHub Pages", true);
-  } catch (error) {
-    setConnection("● Data unavailable", false);
-    $("videos").innerHTML = `<p class="error">Could not load dashboard data: ${esc(error.message)}</p>`;
-    $("history").innerHTML = `<p class="error">Could not load history: ${esc(error.message)}</p>`;
-    $("stories").innerHTML = "";
-  }
-}
-
-async function loadNetlify() {
-  const [stories, videos, history, feedback, decisionData] = await Promise.all([
-    fetchJson("stories.json"),
-    fetchJson("videos.json"),
-    fetchJson("video-history.json"),
-    fetchJson("feedback.json"),
-    request("/api/decisions"),
-  ]);
-  const decisions = decisionData.decisions || {};
-  const merged = (Array.isArray(videos) ? videos : []).map((video) => ({
-    ...video,
-    ...(decisions[video.id] || {}),
-  }));
-  renderDashboard(
-    Array.isArray(stories) ? stories : [],
-    merged,
-    Array.isArray(history) ? history : [],
-    Array.isArray(feedback) ? feedback : [],
-  );
-}
-
 async function request(path, opts = {}) {
   const base = MODE === "netlify" ? "" : API;
   if (!base && MODE !== "netlify") throw new Error("Set API_BASE in frontend/config.js");
   const response = await fetch(base + path, {
     ...opts,
+    cache: "no-store",
     headers: {Authorization: "Bearer " + token, ...(opts.headers || {})},
   });
   if (!response.ok) {
@@ -183,6 +87,189 @@ async function request(path, opts = {}) {
     : response;
 }
 
+function setConnection(label, tone = "idle") {
+  const el = $("connection");
+  if (!el) return;
+  el.classList.remove("is-live", "is-error");
+  if (tone === "live") el.classList.add("is-live");
+  if (tone === "error") el.classList.add("is-error");
+  const text = el.querySelector(".connection-text");
+  if (text) text.textContent = label;
+  else el.textContent = label;
+}
+
+function updateGreeting() {
+  const el = $("heroGreeting");
+  if (!el) return;
+  const hour = new Date().getHours();
+  el.textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+}
+
+function showLogin() {
+  const login = $("login");
+  const app = $("app");
+  if (login) login.hidden = false;
+  if (app) app.hidden = true;
+  document.body.classList.add("auth-mode");
+  if ($("logoutBtn")) $("logoutBtn").hidden = true;
+}
+
+function showApp() {
+  const login = $("login");
+  const app = $("app");
+  if (login) login.hidden = true;
+  if (app) app.hidden = false;
+  document.body.classList.remove("auth-mode");
+  if ($("logoutBtn")) $("logoutBtn").hidden = MODE === "github";
+  updateGreeting();
+}
+
+function setModeUi() {
+  const github = MODE === "github";
+  $("logoutBtn").hidden = github;
+  $("createPanel").hidden = github;
+  $("runPanel").hidden = !github;
+  $("approvalHint").hidden = !github;
+  $("githubLinks").hidden = false;
+  if ($("heroCreate")) $("heroCreate").hidden = github;
+  const workflowUrl = `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`;
+  $("runLink").href = workflowUrl;
+  $("workflowLink").href = workflowUrl;
+  $("issuesLink").href = `https://github.com/${REPO}/issues`;
+  $("repoLink").href = `https://github.com/${REPO}`;
+  $("archiveLink").href = `https://github.com/${REPO}/releases/tag/archive`;
+  setConnection(github ? "GitHub Pages" : "Private desk", github ? "live" : "idle");
+}
+
+function issueUrl(video, decision) {
+  const verb = decision === "approved" ? "Approve" : "Reject";
+  const title = `${verb} ${video.id}`;
+  const body = `Decision: ${decision}\nVideo: ${video.id}\n\nNote: `;
+  return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+function statusClass(status) {
+  const value = String(status || "").toLowerCase();
+  return ["pending", "approved", "rejected"].includes(value) ? value : "unknown";
+}
+
+function formatLabel(format) {
+  const value = String(format || "").toLowerCase();
+  if (value === "vertical") return "Short";
+  if (value === "landscape") return "Landscape";
+  return value ? value[0].toUpperCase() + value.slice(1) : "Video";
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value || "";
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
+function shortDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Undated";
+  return new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short"}).format(date);
+}
+
+function emptyState(title, text) {
+  return `<div class="empty-state"><strong>${esc(title)}</strong><p>${esc(text)}</p></div>`;
+}
+
+function toast(message, type = "info", timeout = 4200) {
+  const region = $("toastRegion");
+  if (!region) return;
+  const el = document.createElement("div");
+  el.className = `toast ${type}`;
+  const text = document.createElement("span");
+  text.textContent = message;
+  el.append(text);
+  region.append(el);
+  requestAnimationFrame(() => el.classList.add("is-visible"));
+  setTimeout(() => {
+    el.classList.remove("is-visible");
+    setTimeout(() => el.remove(), 250);
+  }, timeout);
+}
+
+function handleError(error) {
+  if (error.status === 401) signOut(error.message);
+  else toast(error.message || "Something went wrong.", "error");
+}
+
+function youtubeLink(video) {
+  const id = String(video.youtube_id || "").trim();
+  const privacy = String(video.youtube_privacy || "").toLowerCase();
+  const watch = safeUrl(video.youtube_url);
+  if (privacy === "private" && id) {
+    return {
+      href: `https://studio.youtube.com/video/${encodeURIComponent(id)}/edit`,
+      label: "Studio",
+    };
+  }
+  return watch === "#" ? null : {href: watch, label: "YouTube"};
+}
+
+function playlistLink(video) {
+  const href = safeUrl(video.youtube_playlist_url || "");
+  if (href === "#") return "";
+  return `<a class="btn btn-quiet" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Playlist</a>`;
+}
+
+function videoPreview(media) {
+  if (media === "#") return "";
+  return `<video class="preview" controls playsinline preload="metadata" src="${esc(media)}"></video>`;
+}
+
+async function loadGithub() {
+  const [stories, videos, history, feedback] = await Promise.all([
+    fetchJson("data/stories.json"),
+    fetchJson("data/videos.json"),
+    fetchJson("data/video-history.json"),
+    fetchJson("data/feedback.json"),
+  ]);
+  renderDashboard(
+    Array.isArray(stories) ? stories : [],
+    Array.isArray(videos) ? videos : [],
+    Array.isArray(history) ? history : [],
+    Array.isArray(feedback) ? feedback : [],
+  );
+}
+
+async function loadNetlify() {
+  const [stories, videos, history, feedback] = await Promise.all([
+    fetchJson("stories.json"),
+    fetchJson("videos.json"),
+    fetchJson("video-history.json"),
+    fetchJson("feedback.json"),
+  ]);
+  let decisions = {};
+  try {
+    const decisionData = await request("/api/decisions");
+    decisions = decisionData.decisions || {};
+  } catch (error) {
+    if (error.status === 401) throw error;
+    // Decisions are an enhancement; the edition data still loads.
+  }
+  const merged = (Array.isArray(videos) ? videos : []).map((video) => ({
+    ...video,
+    ...(decisions[video.id] || {}),
+    ...(state.decisions[video.id] || {}),
+  }));
+  renderDashboard(
+    Array.isArray(stories) ? stories : [],
+    merged,
+    Array.isArray(history) ? history : [],
+    Array.isArray(feedback) ? feedback : [],
+  );
+}
+
 async function loadWorker() {
   const [videos, stories, history, feedback] = await Promise.all([
     request("/api/videos"),
@@ -190,158 +277,68 @@ async function loadWorker() {
     fetchJson("data/video-history.json"),
     fetchJson("data/feedback.json"),
   ]);
+  let decisions = {};
+  try {
+    decisions = (await request("/api/decisions")).decisions || {};
+  } catch (error) {
+    if (error.status === 401) throw error;
+  }
+  const merged = (videos.videos || []).map((video) => ({
+    ...video,
+    ...(decisions[video.id] || {}),
+    ...(state.decisions[video.id] || {}),
+  }));
   renderDashboard(
     stories.stories || [],
-    videos.videos || [],
+    merged,
     Array.isArray(history) ? history : [],
     Array.isArray(feedback) ? feedback : [],
   );
 }
 
-async function reload() {
-  if (MODE === "netlify") return loadNetlify();
-  return loadWorker();
+async function loadData({silent = false} = {}) {
+  try {
+    if (MODE === "github") await loadGithub();
+    else if (MODE === "worker") await loadWorker();
+    else await loadNetlify();
+    setConnection(MODE === "github" ? "GitHub Pages" : "Live", "live");
+    return true;
+  } catch (error) {
+    setConnection("Offline", "error");
+    if (!silent) {
+      const message = `<div class="empty-state"><strong>Could not load the desk</strong><p>${esc(error.message)}</p></div>`;
+      $("videos").innerHTML = message;
+      $("history").innerHTML = message;
+      $("stories").innerHTML = message;
+      throw error;
+    }
+    return false;
+  }
+}
+
+function updateStats() {
+  $("storyCount").textContent = state.stories.length;
+  $("videoCount").textContent = state.history.length || state.videos.length;
+  $("pendingCount").textContent = state.videos.filter((video) => video.status === "pending").length;
 }
 
 function renderDashboard(stories, videos, history = [], feedback = []) {
-  $("storyCount").textContent = stories.length;
-  $("videoCount").textContent = history.length;
-  $("pendingCount").textContent = videos.filter((v) => v.status === "pending").length;
+  state.stories = Array.isArray(stories) ? stories : [];
+  state.videos = Array.isArray(videos) ? videos : [];
+  state.history = Array.isArray(history) ? history : [];
+  state.feedback = Array.isArray(feedback) ? feedback : [];
   videoIndex.clear();
-  [...videos, ...history].forEach((video) => {
+  [...state.videos, ...state.history].forEach((video) => {
     if (video && video.id) videoIndex.set(String(video.id), video);
   });
-  renderVideos(videos);
-  renderHistory(history);
-  renderFeedback(feedback);
-  renderStories(stories);
+  updateStats();
+  renderVideos();
+  renderHistory();
+  renderFeedback();
+  renderStories();
 }
 
-function renderFeedback(items) {
-  const container = $("feedback");
-  if (!container) return;
-  if (!items.length) {
-    container.innerHTML =
-      "<p class='muted'>No rejection notes yet. Reject a video with a reason to start the feedback loop.</p>";
-    return;
-  }
-  container.innerHTML = items
-    .map(
-      (item) => `<article class="item feedback-item">
-        <p>${esc(item.reason)}</p>
-        <p class="muted small">${esc(item.video_id || "")}${item.decided_at ? " · " + esc(item.decided_at) : ""}</p>
-      </article>`,
-    )
-    .join("");
-}
-
-function youtubeUploadButton(video) {
-  const media = safeUrl(video.media_url);
-  if (media === "#") return "";
-  const format = String(video.format || "landscape").toLowerCase();
-  return `<button class="download" data-youtube="${esc(video.id)}" data-format="${esc(format)}">Upload to YouTube</button>`;
-}
-
-function renderVideos(items) {
-  const container = $("videos");
-  if (!items.length) {
-    container.innerHTML =
-      MODE === "github"
-        ? `<p class='muted'>No edition yet. <a href="https://github.com/${esc(REPO)}/actions/workflows/${esc(WORKFLOW)}" target="_blank" rel="noopener noreferrer">Run the daily workflow</a> to produce one.</p>`
-        : "<p class='muted'>No videos yet. Start a production run above.</p>";
-    return;
-  }
-
-  container.innerHTML = items
-    .map((video) => {
-      const media = safeUrl(video.media_url);
-      const status = esc(video.status || "pending");
-      const openVideo =
-        media !== "#"
-          ? `<a class="download" href="${esc(media)}" target="_blank" rel="noopener noreferrer">Open video</a>`
-          : "";
-      const yt = youtubeLink(video);
-      const openYouTube = yt
-        ? `<a class="download" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`
-        : "";
-      const playlist = playlistLink(video);
-      const upload = youtubeUploadButton(video);
-      const actions =
-        MODE === "github"
-          ? `${openVideo}${openYouTube}${playlist}${upload}${
-              video.status === "pending"
-                ? `<a class="approve" href="${esc(issueUrl(video, "approved"))}" target="_blank" rel="noopener noreferrer">Approve</a><a class="reject" href="${esc(issueUrl(video, "rejected"))}" target="_blank" rel="noopener noreferrer">Reject</a>`
-                : ""
-            }`
-          : `${openVideo}${openYouTube}${playlist}${upload}${
-              video.status === "pending"
-                ? `<button class="approve" data-approve="${esc(video.id)}">Approve</button><button class="reject" data-reject="${esc(video.id)}">Reject</button>`
-                : ""
-            }`;
-
-      return `<article class="item">
-        <div class="item-top"><span class="tag ${status}">${status}</span><span class="muted small">${esc(video.format || "video")}</span></div>
-        <h3>${esc(video.title)}</h3>
-        <p>${esc(video.created_at || "")}</p>
-        ${video.source_summary ? `<p>${esc(video.source_summary)}</p>` : ""}
-        ${videoPreview(media)}
-        <div class="actions">${actions}</div>
-      </article>`;
-    })
-    .join("");
-
-  if (MODE !== "github") {
-    container.querySelectorAll("[data-approve]").forEach((button) => {
-      button.onclick = () => approveVideo(button.dataset.approve);
-    });
-    container.querySelectorAll("[data-reject]").forEach((button) => {
-      button.onclick = () => rejectVideo(button.dataset.reject);
-    });
-  }
-  container.querySelectorAll("[data-youtube]").forEach((button) => {
-    button.onclick = () => uploadToYouTube(button.dataset.youtube, button.dataset.format);
-  });
-}
-
-function renderHistory(items) {
-  const container = $("history");
-  if (!container) return;
-  if (!items.length) {
-    container.innerHTML =
-      "<p class='muted'>No archived editions yet. The next workflow run will start the history.</p>";
-    return;
-  }
-  const visible = items.slice(0, 100);
-  container.innerHTML =
-    visible
-      .map((video) => {
-        const media = safeUrl(video.media_url);
-        const yt = youtubeLink(video);
-        const status = esc(video.status || "pending");
-        const openVideo =
-          media !== "#"
-            ? `<a class="download" href="${esc(media)}" target="_blank" rel="noopener noreferrer">Open video</a>`
-            : "";
-        const openYouTube = yt
-          ? `<a class="download" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`
-          : "";
-        const playlist = playlistLink(video);
-        const watch =
-          media !== "#"
-            ? `<button class="download" data-watch="${esc(video.id)}">Watch</button>`
-            : "";
-        const upload = youtubeUploadButton(video);
-        return `<article class="item">
-          <div class="item-top"><span class="tag ${status}">${status}</span><span class="muted small">${esc(video.format || "video")}</span></div>
-          <h3>${esc(video.title)}</h3>
-          <p>${esc(video.created_at || "")}</p>
-          <div class="actions">${watch}${openVideo}${openYouTube}${playlist}${upload}</div>
-        </article>`;
-      })
-      .join("") +
-    (items.length > visible.length
-      ? `<p class="muted small">Showing the latest ${visible.length} of ${items.length} editions. Open the GitHub archive for the rest.</p>`
-      : "");
+function bindVideoActions(container) {
   container.querySelectorAll("[data-watch]").forEach((button) => {
     button.onclick = () => {
       const video = videoIndex.get(String(button.dataset.watch));
@@ -351,22 +348,334 @@ function renderHistory(items) {
   container.querySelectorAll("[data-youtube]").forEach((button) => {
     button.onclick = () => uploadToYouTube(button.dataset.youtube, button.dataset.format);
   });
+  container.querySelectorAll("[data-approve]").forEach((button) => {
+    button.onclick = () => approveVideo(button.dataset.approve);
+  });
+  container.querySelectorAll("[data-reject]").forEach((button) => {
+    button.onclick = () => rejectVideo(button.dataset.reject);
+  });
 }
 
-function renderStories(items) {
-  $("stories").innerHTML =
-    items
-      .slice(0, 12)
-      .map((story) => {
-        const href = safeUrl(story.url);
-        return `<article class="item">
-          <h3>${esc(story.title)}</h3>
-          <p>${esc(story.category || "UK News")} · ${esc(story.source || "Source")} · ${esc(story.published_at || "")}</p>
-          ${story.summary ? `<p>${esc(story.summary)}</p>` : ""}
-          ${href !== "#" ? `<a class="download" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ""}
-        </article>`;
-      })
-      .join("") || "<p class='muted'>No stories collected yet.</p>";
+function editionActions(video, media) {
+  const actions = [];
+  const status = statusClass(video.status);
+  if (media !== "#") {
+    actions.push(`<button class="btn btn-watch" data-watch="${esc(video.id)}" type="button">Watch</button>`);
+    actions.push(`<a class="btn btn-quiet" href="${esc(media)}" target="_blank" rel="noopener noreferrer">Download</a>`);
+  }
+  if (status === "pending") {
+    if (MODE === "github") {
+      actions.push(`<a class="btn btn-approve" href="${esc(issueUrl(video, "approved"))}" target="_blank" rel="noopener noreferrer">Approve</a>`);
+      actions.push(`<a class="btn btn-reject" href="${esc(issueUrl(video, "rejected"))}" target="_blank" rel="noopener noreferrer">Reject</a>`);
+    } else {
+      actions.push(`<button class="btn btn-approve" data-approve="${esc(video.id)}" type="button">Approve</button>`);
+      actions.push(`<button class="btn btn-reject" data-reject="${esc(video.id)}" type="button">Reject</button>`);
+    }
+  }
+  const yt = youtubeLink(video);
+  if (yt) actions.push(`<a class="btn btn-quiet" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`);
+  actions.push(playlistLink(video));
+  if (media !== "#") {
+    actions.push(`<button class="btn btn-quiet" data-youtube="${esc(video.id)}" data-format="${esc(video.format || "landscape")}" type="button">YouTube upload</button>`);
+  }
+  return actions.filter(Boolean).join("");
+}
+
+function renderVideos() {
+  const container = $("videos");
+  if (!container) return;
+  if (!state.videos.length) {
+    container.innerHTML = emptyState(
+      "No editions yet",
+      MODE === "github"
+        ? "Run the daily workflow to produce the first edition. It will appear here when the run finishes."
+        : "Queue a production run above. The first edition will appear here when the workflow finishes.",
+    );
+    return;
+  }
+  const items = state.videos.filter((video) => state.filter === "all" || video.status === state.filter);
+  if (!items.length) {
+    container.innerHTML = emptyState(
+      "Nothing in this view",
+      `No ${state.filter} editions right now. Try another filter or refresh the desk.`,
+    );
+    return;
+  }
+  container.innerHTML = items
+    .map((video) => {
+      const media = safeUrl(video.media_url);
+      const status = statusClass(video.status);
+      const label = video.status || "unknown";
+      return `<article class="edition-card" data-video-id="${esc(video.id)}">
+        <div class="edition-top">
+          <span class="status-pill ${status}">${esc(label)}</span>
+          <span class="edition-format">${esc(formatLabel(video.format))}</span>
+        </div>
+        <h3>${esc(video.title || "Untitled edition")}</h3>
+        <p class="edition-meta">${esc(formatDate(video.created_at))}</p>
+        ${video.source_summary ? `<p class="edition-summary">${esc(video.source_summary)}</p>` : ""}
+        ${videoPreview(media)}
+        <div class="card-actions">${editionActions(video, media)}</div>
+      </article>`;
+    })
+    .join("");
+  bindVideoActions(container);
+}
+
+function renderHistory() {
+  const container = $("history");
+  const more = $("historyMore");
+  if (!container) return;
+  if (!state.history.length) {
+    container.innerHTML = emptyState(
+      "No archived editions yet",
+      "The next workflow run will start the archive. Every edition is kept here for later uploads.",
+    );
+    if (more) more.hidden = true;
+    return;
+  }
+  const query = state.historyQuery.trim().toLowerCase();
+  const filtered = state.history.filter((video) => {
+    if (!query) return true;
+    return [video.title, video.id, video.format, video.created_at, video.youtube_privacy]
+      .filter(Boolean)
+      .some((value) => String(value).toLowerCase().includes(query));
+  });
+  if (!filtered.length) {
+    container.innerHTML = emptyState("No editions match", "Try a different title, date or format.");
+    if (more) more.hidden = true;
+    return;
+  }
+  const visible = filtered.slice(0, state.historyLimit);
+  container.innerHTML = visible
+    .map((video) => {
+      const media = safeUrl(video.media_url);
+      const yt = youtubeLink(video);
+      const actions = [];
+      if (media !== "#") actions.push(`<button class="btn btn-watch" data-watch="${esc(video.id)}" type="button">Watch</button>`);
+      if (yt) actions.push(`<a class="btn btn-quiet" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`);
+      const playlist = playlistLink(video);
+      if (playlist) actions.push(playlist);
+      if (media !== "#") actions.push(`<button class="btn btn-quiet" data-youtube="${esc(video.id)}" data-format="${esc(video.format || "landscape")}" type="button">Upload</button>`);
+      return `<article class="history-row" data-video-id="${esc(video.id)}">
+        <div class="history-date">${esc(shortDate(video.created_at))}</div>
+        <div class="history-title">
+          <strong>${esc(video.title || "Untitled edition")}</strong>
+          <span>${esc(formatLabel(video.format))} · ${esc(video.status || "archived")}</span>
+        </div>
+        <div class="history-actions">${actions.filter(Boolean).join("")}</div>
+      </article>`;
+    })
+    .join("");
+  if (more) more.hidden = filtered.length <= visible.length;
+  bindVideoActions(container);
+}
+
+function renderStories() {
+  const container = $("stories");
+  if (!container) return;
+  if (!state.stories.length) {
+    container.innerHTML = emptyState("No stories yet", "The next collection run will bring the latest UK headlines here.");
+    return;
+  }
+  container.innerHTML = state.stories
+    .slice(0, 8)
+    .map((story) => {
+      const href = safeUrl(story.url);
+      const title = href === "#"
+        ? `<strong>${esc(story.title || "Untitled story")}</strong>`
+        : `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(story.title || "Untitled story")}</a>`;
+      const meta = [story.category || "UK News", story.source || "Source", story.published_at || ""]
+        .filter(Boolean)
+        .map(esc)
+        .join(" · ");
+      return `<article class="story-item">${title}<div class="story-meta">${meta}</div>${story.summary ? `<p class="story-summary">${esc(story.summary)}</p>` : ""}</article>`;
+    })
+    .join("");
+}
+
+function renderFeedback() {
+  const container = $("feedback");
+  if (!container) return;
+  if (!state.feedback.length) {
+    container.innerHTML = emptyState("No rejection notes yet", "Reject an edition with a reason to start the feedback loop.");
+    return;
+  }
+  container.innerHTML = state.feedback
+    .slice(0, 10)
+    .map(
+      (item) => `<article class="feedback-item">
+        <p>${esc(item.reason || "No reason provided.")}</p>
+        <p class="feedback-meta">${esc(item.video_id || "")}${item.decided_at ? " · " + esc(formatDate(item.decided_at)) : ""}</p>
+      </article>`,
+    )
+    .join("");
+}
+
+function workflowUrl() {
+  return `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`;
+}
+
+function findVideo(id) {
+  const key = String(id);
+  return state.videos.find((video) => String(video.id) === key) || videoIndex.get(key) || null;
+}
+
+function setVideoStatus(id, status, note) {
+  const video = findVideo(id);
+  if (!video) return undefined;
+  const previous = video.status;
+  video.status = status;
+  state.decisions[String(id)] = {status};
+  if (note !== undefined) video.decision_note = note;
+  const queueVideo = state.videos.find((item) => String(item.id) === String(id));
+  if (queueVideo && queueVideo !== video) {
+    queueVideo.status = status;
+    if (note !== undefined) queueVideo.decision_note = note;
+  }
+  videoIndex.set(String(id), video);
+  updateStats();
+  renderVideos();
+  renderHistory();
+  return previous;
+}
+
+async function approveVideo(videoId) {
+  const previous = setVideoStatus(videoId, "approved");
+  if (previous === undefined) return;
+  toast("Approved. The queue is updated.", "success");
+  try {
+    const result = await request("/api/approve", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({id: videoId, decision: "approved"}),
+    });
+    if (result.decision) {
+      state.decisions[String(videoId)] = result.decision;
+      const video = findVideo(videoId);
+      if (video) {
+        video.status = result.decision.status || "approved";
+        video.decided_at = result.decision.decided_at;
+      }
+      updateStats();
+      renderVideos();
+      renderHistory();
+    }
+  } catch (error) {
+    setVideoStatus(videoId, previous);
+    handleError(error);
+  }
+}
+
+async function rejectVideo(videoId) {
+  const note = window.prompt("Why are you rejecting this edition? (optional)", "");
+  if (note === null) return;
+  const previous = setVideoStatus(videoId, "rejected", note);
+  if (previous === undefined) return;
+  toast("Rejected. The feedback is saved.", "success");
+  try {
+    const result = await request("/api/approve", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({id: videoId, decision: "rejected", note}),
+    });
+    if (result.decision) state.decisions[String(videoId)] = result.decision;
+    state.feedback.unshift({
+      reason: note || "No reason provided.",
+      video_id: videoId,
+      decided_at: result.decision?.decided_at || new Date().toISOString(),
+    });
+    renderFeedback();
+  } catch (error) {
+    setVideoStatus(videoId, previous);
+    handleError(error);
+  }
+}
+
+async function uploadToYouTube(videoId, format) {
+  const video = findVideo(videoId);
+  if (!video) return;
+  const media = safeUrl(video.media_url);
+  if (media === "#") return;
+  const fmt = format === "vertical" ? "vertical" : "landscape";
+  const privacy = $("youtubePrivacy")?.value || "private";
+  if (MODE === "github") {
+    window.open(workflowUrl(), "_blank", "noopener,noreferrer");
+    toast("Open the workflow and use the upload inputs on GitHub.", "info");
+    return;
+  }
+  if (!window.confirm(`Upload the ${fmt === "vertical" ? "Short" : "landscape"} edition to YouTube as ${privacy}?`)) return;
+  const message = $("youtubeMessage");
+  if (message) message.textContent = "Queueing the upload…";
+  try {
+    await request("/api/youtube", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        video_url: media,
+        format: fmt,
+        title: video.metadata_url ? "" : (video.title || ""),
+        privacy,
+        metadata_url: video.metadata_url || "",
+      }),
+    });
+    if (message) message.textContent = `Upload queued as ${privacy}. The edition will update when YouTube finishes.`;
+    toast("YouTube upload queued.", "success");
+  } catch (error) {
+    if (message) message.textContent = error.message;
+    handleError(error);
+  }
+}
+
+async function uploadLatest(format) {
+  const fmt = format === "vertical" ? "vertical" : "landscape";
+  const privacy = $("youtubePrivacy")?.value || "private";
+  if (MODE === "github") {
+    window.open(workflowUrl(), "_blank", "noopener,noreferrer");
+    toast("Open the workflow and use the upload inputs on GitHub.", "info");
+    return;
+  }
+  const message = $("youtubeMessage");
+  if (message) message.textContent = "Queueing the latest upload…";
+  try {
+    await request("/api/youtube", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({format: fmt, privacy}),
+    });
+    if (message) message.textContent = `Latest ${fmt === "vertical" ? "Short" : "landscape"} queued as ${privacy}.`;
+    toast("YouTube upload queued.", "success");
+  } catch (error) {
+    if (message) message.textContent = error.message;
+    handleError(error);
+  }
+}
+
+async function startRun() {
+  if (MODE === "github") return;
+  const button = $("runBtn");
+  const message = $("runMessage");
+  button.disabled = true;
+  if (message) message.textContent = "Queueing production…";
+  try {
+    const result = await request("/api/run", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({type: $("productionType").value, focus: $("focus").value}),
+    });
+    const run = safeUrl(result.run_url || workflowUrl());
+    if (message) {
+      message.innerHTML = `Production queued. ${
+        run === "#" ? "" : `<a href="${esc(run)}" target="_blank" rel="noopener noreferrer">Follow the run ↗</a>`
+      }`;
+    }
+    toast("Production queued. The desk will update when the edition is ready.", "success", 6000);
+  } catch (error) {
+    if (message) message.textContent = error.message;
+    handleError(error);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function openWatch(video) {
@@ -393,151 +702,63 @@ function closeWatch() {
   if (dialog) dialog.close();
 }
 
-async function uploadToYouTube(videoId, format) {
-  const video = videoIndex.get(String(videoId));
-  if (!video) return;
-  const media = safeUrl(video.media_url);
-  if (media === "#") return;
-  const privacy = $("youtubePrivacy")?.value || "private";
-  const fmt = format === "vertical" ? "vertical" : "landscape";
-  if (MODE === "github") {
-    window.open(
-      `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
-    return;
-  }
-  if (!confirm(`Upload ${fmt} to YouTube as ${privacy}?`)) return;
+async function refreshDesk() {
+  const button = $("refreshBtn");
+  if (button) button.disabled = true;
   try {
-    await request("/api/youtube", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({video_url: media, format: fmt, title: video.title || "", privacy}),
-    });
-    const message = $("youtubeMessage");
-    if (message) message.textContent = `YouTube upload queued as ${privacy}. The dashboard updates when it finishes.`;
-    else alert("YouTube upload queued.");
+    await loadData();
+    toast("Desk refreshed.", "success");
   } catch (error) {
     handleError(error);
+  } finally {
+    if (button) button.disabled = false;
   }
-}
-
-async function uploadLatest(format) {
-  const fmt = format === "vertical" ? "vertical" : "landscape";
-  const privacy = $("youtubePrivacy")?.value || "private";
-  if (MODE === "github") {
-    window.open(
-      `https://github.com/${REPO}/actions/workflows/${WORKFLOW}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
-    return;
-  }
-  try {
-    await request("/api/youtube", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({format: fmt, privacy}),
-    });
-    $("youtubeMessage").textContent = `Latest ${fmt} upload queued as ${privacy}.`;
-  } catch (error) {
-    handleError(error);
-  }
-}
-
-async function approveVideo(videoId) {
-  if (!confirm("Approve this video? Approval does not automatically publish it.")) return;
-  try {
-    await request("/api/approve", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({id: videoId, decision: "approved"}),
-    });
-    await reload();
-  } catch (error) {
-    handleError(error);
-  }
-}
-
-async function rejectVideo(videoId) {
-  const note = prompt("Reason for rejection (optional):") || "";
-  try {
-    await request("/api/approve", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({id: videoId, decision: "rejected", note}),
-    });
-    await reload();
-  } catch (error) {
-    handleError(error);
-  }
-}
-
-function handleError(error) {
-  if (error.status === 401) signOut(error.message);
-  else alert(error.message);
 }
 
 async function connect() {
   if (MODE === "github") return;
   const candidate = $("token").value.trim();
-  $("loginError").textContent = "";
+  const error = $("loginError");
+  if (error) error.textContent = "";
   if (!candidate) {
-    $("loginError").textContent = "Enter your newsroom token.";
+    if (error) error.textContent = "Enter your newsroom token.";
     return;
   }
   token = candidate;
   try {
-    await reload();
+    await loadData();
     sessionStorage.setItem("uknow_token", token);
     showApp();
-    setConnection(MODE === "netlify" ? "● Netlify" : "● Connected", true);
-  } catch (error) {
-    signOut(error.message);
+    setConnection("Live", "live");
+  } catch (loadError) {
+    signOut(loadError.message);
   }
 }
 
 function signOut(message = "") {
   sessionStorage.removeItem("uknow_token");
   token = "";
-  setConnection("● Disconnected", false);
+  setConnection("Private desk", "idle");
   showLogin();
-  $("loginError").textContent = message;
+  const error = $("loginError");
+  if (error) error.textContent = message;
 }
 
-async function startRun() {
-  if (MODE === "github") return;
-  try {
-    $("runBtn").disabled = true;
-    $("runMessage").textContent = "Queueing production…";
-    const result = await request("/api/run", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({type: $("productionType").value, focus: $("focus").value}),
-    });
-    $("runMessage").textContent =
-      "Production queued. Job: " +
-      result.job_id +
-      " · Run the GitHub Actions workflow to render it.";
-  } catch (error) {
-    if (error.status === 401) signOut(error.message);
-    else $("runMessage").textContent = error.message;
-  } finally {
-    $("runBtn").disabled = false;
-  }
+function isEditing() {
+  const active = document.activeElement;
+  return Boolean(
+    active &&
+      (["INPUT", "SELECT", "TEXTAREA"].includes(active.tagName) || active.isContentEditable),
+  );
 }
 
 function init() {
   setModeUi();
-  $("loginBtn").onclick = connect;
-  $("token").addEventListener("keydown", (event) => {
-    if (event.key === "Enter") connect();
+  $("loginForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    connect();
   });
-  $("refreshBtn").onclick = () => {
-    if (MODE === "github") loadGithub();
-    else reload().catch(handleError);
-  };
+  $("refreshBtn").onclick = refreshDesk;
   $("logoutBtn").onclick = () => signOut("");
   $("runBtn").onclick = startRun;
   $("uploadLandscapeBtn").onclick = () => uploadLatest("landscape");
@@ -551,16 +772,39 @@ function init() {
       player.load();
     }
   });
+  $("queueFilter").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+    state.filter = button.dataset.filter || "all";
+    $("queueFilter").querySelectorAll("[data-filter]").forEach((item) => {
+      item.classList.toggle("is-active", item === button);
+    });
+    renderVideos();
+  });
+  $("historySearch").addEventListener("input", (event) => {
+    state.historyQuery = event.target.value;
+    state.historyLimit = 12;
+    renderHistory();
+  });
+  $("historyMore").onclick = () => {
+    state.historyLimit += 12;
+    renderHistory();
+  };
+  setInterval(() => {
+    if ($("app").hidden || document.visibilityState !== "visible" || isEditing()) return;
+    if (document.querySelector("dialog[open]")) return;
+    loadData({silent: true});
+  }, 60000);
 
   if (MODE === "github") {
     showApp();
-    loadGithub();
+    loadData().catch(handleError);
   } else if (token) {
     $("token").value = token;
     connect();
   } else {
     showLogin();
-    setConnection("● Disconnected", false);
+    setConnection("Private desk", "idle");
   }
 }
 

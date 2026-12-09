@@ -4,8 +4,8 @@
   "description": "UK NOW newsroom control centre",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#050b2e",
-  "theme_color": "#050b2e",
+  "background_color": "#f4f0e8",
+  "theme_color": "#f4f0e8",
   "icons": [
     {
       "src": "uk-now-logo.png",
