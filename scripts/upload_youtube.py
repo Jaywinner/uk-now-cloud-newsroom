@@ -68,6 +68,10 @@ def date_label(now):
     return f"{now.day} {now.strftime('%B %Y')}"
 
 
+def edition_stamp(now):
+    return f"{now.day} {now.strftime('%B %Y')}, {now.strftime('%H:%M')} UTC"
+
+
 def shorten(text, limit):
     text = " ".join(str(text or "").split())
     if len(text) <= limit:
@@ -144,10 +148,13 @@ def build_title(script, fmt, now, title_override=""):
     if title_override:
         base = " ".join(title_override.split())
     elif fmt == "vertical":
-        base = shorten(top or script.get("title") or "UK NOW Daily News", 92)
+        suffix = f" | {edition_stamp(now)} #Shorts"
+        lead_limit = max(20, 100 - len(suffix) - 1)
+        lead = shorten(top or script.get("title") or "UK NOW Daily News", lead_limit)
+        base = f"{lead}{suffix}"
     else:
         prefix = "UK News Today: "
-        suffix = f" | UK NOW | {date_label(now)}"
+        suffix = f" | UK NOW | {edition_stamp(now)}"
         lead_limit = max(20, 100 - len(prefix) - len(suffix) - 1)
         lead = shorten(top or script.get("title") or "UK NOW Daily News", lead_limit)
         base = f"{prefix}{lead}{suffix}"

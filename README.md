@@ -255,7 +255,7 @@ The default YouTube quota allows about six uploads per day; the four-upload defa
 
 ### Video archive and dashboard history
 
-Every run now uploads the landscape and vertical MP4s plus a `uk-now-metadata-<run_id>.json` sidecar to the `archive` GitHub Release and appends both editions to `frontend/data/video-history.json`. The dashboard's **Video history** panel shows the full history with a Watch player and a per-edition YouTube upload button; the GitHub archive holds the media. Each entry includes the YouTube link when an upload succeeded and a `metadata_url` for fully optimised manual uploads. Older archive entries created before sidecars still upload with the edition title, tags and description, but chapters require a sidecar.
+Every run now uploads the landscape and vertical MP4s plus a `uk-now-metadata-<run_id>.json` sidecar to the `archive` GitHub Release and appends both editions to `frontend/data/video-history.json`. The dashboard's **Video history** panel shows the full history with a Watch player and a per-edition YouTube upload button; the GitHub archive holds the media. Each row includes its date, time and workflow run, and editions already on YouTube show a red YouTube badge instead of an upload button. Each entry includes the YouTube link when an upload succeeded and a `metadata_url` for fully optimised manual uploads. Older archive entries created before sidecars still upload with the edition title, tags and description, but chapters require a sidecar.
 
 - The `archive` release keeps 500 assets. At two editions per day that is about 250 days; at twelve a day it is about 41 days. The oldest assets are pruned.
 - The `latest` release still holds the current landscape and vertical files used by the dashboard player.

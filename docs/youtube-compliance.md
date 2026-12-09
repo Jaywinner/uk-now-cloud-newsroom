@@ -257,9 +257,9 @@ inauthentic-content reviews expect.
 
 The upload script now prepares the YouTube listing before it calls the API:
 
-- **Title:** `UK News Today: <top story> | UK NOW | <date>` for the landscape,
-  and the top story plus `#Shorts` for the vertical. A manual `YOUTUBE_TITLE`
-  override still wins.
+- **Title:** `UK News Today: <top story> | UK NOW | <date>, <time> UTC` for the
+  landscape, and the top story plus the same date/time and `#Shorts` for the
+  vertical. A manual `YOUTUBE_TITLE` override still wins.
 - **Description:** the intro, a dated line, tap-to-jump chapters, the story
   list with why-it-matters notes, source URLs, editorial caveats, the AI
   disclosure and three hashtags.

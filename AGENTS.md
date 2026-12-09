@@ -50,7 +50,9 @@ python scripts/generate_narration.py
   two-column workspace, a searchable archive, an immediate optimistic queue
   and a one-minute silent refresh. Actions must never require a page reload.
   The Netlify run control dispatches the workflow; it is not a client-only
-  placeholder.
+  placeholder. Archive rows show the edition date, time and workflow run, and
+  uploaded editions carry a YouTube badge with the upload button removed so
+  the same video is not sent twice.
 - `frontend/config.js` selects the mode:
   - `netlify` (default): static JSON from GitHub raw + `/api/*` Netlify Function.
   - `github`: static JSON + GitHub Issues approvals, no backend.

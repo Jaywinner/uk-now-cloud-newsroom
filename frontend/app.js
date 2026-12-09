@@ -178,6 +178,34 @@ function shortDate(value) {
   return new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short"}).format(date);
 }
 
+function timeLabel(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("en-GB", {hour: "2-digit", minute: "2-digit"}).format(date);
+}
+
+function editionCode(video) {
+  const id = String(video.id || "");
+  const match = id.match(/(\d{6,})$/);
+  return match ? `Run ${match[1]}` : id ? `ID ${id}` : "";
+}
+
+function displayTitle(video) {
+  const base = video.title || "Untitled edition";
+  const stamp = formatDate(video.created_at);
+  return stamp ? `${base} · ${stamp}` : base;
+}
+
+function isUploaded(video) {
+  return Boolean(String(video.youtube_id || "").trim() || String(video.youtube_url || "").trim());
+}
+
+function youtubeBadge(video) {
+  if (!isUploaded(video)) return "";
+  const privacy = String(video.youtube_privacy || "").toLowerCase();
+  return `<span class="youtube-badge" title="Already uploaded to YouTube">${esc(privacy ? `YouTube · ${privacy}` : "YouTube")}</span>`;
+}
+
 function emptyState(title, text) {
   return `<div class="empty-state"><strong>${esc(title)}</strong><p>${esc(text)}</p></div>`;
 }
@@ -317,9 +345,11 @@ async function loadData({silent = false} = {}) {
 }
 
 function updateStats() {
+  const editions = state.history.length ? state.history : state.videos;
   $("storyCount").textContent = state.stories.length;
-  $("videoCount").textContent = state.history.length || state.videos.length;
+  $("videoCount").textContent = editions.length;
   $("pendingCount").textContent = state.videos.filter((video) => video.status === "pending").length;
+  $("uploadedCount").textContent = editions.filter(isUploaded).length;
 }
 
 function renderDashboard(stories, videos, history = [], feedback = []) {
@@ -359,6 +389,7 @@ function bindVideoActions(container) {
 function editionActions(video, media) {
   const actions = [];
   const status = statusClass(video.status);
+  const uploaded = isUploaded(video);
   if (media !== "#") {
     actions.push(`<button class="btn btn-watch" data-watch="${esc(video.id)}" type="button">Watch</button>`);
     actions.push(`<a class="btn btn-quiet" href="${esc(media)}" target="_blank" rel="noopener noreferrer">Download</a>`);
@@ -375,7 +406,7 @@ function editionActions(video, media) {
   const yt = youtubeLink(video);
   if (yt) actions.push(`<a class="btn btn-quiet" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`);
   actions.push(playlistLink(video));
-  if (media !== "#") {
+  if (media !== "#" && !uploaded) {
     actions.push(`<button class="btn btn-quiet" data-youtube="${esc(video.id)}" data-format="${esc(video.format || "landscape")}" type="button">YouTube upload</button>`);
   }
   return actions.filter(Boolean).join("");
@@ -409,10 +440,10 @@ function renderVideos() {
       return `<article class="edition-card" data-video-id="${esc(video.id)}">
         <div class="edition-top">
           <span class="status-pill ${status}">${esc(label)}</span>
-          <span class="edition-format">${esc(formatLabel(video.format))}</span>
+          <div class="edition-top-right">${youtubeBadge(video)}<span class="edition-format">${esc(formatLabel(video.format))}</span></div>
         </div>
-        <h3>${esc(video.title || "Untitled edition")}</h3>
-        <p class="edition-meta">${esc(formatDate(video.created_at))}</p>
+        <h3>${esc(displayTitle(video))}</h3>
+        <p class="edition-meta">${esc(formatLabel(video.format))} · ${esc(editionCode(video))}</p>
         ${video.source_summary ? `<p class="edition-summary">${esc(video.source_summary)}</p>` : ""}
         ${videoPreview(media)}
         <div class="card-actions">${editionActions(video, media)}</div>
@@ -452,16 +483,17 @@ function renderHistory() {
       const media = safeUrl(video.media_url);
       const yt = youtubeLink(video);
       const actions = [];
+      if (isUploaded(video)) actions.push(youtubeBadge(video));
       if (media !== "#") actions.push(`<button class="btn btn-watch" data-watch="${esc(video.id)}" type="button">Watch</button>`);
       if (yt) actions.push(`<a class="btn btn-quiet" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`);
       const playlist = playlistLink(video);
       if (playlist) actions.push(playlist);
-      if (media !== "#") actions.push(`<button class="btn btn-quiet" data-youtube="${esc(video.id)}" data-format="${esc(video.format || "landscape")}" type="button">Upload</button>`);
+      if (media !== "#" && !isUploaded(video)) actions.push(`<button class="btn btn-quiet" data-youtube="${esc(video.id)}" data-format="${esc(video.format || "landscape")}" type="button">Upload</button>`);
       return `<article class="history-row" data-video-id="${esc(video.id)}">
-        <div class="history-date">${esc(shortDate(video.created_at))}</div>
+        <div class="history-date">${esc(shortDate(video.created_at))}<br>${esc(timeLabel(video.created_at))}</div>
         <div class="history-title">
-          <strong>${esc(video.title || "Untitled edition")}</strong>
-          <span>${esc(formatLabel(video.format))} · ${esc(video.status || "archived")}</span>
+          <strong>${esc(displayTitle(video))}</strong>
+          <span>${esc(formatLabel(video.format))} · ${esc(editionCode(video))}${isUploaded(video) ? "" : " · Not on YouTube"}</span>
         </div>
         <div class="history-actions">${actions.filter(Boolean).join("")}</div>
       </article>`;
@@ -595,6 +627,10 @@ async function rejectVideo(videoId) {
 async function uploadToYouTube(videoId, format) {
   const video = findVideo(videoId);
   if (!video) return;
+  if (isUploaded(video)) {
+    toast("This edition is already on YouTube. Use the YouTube or Studio link instead.", "info");
+    return;
+  }
   const media = safeUrl(video.media_url);
   if (media === "#") return;
   const fmt = format === "vertical" ? "vertical" : "landscape";

@@ -55,6 +55,18 @@ class YouTubeMetadataTests(unittest.TestCase):
         meta = yt.build_metadata(self.script, "vertical", "private", title_override="My Short")
         self.assertTrue(meta["snippet"]["title"].startswith("My Short #Shorts"))
 
+    def test_titles_include_edition_time(self):
+        morning = datetime(2026, 12, 9, 6, 0, tzinfo=timezone.utc)
+        evening = datetime(2026, 12, 9, 18, 0, tzinfo=timezone.utc)
+        landscape = yt.build_title(self.script, "landscape", morning)
+        vertical = yt.build_title(self.script, "vertical", morning)
+        self.assertIn("06:00 UTC", landscape)
+        self.assertIn("06:00 UTC", vertical)
+        self.assertNotEqual(landscape, yt.build_title(self.script, "landscape", evening))
+        self.assertNotEqual(vertical, yt.build_title(self.script, "vertical", evening))
+        self.assertLessEqual(len(landscape), 100)
+        self.assertLessEqual(len(vertical), 100)
+
     def test_landscape_chapters_and_seo_title(self):
         script = {
             **self.script,

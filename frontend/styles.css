@@ -133,7 +133,7 @@ h3 { margin: 0; font-size: 18px; font-weight: 750; line-height: 1.25; letter-spa
 .hero-note strong { display: block; margin-bottom: 3px; font-size: 13px; }
 .hero-note span:last-child { display: block; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .live-dot { width: 8px; height: 8px; margin-top: 5px; flex: 0 0 auto; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px rgba(217, 45, 58, .10); }
-.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
 .stat-card { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(255, 253, 249, .72); box-shadow: var(--shadow-soft); }
 .stat-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; background: var(--paper-deep); color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .06em; }
 .stat-label { display: block; color: var(--muted); font-size: 11px; font-weight: 600; }
@@ -170,6 +170,9 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .status-pill.approved { color: var(--green); background: var(--green-soft); }
 .status-pill.rejected { color: var(--red); background: var(--red-soft); }
 .status-pill.unknown { color: var(--muted); background: var(--surface-2); }
+.youtube-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 999px; background: var(--red-soft); color: var(--red); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.youtube-badge::before { content: "▶"; font-size: 7px; }
+.edition-top-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
 .edition-format { color: var(--faint); font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .edition-card h3 { margin: 12px 0 4px; font-size: 20px; font-weight: 750; letter-spacing: -.03em; }
 .edition-meta { margin: 0 0 8px; color: var(--faint); font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
@@ -262,7 +265,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   .hero h1 { font-size: clamp(42px, 13vw, 66px); }
   .hero-sub { font-size: 13px; }
   .hero-note { display: none; }
-  .stat-grid { gap: 7px; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .stat-card { display: block; padding: 13px; }
   .stat-icon { width: 27px; height: 27px; margin-bottom: 10px; font-size: 8px; }
   .stat-label { font-size: 9px; }
