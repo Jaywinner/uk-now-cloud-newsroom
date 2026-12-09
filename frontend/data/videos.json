@@ -1,32 +1,32 @@
 [
   {
-    "id": "uk-now-landscape-48323221803",
-    "title": "UK NOW: National News Bulletin",
+    "id": "uk-now-landscape-48405434964",
+    "title": "UK NOW: National Security Warnings and Legal Developments · Landscape · 9 December 2026, 21:33 UTC",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-09T14:55:32+00:00",
-    "youtube_url": "https://youtu.be/dTt99e4N9Tc",
-    "youtube_id": "dTt99e4N9Tc",
+    "created_at": "2026-12-09T21:33:06+00:00",
+    "youtube_url": "https://youtu.be/qDDifCoVPRA",
+    "youtube_id": "qDDifCoVPRA",
     "youtube_privacy": "private",
     "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLAyrfVeN3uFU",
     "youtube_playlist_title": "UK NOW Daily | 9 December 2026",
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48323221803.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48405434964.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48323221803"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48405434964"
   },
   {
-    "id": "uk-now-vertical-48323221803",
-    "title": "UK NOW: National News Bulletin",
+    "id": "uk-now-vertical-48405434964",
+    "title": "UK NOW: National Security Warnings and Legal Developments · Short · 9 December 2026, 21:33 UTC",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-09T14:55:32+00:00",
-    "youtube_url": "",
-    "youtube_id": "",
-    "youtube_privacy": "",
-    "youtube_playlist_url": "",
-    "youtube_playlist_title": "",
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48323221803.json",
+    "created_at": "2026-12-09T21:33:06+00:00",
+    "youtube_url": "https://youtu.be/_wdV3QwLkCc",
+    "youtube_id": "_wdV3QwLkCc",
+    "youtube_privacy": "private",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLAyrfVeN3uFU",
+    "youtube_playlist_title": "UK NOW Daily | 9 December 2026",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48405434964.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48323221803"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48405434964"
   }
 ]
