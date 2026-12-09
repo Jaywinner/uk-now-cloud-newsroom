@@ -1,32 +1,32 @@
 [
   {
-    "id": "uk-now-landscape-48247796756",
-    "title": "UK NOW: Technology Focus and Daily Landscape News Bulletin",
+    "id": "uk-now-landscape-48323221803",
+    "title": "UK NOW: National News Bulletin",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-09T07:22:46+00:00",
-    "youtube_url": "https://youtu.be/2ERkLzKl29M",
-    "youtube_id": "2ERkLzKl29M",
+    "created_at": "2026-12-09T14:55:32+00:00",
+    "youtube_url": "https://youtu.be/dTt99e4N9Tc",
+    "youtube_id": "dTt99e4N9Tc",
     "youtube_privacy": "private",
-    "youtube_playlist_url": "",
-    "youtube_playlist_title": "",
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48247796756.json",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLAyrfVeN3uFU",
+    "youtube_playlist_title": "UK NOW Daily | 9 December 2026",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48323221803.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48247796756"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48323221803"
   },
   {
-    "id": "uk-now-vertical-48247796756",
-    "title": "UK NOW: Technology Focus and Daily Landscape News Bulletin",
+    "id": "uk-now-vertical-48323221803",
+    "title": "UK NOW: National News Bulletin",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-09T07:22:46+00:00",
+    "created_at": "2026-12-09T14:55:32+00:00",
     "youtube_url": "",
     "youtube_id": "",
     "youtube_privacy": "",
     "youtube_playlist_url": "",
     "youtube_playlist_title": "",
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48247796756.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48323221803.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48247796756"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48323221803"
   }
 ]

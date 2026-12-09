@@ -1,10 +1,82 @@
 [
   {
+    "id": "2fcd3e979585be483028e12c",
+    "title": "Burnham refuses to rule out options including household levy to fund BBC",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 13:41:20 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "9adac534d4e115064f512607",
+    "title": "Iranian man denies spying on UK Foreign Office staff",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cq5y1e6x3dzxo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 13:50:03 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "291318d393bd0d1cc779e8bf",
+    "title": "Three charged with murder of woman hit by brick on bus",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cw24e2gelnpqo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 12:11:36 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "603cf78e2b139d92303aedd0",
+    "title": "Welsh £10-a-week child payment trial gets go-ahead",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c6n90pp09jx0o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 13:53:07 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "8f6e8c9ead0d22ca64c45a79",
+    "title": "'I'm awake', says runner injured in Colombia crash",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cqpv9p87nkrwo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 13:25:01 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "dbb67e0c2b1ee3e973ab2969",
+    "title": "Hacking suspects face online curbs in UK cyber crime action plan",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c962prvj77pmo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 10:44:41 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "82b87f3bd344283c8024d23d",
+    "title": "Two charged after girl, 11, dies crossing Channel",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cm2kl3zyyyp2o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 12:54:59 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "a9b43f9f19d847c4ee9a4b94",
+    "title": "Boy, 14, denied mental health support before committing murder",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmx201pdjvevo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 10:00:04 GMT",
+    "category": "Health"
+  },
+  {
+    "id": "387e00ce4f74415cdcd742f5",
+    "title": "JCB boss called before MPs over claims its diggers are being sold to Russia",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cq1j62w4drdgo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 07:34:38 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "96bdc9a3887da8ad6bd4f69b",
     "title": "Burnham to hold cross-party talks on social care ahead of review",
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/cm4gn8j4j1pvo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 04:38:34 GMT",
+    "published_at": "Wed, 09 Dec 2026 10:55:20 GMT",
     "category": "Politics"
   },
   {
@@ -16,107 +88,75 @@
     "category": "UK News"
   },
   {
-    "id": "8e665be61221a2b3ac8f66d4",
-    "title": "Councils say local government shake-up has cost millions and delayed decisions",
+    "id": "5ef9a9aa63b271590dcc68ec",
+    "title": "Explosions reported as police respond to three security alerts",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cxvg2r6r9jgvo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 01:18:02 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "40bcec0de32eef3e9b7ca046",
-    "title": "More universities at risk of going bust, report says",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c9n70pm77246o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 01:14:35 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/c62052g511dgo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 13:27:05 GMT",
     "category": "UK News"
-  },
-  {
-    "id": "68361ac2a332c3372bd0e867",
-    "title": "AI warning from doctors as families blame ChatGPT for sons' deaths",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cq33gp6jex61o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 06:45:37 GMT",
-    "category": "Technology"
-  },
-  {
-    "id": "1ce352cefce8210403a0864c",
-    "title": "MPs approve initial £3bn to begin revamp of Parliament",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c3pw4jeellk1o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 20:35:24 GMT",
-    "category": "Politics"
   },
   {
     "id": "b4af8c498660659b66cf8958",
     "title": "Burnham's Man City disclosures held up by fears of missing meetings",
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/cxj05pm6yrgjo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 23:49:11 GMT",
+    "published_at": "Wed, 09 Dec 2026 08:59:27 GMT",
     "category": "Local"
   },
   {
-    "id": "d8e6f4926427c3bdca67a74f",
-    "title": "AI revision adverts aimed at students banned after making misleading claims",
+    "id": "40bcec0de32eef3e9b7ca046",
+    "title": "More universities at risk of going bust, report says",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c623j28p8zlko?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 01:11:36 GMT",
-    "category": "Technology"
-  },
-  {
-    "id": "85006391980bcd8c2258ead6",
-    "title": "Amount jurors can claim for lost earnings should increase, peers say",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/ck868dp7pv76o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 02:18:13 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "7f943e0f63d3eb860f6eb990",
-    "title": "Thousands involved in online drug rape networks, says NCA",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cr782q6jv0w0o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 17:39:40 GMT",
-    "category": "Technology"
-  },
-  {
-    "id": "95605129942559282e8668c4",
-    "title": "Social media ban will be 'emergency brake' for online harm to children, government says",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c620521px5xzo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 17:14:28 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "aaccb7e860386a951a98323f",
-    "title": "Flexibility on £1.5bn budget offer, but Stormont must raise £600m",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cm93r6g31219o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 22:25:55 GMT",
-    "category": "Economy"
-  },
-  {
-    "id": "193c6a0a01706d36dcaf8656",
-    "title": "Woman dies after brick thrown at bus",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c98r78ex2l11o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 22:04:10 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/c9n70pm77246o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 12:34:44 GMT",
     "category": "UK News"
   },
   {
-    "id": "84cddb4161993a0b7948b09a",
-    "title": "Louise Minchin says she had toe amputations after Arctic challenge",
+    "id": "c3c782eb39adc5355dbd4cf4",
+    "title": "Harry Potter stars on 'surreal' time filming new TV series",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmpdwp4pgvxvo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 22:15:19 GMT",
+    "url": "https://www.bbc.co.uk/news/videos/cwm2m904m031o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Mon, 07 Dec 2026 11:51:08 GMT",
     "category": "UK News"
   },
   {
-    "id": "2fad0f74f37e7e737197a578",
-    "title": "Lauren Laverne to step down as Desert Island Discs host",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 15:40:01 GMT",
+    "id": "a2a1ca5d5125998ee66c22c6",
+    "title": "Two charged after death of child migrant in English Channel",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/two-charged-after-death-of-child-migrant-in-english-channel-13621866",
+    "published_at": "Wed, 09 Dec 2026 11:34:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "772093b1e5c8773fcaeee568",
+    "title": "Iranian ambassador summoned after UK man charged with assisting foreign intelligence service",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/uk-man-accused-of-assisting-irans-intelligence-service-is-charged-13621802",
+    "published_at": "Wed, 09 Dec 2026 07:42:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "0ee24a871b539c416642c7c9",
+    "title": "Three boys face murder charge after fatal brick attack on bus - with two more arrested",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/three-boys-charged-with-murder-after-woman-died-when-brick-thrown-at-bus-13621806",
+    "published_at": "Wed, 09 Dec 2026 08:16:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "ccc1c5ae52f67d57570ad37c",
+    "title": "Poundland rescue hopes take blow as German buyout firm abandons bid",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/poundland-rescue-hopes-take-blow-as-german-buyout-firm-abandons-bid-13621847",
+    "published_at": "Wed, 09 Dec 2026 10:37:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "4cc0cecb058037ddba65c2bf",
+    "title": "Teenager in court over fatal 'hit-and-run' crash",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/teenager-in-court-over-fatal-hit-and-run-crash-in-perth-13621821",
+    "published_at": "Wed, 09 Dec 2026 09:32:00 +0000",
     "category": "UK News"
   },
   {
@@ -129,7 +169,7 @@
   },
   {
     "id": "12d7082b7880fb45bd5cd39b",
-    "title": "Fifteen universities could close within a year - affecting 44,000 students",
+    "title": "Fifteen universities in England at risk of closing within a year",
     "source": "Sky News",
     "url": "https://news.sky.com/story/dozens-of-universities-at-risk-of-closure-leaving-students-with-debts-and-no-qualifications-report-warns-13621765",
     "published_at": "Wed, 09 Dec 2026 02:03:00 +0000",
@@ -152,14 +192,6 @@
     "category": "UK News"
   },
   {
-    "id": "7f80eb4ccefd4d690f402f59",
-    "title": "Woman dies after brick thrown at bus",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/woman-dies-after-brick-thrown-at-bus-as-three-boys-arrested-on-suspicion-of-murder-13621510",
-    "published_at": "Tue, 08 Dec 2026 12:06:00 +0000",
-    "category": "UK News"
-  },
-  {
     "id": "5e5603b319ddc0a637c5c276",
     "title": "Girl injured protecting others in Southport attack is youngest to be awarded George Cross",
     "source": "Sky News",
@@ -168,268 +200,268 @@
     "category": "UK News"
   },
   {
-    "id": "bccfe7f95d5066b76e0518d8",
-    "title": "Boy found guilty of murdering 14-year-old girl",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/boy-found-guilty-of-murdering-14-year-old-girl-lilly-jones-13621390",
-    "published_at": "Tue, 08 Dec 2026 13:30:00 +0000",
-    "category": "Local"
-  },
-  {
-    "id": "8a925d7270ac6a6b3e6fa798",
-    "title": "Double killer admits another murder after being released on licence",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/double-killer-admits-another-murder-after-being-released-on-licence-13621635",
-    "published_at": "Tue, 08 Dec 2026 18:50:00 +0000",
+    "id": "9f07afaf5a3eea0eec067c87",
+    "title": "Introducing Record Controlled Work",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/introducing-record-controlled-work",
+    "published_at": "2026-12-09T14:15:51+00:00",
     "category": "UK News"
   },
   {
-    "id": "709660a83ff58032ea75b923",
-    "title": "Mother of Henry Nowak's killer could be deported after prison sentence ends early",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/mother-of-henry-nowaks-killer-set-to-be-released-from-prison-today-13621434",
-    "published_at": "Tue, 08 Dec 2026 08:58:00 +0000",
-    "category": "Politics"
-  },
-  {
-    "id": "f175e895f663532500593d0d",
-    "title": "Security Minister issues Call to Action at a moment of “national reckoning” on cyber security, as government launches National Cyber Action Plan",
+    "id": "2502e99b43e41be1db848e40",
+    "title": "Colombia and the UK renew Partnership for Sustainable Growth",
     "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/security-minister-issues-call-to-action-at-a-moment-of-national-reckoning-on-cyber-security-as-government-launches-national-cyber-action-plan",
-    "published_at": "2026-12-09T06:00:08+00:00",
-    "category": "Politics"
-  },
-  {
-    "id": "eb9e17f5fa42b95b013d5160",
-    "title": "Government to reform children’s homes to improve standards",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/government-to-reform-childrens-homes-to-improve-standards",
-    "published_at": "2026-12-09T00:01:03+00:00",
-    "category": "Politics"
-  },
-  {
-    "id": "e616d22d92f9a87ede240883",
-    "title": "Ofqual fines Pearson £420,000 over a 14-year failure of automated moderation quality check",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/ofqual-fines-pearson-420000-over-a-14-year-failure-of-automated-moderation-quality-check",
-    "published_at": "2026-12-09T00:01:03+00:00",
+    "url": "https://www.gov.uk/government/news/colombia-and-the-uk-renew-partnership-for-sustainable-growth",
+    "published_at": "2026-12-09T14:13:16+00:00",
     "category": "UK News"
   },
   {
-    "id": "168adf92f50d14d5d2aaeb72",
-    "title": "Mayors handed £9m to fix everyday problems with AI and tech",
+    "id": "d901d92933afd872dcc2316a",
+    "title": "FSA’s Food Crime Unit records busiest year on record",
     "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/mayors-handed-9m-to-fix-everyday-problems-with-ai-and-tech",
-    "published_at": "2026-12-09T00:01:03+00:00",
+    "url": "https://www.gov.uk/government/news/fsas-food-crime-unit-records-busiest-year-on-record",
+    "published_at": "2026-12-09T13:30:08+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "7a3a0e5327bc50a42f2383ea",
+    "title": "DfE Update 9 December 2026",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/publications/dfe-update-9-december-2026",
+    "published_at": "2026-12-09T13:00:22+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "59ce8bcff1fffb8e8a4c674b",
+    "title": "Exemption secured by UK Government to support child payment pilot in Wales",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/exemption-secured-by-uk-government-to-support-child-payment-pilot-in-wales",
+    "published_at": "2026-12-09T12:36:14+00:00",
+    "category": "Politics"
+  },
+  {
+    "id": "7fbc4bf3a02ab4ff9fd6eba1",
+    "title": "MOD works with industry to ensure supply chain is cyber secure",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/mod-works-with-industry-to-ensure-supply-chain-is-cyber-secure",
+    "published_at": "2026-12-09T12:34:55+00:00",
     "category": "Technology"
   },
   {
-    "id": "f977db86ca094bc3e59285ef",
-    "title": "The United Kingdom supports an integrated international approach to tackling drug trafficking in Africa: UK statement at the UN Security Council",
+    "id": "7f5cb4a2e118077b7ace851d",
+    "title": "Independent experts appointed to recover public money taken by Covid fraudsters",
     "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/speeches/the-united-kingdom-supports-an-integrated-international-approach-to-tackling-drug-trafficking-in-africa-uk-statement-at-the-un-security-council",
-    "published_at": "2026-12-08T19:07:49+00:00",
-    "category": "Local"
+    "url": "https://www.gov.uk/government/news/independent-experts-appointed-to-recover-public-money-taken-by-covid-fraudsters",
+    "published_at": "2026-12-09T12:30:05+00:00",
+    "category": "UK News"
   },
   {
-    "id": "764d0a36e7f058fec0ad95d4",
-    "title": "“Generational moment” as government acts on landmark antisemitism review",
+    "id": "c02abbb6fcefc1426e4d5b4a",
+    "title": "UKHSA cold-health alerts winter 2026/27",
     "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/generational-moment-as-government-acts-on-landmark-antisemitism-review",
-    "published_at": "2026-12-08T17:24:36+00:00",
+    "url": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
+    "published_at": "2026-12-09T12:00:11+00:00",
+    "category": "Health"
+  },
+  {
+    "id": "435b8a96415714fb1e249d61",
+    "title": "His Majesty’s Lord-Lieutenant awards 2027 to 2028",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/his-majestys-lord-lieutenant-awards-2027-to-2028",
+    "published_at": "2026-12-09T11:59:11+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "0f22e602b5abc81ae487a128",
+    "title": "Government targets illegal meat imports to protect human and animal health and strengthen national security",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/government-targets-illegal-meat-imports-to-protect-human-and-animal-health-and-strengthen-national-security",
+    "published_at": "2026-12-09T11:36:34+00:00",
     "category": "Politics"
   },
   {
-    "id": "e9b8f928a657098dcf5e6126",
-    "title": "Secretary of State announces the reappointment of two ICRIR Non-Executive Commissioners for Northern Ireland",
+    "id": "9a2fabf3f66afd569461a834",
+    "title": "New £25k white-clawed crayfish quarantine facility in Tyne & Wear",
     "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/secretary-of-state-announces-the-reappointment-of-two-icrir-non-executive-commissioners-for-northern-ireland",
-    "published_at": "2026-12-08T16:54:06+00:00",
+    "url": "https://www.gov.uk/government/news/new-25k-white-clawed-crayfish-quarantine-facility-in-tyne-wear",
+    "published_at": "2026-12-09T11:29:28+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "9402ea0de000374ad8179dd4",
+    "title": "RPC statement: impact of Online Safety Act: Social Media Restrictions from DCMS",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/rpc-statement-impact-of-online-safety-act-social-media-restrictions-from-dcms",
+    "published_at": "2026-12-09T11:10:45+00:00",
+    "category": "Technology"
+  },
+  {
+    "id": "ed0d468e475f8ec22c8ad7f8",
+    "title": "Security Minister launches National Cyber Action Plan",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/speeches/security-minister-launches-national-cyber-action-plan",
+    "published_at": "2026-12-09T10:46:26+00:00",
+    "category": "Politics"
+  },
+  {
+    "id": "ad5771cd098eb83b21a53289",
+    "title": "Legal aid: benefit checks with the DWP restored",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/legal-aid-temporary-arrangements-for-dwp-benefit-checks",
+    "published_at": "2026-12-09T10:45:25+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "5e03d860c3c7ae2ea6963bca",
+    "title": "Certification Officer: Announcements",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/certification-officer-announcements--2",
+    "published_at": "2026-12-09T10:31:11+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "47af0c23315c1fc80326ae4a",
+    "title": "What is the National Cyber Action Plan? UK government’s new measures explained",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/national-cyber-action-plan-dan-jarvis-ai-b3099646.html",
+    "published_at": "Wed, 09 Dec 2026 14:12:49 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "22c4ecafa95c29441607069d",
+    "title": "Seven jailed after daring £3.8 million Samsung lorry heist",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/crime/heathrow-airport-cargo-heist-samsung-b3098923.html",
+    "published_at": "Tue, 08 Dec 2026 16:05:46 GMT",
     "category": "Local"
   },
   {
-    "id": "6725d24e98dbfa6a590c9240",
-    "title": "UK-Pakistan 2026 JETCO Joint Statement",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/uk-pakistan-2026-jetco-joint-statement",
-    "published_at": "2026-12-08T16:38:00+00:00",
+    "id": "d642f51d5728d586af2408d9",
+    "title": "Fire crews tackle huge blaze engulfing caravan park",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/fire-vauxhall-great-yarmouth-norfolk-caravan-park-b3099612.html",
+    "published_at": "Wed, 09 Dec 2026 13:46:04 GMT",
     "category": "UK News"
   },
   {
-    "id": "e86cde8fa6511b2597d82166",
-    "title": "Grenfell Tower: community update December 2026",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/publications/grenfell-tower-community-update-december-2026",
-    "published_at": "2026-12-08T16:33:46+00:00",
+    "id": "6c53df6e27b332cf10006f8c",
+    "title": "Tories close in on Labour as Badenoch now more popular than Burnham, new poll finds",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/conservatives-more-in-common-poll-kemi-badenoch-andy-burnham-b3099552.html",
+    "published_at": "Wed, 09 Dec 2026 12:49:38 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "b0c09e704cd67af4051bfbb7",
+    "title": "Prince Harry addresses conspiracy theories surrounding Diana’s death",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/prince-harry-princess-diana-death-conspiracies-b3099346.html",
+    "published_at": "Wed, 09 Dec 2026 13:47:22 GMT",
     "category": "UK News"
   },
   {
-    "id": "d7a85bb84c1aaf663a17b727",
-    "title": "National Armaments publishes Early Market Engagement Playbook",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/national-armaments-publishes-early-market-engagement-playbook",
-    "published_at": "2026-12-08T16:18:39+00:00",
-    "category": "UK News"
-  },
-  {
-    "id": "2ed5189091b5d6c3d77f7ff8",
-    "title": "Immigration and Housing – Licensed fee uplift",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/immigration-and-housing-licensed-fee-uplift",
-    "published_at": "2026-12-08T16:09:17+00:00",
+    "id": "e92a837699da4a5a1059e7cd",
+    "title": "Fund the BBC to fight Putin’s propaganda machine, Burnham says",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/bbc-burnham-licence-fee-putin-pmqs-b3099608.html",
+    "published_at": "Wed, 09 Dec 2026 13:41:57 GMT",
     "category": "Economy"
   },
   {
-    "id": "f2a1f53ea5587b1a89d68afe",
-    "title": "We remain committed to upholding UNCLOS, to supporting the implementation of the BBNJ Agreement and to working with partners to protect marine life and support sustainable fisheries: UK statement at the UN General Assembly",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/speeches/we-remain-committed-to-upholding-unclos-to-supporting-the-implementation-of-the-bbnj-agreement-and-to-working-with-partners-to-protect-marine-life-and",
-    "published_at": "2026-12-08T16:04:00+00:00",
+    "id": "336fad40cd0dd427d5685a9b",
+    "title": "Father calls for ban after son’s apricot-cyanide poisoning death",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/apricot-kernel-poisoning-cyanide-joe-robinson-b3099589.html",
+    "published_at": "Wed, 09 Dec 2026 13:15:37 GMT",
+    "category": "Health"
+  },
+  {
+    "id": "8b3423840026113c5b51dc0f",
+    "title": "Family of British ICE detainee issue plea: ‘He doesn’t deserve to be in there’",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/callum-oakes-ice-us-immigration-b3099588.html",
+    "published_at": "Wed, 09 Dec 2026 12:58:15 GMT",
+    "category": "Local"
+  },
+  {
+    "id": "256f09c34d0517b3a17cc62f",
+    "title": "Louise Minchin reveals toe amputations after charity expedition",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/louise-minchin-bbc-frostbite-b3099584.html",
+    "published_at": "Wed, 09 Dec 2026 12:56:17 GMT",
     "category": "UK News"
   },
   {
-    "id": "21e63cb292383cb272f9a819",
-    "title": "Lisa Nandy's statement on social media regulations to raise the age of social media access to 16",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/speeches/lisa-nandys-statement-on-social-media-regulations-to-raise-the-age-of-social-media-access-to-16",
-    "published_at": "2026-12-08T15:24:26+00:00",
+    "id": "5793217ff5cea5be462fa7ad",
+    "title": "Two men charged after 11-year-old girl dies crossing English Channel",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/crime/english-channel-crossing-death-abass-kargbo-ernest-mansaray-b3099521.html",
+    "published_at": "Wed, 09 Dec 2026 12:42:35 GMT",
+    "category": "Health"
+  },
+  {
+    "id": "a77471a246708beb9dc1daae",
+    "title": "Social care review warns against simply making ‘broken’ system free as party leaders meet to discuss issue",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/social-care-review-andy-burnham-lib-dem-cross-party-b3099531.html",
+    "published_at": "Wed, 09 Dec 2026 12:25:58 GMT",
+    "category": "Health"
+  },
+  {
+    "id": "0801f2b11c6885d9e6bc9c08",
+    "title": "Former Conservative MP and deputy speaker Michael Lord dies aged 88",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/michael-lord-death-framlingham-mp-b3099551.html",
+    "published_at": "Wed, 09 Dec 2026 12:17:02 GMT",
     "category": "Politics"
   },
   {
-    "id": "41ce5f75a7786fb47f9fcb65",
-    "title": "Government and Ofsted turn page to new era of school accountability and improvement",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/government-and-ofsted-turn-page-to-new-era-of-school-accountability-and-improvement",
-    "published_at": "2026-12-08T14:43:00+00:00",
+    "id": "551f7766bfa98e86f6c3888a",
+    "title": "Hallucinogenic drug use in England and Wales reaches record high",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/cannabis-magic-mushrooms-drugs-heroin-b3099515.html",
+    "published_at": "Wed, 09 Dec 2026 12:02:18 GMT",
+    "category": "Local"
+  },
+  {
+    "id": "1fd00ab5bbcac177413014e6",
+    "title": "Trains to Gatwick disrupted following incident on tracks",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/person-hit-by-train-east-croydon-gatwick-b3099484.html",
+    "published_at": "Wed, 09 Dec 2026 11:47:52 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "f9164cd05cbfe4fcaf3cd7f2",
+    "title": "Minister calls on nation to help defend against ‘destructive’ cyber threats",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/national-cyber-action-plan-dan-jarvis-b3099481.html",
+    "published_at": "Wed, 09 Dec 2026 11:19:49 GMT",
     "category": "Politics"
   },
   {
-    "id": "50e8e00e7ffb07ae842a3cb7",
-    "title": "Current inspections",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/current-inspections",
-    "published_at": "2026-12-08T14:42:48+00:00",
-    "category": "UK News"
+    "id": "411da09e8017457dfc1a67b0",
+    "title": "Deaths registered weekly in England and Wales, provisional: week ending 27 November 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/deathsregisteredweeklyinenglandandwalesprovisionalweekending27november2026",
+    "published_at": "Wed, 09 Dec 2026 09:30:00 +0000",
+    "category": "Local"
   },
   {
-    "id": "d3e62168e09f1a02055ecaa4",
-    "title": "Mapped: The millions of homes and businesses in England at risk of flooding as winter sets in",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/flood-warnings-uk-map-b3099297.html",
-    "published_at": "Wed, 09 Dec 2026 06:35:59 GMT",
-    "category": "UK News"
+    "id": "9a7657d15c329f6dd902a1cd",
+    "title": "Drug misuse in England and Wales: year ending March 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/drugmisuseinenglandandwalesyearendingmarch2026",
+    "published_at": "Wed, 09 Dec 2026 09:30:00 +0000",
+    "category": "Technology"
   },
   {
-    "id": "84836aac5a4fc4bf26dd8e02",
-    "title": "What is the UK social media ban for under-16s?",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/uk-social-media-ban-under-16-what-apps-b3099292.html",
-    "published_at": "Wed, 09 Dec 2026 06:26:37 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "cc57de3ef0c265d73a31f6ea",
-    "title": "Businesses must ‘act now’ as AI fuels unprecedented rise in cyber attacks, government warns",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/cyber-attacks-businesses-government-warning-b3099028.html",
-    "published_at": "Wed, 09 Dec 2026 06:00:00 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "c9e899ddbd93a30c58ca3c6b",
-    "title": "Government launches new cyber plan to make UK ‘harder target’ for hackers",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/dan-jarvis-ncsc-cyber-security-government-brad-smith-b3099281.html",
-    "published_at": "Wed, 09 Dec 2026 06:00:00 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "d73d8ef324a304b0069703cb",
-    "title": "University closures loom as watchdog warns students face being left with debt and no qualifications",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/universities-closing-student-debt-no-qualifications-b3099009.html",
-    "published_at": "Wed, 09 Dec 2026 00:01:30 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "3f66455ecc32d674fa6caec2",
-    "title": "Government criticised over ‘absurd’ jury service payments which sit below minimum wage",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/jury-service-payments-government-jurors-b3099178.html",
-    "published_at": "Wed, 09 Dec 2026 00:01:21 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "cbf8a505b025ac49c9e64ae6",
-    "title": "7 in 10 want cap on political donations after Reform’s £72m funding controversy",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/7-in-10-want-cap-on-political-donations-after-reform-s-ps72m-funding-controversy-b3098828.html",
-    "published_at": "Wed, 09 Dec 2026 00:01:00 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "752175b02915491134831466",
-    "title": "Prince Harry suggests circumstances around mother Diana’s death ‘were not innocent’",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/prince-harry-news-princess-diana-death-b3099142.html",
-    "published_at": "Tue, 08 Dec 2026 23:08:45 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "ed323ba414e2833893430a33",
-    "title": "UK needs second nuclear deterrent amid ‘genuine doubt’ US will back Nato allies",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/nuclear-deterrent-policy-exchange-report-trump-b3098839.html",
-    "published_at": "Tue, 08 Dec 2026 22:10:58 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "3589a78c132d3958e446dfd8",
-    "title": "BBC Breakfast star reveals she’s had four toes amputated after suffering frostbite",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/louise-minchin-toes-frostbite-news-b3099152.html",
-    "published_at": "Tue, 08 Dec 2026 22:08:06 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "33da416f914d5a832f29608d",
-    "title": "Tories ready to trigger Commons vote to block ‘Netflix tax’ as licence fee row rumbles on",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/netflix-tax-bbc-licence-fee-burnham-badenoch-b3099154.html",
-    "published_at": "Tue, 08 Dec 2026 22:00:04 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "57ac12c942c0b9650a32aadc",
-    "title": "Southport girl awarded George Cross as heartbreaking details of her bravery protecting friends emerge",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/girl-southport-attack-awarded-george-cross-b3099144.html",
-    "published_at": "Tue, 08 Dec 2026 21:58:32 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "b62e08876c77f290baac793b",
-    "title": "JCB chief summoned to face MPs over Russia war equipment claims",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/jcb-graeme-macdonald-russia-war-equipment-ukraine-b3099134.html",
-    "published_at": "Tue, 08 Dec 2026 20:49:43 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "01606c4ebd023a27c1b6ddb7",
-    "title": "Members of nationalist group set fire to mosque with worshippers inside",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/crime/mosque-arson-sussex-patriots-peacehaven-ricky-ryder-jack-slowey-b3099123.html",
-    "published_at": "Tue, 08 Dec 2026 20:32:35 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "7ba89fbb3b0c40b0ee6f8ae5",
-    "title": "MPs approve £3 billion plan to renovate crumbling Houses of Parliament",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/houses-of-parliament-renovations-plans-mp-vote-b3099109.html",
-    "published_at": "Tue, 08 Dec 2026 19:50:01 GMT",
-    "category": "Politics"
+    "id": "4721690d1b6698b2a10f03dc",
+    "title": "The UK Tourism Satellite Account (UK-TSA): 2024",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/theuktourismsatelliteaccountuktsa2024",
+    "published_at": "Wed, 09 Dec 2026 09:30:00 +0000",
+    "category": "Economy"
   },
   {
     "id": "4daea63d70b3b99ec27c2c29",
@@ -486,29 +518,5 @@
     "url": "https://www.ons.gov.uk/releases/economicactivityandsocialchangeintheukrealtimeindicators3december2026",
     "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
     "category": "Technology"
-  },
-  {
-    "id": "cc2a15cde3a582513e90ffdc",
-    "title": "Experiences of NHS healthcare services in England: 03 December 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/experiencesofnhshealthcareservicesinengland03december2026",
-    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
-    "category": "Health"
-  },
-  {
-    "id": "a214e84b1dfa6dee34f72cbb",
-    "title": "Effects of taxes and benefits on UK household income: financial year ending 2025",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/effectsoftaxesandbenefitsonukhouseholdincomefinancialyearending2025",
-    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
-    "category": "Economy"
-  },
-  {
-    "id": "d9ee03f81487273dc591c2d0",
-    "title": "Business insights and impact on the UK economy: 3 December 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/businessinsightsandimpactontheukeconomy3december2026",
-    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
-    "category": "UK News"
   }
 ]
