@@ -24,6 +24,14 @@
     "category": "Politics"
   },
   {
+    "id": "b4af8c498660659b66cf8958",
+    "title": "Burnham's Man City disclosures held up by fears of missing meetings",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cxj05pm6yrgjo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 23:49:11 GMT",
+    "category": "Local"
+  },
+  {
     "id": "aaccb7e860386a951a98323f",
     "title": "Flexibility on £1.5bn budget offer, but Stormont must raise £600m",
     "source": "BBC News",
@@ -112,14 +120,6 @@
     "category": "UK News"
   },
   {
-    "id": "b384ec8caaa746e9c567d64f",
-    "title": "School trust fined £140k for Russia sanction breach",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmlydpzl2d5go?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 18:32:59 GMT",
-    "category": "UK News"
-  },
-  {
     "id": "99cae67fed15df87954a44a1",
     "title": "Hundreds of networks uncovered where men share tips to drug and rape women",
     "source": "Sky News",
@@ -182,6 +182,30 @@
     "url": "https://news.sky.com/story/uk-receives-first-gas-tanker-loaded-since-iran-war-13621450",
     "published_at": "Tue, 08 Dec 2026 13:40:00 +0000",
     "category": "UK News"
+  },
+  {
+    "id": "eb9e17f5fa42b95b013d5160",
+    "title": "Government to reform children’s homes to improve standards",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/government-to-reform-childrens-homes-to-improve-standards",
+    "published_at": "2026-12-09T00:01:03+00:00",
+    "category": "Politics"
+  },
+  {
+    "id": "e616d22d92f9a87ede240883",
+    "title": "Ofqual fines Pearson £420,000 over a 14-year failure of automated moderation quality check",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/ofqual-fines-pearson-420000-over-a-14-year-failure-of-automated-moderation-quality-check",
+    "published_at": "2026-12-09T00:01:03+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "168adf92f50d14d5d2aaeb72",
+    "title": "Mayors handed £9m to fix everyday problems with AI and tech",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/mayors-handed-9m-to-fix-everyday-problems-with-ai-and-tech",
+    "published_at": "2026-12-09T00:01:03+00:00",
+    "category": "Technology"
   },
   {
     "id": "f977db86ca094bc3e59285ef",
@@ -280,27 +304,35 @@
     "category": "UK News"
   },
   {
-    "id": "d99b59d5f19d02647fb7688e",
-    "title": "Education Secretary Lucy Powell speech to House of Commons on accountability",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/speeches/education-secretary-lucy-powell-speech-to-house-of-commons-on-accountability",
-    "published_at": "2026-12-08T13:36:52+00:00",
+    "id": "d73d8ef324a304b0069703cb",
+    "title": "University closures loom as watchdog warns students face being left with debt and no qualifications",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/universities-closing-student-debt-no-qualifications-b3099009.html",
+    "published_at": "Wed, 09 Dec 2026 00:01:30 GMT",
     "category": "Politics"
   },
   {
-    "id": "27fa980a5ec912a1a9255e45",
-    "title": "£5 million fund to accelerate regional fusion engineering",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/5-million-fund-to-accelerate-regional-fusion-engineering",
-    "published_at": "2026-12-08T13:36:23+00:00",
+    "id": "3f66455ecc32d674fa6caec2",
+    "title": "Government criticised over ‘absurd’ jury service payments which sit below minimum wage",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/jury-service-payments-government-jurors-b3099178.html",
+    "published_at": "Wed, 09 Dec 2026 00:01:21 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "1222ad5c430d61b12231b5f5",
+    "title": "Over-75s losing thousands to ‘sophisticated’ scams as major bank issues Christmas fraud warning",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/scams-santander-fraud-warning-b3098987.html",
+    "published_at": "Wed, 09 Dec 2026 00:01:01 GMT",
     "category": "UK News"
   },
   {
-    "id": "25e459a29c2fce91e37635ca",
-    "title": "PM call with OpenAI CEO Sam Altman: 8 December 2026",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/pm-call-with-openai-ceo-sam-altman-8-december-2026",
-    "published_at": "2026-12-08T13:05:58+00:00",
+    "id": "cbf8a505b025ac49c9e64ae6",
+    "title": "7 in 10 want cap on political donations after Reform’s £72m funding controversy",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/7-in-10-want-cap-on-political-donations-after-reform-s-ps72m-funding-controversy-b3098828.html",
+    "published_at": "Wed, 09 Dec 2026 00:01:00 GMT",
     "category": "Politics"
   },
   {
@@ -392,38 +424,6 @@
     "category": "UK News"
   },
   {
-    "id": "cd789215f37718a1654429b8",
-    "title": "Top Tory MP declares work for bank linked to sanctioned Russians",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/geoffrey-cox-sanctions-russians-ukraine-b3098933.html",
-    "published_at": "Tue, 08 Dec 2026 17:56:27 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "3d473652ffcf552efe1def8b",
-    "title": "London private school fined £140k for taking fee payments from family of sanctioned Russian",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/russell-school-trust-croydon-fined-breach-russian-sanctions-b3098945.html",
-    "published_at": "Tue, 08 Dec 2026 17:14:50 GMT",
-    "category": "Local"
-  },
-  {
-    "id": "7f155a41147dc6e88210153f",
-    "title": "Man and woman arrested on suspicion of neglect after boy, 4, found dead in pond",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/crime/bellfields-guildford-boy-death-pond-arrests-neglect-b3098992.html",
-    "published_at": "Tue, 08 Dec 2026 17:05:12 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "6ccd6aa9e07b189bb9bc6f7f",
-    "title": "UK receives first gas tanker from Qatar in eight months amid Iran war chaos",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/qatar-lng-gas-britain-middle-east-strait-hormuz-b3098868.html",
-    "published_at": "Tue, 08 Dec 2026 16:41:19 GMT",
-    "category": "UK News"
-  },
-  {
     "id": "4daea63d70b3b99ec27c2c29",
     "title": "UK natural capital accounts: 1998 to 2024",
     "source": "ONS",
@@ -440,18 +440,18 @@
     "category": "UK News"
   },
   {
-    "id": "557bda2b84a6b49e8c8e0de5",
-    "title": "Calculating smoothed seasonally adjusted estimates at ONS",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/calculatingsmoothedseasonallyadjustedestimatesatons",
-    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
-    "category": "UK News"
-  },
-  {
     "id": "f893d0a178877c0281671abb",
     "title": "Profitability of UK companies: April to June 2026",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/profitabilityofukcompaniesapriltojune2026",
+    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "557bda2b84a6b49e8c8e0de5",
+    "title": "Calculating smoothed seasonally adjusted estimates at ONS",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/calculatingsmoothedseasonallyadjustedestimatesatons",
     "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
     "category": "UK News"
   },
@@ -472,20 +472,20 @@
     "category": "Weather"
   },
   {
-    "id": "cc2a15cde3a582513e90ffdc",
-    "title": "Experiences of NHS healthcare services in England: 03 December 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/experiencesofnhshealthcareservicesinengland03december2026",
-    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
-    "category": "Health"
-  },
-  {
     "id": "4a5f097b4b6c542a0efb8765",
     "title": "Economic activity and social change in the UK, real-time indicators: 3 December 2026",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/economicactivityandsocialchangeintheukrealtimeindicators3december2026",
     "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
     "category": "Technology"
+  },
+  {
+    "id": "cc2a15cde3a582513e90ffdc",
+    "title": "Experiences of NHS healthcare services in England: 03 December 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/experiencesofnhshealthcareservicesinengland03december2026",
+    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
+    "category": "Health"
   },
   {
     "id": "a214e84b1dfa6dee34f72cbb",
