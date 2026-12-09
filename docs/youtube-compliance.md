@@ -108,7 +108,7 @@ Each video should contain:
 - Human quality control: accuracy, context, sources, thumbnail and description.
 
 The vertical is the **Shorts and traffic format**. The landscape is the long-form
-8-10 minute bulletin with 10 stories, key points and a why-it-matters line. That is the
+8-10 minute bulletin with 8 stories, key points and a why-it-matters line. That is the
 format that can build watch time. Publish two or three original long-form editions per
 day or per week, with deeper analysis and human review. Use the short videos to bring
 viewers to the long-form editions.

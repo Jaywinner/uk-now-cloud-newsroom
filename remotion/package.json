@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.jsx",
-    "render:landscape": "remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4",
-    "render:vertical": "remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4"
+    "render:landscape": "remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p",
+    "render:vertical": "remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.300",

@@ -326,8 +326,9 @@ def gemini_script(stories, focus=""):
 Use ONLY the supplied RSS titles and summaries as research notes. Do not invent facts, quotes, statistics, dates or context.
 If a summary is insufficient, say so and avoid making a factual claim beyond the headline.
 Write original British English copy. Do not quote or closely paraphrase the supplied summaries, and do not reproduce article text.
-Create an original 8-10 minute landscape news bulletin with 10 stories. Each story needs 110-140 words of narration explaining what happened, the context and why it matters. Write a 30-45 second intro and a 25-35 second outro. Focus: {focus or 'top UK developments'}.
-For each story include points (2-3 short factual bullets, max 18 words each) and why_it_matters (one sentence, max 30 words).
+Create an original 8-10 minute landscape news bulletin with 8 stories. Each story needs 110-135 words of narration explaining what happened, the context and why it matters. Write a 30-40 second intro and a 20-30 second outro. Focus: {focus or 'top UK developments'}.
+Write for a calm, warm human newsreader, not a press release. Use short, clear sentences, mostly 10-20 words, with one idea per sentence and gentle transitions. Leave room to breathe. Do not open every story with "According to..." or repeat the source name mechanically; attribute naturally once. Avoid urgency, exclamation marks, rhetorical questions, dramatic adjectives and long lists of numbers. Use British English and pronunciation-friendly phrasing; write names and organisations in full on first use where an abbreviation could be misread.
+For each story include points (2-3 short factual bullets, max 18 words each) and why_it_matters (one calm sentence, max 30 words).
 The short_clips array must contain 3 vertical summaries of 25-35 seconds each.
 Editorial standards:
 - Attribute every factual claim to its source.

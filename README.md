@@ -12,7 +12,7 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 - RSS images are off by default. The videos use original animated category visuals, and the public stories JSON contains headlines, sources and links only. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images.
 - The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Netlify deploys.
 - The only required Netlify setting is `ADMIN_TOKEN`, a password you choose.
-- Gemini is required for narration. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS. Without it, the pipeline can still draft a headline script, but narration requires Gemini TTS.
+- Gemini is preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS; if Gemini TTS is rate-limited, the pipeline falls back to the calm Edge neural voice.
 
 ## Architecture
 
@@ -70,8 +70,8 @@ The production workflow:
 
 1. Collects RSS stories and writes `output/stories.json`.
 2. Drafts a script with Gemini, or with the headline fallback when no key is set.
-3. Generates narration with Gemini TTS. If the key is missing or the TTS call fails, the run stops; there is no robotic fallback.
-4. Renders `uk-now-landscape.mp4` as an 8-10 minute long-form bulletin with 10 stories, key points and a why-it-matters line, plus `uk-now-vertical.mp4` as the short. Both use the UK NOW logo, the logo palette (navy, red, blue and white), original category visuals, a headline ticker and a waveform. RSS images are off by default.
+3. Generates narration with Gemini TTS, falling back to the calm Edge neural voice if Gemini is rate-limited or unavailable.
+4. Renders `uk-now-landscape.mp4` as an 8-10 minute long-form bulletin with 8 stories, key points and a why-it-matters line, plus `uk-now-vertical.mp4` as the short. Both use the UK NOW logo, the logo palette (navy, red, blue and white), original category visuals, a headline ticker and a waveform. RSS images are off by default.
 5. Uploads `uk-now-landscape.mp4` and `uk-now-vertical.mp4` as assets on the `latest` GitHub Release.
 6. Uploads to YouTube when the OAuth secrets are configured. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media. A quota error is logged without failing the edition.
 7. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`. The public stories JSON contains headlines, sources and links only; publisher summaries and images are not republished. The JSON includes a `youtube_url` when an upload succeeded.
@@ -91,16 +91,16 @@ The JSON fetch is cache-busted with a query string. The `latest` release only ke
 - **Netlify Free:** as of late 2026, new accounts receive 300 credits per month. Production deploys cost 15 credits each, bandwidth costs 20 credits/GB, and function compute costs 10 credits/GB-hour. Data-only commits are skipped by the `ignore` command, so a scheduled pipeline does not consume deploy credits. The initial deploy and code changes do. The videos are served by GitHub, not Netlify, which keeps bandwidth low. Check Netlify's current pricing before relying on the free plan.
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
 - **GitHub Releases:** the latest two MP4s are public release assets. No extra account or storage charge. GitHub's fair-use and release limits still apply.
-- **Gemini:** required for narration; optional for the script draft. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas. Without the key, narration is unavailable.
+- **Gemini:** preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas; if Gemini TTS is rate-limited, the calm Edge neural fallback keeps the edition running.
 - **YouTube Data API:** free, but the default project quota is 10,000 units per day. Each `videos.insert` upload costs 1,600 units, so about six uploads per day fit. The workflow defaults to four uploads per day (two editions, each with a landscape full video and a vertical Short, at 06:00 and 18:00 UTC) to support a review-first, non-repetitive publishing rhythm. Request a quota increase in Google Cloud if you need more.
-- **`espeak-ng`:** no longer used. The pipeline only uses Gemini TTS.
+- **`espeak-ng`:** no longer used. Narration uses Gemini TTS or the calm Edge neural fallback.
 
 Free tiers change. Verify current terms before a production launch.
 
 ## Honest MVP limitations
 
 - The dashboard and videos are public in the default Netlify mode. Use the optional Worker backend or a private deployment for embargoed material.
-- Without `GEMINI_API_KEY`, narration cannot run. The 8-10 minute long-form needs the Gemini script and TTS.
+- Without `GEMINI_API_KEY`, the script uses the headline fallback and narration uses the Edge neural voice. The Gemini path gives the richer 8-10 minute long-form.
 - The Remotion composition uses the UK NOW logo, the logo palette (navy, red, blue and white), original animated category visuals, kinetic headlines, a headline ticker and a waveform. The landscape adds key points and a why-it-matters line. It is not a photorealistic avatar or lip-sync.
 - RSS images are off by default. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images; otherwise the videos use original gradients, rings and category graphics.
 - The pipeline uses RSS headlines and summaries as research notes. The public dashboard republishes only headlines, sources and links, not the publisher summaries or images.
@@ -158,15 +158,16 @@ Narration uses Gemini TTS first (Pro, then Flash), with a free Edge neural TTS f
 
 ### Gemini TTS voice
 
-Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step tries `GEMINI_TTS_MODEL` (default `gemini-2.5-pro-preview-tts`), then the other Gemini TTS model, with the `Charon` voice by default. Override it with repository variables:
+Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step tries `GEMINI_TTS_MODEL` (default `gemini-2.5-pro-preview-tts`), then the other Gemini TTS model, with the warm `Sulafat` voice by default. Override it with repository variables:
 
-- `GEMINI_TTS_VOICE`: `Charon` (default), `Orus`, `Sulafat`, `Algieba`, `Kore`, `Puck`, `Aoede`, `Fenrir`, `Leda` or `Zephyr`.
+- `GEMINI_TTS_VOICE`: `Sulafat` (default, warm), or `Schedar`, `Achird`, `Algieba`, `Achernar`, `Vindemiatrix`, `Charon`, `Orus`, `Kore`, `Puck`, `Aoede`, `Fenrir`, `Leda` or `Zephyr`.
 - `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-pro-preview-tts`.
-- `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 1,600) and the audio is concatenated. Every chunk is resampled to 24 kHz mono and normalised to the same words-per-minute target.
+- `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 1,600) and the audio is concatenated. Every chunk is resampled to 48 kHz mono and normalised to the same words-per-minute target.
 - `GEMINI_TTS_DELAY`: seconds between Gemini TTS requests (default 2.0). Increase it if the free tier returns HTTP 429.
-- `NARRATION_TARGET_WPM`: the steady pace target (default 150). Every chunk is time-stretched with FFmpeg `atempo` to prevent the voice rushing in later parts of a long bulletin.
-- `EDGE_TTS_VOICE`: free Edge neural fallback voice (default `en-GB-RyanNeural`); try `en-GB-SoniaNeural` or `en-GB-ThomasNeural`.
-- `EDGE_TTS_RATE`: Edge speaking rate (default `+0%`). The script still normalises the final pace to `NARRATION_TARGET_WPM`.
+- `NARRATION_TARGET_WPM`: the steady pace target (default 135). Every chunk is gently time-stretched with FFmpeg `atempo` (within 0.88–1.12) to keep a calm, even delivery without chipmunk or slow-motion artefacts.
+- `EDGE_TTS_VOICE`: free Edge neural fallback voice (default `en-GB-SoniaNeural`); `en-GB-RyanNeural` and `en-GB-ThomasNeural` are alternates.
+- `EDGE_TTS_RATE`: Edge speaking rate (default `-10%`). The script still normalises the final pace to `NARRATION_TARGET_WPM`.
+- `EDGE_TTS_PITCH`: Edge pitch adjustment (default `-2Hz`) for a softer, less sharp delivery.
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
 If a model is unavailable, the pipeline tries the next one. The chosen provider is used for the whole edition, so one bulletin never switches voices halfway through. If Gemini and the Edge fallback both fail, the run stops; it does not publish a robotic fallback.
@@ -286,8 +287,8 @@ Remotion:
 cd remotion
 npm install
 npm run studio
-npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=24 --audio-bitrate=192k
-npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=24 --audio-bitrate=192k
+npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
+npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
 ```
 
 ## Dashboard look

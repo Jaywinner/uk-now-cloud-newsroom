@@ -34,7 +34,7 @@ class GenerateNarrationTest(unittest.TestCase):
                 gn.write_audio(inline, target)
             args = run.call_args[0][0]
             self.assertIn("-ar", args)
-            self.assertIn("24000", args)
+            self.assertIn("48000", args)
             self.assertIn(str(target), args)
             run.assert_called_once()
 
@@ -108,7 +108,9 @@ class GenerateNarrationTest(unittest.TestCase):
     def test_pace_tempo_slows_fast_chunks(self):
         self.assertLess(gn.pace_tempo(180, 60), 1.0)
         self.assertGreater(gn.pace_tempo(120, 60), 1.0)
-        self.assertEqual(gn.pace_tempo(150, 60), 1.0)
+        self.assertEqual(gn.pace_tempo(gn.TARGET_WPM, 60), 1.0)
+        self.assertGreaterEqual(gn.pace_tempo(300, 60), gn.TEMPO_MIN)
+        self.assertLessEqual(gn.pace_tempo(30, 60), gn.TEMPO_MAX)
 
     def test_load_segments_reads_pipeline_output(self):
         with tempfile.TemporaryDirectory() as tmp:

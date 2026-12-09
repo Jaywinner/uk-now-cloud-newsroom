@@ -36,7 +36,7 @@ concurrency:
 jobs:
   produce:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -84,6 +84,7 @@ jobs:
           GEMINI_TTS_DELAY: ${{ vars.GEMINI_TTS_DELAY }}
           EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE }}
           EDGE_TTS_RATE: ${{ vars.EDGE_TTS_RATE }}
+          EDGE_TTS_PITCH: ${{ vars.EDGE_TTS_PITCH }}
           NARRATION_TARGET_WPM: ${{ vars.NARRATION_TARGET_WPM }}
         run: python scripts/generate_narration.py
       - name: Install Remotion dependencies
@@ -95,8 +96,8 @@ jobs:
         working-directory: remotion
         run: |
           mkdir -p out
-          npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=24 --audio-bitrate=192k
-          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=24 --audio-bitrate=192k
+          npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
+          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
       - name: Validate rendered videos with FFmpeg
         if: ${{ !inputs.upload_video_url }}
         run: |

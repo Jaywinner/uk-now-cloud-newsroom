@@ -20,11 +20,12 @@ TTS_MODELS = []
 for _name in (MODEL, DEFAULT_MODEL, "gemini-2.5-flash-preview-tts"):
     if _name and _name not in TTS_MODELS:
         TTS_MODELS.append(_name)
-VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Charon").strip()
-EDGE_VOICE = (os.environ.get("EDGE_TTS_VOICE") or "en-GB-RyanNeural").strip()
-EDGE_TTS_RATE = (os.environ.get("EDGE_TTS_RATE") or "+0%").strip()
+VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Sulafat").strip()
+EDGE_VOICE = (os.environ.get("EDGE_TTS_VOICE") or "en-GB-SoniaNeural").strip()
+EDGE_TTS_RATE = (os.environ.get("EDGE_TTS_RATE") or "-10%").strip()
+EDGE_TTS_PITCH = (os.environ.get("EDGE_TTS_PITCH") or "-2Hz").strip()
 EDGE_VOICES = []
-for _name in (EDGE_VOICE, "en-GB-SoniaNeural", "en-GB-ThomasNeural"):
+for _name in (EDGE_VOICE, "en-GB-RyanNeural", "en-GB-ThomasNeural"):
     if _name and _name not in EDGE_VOICES:
         EDGE_VOICES.append(_name)
 try:
@@ -32,11 +33,11 @@ try:
 except ValueError:
     CHUNK_CHARS = 1600
 try:
-    TARGET_WPM = max(100, min(200, int(os.environ.get("NARRATION_TARGET_WPM", "150"))))
+    TARGET_WPM = max(100, min(200, int(os.environ.get("NARRATION_TARGET_WPM", "135"))))
 except ValueError:
-    TARGET_WPM = 150
-TEMPO_MIN = 0.70
-TEMPO_MAX = 1.30
+    TARGET_WPM = 135
+TEMPO_MIN = 0.88
+TEMPO_MAX = 1.12
 try:
     GEMINI_TTS_DELAY = max(0.0, float(os.environ.get("GEMINI_TTS_DELAY", "2.0")))
 except ValueError:
@@ -44,11 +45,14 @@ except ValueError:
 _last_gemini_call = 0.0
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STYLE = (
-    "You are a professional UK news anchor. Speak in a warm, calm, natural British English "
-    "accent with clear articulation and gentle energy. Keep a steady, measured pace from the "
-    "first word to the last. Never rush or speed up in longer passages, and do not sound "
-    "robotic or over-enunciate. Use natural pauses at sentence boundaries. Read the script "
-    "exactly as written without adding or omitting words."
+    "You are a calm, reassuring British news anchor reading a daily bulletin. "
+    f"Speak in warm, natural British English at a gentle, measured pace of about {TARGET_WPM} "
+    "words per minute. Keep your volume and energy steady from the first word to the last. "
+    "Leave a short, natural pause after every sentence and a slightly longer pause between "
+    "paragraphs. Never rush, shout, sound urgent, or rise into a sing-song or questioning "
+    "melody at the end of sentences. Avoid sharp consonants, dramatic emphasis and robotic "
+    "over-enunciation. Sound like a kind human explaining the news to one person. Read the "
+    "script exactly as written without adding or omitting words."
 )
 
 
@@ -63,7 +67,7 @@ def ffmpeg_mp3(source, target, input_args=()):
             "-i",
             str(source),
             "-ar",
-            "24000",
+            "48000",
             "-ac",
             "1",
             "-c:a",
@@ -156,7 +160,7 @@ def normalize_pace(path, text):
                 "-filter:a",
                 f"atempo={tempo:.4f}",
                 "-ar",
-                "24000",
+                "48000",
                 "-ac",
                 "1",
                 "-c:a",
@@ -234,7 +238,11 @@ def edge_tts_chunk(text, target, voice=None):
 
     async def run():
         communicate = edge_tts.Communicate(
-            text, voice or EDGE_VOICE, rate=EDGE_TTS_RATE, volume="+0%", pitch="+0Hz"
+            text,
+            voice or EDGE_VOICE,
+            rate=EDGE_TTS_RATE,
+            volume="+0%",
+            pitch=EDGE_TTS_PITCH,
         )
         await communicate.save(str(raw))
 
@@ -296,7 +304,7 @@ def concat_audio(files, target):
     for path in files:
         args += ["-i", str(path)]
     filters = [
-        f"[{index}:a]aresample=24000,aformat=sample_fmts=fltp:channel_layouts=mono,"
+        f"[{index}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=mono,"
         f"asetpts=N/SR/TB[a{index}]"
         for index in range(len(files))
     ]
@@ -310,7 +318,7 @@ def concat_audio(files, target):
         "-map",
         "[out]",
         "-ar",
-        "24000",
+        "48000",
         "-ac",
         "1",
         "-c:a",
@@ -338,7 +346,6 @@ def synthesize_with_provider(text, target, provider):
         edge_tts_chunk(text, target, name)
     else:
         raise RuntimeError(f"Unknown narration provider: {provider}")
-    normalize_pace(target, text)
     return f"{kind}/{name}"
 
 
@@ -390,7 +397,6 @@ def gemini_tts_chunked(text, target, model=None):
             normalize_pace(part, chunk)
             files.append(part)
         concat_audio(files, target)
-    normalize_pace(target, text)
     return len(chunks)
 
 

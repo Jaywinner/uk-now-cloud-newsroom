@@ -28,8 +28,8 @@ netlify dev
 # Remotion
 cd remotion && npm install
 npm run studio
-npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=24 --audio-bitrate=192k
-npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=24 --audio-bitrate=192k
+npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
+npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
 
 # Pipeline (writes output/, no API required)
 python pipeline/run.py
@@ -135,13 +135,13 @@ python scripts/generate_narration.py
   `remotion/src/index.jsx` uses the exact per-segment durations from
   `narration-timings-*.json`, falling back to the narration audio duration.
 - `scripts/generate_narration.py` turns the per-edition text into MP3 with Gemini
-  TTS (voice `Charon` by default). It tries `GEMINI_TTS_MODEL` (default
+  TTS (voice `Sulafat` by default). It tries `GEMINI_TTS_MODEL` (default
   `gemini-2.5-pro-preview-tts`), then `gemini-2.5-flash-preview-tts`, then the
-  free Edge neural voice `EDGE_TTS_VOICE` (default `en-GB-RyanNeural`) at
-  `EDGE_TTS_RATE` (default `+0%`). Override the Gemini voice with
+  free Edge neural voice `EDGE_TTS_VOICE` (default `en-GB-SoniaNeural`) at
+  `EDGE_TTS_RATE` (default `-10%`) and `EDGE_TTS_PITCH` (default `-2Hz`). Override the Gemini voice with
   `GEMINI_TTS_VOICE`. Narration is generated per intro,
   story and outro from `output/narration-segments-*.json`; every chunk is
-  resampled to 24 kHz mono and normalised to `NARRATION_TARGET_WPM` (default 150)
+  resampled to 48 kHz mono and normalised to `NARRATION_TARGET_WPM` (default 135)
   with FFmpeg `atempo` so the pace stays even. Gemini requests are spaced by
   `GEMINI_TTS_DELAY` (default 2 seconds). The chosen provider is used for the
   whole edition, so a bulletin never switches voices halfway through. It writes
