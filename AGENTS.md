@@ -67,17 +67,27 @@ python scripts/generate_narration.py
   and `YOUTUBE_PRIVACY_STATUS`; the script downloads the archived file and
   uploads that format. Vertical titles get `#Shorts`.
   The upload sets `status.containsSyntheticMedia` and `en-GB` language metadata.
-  The YouTube Data API quota is 1,600 units per upload, so the default project
-  allows about six uploads/day. The helper `scripts/youtube_auth.py` obtains the
-  refresh token. A manual run bypasses the cadence. The upload step is
-  `continue-on-error`; a YouTube failure must not block the dashboard. The
-  README also documents the Google OAuth 2.0 Playground as a no-PC route; that
-  route uses a Web application client with the
-  `https://developers.google.com/oauthplayground` redirect URI, and the refresh
-  token must belong to the same client ID/secret. The upload writes `id`, `url`
-  and `privacy` to `output/youtube.json`. A private upload is linked to YouTube
-  Studio in the dashboard because a private watch link asks the viewer to sign
-  in; `YOUTUBE_PRIVACY_STATUS=unlisted` makes the watch link work without login.
+  Landscape titles lead with the top story and the date; descriptions carry
+  chapters built from `remotion/public/narration-timings-landscape.json`, the
+  story list, sources, UK-focused tags and hashtags. Chapters require at least
+  three segments, a `00:00` start and ten seconds per chapter; otherwise they
+  are omitted. The vertical does not get long-video chapters.
+  The upload also finds or creates a daily playlist named
+  `UK NOW Daily | <date>` and adds both formats once. Playlist creation needs
+  the full `.../auth/youtube` scope; an upload-only refresh token still uploads
+  but logs a playlist warning. Re-run `scripts/youtube_auth.py` to replace the
+  token. The YouTube Data API quota is 1,600 units per upload plus small
+  playlist costs, so the default project allows about six uploads/day. The
+  helper `scripts/youtube_auth.py` obtains the refresh token. A manual run
+  bypasses the cadence. The upload step is `continue-on-error`; a YouTube
+  failure must not block the dashboard. The README also documents the Google
+  OAuth 2.0 Playground as a no-PC route; that route uses a Web application
+  client with the `https://developers.google.com/oauthplayground` redirect URI,
+  and the refresh token must belong to the same client ID/secret. The upload
+  writes `id`, `url`, `privacy` and playlist fields to `output/youtube.json`. A
+  private upload is linked to YouTube Studio in the dashboard because a private
+  watch link asks the viewer to sign in; `YOUTUBE_PRIVACY_STATUS=unlisted`
+  makes the watch link work without login.
 - `scripts/sync_feedback.py` merges rejection reasons from the Netlify
   decisions (`NETLIFY_SITE_URL` + `NETLIFY_ADMIN_TOKEN`) and GitHub rejection
   issues (`GITHUB_TOKEN` + `GITHUB_REPOSITORY`) into
@@ -85,8 +95,9 @@ python scripts/generate_narration.py
   reasons to the Gemini prompt as recent editorial rejection feedback. Keep the
   file committed so the next run sees the notes. The workflow step is
   `continue-on-error`.
-- `scripts/update_newsroom.py` adds `youtube_url` to `videos.json` from
-  `output/youtube.json` when an upload succeeded, appends both formats to
+- `scripts/update_newsroom.py` adds `youtube_url` and playlist fields to
+  `videos.json` from `output/youtube.json` when an upload succeeded, appends
+  both formats to
   `frontend/data/video-history.json` with the `archive` release URL, and
   publishes only headline, source, URL, date and category in
   `frontend/data/stories.json`. Do not republish publisher summaries or RSS

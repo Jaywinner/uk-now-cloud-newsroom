@@ -172,6 +172,8 @@ jobs:
           YOUTUBE_UPLOAD_HOURS: ${{ vars.YOUTUBE_UPLOAD_HOURS }}
           YOUTUBE_UPLOAD_EVERY_HOURS: ${{ vars.YOUTUBE_UPLOAD_EVERY_HOURS }}
           YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA }}
+          YOUTUBE_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_PLAYLIST_ENABLED }}
+          YOUTUBE_PLAYLIST_PRIVACY: ${{ vars.YOUTUBE_PLAYLIST_PRIVACY }}
         run: python scripts/upload_youtube.py
       - name: Update dashboard data
         if: ${{ !inputs.upload_video_url }}

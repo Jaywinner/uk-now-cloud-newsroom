@@ -46,6 +46,8 @@ def main():
             "youtube_url": yt.get("url", ""),
             "youtube_id": yt.get("id", ""),
             "youtube_privacy": yt.get("privacy", ""),
+            "youtube_playlist_url": yt.get("playlist_url", ""),
+            "youtube_playlist_title": yt.get("playlist_title", ""),
             "source_summary": "AI-generated draft; review sources and footage before publication.",
         }
         videos.append({**common, "media_url": f"{base}/{filename}?v={run_id}"})

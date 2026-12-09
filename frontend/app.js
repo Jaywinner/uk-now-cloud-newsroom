@@ -104,6 +104,12 @@ function youtubeLink(video) {
   return watch === "#" ? null : {href: watch, label: "YouTube"};
 }
 
+function playlistLink(video) {
+  const href = safeUrl(video.youtube_playlist_url || "");
+  if (href === "#") return "";
+  return `<a class="download" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Daily playlist</a>`;
+}
+
 async function loadGithub() {
   $("videos").innerHTML = "<p class='muted'>Loading newsroom…</p>";
   $("history").innerHTML = "<p class='muted'>Loading history…</p>";
@@ -258,15 +264,16 @@ function renderVideos(items) {
       const openYouTube = yt
         ? `<a class="download" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`
         : "";
+      const playlist = playlistLink(video);
       const upload = youtubeUploadButton(video);
       const actions =
         MODE === "github"
-          ? `${openVideo}${openYouTube}${upload}${
+          ? `${openVideo}${openYouTube}${playlist}${upload}${
               video.status === "pending"
                 ? `<a class="approve" href="${esc(issueUrl(video, "approved"))}" target="_blank" rel="noopener noreferrer">Approve</a><a class="reject" href="${esc(issueUrl(video, "rejected"))}" target="_blank" rel="noopener noreferrer">Reject</a>`
                 : ""
             }`
-          : `${openVideo}${openYouTube}${upload}${
+          : `${openVideo}${openYouTube}${playlist}${upload}${
               video.status === "pending"
                 ? `<button class="approve" data-approve="${esc(video.id)}">Approve</button><button class="reject" data-reject="${esc(video.id)}">Reject</button>`
                 : ""
@@ -318,6 +325,7 @@ function renderHistory(items) {
         const openYouTube = yt
           ? `<a class="download" href="${esc(yt.href)}" target="_blank" rel="noopener noreferrer">${esc(yt.label)}</a>`
           : "";
+        const playlist = playlistLink(video);
         const watch =
           media !== "#"
             ? `<button class="download" data-watch="${esc(video.id)}">Watch</button>`
@@ -327,7 +335,7 @@ function renderHistory(items) {
           <div class="item-top"><span class="tag ${status}">${status}</span><span class="muted small">${esc(video.format || "video")}</span></div>
           <h3>${esc(video.title)}</h3>
           <p>${esc(video.created_at || "")}</p>
-          <div class="actions">${watch}${openVideo}${openYouTube}${upload}</div>
+          <div class="actions">${watch}${openVideo}${openYouTube}${playlist}${upload}</div>
         </article>`;
       })
       .join("") +

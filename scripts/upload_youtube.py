@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -7,13 +8,50 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output"
 REMOTION_OUT = ROOT / "remotion" / "out"
-API_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+API_SCOPE = "https://www.googleapis.com/auth/youtube"
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 CATEGORY_ID = "25"
+FPS = 30
+CHAPTER_MIN_SECONDS = 10
+MAX_TAGS = 30
 DISCLAIMER = (
     "AI-assisted production. The script, narration and graphics are generated with AI "
     "assistance. Check the original sources before relying on any detail."
 )
+STOPWORDS = {
+    "about",
+    "after",
+    "again",
+    "against",
+    "amid",
+    "among",
+    "before",
+    "being",
+    "between",
+    "could",
+    "from",
+    "have",
+    "into",
+    "more",
+    "over",
+    "says",
+    "story",
+    "than",
+    "that",
+    "their",
+    "there",
+    "these",
+    "they",
+    "this",
+    "under",
+    "what",
+    "when",
+    "where",
+    "which",
+    "while",
+    "with",
+    "would",
+}
 
 
 def env(name, default=""):
@@ -26,22 +64,192 @@ def should_upload(now, interval_hours):
     return now.hour % interval_hours == 0
 
 
-def build_metadata(script, fmt, privacy, synthetic=True, title_override=""):
+def date_label(now):
+    return f"{now.day} {now.strftime('%B %Y')}"
+
+
+def shorten(text, limit):
+    text = " ".join(str(text or "").split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" .,:;—-")
+    return f"{cut}…"
+
+
+def format_timestamp(seconds):
+    total = max(0, int(round(seconds)))
+    hours, remainder = divmod(total, 3600)
+    minutes, secs = divmod(remainder, 60)
+    if hours:
+        return f"{hours}:{minutes:02d}:{secs:02d}"
+    return f"{minutes:02d}:{secs:02d}"
+
+
+def build_chapters(script, timings):
+    """Build YouTube chapters from the exact narration segment durations."""
+    if not isinstance(timings, dict):
+        return []
+    segments = timings.get("segments")
+    stories = script.get("stories") or []
+    if not isinstance(segments, list) or len(segments) != len(stories) + 2:
+        return []
+    chapters = []
+    frame = 0
+    for index, segment in enumerate(segments):
+        try:
+            duration = float(segment.get("duration"))
+        except (TypeError, ValueError):
+            return []
+        if duration <= 0:
+            return []
+        if index == 0:
+            title = "Intro"
+        elif index == len(segments) - 1:
+            title = "Wrap-up"
+        else:
+            story_index = segment.get("index")
+            if not isinstance(story_index, int) or not 0 <= story_index < len(stories):
+                story_index = index - 1
+            story = stories[story_index] if story_index < len(stories) else {}
+            title = shorten(story.get("headline") or story.get("title") or f"Story {index}", 80)
+        chapters.append(
+            {
+                "seconds": frame / FPS,
+                "time": format_timestamp(frame / FPS),
+                "title": title or f"Story {index}",
+                "duration": duration,
+            }
+        )
+        frame += max(1, round(duration * FPS))
+
+    if len(chapters) < 3:
+        return []
+    for current, following in zip(chapters, chapters[1:]):
+        if following["seconds"] - current["seconds"] < CHAPTER_MIN_SECONDS:
+            return []
+    if chapters[-1]["duration"] < CHAPTER_MIN_SECONDS:
+        return []
+    chapters[0]["time"] = "00:00"
+    return chapters
+
+
+def build_title(script, fmt, now, title_override=""):
     stories = script.get("short_clips") if fmt == "vertical" else script.get("stories")
     stories = stories or script.get("stories") or []
-    base_title = title_override or script.get("title") or "UK NOW Daily News"
-    suffix = " #Shorts" if fmt == "vertical" and "#Shorts" not in base_title else ""
-    title = f"{base_title}{suffix}"[:100]
+    top = ""
+    for story in stories:
+        top = " ".join((story.get("headline") or story.get("title") or "").split())
+        if top:
+            break
+    if title_override:
+        base = " ".join(title_override.split())
+    elif fmt == "vertical":
+        base = shorten(top or script.get("title") or "UK NOW Daily News", 92)
+    else:
+        prefix = "UK News Today: "
+        suffix = f" | UK NOW | {date_label(now)}"
+        lead_limit = max(20, 100 - len(prefix) - len(suffix) - 1)
+        lead = shorten(top or script.get("title") or "UK NOW Daily News", lead_limit)
+        base = f"{prefix}{lead}{suffix}"
+
+    if fmt == "vertical":
+        suffix = " #Shorts"
+        if suffix.lower() not in base.lower():
+            base = f"{base[: 100 - len(suffix)].rstrip()}{suffix}"
+        return base[:100].rstrip()
+    return base[:100].rstrip()
+
+
+def limit_tags(tags):
+    result = []
+    seen = set()
+    total = 0
+    for tag in tags:
+        if len(result) >= MAX_TAGS:
+            break
+        tag = " ".join(str(tag or "").split())[:30]
+        key = tag.lower()
+        if not tag or key in seen:
+            continue
+        if total + len(tag) + 1 > 500:
+            break
+        result.append(tag)
+        seen.add(key)
+        total += len(tag) + 1
+    return result
+
+
+def build_tags(script, stories, fmt, now):
+    tags = [
+        "UK news",
+        "UK news today",
+        "UK headlines",
+        "British news",
+        "UK NOW",
+        "daily news",
+        "news",
+        "United Kingdom news",
+    ]
+    if fmt == "vertical":
+        tags += ["Shorts", "YouTube Shorts", "UK news Shorts"]
+    for story in stories:
+        source = (story.get("source_name") or "").strip()
+        category = (story.get("category") or "").strip()
+        if source:
+            tags.append(source)
+        if category:
+            tags.append(f"UK {category}" if category.lower() != "uk news" else "UK news")
+    for story in stories[:3]:
+        headline = story.get("headline") or story.get("title") or ""
+        for word in re.findall(r"[A-Za-z][A-Za-z'-]{3,}", headline):
+            if word.lower() not in STOPWORDS:
+                tags.append(word)
+    tags.append(date_label(now))
+    return limit_tags(tags)
+
+
+def hashtags_for(fmt):
+    if fmt == "vertical":
+        return "#Shorts #UKNews #UKNOW"
+    return "#UKNews #UKNOW #DailyNews"
+
+
+def build_metadata(script, fmt, privacy, synthetic=True, title_override="", timings=None, now=None):
+    now = now or datetime.now(timezone.utc)
+    stories = script.get("short_clips") if fmt == "vertical" else script.get("stories")
+    stories = stories or script.get("stories") or []
+    title = build_title(script, fmt, now, title_override)
+    chapters = build_chapters(script, timings) if fmt == "landscape" else []
 
     lines = []
     intro = (script.get("intro") or "").strip()
     if intro:
         lines += [intro, ""]
-    for story in stories:
-        headline = (story.get("headline") or story.get("title") or "").strip()
-        if headline:
-            lines.append(f"- {headline}")
-    lines += ["", "Sources:"]
+    lines += [
+        f"UK NOW Daily News for {date_label(now)}. Top UK news, headlines and analysis.",
+        "",
+    ]
+    if chapters:
+        lines += ["Chapters:"] + [f"{chapter['time']} {chapter['title']}" for chapter in chapters]
+        lines.append("")
+    if stories:
+        lines.append("In this edition:")
+        for story in stories:
+            headline = (story.get("headline") or story.get("title") or "").strip()
+            source = (story.get("source_name") or "").strip()
+            if not headline:
+                continue
+            lines.append(f"- {headline}" + (f" ({source})" if source else ""))
+            why = (story.get("why_it_matters") or "").strip()
+            if why:
+                lines.append(f"  {why}")
+            for point in (story.get("points") or [])[:2]:
+                point = " ".join(str(point).split())
+                if point:
+                    lines.append(f"  - {point}")
+        lines.append("")
+
+    lines += ["Sources:"]
     for story in stories:
         url = (story.get("source_url") or "").strip()
         if url:
@@ -54,21 +262,19 @@ def build_metadata(script, fmt, privacy, synthetic=True, title_override=""):
     if caveats:
         lines += ["", "Editorial notes:"] + [f"- {note}" for note in caveats[:4]]
     lines += ["", DISCLAIMER]
-    if fmt == "vertical":
-        lines += ["", "#Shorts"]
-    description = "\n".join(lines).strip()[:5000]
 
-    tags = ["UK news", "UK NOW", "news", "daily news"]
-    for story in stories:
-        source = (story.get("source_name") or "").strip()
-        if source and source not in tags:
-            tags.append(source)
+    hashtag_line = hashtags_for(fmt)
+    limit = 5000 - len(hashtag_line) - 2
+    description = "\n".join(lines).strip()
+    if len(description) > limit:
+        description = description[:limit].rstrip()
+    description = f"{description}\n\n{hashtag_line}"
 
     return {
         "snippet": {
             "title": title,
             "description": description,
-            "tags": tags[:15],
+            "tags": build_tags(script, stories, fmt, now),
             "categoryId": CATEGORY_ID,
             "defaultLanguage": "en-GB",
             "defaultAudioLanguage": "en-GB",
@@ -112,6 +318,68 @@ def upload_video(youtube, path, metadata):
         if status:
             print(f"  upload {int(status.progress() * 100)}%")
     return response
+
+
+def playlist_title(now):
+    return f"UK NOW Daily | {date_label(now)}"
+
+
+def playlist_description(now):
+    return (
+        f"Every UK NOW news edition published on {date_label(now)}. "
+        "The playlist includes the full landscape bulletin and the vertical Short. "
+        f"{DISCLAIMER}"
+    )
+
+
+def find_playlist(youtube, title):
+    request = youtube.playlists().list(part="snippet", mine=True, maxResults=50)
+    while request:
+        response = request.execute()
+        for item in response.get("items") or []:
+            if (item.get("snippet") or {}).get("title") == title:
+                return item.get("id")
+        request = youtube.playlists().list_next(request, response)
+    return None
+
+
+def ensure_daily_playlist(youtube, now, privacy):
+    title = playlist_title(now)
+    existing = find_playlist(youtube, title)
+    if existing:
+        return existing
+    body = {
+        "snippet": {"title": title, "description": playlist_description(now)},
+        "status": {"privacyStatus": privacy},
+    }
+    response = youtube.playlists().insert(part="snippet,status", body=body).execute()
+    return response["id"]
+
+
+def add_video_to_playlist(youtube, playlist_id, video_id):
+    existing = (
+        youtube.playlistItems()
+        .list(part="id", playlistId=playlist_id, videoId=video_id, maxResults=1)
+        .execute()
+    )
+    if existing.get("items"):
+        return False
+    body = {
+        "snippet": {
+            "playlistId": playlist_id,
+            "resourceId": {"kind": "youtube#video", "videoId": video_id},
+        }
+    }
+    youtube.playlistItems().insert(part="snippet", body=body).execute()
+    return True
+
+
+def load_timings(fmt):
+    path = ROOT / "remotion" / "public" / f"narration-timings-{fmt}.json"
+    try:
+        return json.loads(path.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
 
 
 def download_video(url, target):
@@ -161,6 +429,10 @@ def main():
     if privacy not in {"private", "unlisted", "public"}:
         privacy = "private"
     synthetic = env("YOUTUBE_SYNTHETIC_MEDIA", "true").lower() not in {"0", "false", "no"}
+    playlist_enabled = env("YOUTUBE_PLAYLIST_ENABLED", "true").lower() not in {"0", "false", "no"}
+    playlist_privacy = env("YOUTUBE_PLAYLIST_PRIVACY", "public").lower()
+    if playlist_privacy not in {"private", "unlisted", "public"}:
+        playlist_privacy = "public"
     title_override = env("YOUTUBE_TITLE")
     video_url = env("YOUTUBE_VIDEO_URL")
     forced_format = env("YOUTUBE_FORMAT").lower()
@@ -203,12 +475,23 @@ def main():
         return
 
     results = {}
+    daily_playlist_id = None
+    playlist_error = None
     for fmt in formats:
         path = REMOTION_OUT / f"uk-now-{fmt}.mp4"
         if not path.exists():
             print(f"::warning::YouTube upload skipped: {path} is missing")
             continue
-        metadata = build_metadata(script, fmt, privacy, synthetic, title_override)
+        timings = None if video_url else load_timings(fmt)
+        metadata = build_metadata(
+            script,
+            fmt,
+            privacy,
+            synthetic,
+            title_override,
+            timings=timings,
+            now=now,
+        )
         try:
             video = upload_video(youtube, path, metadata)
         except Exception as ex:
@@ -219,8 +502,31 @@ def main():
                 print(f"::warning::YouTube upload failed for {fmt}: {ex}")
             continue
         url = f"https://youtu.be/{video['id']}"
-        results[fmt] = {"id": video["id"], "url": url, "privacy": privacy}
+        result = {"id": video["id"], "url": url, "privacy": privacy}
+        if playlist_enabled and not video_url and not playlist_error:
+            try:
+                if daily_playlist_id is None:
+                    daily_playlist_id = ensure_daily_playlist(youtube, now, playlist_privacy)
+                added = add_video_to_playlist(youtube, daily_playlist_id, video["id"])
+                result.update(
+                    {
+                        "playlist_id": daily_playlist_id,
+                        "playlist_title": playlist_title(now),
+                        "playlist_url": f"https://www.youtube.com/playlist?list={daily_playlist_id}",
+                        "playlist_added": added,
+                    }
+                )
+            except Exception as ex:
+                playlist_error = str(ex)
+                result["playlist_error"] = playlist_error
+                print(
+                    f"::warning::YouTube playlist unavailable for {fmt}: {ex}. "
+                    "Re-authorise with the .../auth/youtube scope to enable daily playlists."
+                )
+        results[fmt] = result
         print(f"YouTube uploaded {fmt}: {url} ({privacy})")
+        if result.get("playlist_url"):
+            print(f"YouTube playlist: {result['playlist_url']}")
 
     if results:
         OUT.mkdir(parents=True, exist_ok=True)

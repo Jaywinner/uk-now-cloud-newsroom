@@ -175,8 +175,12 @@ If a model is unavailable, the pipeline tries the next one. The chosen provider 
 
 The workflow can upload the landscape video, the vertical Short, or both to a YouTube channel. It is skipped when the OAuth secrets are missing, so the dashboard and release keep working without it.
 
+Each landscape upload gets search-friendly metadata: a dated title led by the top story, chapter timestamps built from the exact narration timings, a description with the story list and sources, UK-focused tags, and three hashtags. Chapters start at `00:00`, so viewers can tap straight to the story they want. The vertical Short keeps `#Shorts` and does not get long-video chapters.
+
+Each day's landscape and Short are added to a daily playlist such as `UK NOW Daily | 9 December 2026`. The playlist is reused if it already exists, so both uploads land in the same place. Daily playlists need the `.../auth/youtube` scope; if you already have a refresh token from the upload-only setup, re-run the helper and replace `YOUTUBE_REFRESH_TOKEN` once.
+
 1. Create a Google Cloud project and enable **YouTube Data API v3**.
-2. Configure the OAuth consent screen as **External** and add your Google account as a test user. Publish the app when you are ready: while the app is in testing, refresh tokens expire after 7 days. Add the `.../auth/youtube.upload` scope.
+2. Configure the OAuth consent screen as **External** and add your Google account as a test user. Publish the app when you are ready: while the app is in testing, refresh tokens expire after 7 days. Add the `.../auth/youtube` scope. The upload-only scope cannot create or update playlists.
 3. Create an OAuth client ID of type **Desktop app**.
 4. Install the helper dependencies and run the helper locally:
 
@@ -193,6 +197,8 @@ The workflow can upload the landscape video, the vertical Short, or both to a Yo
    - `YOUTUBE_UPLOAD_HOURS`: `6,18` (default; two editions per day) or a comma list of UTC hours. Set `*` to upload on every scheduled run.
    - `YOUTUBE_UPLOAD_EVERY_HOURS`: only used with `YOUTUBE_UPLOAD_HOURS=*`; default `2`. Use `4` to reduce.
    - `YOUTUBE_SYNTHETIC_MEDIA`: `true` (default). Keep it true so the upload sets YouTube's synthetic-media disclosure.
+   - `YOUTUBE_PLAYLIST_ENABLED`: `true` (default). Set `false` to stop creating daily playlists.
+   - `YOUTUBE_PLAYLIST_PRIVACY`: `public` (default), `unlisted` or `private`.
 7. Run the workflow manually once to test. A manual run uploads regardless of the cadence; scheduled runs use the cadence. The first upload is private; open YouTube Studio → Content to review and publish it.
 
 ### Dashboard YouTube controls
@@ -206,6 +212,7 @@ The dashboard has a **Publish to YouTube** panel. Choose **Private**, **Unlisted
 The dashboard sends the request to the Netlify function, which dispatches the GitHub workflow with the video URL, format, title and privacy. Add `GITHUB_TOKEN` in Netlify (a fine-grained token with **Actions: write** and **Contents: read**) so the function can dispatch the workflow. `GITHUB_REPO` and `GITHUB_WORKFLOW` are optional overrides.
 
 Archived editions also have a **Watch** button that opens the video in a player, and **Open video** remains for a direct download.
+When a daily playlist was created, the card also shows a **Daily playlist** link.
 
 ### Editorial feedback
 
@@ -222,7 +229,7 @@ If you cannot run the helper locally, you can get the refresh token in a browser
 1. In the same Google Cloud project, create another OAuth client of type **Web application**. Add `https://developers.google.com/oauthplayground` as an authorised redirect URI. Copy its client ID and client secret.
 2. Open <https://developers.google.com/oauthplayground/>.
 3. Open the settings gear and tick **Use your own OAuth credentials**. Paste the Web client ID and secret.
-4. In Step 1, find **YouTube Data API v3**, select `https://www.googleapis.com/auth/youtube.upload`, and click **Authorize APIs**.
+4. In Step 1, find **YouTube Data API v3**, select `https://www.googleapis.com/auth/youtube`, and click **Authorize APIs**.
 5. Choose the Google account and the **UK NOW** channel, then allow the scope. If Google says the app is unverified, use **Advanced → Go to …**.
 6. In Step 2, click **Exchange authorization code for tokens**. Copy the `refresh_token` value.
 7. In GitHub, use the **Web client's** ID and secret for `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET`, and the copied value for `YOUTUBE_REFRESH_TOKEN`.
