@@ -37,6 +37,11 @@ except ValueError:
     TARGET_WPM = 150
 TEMPO_MIN = 0.70
 TEMPO_MAX = 1.30
+try:
+    GEMINI_TTS_DELAY = max(0.0, float(os.environ.get("GEMINI_TTS_DELAY", "2.0")))
+except ValueError:
+    GEMINI_TTS_DELAY = 2.0
+_last_gemini_call = 0.0
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STYLE = (
     "You are a professional UK news anchor. Speak in a warm, calm, natural British English "
@@ -170,6 +175,7 @@ def normalize_pace(path, text):
 
 
 def gemini_tts(text, target, model=None):
+    global _last_gemini_call
     model = model or MODEL
     if not KEY:
         raise RuntimeError("GEMINI_API_KEY is not set")
@@ -183,6 +189,10 @@ def gemini_tts(text, target, model=None):
     }
     last_error = None
     for attempt in range(3):
+        wait = GEMINI_TTS_DELAY - (time.monotonic() - _last_gemini_call)
+        if wait > 0:
+            time.sleep(wait)
+        _last_gemini_call = time.monotonic()
         try:
             response = requests.post(url, json=payload, timeout=600)
         except requests.RequestException as ex:
@@ -191,7 +201,12 @@ def gemini_tts(text, target, model=None):
             continue
         if response.status_code in (429, 500, 502, 503, 504):
             last_error = f"{model}: HTTP {response.status_code}"
-            time.sleep(2**attempt)
+            retry_after = response.headers.get("retry-after", "")
+            try:
+                delay = float(retry_after)
+            except ValueError:
+                delay = 10 * (attempt + 1)
+            time.sleep(min(max(delay, 5), 30))
             continue
         if response.status_code != 200:
             raise RuntimeError(
@@ -307,36 +322,44 @@ def concat_audio(files, target):
     subprocess.run(args, check=True)
 
 
-def synthesize_chunk(text, target):
-    errors = []
+def narration_providers():
     if KEY:
         for model in TTS_MODELS:
-            try:
-                gemini_tts(text, target, model)
-                normalize_pace(target, text)
-                return f"gemini/{model}"
-            except Exception as ex:
-                errors.append(f"gemini/{model}: {ex}")
-                print(f"Gemini TTS unavailable with {model}: {ex}")
-    else:
-        errors.append("GEMINI_API_KEY is not set")
-
+            yield ("gemini", model)
     for voice in EDGE_VOICES:
-        try:
-            edge_tts_chunk(text, target, voice)
-            normalize_pace(target, text)
-            return f"edge/{voice}"
-        except Exception as ex:
-            errors.append(f"edge/{voice}: {ex}")
-            print(f"Edge TTS unavailable with {voice}: {ex}")
+        yield ("edge", voice)
 
+
+def synthesize_with_provider(text, target, provider):
+    kind, name = provider
+    if kind == "gemini":
+        gemini_tts(text, target, name)
+    elif kind == "edge":
+        edge_tts_chunk(text, target, name)
+    else:
+        raise RuntimeError(f"Unknown narration provider: {provider}")
+    normalize_pace(target, text)
+    return f"{kind}/{name}"
+
+
+def synthesize_chunk(text, target, provider=None):
+    if provider:
+        return synthesize_with_provider(text, target, provider)
+
+    errors = []
+    for candidate in narration_providers():
+        try:
+            return synthesize_with_provider(text, target, candidate)
+        except Exception as ex:
+            errors.append(f"{candidate}: {ex}")
+            print(f"Narration provider unavailable: {candidate}: {ex}")
     raise RuntimeError("All narration providers failed: " + "; ".join(errors))
 
 
-def render_segment(text, target):
+def render_segment(text, target, provider=None):
     chunks = split_text(text)
     if len(chunks) == 1:
-        engine = synthesize_chunk(text, target)
+        engine = synthesize_chunk(text, target, provider)
         normalize_pace(target, text)
         return 1, [engine]
 
@@ -345,7 +368,7 @@ def render_segment(text, target):
         engines = []
         for index, chunk in enumerate(chunks):
             part = pathlib.Path(tmp) / f"chunk-{index:03d}.mp3"
-            engines.append(synthesize_chunk(chunk, part))
+            engines.append(synthesize_chunk(chunk, part, provider))
             files.append(part)
         concat_audio(files, target)
     normalize_pace(target, text)
@@ -400,6 +423,10 @@ def load_segments(fmt, fallback_text):
 def main():
     PUBLIC.mkdir(parents=True, exist_ok=True)
     results = {}
+    providers = list(narration_providers())
+    if not providers:
+        raise SystemExit("No narration providers are configured")
+    failed_providers = set()
     for fmt in ("landscape", "vertical"):
         text_path = OUT / f"narration-{fmt}.txt"
         target = PUBLIC / f"narration-{fmt}.mp3"
@@ -410,56 +437,68 @@ def main():
             raise SystemExit(f"{text_path} is empty")
 
         segments = load_segments(fmt, text)
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                files = []
-                timings = []
-                chunks = 0
-                engines = []
-                for index, segment in enumerate(segments):
-                    part = pathlib.Path(tmp) / f"segment-{index:03d}.mp3"
-                    count, used = render_segment(segment["text"], part)
-                    duration = audio_duration(part)
-                    files.append(part)
-                    chunks += count
-                    engines.extend(used)
-                    timings.append(
+        errors = []
+        for provider in providers:
+            if provider in failed_providers:
+                continue
+            target.unlink(missing_ok=True)
+            try:
+                with tempfile.TemporaryDirectory() as tmp:
+                    files = []
+                    timings = []
+                    chunks = 0
+                    engines = []
+                    for index, segment in enumerate(segments):
+                        part = pathlib.Path(tmp) / f"segment-{index:03d}.mp3"
+                        count, used = render_segment(segment["text"], part, provider)
+                        duration = audio_duration(part)
+                        files.append(part)
+                        chunks += count
+                        engines.extend(used)
+                        timings.append(
+                            {
+                                "kind": segment["kind"],
+                                "index": segment["index"],
+                                "duration": round(duration, 3),
+                                "words": word_count(segment["text"]),
+                            }
+                        )
+                    concat_audio(files, target)
+                total = audio_duration(target)
+                drift = total - sum(item["duration"] for item in timings)
+                if drift > 0:
+                    timings[-1]["duration"] = round(timings[-1]["duration"] + drift, 3)
+                timings_path = PUBLIC / f"narration-timings-{fmt}.json"
+                timings_path.write_text(
+                    json.dumps(
                         {
-                            "kind": segment["kind"],
-                            "index": segment["index"],
-                            "duration": round(duration, 3),
-                            "words": word_count(segment["text"]),
-                        }
-                    )
-                concat_audio(files, target)
-            total = audio_duration(target)
-            drift = total - sum(item["duration"] for item in timings)
-            if drift > 0:
-                timings[-1]["duration"] = round(timings[-1]["duration"] + drift, 3)
-            timings_path = PUBLIC / f"narration-timings-{fmt}.json"
-            timings_path.write_text(
-                json.dumps(
-                    {
-                        "format": fmt,
-                        "target_wpm": TARGET_WPM,
-                        "total": round(total, 3),
-                        "segments": timings,
-                    },
-                    indent=2,
-                ),
-                encoding="utf-8",
-            )
-        except Exception as ex:
-            raise SystemExit(f"Narration failed for {fmt}: {ex}") from ex
+                            "format": fmt,
+                            "target_wpm": TARGET_WPM,
+                            "total": round(total, 3),
+                            "segments": timings,
+                        },
+                        indent=2,
+                    ),
+                    encoding="utf-8",
+                )
+            except Exception as ex:
+                errors.append(f"{provider}: {ex}")
+                print(f"Narration provider {provider} failed for {fmt}: {ex}")
+                failed_providers.add(provider)
+                target.unlink(missing_ok=True)
+                continue
 
-        results[fmt] = {
-            "engines": sorted(set(engines)),
-            "chunks": chunks,
-            "segments": len(segments),
-            "path": str(target.relative_to(ROOT)),
-            "timings": str(timings_path.relative_to(ROOT)),
-        }
-        print(f"{fmt}: {results[fmt]['engines']} ({chunks} chunks) -> {target}")
+            results[fmt] = {
+                "engines": sorted(set(engines)),
+                "chunks": chunks,
+                "segments": len(segments),
+                "path": str(target.relative_to(ROOT)),
+                "timings": str(timings_path.relative_to(ROOT)),
+            }
+            print(f"{fmt}: {results[fmt]['engines']} ({chunks} chunks) -> {target}")
+            break
+        else:
+            raise SystemExit(f"Narration failed for {fmt}: " + "; ".join(errors))
 
     print(
         json.dumps(

@@ -120,7 +120,9 @@ python scripts/generate_narration.py
   `GEMINI_TTS_VOICE`. Narration is generated per intro,
   story and outro from `output/narration-segments-*.json`; every chunk is
   resampled to 24 kHz mono and normalised to `NARRATION_TARGET_WPM` (default 150)
-  with FFmpeg `atempo` so the pace stays even. It writes
+  with FFmpeg `atempo` so the pace stays even. Gemini requests are spaced by
+  `GEMINI_TTS_DELAY` (default 2 seconds). The chosen provider is used for the
+  whole edition, so a bulletin never switches voices halfway through. It writes
   `remotion/public/narration-timings-*.json` for exact visual timing. If Gemini
   and Edge both fail, the run stops; there is no robotic fallback.
 - `pipeline/run.py` tries `GEMINI_MODEL`, then `gemini-flash-latest`,
