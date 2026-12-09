@@ -16,12 +16,20 @@
     "category": "Politics"
   },
   {
-    "id": "2fad0f74f37e7e737197a578",
-    "title": "Lauren Laverne to step down as Desert Island Discs host",
+    "id": "1ce352cefce8210403a0864c",
+    "title": "MPs approve initial £3bn to begin revamp of Parliament",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 15:40:01 GMT",
-    "category": "UK News"
+    "url": "https://www.bbc.co.uk/news/articles/c3pw4jeellk1o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 20:35:24 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "aaccb7e860386a951a98323f",
+    "title": "Flexibility on £1.5bn budget offer, but Stormont must raise £600m",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cm93r6g31219o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 22:25:55 GMT",
+    "category": "Economy"
   },
   {
     "id": "193c6a0a01706d36dcaf8656",
@@ -32,20 +40,28 @@
     "category": "UK News"
   },
   {
+    "id": "84cddb4161993a0b7948b09a",
+    "title": "Louise Minchin says she had toe amputations after Arctic challenge",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmpdwp4pgvxvo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 22:15:19 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "2fad0f74f37e7e737197a578",
+    "title": "Lauren Laverne to step down as Desert Island Discs host",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 15:40:01 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "9b21ab3daa2cc7766255efdf",
     "title": "Boy, 14, found guilty of murdering teenager stabbed multiple times",
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/ck5y1l9w7rnvo?at_medium=RSS&at_campaign=rss",
     "published_at": "Tue, 08 Dec 2026 15:33:59 GMT",
     "category": "UK News"
-  },
-  {
-    "id": "1ce352cefce8210403a0864c",
-    "title": "MPs approve initial £3bn to begin revamp of Parliament",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c3pw4jeellk1o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 20:35:24 GMT",
-    "category": "Politics"
   },
   {
     "id": "baebecd5c441ea59a061abc3",
@@ -104,22 +120,6 @@
     "category": "UK News"
   },
   {
-    "id": "55f95a1336324c25aa7b377f",
-    "title": "'Knock louder!' - Parcel delivery firms may face stricter rules",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cwrkgp42n6rpo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 13:37:16 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "c3c782eb39adc5355dbd4cf4",
-    "title": "Harry Potter stars on 'surreal' time filming new TV series",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/videos/cwm2m904m031o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 07 Dec 2026 11:51:08 GMT",
-    "category": "UK News"
-  },
-  {
     "id": "99cae67fed15df87954a44a1",
     "title": "Hundreds of networks uncovered where men share tips to drug and rape women",
     "source": "Sky News",
@@ -137,7 +137,7 @@
   },
   {
     "id": "7f80eb4ccefd4d690f402f59",
-    "title": "Woman dies after brick thrown at bus - as three boys arrested on suspicion of murder",
+    "title": "Woman dies after brick thrown at bus",
     "source": "Sky News",
     "url": "https://news.sky.com/story/woman-dies-after-brick-thrown-at-bus-as-three-boys-arrested-on-suspicion-of-murder-13621510",
     "published_at": "Tue, 08 Dec 2026 12:06:00 +0000",
@@ -182,14 +182,6 @@
     "url": "https://news.sky.com/story/uk-receives-first-gas-tanker-loaded-since-iran-war-13621450",
     "published_at": "Tue, 08 Dec 2026 13:40:00 +0000",
     "category": "UK News"
-  },
-  {
-    "id": "29e95a17471b4b9ecd5a4619",
-    "title": "Biggest surge in grocery inflation in almost four years ahead of Christmas",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/grocery-inflation-surges-above-3-as-big-christmas-shop-looms-13621299",
-    "published_at": "Mon, 07 Dec 2026 17:38:00 +0000",
-    "category": "Economy"
   },
   {
     "id": "f977db86ca094bc3e59285ef",
@@ -313,10 +305,42 @@
   },
   {
     "id": "752175b02915491134831466",
-    "title": "Prince Harry says circumstances around mother Diana’s death ‘were not innocent’",
+    "title": "Prince Harry suggests circumstances around mother Diana’s death ‘were not innocent’",
     "source": "The Independent",
     "url": "https://www.independent.co.uk/news/uk/home-news/prince-harry-news-princess-diana-death-b3099142.html",
-    "published_at": "Tue, 08 Dec 2026 21:04:13 GMT",
+    "published_at": "Tue, 08 Dec 2026 23:08:45 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "ed323ba414e2833893430a33",
+    "title": "UK needs second nuclear deterrent amid ‘genuine doubt’ US will back Nato allies",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/nuclear-deterrent-policy-exchange-report-trump-b3098839.html",
+    "published_at": "Tue, 08 Dec 2026 22:10:58 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "3589a78c132d3958e446dfd8",
+    "title": "BBC Breakfast star reveals she’s had four toes amputated after suffering frostbite",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/louise-minchin-toes-frostbite-news-b3099152.html",
+    "published_at": "Tue, 08 Dec 2026 22:08:06 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "33da416f914d5a832f29608d",
+    "title": "Tories ready to trigger Commons vote to block ‘Netflix tax’ as licence fee row rumbles on",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/netflix-tax-bbc-licence-fee-burnham-badenoch-b3099154.html",
+    "published_at": "Tue, 08 Dec 2026 22:00:04 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "57ac12c942c0b9650a32aadc",
+    "title": "Southport girl awarded George Cross as heartbreaking details of her bravery protecting friends emerge",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/girl-southport-attack-awarded-george-cross-b3099144.html",
+    "published_at": "Tue, 08 Dec 2026 21:58:32 GMT",
     "category": "UK News"
   },
   {
@@ -400,38 +424,6 @@
     "category": "UK News"
   },
   {
-    "id": "fdb22168aeba73883f3b7db9",
-    "title": "Boy who stabbed two children in neck ‘for Allah’ guilty of attempted murder",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/crime/kingsbury-high-school-stabbing-allah-b3098956.html",
-    "published_at": "Tue, 08 Dec 2026 16:22:20 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "68448fccd9c6e9d8cf689f4c",
-    "title": "Boy, 14, found guilty of murdering teenage girl in woodland",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/crime/lilly-jones-trial-murder-guilty-b3098936.html",
-    "published_at": "Tue, 08 Dec 2026 16:15:24 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "cd9b667b6e585e9502fe1af3",
-    "title": "More than half of asylum seekers have been targeted by far right in UK, report finds",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/far-right-asylum-seekers-refugees-uk-naccom-b3098737.html",
-    "published_at": "Tue, 08 Dec 2026 16:12:06 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "ef10c49ede24b8a38e427b8f",
-    "title": "Social media ban to be extended to livestreaming, minister says",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/social-media-ban-lisa-nandy-uk-australia-b3098535.html",
-    "published_at": "Tue, 08 Dec 2026 16:07:03 GMT",
-    "category": "Politics"
-  },
-  {
     "id": "4daea63d70b3b99ec27c2c29",
     "title": "UK natural capital accounts: 1998 to 2024",
     "source": "ONS",
@@ -448,18 +440,18 @@
     "category": "UK News"
   },
   {
-    "id": "f893d0a178877c0281671abb",
-    "title": "Profitability of UK companies: April to June 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/profitabilityofukcompaniesapriltojune2026",
-    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
-    "category": "UK News"
-  },
-  {
     "id": "557bda2b84a6b49e8c8e0de5",
     "title": "Calculating smoothed seasonally adjusted estimates at ONS",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/calculatingsmoothedseasonallyadjustedestimatesatons",
+    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "f893d0a178877c0281671abb",
+    "title": "Profitability of UK companies: April to June 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/profitabilityofukcompaniesapriltojune2026",
     "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
     "category": "UK News"
   },
@@ -480,20 +472,20 @@
     "category": "Weather"
   },
   {
-    "id": "4a5f097b4b6c542a0efb8765",
-    "title": "Economic activity and social change in the UK, real-time indicators: 3 December 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/economicactivityandsocialchangeintheukrealtimeindicators3december2026",
-    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
-    "category": "Technology"
-  },
-  {
     "id": "cc2a15cde3a582513e90ffdc",
     "title": "Experiences of NHS healthcare services in England: 03 December 2026",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/experiencesofnhshealthcareservicesinengland03december2026",
     "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
     "category": "Health"
+  },
+  {
+    "id": "4a5f097b4b6c542a0efb8765",
+    "title": "Economic activity and social change in the UK, real-time indicators: 3 December 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/economicactivityandsocialchangeintheukrealtimeindicators3december2026",
+    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
+    "category": "Technology"
   },
   {
     "id": "a214e84b1dfa6dee34f72cbb",
