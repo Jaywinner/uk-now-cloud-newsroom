@@ -1,26 +1,32 @@
 [
   {
-    "id": "uk-now-landscape-48196815576",
-    "title": "UK NOW: Landscape News Bulletin",
+    "id": "uk-now-landscape-48247796756",
+    "title": "UK NOW: Technology Focus and Daily Landscape News Bulletin",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-09T01:17:53+00:00",
-    "youtube_url": "",
-    "youtube_id": "",
-    "youtube_privacy": "",
+    "created_at": "2026-12-09T07:22:46+00:00",
+    "youtube_url": "https://youtu.be/2ERkLzKl29M",
+    "youtube_id": "2ERkLzKl29M",
+    "youtube_privacy": "private",
+    "youtube_playlist_url": "",
+    "youtube_playlist_title": "",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48247796756.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48196815576"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48247796756"
   },
   {
-    "id": "uk-now-vertical-48196815576",
-    "title": "UK NOW: Landscape News Bulletin",
+    "id": "uk-now-vertical-48247796756",
+    "title": "UK NOW: Technology Focus and Daily Landscape News Bulletin",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-09T01:17:53+00:00",
+    "created_at": "2026-12-09T07:22:46+00:00",
     "youtube_url": "",
     "youtube_id": "",
     "youtube_privacy": "",
+    "youtube_playlist_url": "",
+    "youtube_playlist_title": "",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48247796756.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48196815576"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48247796756"
   }
 ]
