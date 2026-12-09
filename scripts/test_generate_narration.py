@@ -112,6 +112,11 @@ class GenerateNarrationTest(unittest.TestCase):
         self.assertGreaterEqual(gn.pace_tempo(300, 60), gn.TEMPO_MIN)
         self.assertLessEqual(gn.pace_tempo(30, 60), gn.TEMPO_MAX)
 
+    def test_segment_pace_varies_around_the_newsreader_target(self):
+        self.assertLess(gn.segment_wpm("intro"), gn.segment_wpm("story"))
+        self.assertLess(gn.segment_wpm("outro"), gn.segment_wpm("story"))
+        self.assertGreater(gn.segment_wpm("story"), gn.TARGET_WPM)
+
     def test_load_segments_reads_pipeline_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = pathlib.Path(tmp)

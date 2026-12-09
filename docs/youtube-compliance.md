@@ -38,7 +38,7 @@ detail.
   (navy, red, blue and white) and original animated category visuals: gradients, rings,
   typography and a category badge. Set `USE_RSS_IMAGES=true` only when you have the
   rights to the publisher images.
-- The landscape is an 8-10 minute, 10-story bulletin with key points and a
+- The landscape is an 8-10 minute, 8-story bulletin with key points and a
   why-it-matters line. The vertical is the short. Both keep the `AI-ASSISTED` label.
 - The public `frontend/data/stories.json` contains only the headline, source, URL, date and
   category. Publisher summaries and images are not republished on the dashboard.

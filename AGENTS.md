@@ -138,11 +138,12 @@ python scripts/generate_narration.py
   TTS (voice `Sulafat` by default). It tries `GEMINI_TTS_MODEL` (default
   `gemini-2.5-pro-preview-tts`), then `gemini-2.5-flash-preview-tts`, then the
   free Edge neural voice `EDGE_TTS_VOICE` (default `en-GB-SoniaNeural`) at
-  `EDGE_TTS_RATE` (default `-10%`) and `EDGE_TTS_PITCH` (default `-2Hz`). Override the Gemini voice with
+  `EDGE_TTS_RATE` (default `-5%`) and `EDGE_TTS_PITCH` (default `-2Hz`). Override the Gemini voice with
   `GEMINI_TTS_VOICE`. Narration is generated per intro,
-  story and outro from `output/narration-segments-*.json`; every chunk is
-  resampled to 48 kHz mono and normalised to `NARRATION_TARGET_WPM` (default 135)
-  with FFmpeg `atempo` so the pace stays even. Gemini requests are spaced by
+  story and outro from `output/narration-segments-*.json`; every segment is
+  resampled to 48 kHz mono and normalised with FFmpeg `atempo` to
+  `NARRATION_TARGET_WPM` (default 145), with slightly slower intro/outro and
+  slightly faster story segments so the pace varies naturally. Gemini requests are spaced by
   `GEMINI_TTS_DELAY` (default 2 seconds). The chosen provider is used for the
   whole edition, so a bulletin never switches voices halfway through. It writes
   `remotion/public/narration-timings-*.json` for exact visual timing. If Gemini
@@ -157,10 +158,10 @@ python scripts/generate_narration.py
   (`remotion/public/uk-now-logo.png`), the logo palette (navy `#050b2e`, red
   `#e11d2e`, blue `#2f6bff`, white), animated gradients, orbs, a grid, original
   category visuals, kinetic headlines, a ticker, a waveform, a progress bar and
-  animated intro/outro. The landscape also shows 2-3 key points and a
+  animated visual intro/outro cards. Stories show 2-3 key points or a
   why-it-matters line. RSS images are optional and off by default; the
   `AI-ASSISTED` label stays visible.
-- `gemini_script` asks for a 10-story, 8-10 minute landscape bulletin with
+- `gemini_script` asks for an 8-story, 8-10 minute landscape bulletin with
   points and a why-it-matters line, plus 3 short vertical summaries. The
   fallback uses 10 headlines but is shorter; the Gemini path is the long-form
   path.

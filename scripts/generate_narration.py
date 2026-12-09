@@ -22,7 +22,7 @@ for _name in (MODEL, DEFAULT_MODEL, "gemini-2.5-flash-preview-tts"):
         TTS_MODELS.append(_name)
 VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Sulafat").strip()
 EDGE_VOICE = (os.environ.get("EDGE_TTS_VOICE") or "en-GB-SoniaNeural").strip()
-EDGE_TTS_RATE = (os.environ.get("EDGE_TTS_RATE") or "-10%").strip()
+EDGE_TTS_RATE = (os.environ.get("EDGE_TTS_RATE") or "-5%").strip()
 EDGE_TTS_PITCH = (os.environ.get("EDGE_TTS_PITCH") or "-2Hz").strip()
 EDGE_VOICES = []
 for _name in (EDGE_VOICE, "en-GB-RyanNeural", "en-GB-ThomasNeural"):
@@ -33,11 +33,12 @@ try:
 except ValueError:
     CHUNK_CHARS = 1600
 try:
-    TARGET_WPM = max(100, min(200, int(os.environ.get("NARRATION_TARGET_WPM", "135"))))
+    TARGET_WPM = max(100, min(200, int(os.environ.get("NARRATION_TARGET_WPM", "145"))))
 except ValueError:
-    TARGET_WPM = 135
+    TARGET_WPM = 145
 TEMPO_MIN = 0.88
-TEMPO_MAX = 1.12
+TEMPO_MAX = 1.15
+SEGMENT_OFFSETS = {"intro": -7, "story": 5, "outro": -9}
 try:
     GEMINI_TTS_DELAY = max(0.0, float(os.environ.get("GEMINI_TTS_DELAY", "2.0")))
 except ValueError:
@@ -46,13 +47,14 @@ _last_gemini_call = 0.0
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STYLE = (
     "You are a calm, reassuring British news anchor reading a daily bulletin. "
-    f"Speak in warm, natural British English at a gentle, measured pace of about {TARGET_WPM} "
-    "words per minute. Keep your volume and energy steady from the first word to the last. "
-    "Leave a short, natural pause after every sentence and a slightly longer pause between "
-    "paragraphs. Never rush, shout, sound urgent, or rise into a sing-song or questioning "
-    "melody at the end of sentences. Avoid sharp consonants, dramatic emphasis and robotic "
-    "over-enunciation. Sound like a kind human explaining the news to one person. Read the "
-    "script exactly as written without adding or omitting words."
+    f"Speak in warm, natural British English at a normal newsreader pace of about {TARGET_WPM} "
+    "words per minute. Vary the tempo naturally: a little slower and warmer for the opening and "
+    "close, with slightly more momentum through the stories. Keep your volume steady and leave a "
+    "short, natural pause after every sentence and a slightly longer pause between paragraphs. "
+    "Never rush, shout, sound urgent, or rise into a sing-song or questioning melody at the end "
+    "of sentences. Avoid sharp consonants, dramatic emphasis and robotic over-enunciation. Sound "
+    "like an experienced human newsreader talking to one person. Read the script exactly as "
+    "written without adding or omitting words."
 )
 
 
@@ -127,16 +129,21 @@ def word_count(text):
     return len(re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", text))
 
 
-def pace_tempo(words, seconds):
-    """Return atempo needed to bring a chunk to TARGET_WPM."""
+def segment_wpm(kind):
+    return max(100, min(200, TARGET_WPM + SEGMENT_OFFSETS.get(kind, 0)))
+
+
+def pace_tempo(words, seconds, target_wpm=None):
+    """Return atempo needed to bring a chunk to its target pace."""
     if words < 8 or seconds <= 0:
         return 1.0
+    target = target_wpm or TARGET_WPM
     wpm = words / seconds * 60
-    tempo = TARGET_WPM / wpm
+    tempo = target / wpm
     return max(TEMPO_MIN, min(TEMPO_MAX, tempo))
 
 
-def normalize_pace(path, text):
+def normalize_pace(path, text, target_wpm=None):
     if not path.exists():
         return
     try:
@@ -144,7 +151,8 @@ def normalize_pace(path, text):
     except Exception as ex:
         print(f"Could not measure {path}: {ex}")
         return
-    tempo = pace_tempo(word_count(text), duration)
+    target = target_wpm or TARGET_WPM
+    tempo = pace_tempo(word_count(text), duration, target)
     if abs(tempo - 1.0) < 0.03:
         return
     temp = path.with_name(f"{path.stem}-tempo{path.suffix}")
@@ -172,7 +180,7 @@ def normalize_pace(path, text):
             check=True,
         )
         temp.replace(path)
-        print(f"Pace normalized to {TARGET_WPM} wpm (atempo={tempo:.3f})")
+        print(f"Pace normalized to {target} wpm (atempo={tempo:.3f})")
     except Exception as ex:
         print(f"Pace normalization failed for {path}: {ex}")
         temp.unlink(missing_ok=True)
@@ -363,11 +371,11 @@ def synthesize_chunk(text, target, provider=None):
     raise RuntimeError("All narration providers failed: " + "; ".join(errors))
 
 
-def render_segment(text, target, provider=None):
+def render_segment(text, target, provider=None, target_wpm=None):
     chunks = split_text(text)
     if len(chunks) == 1:
         engine = synthesize_chunk(text, target, provider)
-        normalize_pace(target, text)
+        normalize_pace(target, text, target_wpm)
         return 1, [engine]
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -378,7 +386,7 @@ def render_segment(text, target, provider=None):
             engines.append(synthesize_chunk(chunk, part, provider))
             files.append(part)
         concat_audio(files, target)
-    normalize_pace(target, text)
+    normalize_pace(target, text, target_wpm)
     return len(chunks), engines
 
 
@@ -456,7 +464,12 @@ def main():
                     engines = []
                     for index, segment in enumerate(segments):
                         part = pathlib.Path(tmp) / f"segment-{index:03d}.mp3"
-                        count, used = render_segment(segment["text"], part, provider)
+                        count, used = render_segment(
+                            segment["text"],
+                            part,
+                            provider,
+                            target_wpm=segment_wpm(segment["kind"]),
+                        )
                         duration = audio_duration(part)
                         files.append(part)
                         chunks += count
@@ -467,6 +480,7 @@ def main():
                                 "index": segment["index"],
                                 "duration": round(duration, 3),
                                 "words": word_count(segment["text"]),
+                                "target_wpm": segment_wpm(segment["kind"]),
                             }
                         )
                     concat_audio(files, target)

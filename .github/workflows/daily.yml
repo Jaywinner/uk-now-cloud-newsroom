@@ -13,7 +13,7 @@ on:
         required: false
         default: ""
       upload_format:
-        description: "landscape or vertical"
+        description: "landscape or vertical; only used with an archived video URL"
         required: false
         default: "landscape"
       upload_title:
@@ -194,7 +194,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_VIDEO_URL: ${{ inputs.upload_video_url }}
           YOUTUBE_METADATA_URL: ${{ inputs.upload_metadata_url }}
-          YOUTUBE_FORMAT: ${{ inputs.upload_format }}
+          YOUTUBE_FORMAT: ${{ inputs.upload_video_url != '' && inputs.upload_format || '' }}
           YOUTUBE_TITLE: ${{ inputs.upload_title }}
           YOUTUBE_PRIVACY_STATUS: ${{ inputs.upload_privacy || vars.YOUTUBE_PRIVACY_STATUS }}
           YOUTUBE_UPLOAD_FORMATS: ${{ vars.YOUTUBE_UPLOAD_FORMATS }}

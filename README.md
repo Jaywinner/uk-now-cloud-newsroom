@@ -101,7 +101,7 @@ Free tiers change. Verify current terms before a production launch.
 
 - The dashboard and videos are public in the default Netlify mode. Use the optional Worker backend or a private deployment for embargoed material.
 - Without `GEMINI_API_KEY`, the script uses the headline fallback and narration uses the Edge neural voice. The Gemini path gives the richer 8-10 minute long-form.
-- The Remotion composition uses the UK NOW logo, the logo palette (navy, red, blue and white), original animated category visuals, kinetic headlines, a headline ticker and a waveform. The landscape adds key points and a why-it-matters line. It is not a photorealistic avatar or lip-sync.
+- The Remotion composition uses the UK NOW logo, the logo palette (navy, red, blue and white), original animated category visuals, kinetic headlines, a headline ticker and a waveform. Stories show key points and a why-it-matters line instead of repeating the narration, and the intro and outro use visual cards rather than full paragraphs. It is not a photorealistic avatar or lip-sync.
 - RSS images are off by default. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images; otherwise the videos use original gradients, rings and category graphics.
 - The pipeline uses RSS headlines and summaries as research notes. The public dashboard republishes only headlines, sources and links, not the publisher summaries or images.
 - The YouTube upload is private by default and limited to two editions per day. Publishing is a human step: review the private upload, the sources and the AI disclosure, then make it public in YouTube Studio.
@@ -146,7 +146,7 @@ python -m pip install -r pipeline/requirements.txt
 python pipeline/run.py
 ```
 
-Without `GEMINI_API_KEY`, the pipeline can use the headline fallback for the script. It writes `output/script.json`, `output/stories.json`, the Remotion props and the narration text, but narration will fail without Gemini TTS.
+Without `GEMINI_API_KEY`, the pipeline can use the headline fallback for the script. It writes `output/script.json`, `output/stories.json`, the Remotion props and the narration text, and narration falls back to the calm Edge neural voice.
 
 Generate narration from the text files:
 
@@ -162,11 +162,11 @@ Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Acti
 
 - `GEMINI_TTS_VOICE`: `Sulafat` (default, warm), or `Schedar`, `Achird`, `Algieba`, `Achernar`, `Vindemiatrix`, `Charon`, `Orus`, `Kore`, `Puck`, `Aoede`, `Fenrir`, `Leda` or `Zephyr`.
 - `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-pro-preview-tts`.
-- `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 1,600) and the audio is concatenated. Every chunk is resampled to 48 kHz mono and normalised to the same words-per-minute target.
+- `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 1,600) and the audio is concatenated. Every segment is resampled to 48 kHz mono and normalised to its words-per-minute target.
 - `GEMINI_TTS_DELAY`: seconds between Gemini TTS requests (default 2.0). Increase it if the free tier returns HTTP 429.
-- `NARRATION_TARGET_WPM`: the steady pace target (default 135). Every chunk is gently time-stretched with FFmpeg `atempo` (within 0.88–1.12) to keep a calm, even delivery without chipmunk or slow-motion artefacts.
+- `NARRATION_TARGET_WPM`: the normal newsreader pace target (default 145). Intro and outro run a little slower, stories a little faster, and each segment is gently time-stretched with FFmpeg `atempo` (within 0.88–1.15) so the delivery varies naturally without chipmunk or slow-motion artefacts.
 - `EDGE_TTS_VOICE`: free Edge neural fallback voice (default `en-GB-SoniaNeural`); `en-GB-RyanNeural` and `en-GB-ThomasNeural` are alternates.
-- `EDGE_TTS_RATE`: Edge speaking rate (default `-10%`). The script still normalises the final pace to `NARRATION_TARGET_WPM`.
+- `EDGE_TTS_RATE`: Edge speaking rate (default `-5%`). The script still normalises each segment to its target pace.
 - `EDGE_TTS_PITCH`: Edge pitch adjustment (default `-2Hz`) for a softer, less sharp delivery.
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
@@ -297,7 +297,7 @@ The dashboard uses the UK NOW logo at `frontend/uk-now-logo.png` with a warm edi
 
 ## Video look
 
-The composition uses a dark navy, red and blue newsroom palette, animated gradient orbs and a grid, RSS story images with a slow Ken Burns move, a word-by-word headline reveal, a source chip, a waveform, a scrolling "more headlines" ticker, a global progress bar and an animated intro/outro. If a story has no usable image, the animated gradient is used instead. The pipeline validates image URLs before rendering and upgrades BBC thumbnails to 1280px.
+The composition uses a dark navy, red and blue newsroom palette, animated gradient orbs and a grid, RSS story images with a slow Ken Burns move, a word-by-word headline reveal, a source chip, a waveform, a scrolling "more headlines" ticker, a global progress bar and animated visual intro/outro cards. Stories show key points or a why-it-matters line, not the narration text. If a story has no usable image, the animated gradient is used instead. The pipeline validates image URLs before rendering and upgrades BBC thumbnails to 1280px.
 
 ## How video timing works
 
