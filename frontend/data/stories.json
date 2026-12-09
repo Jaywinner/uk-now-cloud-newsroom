@@ -8,12 +8,12 @@
     "category": "Technology"
   },
   {
-    "id": "95605129942559282e8668c4",
-    "title": "Social media ban will be 'emergency brake' for online harm to children, government says",
+    "id": "68361ac2a332c3372bd0e867",
+    "title": "AI warning from doctors as families blame ChatGPT for sons' deaths",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c620521px5xzo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 17:14:28 GMT",
-    "category": "Politics"
+    "url": "https://www.bbc.co.uk/news/articles/cq33gp6jex61o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 23:21:10 GMT",
+    "category": "Technology"
   },
   {
     "id": "1ce352cefce8210403a0864c",
@@ -21,6 +21,14 @@
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/c3pw4jeellk1o?at_medium=RSS&at_campaign=rss",
     "published_at": "Tue, 08 Dec 2026 20:35:24 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "95605129942559282e8668c4",
+    "title": "Social media ban will be 'emergency brake' for online harm to children, government says",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c620521px5xzo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 08 Dec 2026 17:14:28 GMT",
     "category": "Politics"
   },
   {
@@ -109,14 +117,6 @@
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/c6lywpvvde47o?at_medium=RSS&at_campaign=rss",
     "published_at": "Tue, 08 Dec 2026 19:47:35 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "88a8386716a45ad9463f2528",
-    "title": "Men plead guilty to arson over mosque fire",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cq0k62g8v6l6o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 08 Dec 2026 18:10:34 GMT",
     "category": "UK News"
   },
   {
@@ -440,18 +440,18 @@
     "category": "UK News"
   },
   {
-    "id": "f893d0a178877c0281671abb",
-    "title": "Profitability of UK companies: April to June 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/profitabilityofukcompaniesapriltojune2026",
-    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
-    "category": "UK News"
-  },
-  {
     "id": "557bda2b84a6b49e8c8e0de5",
     "title": "Calculating smoothed seasonally adjusted estimates at ONS",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/calculatingsmoothedseasonallyadjustedestimatesatons",
+    "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "f893d0a178877c0281671abb",
+    "title": "Profitability of UK companies: April to June 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/profitabilityofukcompaniesapriltojune2026",
     "published_at": "Fri, 04 Dec 2026 09:30:00 +0000",
     "category": "UK News"
   },
@@ -472,20 +472,20 @@
     "category": "Weather"
   },
   {
-    "id": "4a5f097b4b6c542a0efb8765",
-    "title": "Economic activity and social change in the UK, real-time indicators: 3 December 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/economicactivityandsocialchangeintheukrealtimeindicators3december2026",
-    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
-    "category": "Technology"
-  },
-  {
     "id": "cc2a15cde3a582513e90ffdc",
     "title": "Experiences of NHS healthcare services in England: 03 December 2026",
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/experiencesofnhshealthcareservicesinengland03december2026",
     "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
     "category": "Health"
+  },
+  {
+    "id": "4a5f097b4b6c542a0efb8765",
+    "title": "Economic activity and social change in the UK, real-time indicators: 3 December 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/economicactivityandsocialchangeintheukrealtimeindicators3december2026",
+    "published_at": "Thu, 03 Dec 2026 09:30:00 +0000",
+    "category": "Technology"
   },
   {
     "id": "a214e84b1dfa6dee34f72cbb",

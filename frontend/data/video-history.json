@@ -1,5 +1,29 @@
 [
   {
+    "id": "uk-now-landscape-48196815576",
+    "title": "UK NOW: Landscape News Bulletin",
+    "format": "landscape",
+    "status": "pending",
+    "created_at": "2026-12-09T01:17:53+00:00",
+    "youtube_url": "",
+    "youtube_id": "",
+    "youtube_privacy": "",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-landscape-48196815576.mp4"
+  },
+  {
+    "id": "uk-now-vertical-48196815576",
+    "title": "UK NOW: Landscape News Bulletin",
+    "format": "vertical",
+    "status": "pending",
+    "created_at": "2026-12-09T01:17:53+00:00",
+    "youtube_url": "",
+    "youtube_id": "",
+    "youtube_privacy": "",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-vertical-48196815576.mp4"
+  },
+  {
     "id": "uk-now-landscape-48195300487",
     "title": "UK NOW Landscape News Bulletin: Top National Developments",
     "format": "landscape",
