@@ -24,6 +24,10 @@ on:
         description: "private, unlisted or public"
         required: false
         default: "private"
+      upload_metadata_url:
+        description: "Optional archive metadata sidecar for a manual YouTube upload"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -146,9 +150,32 @@ jobs:
           fi
           cp remotion/out/uk-now-landscape.mp4 "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4"
           cp remotion/out/uk-now-vertical.mp4 "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4"
+          python - <<'PY'
+          import json
+          import os
+          import pathlib
+          from datetime import datetime, timezone
+
+          root = pathlib.Path(".")
+          metadata = {
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "created_at": datetime.now(timezone.utc).isoformat(),
+              "script": json.loads((root / "output/script.json").read_text()),
+              "timings": {},
+          }
+          for fmt in ("landscape", "vertical"):
+              path = root / "remotion/public" / f"narration-timings-{fmt}.json"
+              if path.exists():
+                  metadata["timings"][fmt] = json.loads(path.read_text())
+          (root / "remotion/out" / f"uk-now-metadata-{os.environ['GITHUB_RUN_ID']}.json").write_text(
+              json.dumps(metadata, indent=2) + "\n"
+          )
+          PY
           gh release upload archive \
             "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4" \
-            "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4"
+            "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4" \
+            "remotion/out/uk-now-metadata-${GITHUB_RUN_ID}.json" \
+            --clobber
           count=$(gh release view archive --json assets --jq '.assets | length')
           if [ "$count" -gt 500 ]; then
             gh release view archive --json assets --jq '.assets | sort_by(.createdAt) | .[0:(length-500)] | .[].name' | while read -r name; do
@@ -165,6 +192,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_VIDEO_URL: ${{ inputs.upload_video_url }}
+          YOUTUBE_METADATA_URL: ${{ inputs.upload_metadata_url }}
           YOUTUBE_FORMAT: ${{ inputs.upload_format }}
           YOUTUBE_TITLE: ${{ inputs.upload_title }}
           YOUTUBE_PRIVACY_STATUS: ${{ inputs.upload_privacy || vars.YOUTUBE_PRIVACY_STATUS }}
@@ -172,6 +200,8 @@ jobs:
           YOUTUBE_UPLOAD_HOURS: ${{ vars.YOUTUBE_UPLOAD_HOURS }}
           YOUTUBE_UPLOAD_EVERY_HOURS: ${{ vars.YOUTUBE_UPLOAD_EVERY_HOURS }}
           YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA }}
+          YOUTUBE_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_PLAYLIST_ENABLED }}
+          YOUTUBE_PLAYLIST_PRIVACY: ${{ vars.YOUTUBE_PLAYLIST_PRIVACY }}
         run: python scripts/upload_youtube.py
       - name: Update dashboard data
         if: ${{ !inputs.upload_video_url }}

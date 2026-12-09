@@ -64,8 +64,10 @@ Create a dedicated Google account, enable two-step verification, then create the
 - **Audience:** not made for kids, unless you deliberately target children.
 - **Logo and banner:** original artwork. Do not use BBC, Sky or newspaper branding.
 - **Links:** your site, contact and editorial policy.
-- **Playlists:** Politics, Economy, Local News, Health & Public Services, Weather &
-  Emergencies, Technology & Business.
+- **Playlists:** the pipeline creates one playlist per UTC day, for example
+  `UK NOW Daily | 9 December 2026`, and adds both the landscape bulletin and the
+  Short. You can also add category playlists for Politics, Economy, Local News,
+  Health & Public Services, Weather & Emergencies, and Technology & Business.
 
 Suggested channel description:
 
@@ -251,6 +253,41 @@ Do not set `YOUTUBE_PRIVACY_STATUS=public` until the review step is reliable. Au
 public publishing removes the human gate that YouTube's reused-content and
 inauthentic-content reviews expect.
 
+## Video metadata, chapters and daily playlists
+
+The upload script now prepares the YouTube listing before it calls the API:
+
+- **Title:** `UK News Today: <top story> | UK NOW | <date>` for the landscape,
+  and the top story plus `#Shorts` for the vertical. A manual `YOUTUBE_TITLE`
+  override still wins.
+- **Description:** the intro, a dated line, tap-to-jump chapters, the story
+  list with why-it-matters notes, source URLs, editorial caveats, the AI
+  disclosure and three hashtags.
+- **Chapters:** built from the exact narration timings, so the timestamps match
+  the rendered video. YouTube needs at least three chapters, a `00:00` first
+  chapter and at least ten seconds per chapter; the script omits chapters when
+  those conditions are not met. Shorts do not get long-video chapters.
+- **Tags:** UK news, British news, the source names, story categories, date and
+  relevant headline keywords, capped at YouTube's 500-character limit.
+- **Daily playlist:** `UK NOW Daily | <date>`. The script reuses an existing
+  playlist with the same title and skips duplicate video IDs, so a rerun does
+  not add the same video twice.
+
+Manual archive uploads use the same preparation. Each archive edition has a
+`uk-now-metadata-<run_id>.json` sidecar with the original script and narration
+timings. The dashboard passes its URL as `YOUTUBE_METADATA_URL`; the upload
+script downloads it and derives the title, description, chapters, tags and
+playlist date from the archived edition. Archive entries created before
+sidecars still upload with the edition title and standard description/tags, but
+they cannot have accurate chapters without the original timings.
+
+Chapters and playlists need the full `https://www.googleapis.com/auth/youtube`
+scope. The upload-only scope can upload videos but cannot create playlists. If
+the playlist step logs a permission warning, re-run `scripts/youtube_auth.py`
+and replace `YOUTUBE_REFRESH_TOKEN`. Set `YOUTUBE_PLAYLIST_ENABLED=false` to
+disable daily playlists, and use `YOUTUBE_PLAYLIST_PRIVACY` to choose
+`public`, `unlisted` or `private`.
+
 ## Checklist
 
 - [ ] Channel country set truthfully.
@@ -263,6 +300,8 @@ inauthentic-content reviews expect.
 - [ ] No BBC, Sky or newspaper clips without a licence.
 - [ ] No invented quotes or statistics.
 - [ ] Sources listed in the description.
+- [ ] Chapters start at 00:00 and match the video.
+- [ ] Both formats are in the correct daily playlist.
 - [ ] Human review before publishing.
 - [ ] Two or three original long-form editions per day or week.
 - [ ] Shorts used for traffic, not as the whole strategy.

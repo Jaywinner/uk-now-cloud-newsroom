@@ -9,7 +9,7 @@ import googleapiclient.discovery
 import googleapiclient.http
 
 TOKEN_URI = "https://oauth2.googleapis.com/token"
-SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+SCOPE = "https://www.googleapis.com/auth/youtube"
 
 
 def env(name):
@@ -52,7 +52,7 @@ def main():
         title = (items[0].get("snippet") or {}).get("title") if items else ""
         print(f"Authenticated YouTube channel: {title or '(none returned)'}")
     except Exception as ex:
-        print(f"Channel lookup skipped (the token may only have youtube.upload): {ex}")
+        print(f"Channel lookup skipped (the token may not include channel-read access): {ex}")
 
     with tempfile.TemporaryDirectory() as tmp:
         video = Path(tmp) / "uk-now-youtube-check.mp4"
