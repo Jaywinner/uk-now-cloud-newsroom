@@ -223,6 +223,13 @@ jobs:
             git pull --rebase origin main
             git push origin main
           fi
+      - name: Deploy dashboard to Netlify
+        if: ${{ !inputs.upload_video_url }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_ADMIN_TOKEN }}
+          NETLIFY_SITE_NAME: ${{ vars.NETLIFY_SITE_NAME || 'newsfromme' }}
+        run: |
+          npx --yes netlify-cli@latest deploy --prod --dir=frontend --site="$NETLIFY_SITE_NAME" --message="Dashboard $GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         with:
           name: uknow-production-${{ github.run_id }}
