@@ -2,6 +2,7 @@
   command = "echo 'No build step'"
   publish = "frontend"
   functions = "netlify/functions"
+  ignore = 'git diff --quiet "${CACHED_COMMIT_REF:-HEAD^}" "${COMMIT_REF:-HEAD}" -- . ":(exclude)frontend/data"'
 
 [[redirects]]
   from = "/api/*"
