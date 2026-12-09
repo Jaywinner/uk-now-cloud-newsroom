@@ -15,6 +15,16 @@ def read_json(path, default):
         return default
 
 
+def edition_title(title, fmt, created):
+    try:
+        when = datetime.fromisoformat(created)
+        stamp = f"{when.day} {when.strftime('%B %Y')}, {when.strftime('%H:%M')} UTC"
+    except ValueError:
+        stamp = created
+    label = "Short" if fmt == "vertical" else "Landscape"
+    return f"{title} · {label} · {stamp}"
+
+
 def main():
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip("/")
     run_id = os.environ.get("GITHUB_RUN_ID", "local")
@@ -39,7 +49,7 @@ def main():
         yt = youtube.get(fmt) or {}
         common = {
             "id": f"uk-now-{fmt}-{run_id}",
-            "title": title,
+            "title": edition_title(title, fmt, created),
             "format": fmt,
             "status": "pending",
             "created_at": created,
