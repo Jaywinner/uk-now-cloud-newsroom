@@ -163,12 +163,13 @@ Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Acti
 - `GEMINI_TTS_VOICE`: `Charon` (default), `Orus`, `Sulafat`, `Algieba`, `Kore`, `Puck`, `Aoede`, `Fenrir`, `Leda` or `Zephyr`.
 - `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-pro-preview-tts`.
 - `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 1,600) and the audio is concatenated. Every chunk is resampled to 24 kHz mono and normalised to the same words-per-minute target.
+- `GEMINI_TTS_DELAY`: seconds between Gemini TTS requests (default 2.0). Increase it if the free tier returns HTTP 429.
 - `NARRATION_TARGET_WPM`: the steady pace target (default 150). Every chunk is time-stretched with FFmpeg `atempo` to prevent the voice rushing in later parts of a long bulletin.
 - `EDGE_TTS_VOICE`: free Edge neural fallback voice (default `en-GB-RyanNeural`); try `en-GB-SoniaNeural` or `en-GB-ThomasNeural`.
 - `EDGE_TTS_RATE`: Edge speaking rate (default `+0%`). The script still normalises the final pace to `NARRATION_TARGET_WPM`.
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
-If a model is unavailable, the pipeline tries the next one. If Gemini and the Edge fallback both fail, the run stops; it does not publish a robotic fallback.
+If a model is unavailable, the pipeline tries the next one. The chosen provider is used for the whole edition, so one bulletin never switches voices halfway through. If Gemini and the Edge fallback both fail, the run stops; it does not publish a robotic fallback.
 
 ### YouTube uploads
 

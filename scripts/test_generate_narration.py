@@ -126,6 +126,21 @@ class GenerateNarrationTest(unittest.TestCase):
                 segments = gn.load_segments("landscape", "Fallback")
         self.assertEqual([s["text"] for s in segments], ["Intro", "Story", "Outro"])
 
+    def test_render_segment_uses_requested_provider(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = pathlib.Path(tmp) / "segment.mp3"
+            with (
+                mock.patch.object(gn, "gemini_tts") as gemini,
+                mock.patch.object(gn, "edge_tts_chunk") as edge,
+                mock.patch.object(gn, "normalize_pace"),
+            ):
+                used = gn.render_segment(
+                    "A short segment.", target, ("edge", "en-GB-RyanNeural")
+                )
+        self.assertEqual(used, (1, ["edge/en-GB-RyanNeural"]))
+        edge.assert_called_once()
+        gemini.assert_not_called()
+
     def test_main_requires_a_working_tts(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
