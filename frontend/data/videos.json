@@ -1,32 +1,32 @@
 [
   {
-    "id": "uk-now-landscape-48484492126",
-    "title": "UK NOW: Top UK News Developments · Landscape · 10 December 2026, 06:42 UTC",
+    "id": "uk-now-landscape-48510500520",
+    "title": "UK NOW Daily Bulletin: Maternity Care Overhaul, Climate Forecasts and Key National News · Landscape · 10 December 2026, 09:37 UTC",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-10T06:42:25+00:00",
-    "youtube_url": "https://youtu.be/21KuDuHaQ5Y",
-    "youtube_id": "21KuDuHaQ5Y",
+    "created_at": "2026-12-10T09:37:47+00:00",
+    "youtube_url": "https://youtu.be/rRfJ-2K0m3A",
+    "youtube_id": "rRfJ-2K0m3A",
     "youtube_privacy": "private",
-    "youtube_playlist_url": "",
-    "youtube_playlist_title": "",
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48484492126.json",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLHitIWvDil1k",
+    "youtube_playlist_title": "UK NOW Daily | 10 December 2026",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48510500520.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48484492126"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48510500520"
   },
   {
-    "id": "uk-now-vertical-48484492126",
-    "title": "UK NOW: Top UK News Developments · Short · 10 December 2026, 06:42 UTC",
+    "id": "uk-now-vertical-48510500520",
+    "title": "UK NOW Daily Bulletin: Maternity Care Overhaul, Climate Forecasts and Key National News · Short · 10 December 2026, 09:37 UTC",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-10T06:42:25+00:00",
-    "youtube_url": "https://youtu.be/jsHJLvalLOk",
-    "youtube_id": "jsHJLvalLOk",
+    "created_at": "2026-12-10T09:37:47+00:00",
+    "youtube_url": "https://youtu.be/m8lUfHIrWfc",
+    "youtube_id": "m8lUfHIrWfc",
     "youtube_privacy": "private",
-    "youtube_playlist_url": "",
-    "youtube_playlist_title": "",
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48484492126.json",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLHitIWvDil1k",
+    "youtube_playlist_title": "UK NOW Daily | 10 December 2026",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48510500520.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48484492126"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48510500520"
   }
 ]
