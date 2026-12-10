@@ -1,10 +1,26 @@
 [
   {
+    "id": "f356a05d6f8eed554b453a7f",
+    "title": "Every pregnant woman in England to have named midwife in maternity overhaul",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmx201vnwxdpo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Thu, 10 Dec 2026 02:38:14 GMT",
+    "category": "Health"
+  },
+  {
+    "id": "b4d2ce2ffaf9ace6e308d0be",
+    "title": "Apprentice star made 'millions' selling unproven treatment for illness and disease",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c39m1gwwdlgo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Thu, 10 Dec 2026 00:54:07 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "2fcd3e979585be483028e12c",
     "title": "Authorities warn adding BBC levy to council tax could see non-payment rise",
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 20:02:32 GMT",
+    "published_at": "Wed, 09 Dec 2026 22:27:25 GMT",
     "category": "Economy"
   },
   {
@@ -40,14 +56,6 @@
     "category": "UK News"
   },
   {
-    "id": "e352b6f82c3bb1118fcea717",
-    "title": "Investigation under way after former DUP leader Jeffrey Donaldson assaulted in prison",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cqn4ep9wrxzvo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 19:07:38 GMT",
-    "category": "UK News"
-  },
-  {
     "id": "505938985f46da939780e69f",
     "title": "NI numbers and account information stolen in Hargreaves Lansdown cyber-attack",
     "source": "BBC News",
@@ -56,12 +64,28 @@
     "category": "Technology"
   },
   {
+    "id": "e352b6f82c3bb1118fcea717",
+    "title": "Investigation under way as Jeffrey Donaldson treated in hospital following prison assault",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cqn4ep9wrxzvo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Wed, 09 Dec 2026 19:07:38 GMT",
+    "category": "Health"
+  },
+  {
     "id": "291318d393bd0d1cc779e8bf",
     "title": "Boys accused of murdering woman in bus attack",
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/cw24e2gelnpqo?at_medium=RSS&at_campaign=rss",
     "published_at": "Wed, 09 Dec 2026 19:41:48 GMT",
     "category": "UK News"
+  },
+  {
+    "id": "820c7ef214c82890e91837fb",
+    "title": "Labour Party investigating potential hack of members' details",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/ckge3pl0q9yjo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Thu, 10 Dec 2026 01:10:17 GMT",
+    "category": "Politics"
   },
   {
     "id": "d42f3821396fa356a4002398",
@@ -96,36 +120,28 @@
     "category": "UK News"
   },
   {
-    "id": "d02b863e1c371f250232fc1f",
-    "title": "Man arrested after MP's office attacked with hammer",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/ckge3p4wy1nwo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 20:23:37 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "917d53fb74f4d76c3a6674ba",
-    "title": "Mother of Henry Nowak's killer refused bail",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/ck7v299nvee0o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 16:15:15 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "8f6e8c9ead0d22ca64c45a79",
-    "title": "'I'm awake', says runner injured in Colombia crash",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cqpv9p87nkrwo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Wed, 09 Dec 2026 13:25:01 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "3f89caaafd976735059734c0",
-    "title": "'Client data obtained' in cyber attack on investment firm",
+    "id": "5bac51d2585ba3adcc91e561",
+    "title": "Northern Ireland devices may be linked to Oxfordshire letter bomb",
     "source": "Sky News",
-    "url": "https://news.sky.com/story/hargreaves-lansdown-hacking-sees-some-client-data-obtained-13621973",
-    "published_at": "Wed, 09 Dec 2026 15:56:00 +0000",
+    "url": "https://news.sky.com/story/northern-ireland-devices-may-be-linked-to-oxfordshire-letter-bomb-13622154",
+    "published_at": "Thu, 10 Dec 2026 03:33:00 +0000",
+    "category": "Local"
+  },
+  {
+    "id": "02362bf28a8308997dc96fa4",
+    "title": "Could you work at GCHQ? Try solving these seven puzzles",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/gchqs-christmas-challenge-solve-the-puzzles-set-by-its-secret-codebreakers-13622070",
+    "published_at": "Thu, 10 Dec 2026 03:02:00 +0000",
     "category": "Technology"
+  },
+  {
+    "id": "ffe4c14b74223d0ef016b229",
+    "title": "Paedophile ex-DUP leader Jeffrey Donaldson attacked in prison, lawyer says",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/paedophile-ex-dup-leader-jeffrey-donaldson-attacked-in-prison-lawyer-says-13622013",
+    "published_at": "Wed, 09 Dec 2026 17:30:00 +0000",
+    "category": "UK News"
   },
   {
     "id": "e9bfd55e906e6f4673c2cf35",
@@ -136,44 +152,20 @@
     "category": "Health"
   },
   {
-    "id": "6091b6c32d002ffd2303b1b7",
-    "title": "Man accused of spying for Iran by watching Foreign Office staff",
+    "id": "3f89caaafd976735059734c0",
+    "title": "'Client data obtained' in cyber attack on investment firm",
     "source": "Sky News",
-    "url": "https://news.sky.com/story/man-accused-of-spying-for-iran-by-watching-foreign-office-staff-pleads-not-guilty-13621802",
-    "published_at": "Wed, 09 Dec 2026 07:42:00 +0000",
-    "category": "UK News"
+    "url": "https://news.sky.com/story/hargreaves-lansdown-hacking-sees-some-client-data-obtained-13621973",
+    "published_at": "Wed, 09 Dec 2026 15:56:00 +0000",
+    "category": "Technology"
   },
   {
-    "id": "a2a1ca5d5125998ee66c22c6",
-    "title": "Two charged after death of child migrant in English Channel",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/two-charged-after-death-of-child-migrant-in-english-channel-13621866",
-    "published_at": "Wed, 09 Dec 2026 11:34:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "0ee24a871b539c416642c7c9",
-    "title": "Three boys face murder charge after fatal brick attack on bus - with two more arrested",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/three-boys-charged-with-murder-after-woman-died-when-brick-thrown-at-bus-13621806",
-    "published_at": "Wed, 09 Dec 2026 08:16:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "ca3b84f7d147351eb70a8c27",
-    "title": "Four men arrested over RAF Fairford incident released with no further action",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/four-men-arrested-over-raf-fairford-incident-released-with-no-further-action-13619990",
-    "published_at": "Tue, 08 Dec 2026 15:18:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "ccc1c5ae52f67d57570ad37c",
-    "title": "Poundland rescue hopes take blow as German buyout firm abandons bid",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/poundland-rescue-hopes-take-blow-as-german-buyout-firm-abandons-bid-13621847",
-    "published_at": "Wed, 09 Dec 2026 10:37:00 +0000",
-    "category": "UK News"
+    "id": "9e4c4573ccff4752d1beae9b",
+    "title": "Support for investment and skilled jobs as £120 million fund fired up to back UK ceramics",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/support-for-investment-and-skilled-jobs-as-120-million-fund-fired-up-to-back-uk-ceramics",
+    "published_at": "2026-12-10T00:01:06+00:00",
+    "category": "Economy"
   },
   {
     "id": "12bbc1e09796e1a28e5d5bc1",
@@ -288,132 +280,124 @@
     "category": "Local"
   },
   {
-    "id": "06e5828a4782c4dc3e42d56e",
-    "title": "Basildon Borough Council: Letter to the Chief Executive (9 December 2026)",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/publications/basildon-borough-council-letter-to-the-chief-executive-9-december-2026",
-    "published_at": "2026-12-09T15:17:32+00:00",
+    "id": "4519425089514f7a808e99f8",
+    "title": "JCB has ‘questions to answer’ over equipment supplied to Russia, Burnham says",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/jcb-russia-ukraine-war-machinery-andy-burnham-b3100066.html",
+    "published_at": "Thu, 10 Dec 2026 04:50:03 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "72e83bc893d6e913d8d18bc6",
+    "title": "Russian embassy denies Zelensky’s claim Putin hates Britain with bizarre post about Shakespeare",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/world/europe/russia-response-zelensky-britain-novichok-poisoning-b3100062.html",
+    "published_at": "Thu, 10 Dec 2026 04:45:57 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "d3f7fac99ce045924d2a0801",
+    "title": "Record-breaking El Nino means 2027 ‘virtually certain’ to be world’s hottest year",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/climate-change/el-nino-weather-effect-met-office-2027-b3099497.html",
+    "published_at": "Thu, 10 Dec 2026 00:01:54 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "2fb5f03a198b8ed617cdc3ec",
+    "title": "More than 100 bereaved families urge Burnham to act over ‘institutional failures’",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/burnham-hillsborough-grenfell-bereaved-families-b3099838.html",
+    "published_at": "Thu, 10 Dec 2026 00:01:47 GMT",
+    "category": "Health"
+  },
+  {
+    "id": "e25f317f60702966e811bf44",
+    "title": "Can you solve this puzzle? Spy agency GCHQ releases new Christmas challenge",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/gchq-christmas-puzzle-2026-challenge-uk-b3099397.html",
+    "published_at": "Thu, 10 Dec 2026 00:01:32 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "6887329147d48996672777c7",
+    "title": "Homelessness in England has surged. Here are the most affected areas",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/homelessness-rough-sleeping-england-andy-burnham-b3099865.html",
+    "published_at": "Thu, 10 Dec 2026 00:01:06 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "900c56c06cef0550378a92a1",
+    "title": "UK school leavers turn backs on university places as living costs soar",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/uk-university-places-fall-school-leavers-cost-of-living-b3099924.html",
+    "published_at": "Thu, 10 Dec 2026 00:01:03 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "b63988b90acf7b73e8ceac9e",
+    "title": "Half of ‘London has fallen’ content on social media originates from the US",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/london-has-fallen-us-trump-sadiq-khan-b3099761.html",
+    "published_at": "Thu, 10 Dec 2026 00:01:00 GMT",
     "category": "Local"
+  },
+  {
+    "id": "95b708804fd6ead2e7d13e0f",
+    "title": "Ranulph Fiennes’ friends to seek court order to see explorer before ‘it’s too late’",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/ranulph-fiennes-courts-wife-b3099187.html",
+    "published_at": "Wed, 09 Dec 2026 08:49:20 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "7349023d91db131f5ad70cf4",
+    "title": "Labour hit by ‘cyber incident’ affecting some of party’s systems",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/cyber-attacks-labour-party-systems-b3100006.html",
+    "published_at": "Wed, 09 Dec 2026 23:01:22 GMT",
+    "category": "Politics"
   },
   {
     "id": "3297e54277d8a753ff3dfcdc",
     "title": "Police probing ‘malicious communications’ sent to schools across Greater Manchester",
     "source": "The Independent",
     "url": "https://www.independent.co.uk/news/uk/crime/greater-manchester-malicious-communications-schools-businesses-b3099946.html",
-    "published_at": "Wed, 09 Dec 2026 20:53:05 GMT",
+    "published_at": "Wed, 09 Dec 2026 22:59:07 GMT",
     "category": "Local"
   },
   {
-    "id": "c4cc1820089cf0590fc3843d",
-    "title": "Why Princess Diana’s black ‘revenge’ dress set a new world record price at auction",
+    "id": "d27907255bea892c03386d87",
+    "title": "‘Dickensian conditions’: Woman cuts hair to save money as six million face freezing Christmas",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/world/americas/princess-diana-revenge-dress-auction-charles-affair-b3099916.html",
-    "published_at": "Wed, 09 Dec 2026 20:19:29 GMT",
+    "url": "https://www.independent.co.uk/news/uk/home-news/uk-energy-bills-rise-christmas-poverty-b3099806.html",
+    "published_at": "Wed, 09 Dec 2026 22:37:37 GMT",
     "category": "UK News"
   },
   {
-    "id": "7f862db0d9bf2c3497cdfe53",
-    "title": "Pressure mounts on Burnham over SEND crisis as mother reports council to police",
+    "id": "f1d15e4e388a2fb653961a71",
+    "title": "‘A set of soundbites’: Families whose babies died after maternity failures criticise new government plans",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/send-children-crisis-surrey-council-police-b3099214.html",
-    "published_at": "Wed, 09 Dec 2026 19:40:49 GMT",
-    "category": "Local"
-  },
-  {
-    "id": "e92a837699da4a5a1059e7cd",
-    "title": "Fund the BBC to fight Putin’s propaganda machine, Burnham says",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/bbc-burnham-licence-fee-putin-pmqs-b3099608.html",
-    "published_at": "Wed, 09 Dec 2026 19:17:35 GMT",
-    "category": "Economy"
-  },
-  {
-    "id": "411e725792f8a5509d2f878f",
-    "title": "King Charles makes personal donation to UK’s biggest public fundraiser",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/king-charles-big-give-christmas-challenge-b3099778.html",
-    "published_at": "Wed, 09 Dec 2026 19:00:37 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "cb5615fdabeca928937a495f",
-    "title": "Babies hospitalised after using colic relief belts as parents issued new warning",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/baby-colic-relief-belts-burns-parents-b3099879.html",
-    "published_at": "Wed, 09 Dec 2026 18:22:51 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "aa391bf53af2e4d0f73ee547",
-    "title": "Princess Diana’s iconic ‘revenge dress’ sells for record-breaking $5.8 million at auction",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/princess-diana-revenge-dress-auction-b3099802.html",
-    "published_at": "Wed, 09 Dec 2026 18:04:17 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "2d9fa7f4d895dbabcb78b4d6",
-    "title": "Burnham hails ‘constructive’ cross-party social care talks as he aims to forge consensus",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/burnham-social-care-cross-party-talks-b3099798.html",
-    "published_at": "Wed, 09 Dec 2026 17:58:21 GMT",
-    "category": "Health"
-  },
-  {
-    "id": "ebebad2e9033ba0eceb4311e",
-    "title": "Russian embassy denies Zelensky’s claim Putin hates Britain with bizarre post about Shakespeare",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/world/europe/russia-meme-zelensky-ukraine-b3099790.html",
-    "published_at": "Wed, 09 Dec 2026 17:48:50 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "dd0d904b851dc4ceae726182",
-    "title": "Calls grow for new law to stop men writing how-to guides for sexual assault",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/sexual-assault-guides-new-law-charges-b3099854.html",
-    "published_at": "Wed, 09 Dec 2026 17:41:30 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "97a9953626d77a490540f368",
-    "title": "Four-year-old boy found dead in Surrey pond named by police",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/noah-kavanagh-pond-death-surrey-guildford-b3099849.html",
-    "published_at": "Wed, 09 Dec 2026 17:29:47 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "fa4f2edfd0bd2bc9898fe428",
-    "title": "UK flight prices could rise by up to £27 under EU reset, airlines warn",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/uk-flight-prices-rise-eu-reset-brexit-burnham-b3099466.html",
-    "published_at": "Wed, 09 Dec 2026 17:05:37 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "1464cd96be2bd49ff4400f89",
-    "title": "Learner drivers still face months of waiting for tests despite backlog fall",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/travel/news-and-advice/learner-driver-book-tests-dvsa-b3099821.html",
-    "published_at": "Wed, 09 Dec 2026 17:03:13 GMT",
+    "url": "https://www.independent.co.uk/news/uk/home-news/maternity-baby-deaths-government-reforms-b3099940.html",
+    "published_at": "Wed, 09 Dec 2026 22:30:12 GMT",
     "category": "Politics"
   },
   {
-    "id": "ca9844565a94bd1900e14d94",
-    "title": "Police officer cleared of misconduct after being accused of punching teenager at cricket club party",
+    "id": "38080d945e02d6c99390337e",
+    "title": "UK weather: Cold-health alert issued for parts of England as temperatures plummet",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/police-officer-cleared-cricket-club-party-punch-b3099818.html",
-    "published_at": "Wed, 09 Dec 2026 16:59:50 GMT",
-    "category": "UK News"
+    "url": "https://www.independent.co.uk/news/uk/home-news/ukhsa-yellow-cold-weather-alerts-b3099958.html",
+    "published_at": "Wed, 09 Dec 2026 22:14:01 GMT",
+    "category": "Health"
   },
   {
-    "id": "9886585d5f42ed07d0cf608b",
-    "title": "Murder accused’s ‘final insult’ to victim over her guinea pigs, jury hears",
+    "id": "07435e75970e8143efd94684",
+    "title": "‘Absolutely’ a risk to life if NHS is targeted by cyber attack, security minister warns",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/crime/george-gordon-murder-trial-delia-mcinerney-b3099792.html",
-    "published_at": "Wed, 09 Dec 2026 16:34:16 GMT",
-    "category": "UK News"
+    "url": "https://www.independent.co.uk/news/uk/politics/microsoft-critical-vulnerability-uk-warning-nhs-dan-jarvis-b3099945.html",
+    "published_at": "Wed, 09 Dec 2026 22:02:56 GMT",
+    "category": "Politics"
   },
   {
     "id": "411da09e8017457dfc1a67b0",
