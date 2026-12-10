@@ -212,11 +212,17 @@ def normalise_script(script, stories):
     if not clip_rows:
         clip_rows = story_rows[:3]
 
+    first = story_rows[0] if story_rows else {"headline": "UK NOW Daily News"}
     return {
         "title": as_text(script.get("title")) or "UK NOW Daily News",
         "intro": as_text(script.get("intro")) or "The latest UK headlines.",
         "stories": story_rows,
         "outro": as_text(script.get("outro")) or "That is your UK NOW briefing.",
+        "short_title": as_text(script.get("short_title")) or first["headline"],
+        "short_intro": as_text(script.get("short_intro"))
+        or f"Three stories in under a minute. First: {first['headline']}.",
+        "short_outro": as_text(script.get("short_outro"))
+        or "Follow UK NOW for tomorrow's briefing.",
         "short_clips": clip_rows[:3],
     }
 
@@ -245,12 +251,17 @@ def fallback_script(stories, focus=""):
             "image_url": story.get("image", "") if USE_RSS_IMAGES else "",
         }
 
+    short_rows = [story_row(s, short=True) for s in selected[:3]]
+    top = short_rows[0]["headline"] if short_rows else "UK NOW Daily News"
     return {
         "title": "UK NOW Daily News",
         "intro": f"The latest UK headlines from {sources}." if sources else "The latest UK headlines.",
         "stories": [story_row(s) for s in selected],
         "outro": "That is your UK NOW briefing. Check the original sources before sharing.",
-        "short_clips": [story_row(s, short=True) for s in selected[:3]],
+        "short_title": top,
+        "short_intro": f"Three stories in under a minute. First: {top}.",
+        "short_outro": "Follow UK NOW for tomorrow's briefing.",
+        "short_clips": short_rows,
     }
 
 
@@ -329,7 +340,11 @@ Write original British English copy. Do not quote or closely paraphrase the supp
 Create an original 8-10 minute landscape news bulletin with 8 stories. Each story needs 110-135 words of narration explaining what happened, the context and why it matters. Write a 30-40 second intro and a 20-30 second outro. Focus: {focus or 'top UK developments'}.
 Write for a calm, warm human newsreader, not a press release. Use short, clear sentences, mostly 10-20 words, with one idea per sentence and gentle transitions. Leave room to breathe. Do not open every story with "According to..." or repeat the source name mechanically; attribute naturally once. Avoid urgency, exclamation marks, rhetorical questions, dramatic adjectives and long lists of numbers. Use British English and pronunciation-friendly phrasing; write names and organisations in full on first use where an abbreviation could be misread.
 For each story include points (2-3 short factual bullets, max 18 words each) and why_it_matters (one calm sentence, max 30 words).
-The short_clips array must contain 3 vertical summaries of 25-35 seconds each.
+Also create a 50-65 second vertical Short for YouTube Shorts. The first two seconds must earn attention without misleading the viewer.
+short_title: max 55 characters, accurate and specific, no clickbait, no emojis, no "you won't believe".
+short_intro: 12-20 words (5-7 seconds), open with the strongest fact and promise the next two stories. Do not open with a slow welcome or channel ident.
+short_clips: 3 vertical summaries of 12-16 seconds each (30-40 words). Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
+short_outro: 8-14 words (3-5 seconds), ask viewers to follow for tomorrow's briefing or say which story matters most. No false urgency.
 Editorial standards:
 - Attribute every factual claim to its source.
 - Distinguish confirmed facts, allegations, forecasts and developing reports.
@@ -338,7 +353,7 @@ Editorial standards:
 - Do not imply UK NOW has footage or images from the source.
 - Avoid sensational or misleading headlines.
 {feedback_block}
-Return ONLY valid JSON with keys title, intro, stories (array of objects with headline, narration, source_name, source_url, caveat, category, points, why_it_matters), outro, short_clips (array of 3 objects with headline, narration, source_url, category).
+Return ONLY valid JSON with keys title, intro, stories (array of objects with headline, narration, source_name, source_url, caveat, category, points, why_it_matters), outro, short_title, short_intro, short_outro, short_clips (array of 3 objects with headline, narration, source_name, source_url, category, points, why_it_matters).
 Each story must include its source URL and one of these categories: Politics, Economy, Local, Health, Weather, Technology, UK News.
 INPUT:
 {json.dumps(selected, ensure_ascii=False)}"""
@@ -399,11 +414,14 @@ INPUT:
 
 
 def build_vertical(script):
+    clips = (script.get("short_clips") or [])[:3]
+    top = clips[0]["headline"] if clips else script.get("title", "UK NOW Daily News")
     return {
         "title": script["title"],
-        "intro": script["intro"],
-        "stories": script["short_clips"][:3],
-        "outro": script["outro"],
+        "short_title": script.get("short_title") or top,
+        "intro": script.get("short_intro") or f"Three stories in under a minute. First: {top}.",
+        "stories": clips,
+        "outro": script.get("short_outro") or "Follow UK NOW for tomorrow's briefing.",
     }
 
 

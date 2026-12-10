@@ -150,7 +150,10 @@ def build_title(script, fmt, now, title_override=""):
     elif fmt == "vertical":
         suffix = f" | {edition_stamp(now)} #Shorts"
         lead_limit = max(20, 100 - len(suffix) - 1)
-        lead = shorten(top or script.get("title") or "UK NOW Daily News", lead_limit)
+        lead = shorten(
+            script.get("short_title") or top or script.get("title") or "UK NOW Daily News",
+            lead_limit,
+        )
         base = f"{lead}{suffix}"
     else:
         prefix = "UK News Today: "
@@ -229,9 +232,13 @@ def build_metadata(script, fmt, privacy, synthetic=True, title_override="", timi
     chapters = build_chapters(script, timings) if fmt == "landscape" else []
 
     lines = []
-    intro = (script.get("intro") or "").strip()
+    intro = (
+        (script.get("short_intro") if fmt == "vertical" else script.get("intro")) or ""
+    ).strip()
     if intro:
         lines += [intro, ""]
+    if fmt == "vertical":
+        lines += ["Watch the full UK NOW briefing on the channel.", ""]
     lines += [
         f"UK NOW Daily News for {date_label(now)}. Top UK news, headlines and analysis.",
         "",

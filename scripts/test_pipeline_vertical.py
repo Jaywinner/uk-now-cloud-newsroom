@@ -1,0 +1,90 @@
+import pathlib
+import sys
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from pipeline.run import build_vertical, fallback_script, normalise_script
+
+
+class VerticalScriptTests(unittest.TestCase):
+    def setUp(self):
+        self.stories = [
+            {
+                "url": "https://example.com/top",
+                "title": "Top story",
+                "source": "BBC News",
+                "summary": "A short summary.",
+                "image": "",
+            }
+        ]
+        self.script = {
+            "title": "Long bulletin title",
+            "intro": "This is the long landscape intro that should not be used in a Short.",
+            "stories": [
+                {
+                    "headline": "Top story",
+                    "narration": "A long landscape narration.",
+                    "source_url": "https://example.com/top",
+                    "category": "Politics",
+                    "points": ["A landscape point"],
+                    "why_it_matters": "Landscape context.",
+                }
+            ],
+            "outro": "This is the long landscape outro.",
+            "short_title": "Three UK stories to know",
+            "short_intro": "Three stories in under a minute. First: Top story.",
+            "short_outro": "Follow UK NOW for tomorrow's briefing.",
+            "short_clips": [
+                {
+                    "headline": "Top story",
+                    "narration": "A short, punchy narration.",
+                    "source_url": "https://example.com/top",
+                    "category": "Politics",
+                    "points": ["The detail that matters"],
+                    "why_it_matters": "This is why it matters.",
+                }
+            ],
+        }
+
+    def test_short_fields_are_preserved(self):
+        script = normalise_script(self.script, self.stories)
+        self.assertEqual(script["short_title"], "Three UK stories to know")
+        self.assertEqual(script["short_intro"], "Three stories in under a minute. First: Top story.")
+        self.assertEqual(script["short_outro"], "Follow UK NOW for tomorrow's briefing.")
+        self.assertEqual(script["short_clips"][0]["points"], ["The detail that matters"])
+        self.assertEqual(
+            script["short_clips"][0]["why_it_matters"], "This is why it matters."
+        )
+
+    def test_vertical_uses_short_intro_not_landscape_intro(self):
+        script = normalise_script(self.script, self.stories)
+        vertical = build_vertical(script)
+        self.assertEqual(vertical["intro"], self.script["short_intro"])
+        self.assertEqual(vertical["outro"], self.script["short_outro"])
+        self.assertEqual(vertical["short_title"], self.script["short_title"])
+        self.assertNotEqual(vertical["intro"], self.script["intro"])
+
+    def test_vertical_falls_back_to_top_headline(self):
+        script = {
+            **self.script,
+            "short_title": "",
+            "short_intro": "",
+            "short_outro": "",
+        }
+        normalised = normalise_script(script, self.stories)
+        vertical = build_vertical(normalised)
+        self.assertEqual(vertical["short_title"], "Top story")
+        self.assertIn("Three stories in under a minute", vertical["intro"])
+        self.assertIn("Follow UK NOW", vertical["outro"])
+
+    def test_fallback_script_has_short_fields(self):
+        fallback = fallback_script(self.stories)
+        self.assertTrue(fallback["short_title"])
+        self.assertIn("Three stories in under a minute", fallback["short_intro"])
+        self.assertEqual(len(fallback["short_clips"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

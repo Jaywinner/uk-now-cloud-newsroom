@@ -10,6 +10,9 @@ class YouTubeMetadataTests(unittest.TestCase):
         self.script = {
             "title": "UK NOW: Today's Top Developments",
             "intro": "The latest UK headlines.",
+            "short_title": "Three UK stories to know today",
+            "short_intro": "Three stories in under a minute. First: Short one.",
+            "short_outro": "Follow UK NOW for tomorrow's briefing.",
             "stories": [
                 {
                     "headline": "Story one",
@@ -47,7 +50,11 @@ class YouTubeMetadataTests(unittest.TestCase):
     def test_vertical_short_metadata(self):
         meta = yt.build_metadata(self.script, "vertical", "public")
         self.assertIn("#Shorts", meta["snippet"]["title"])
+        self.assertIn("Three UK stories to know today", meta["snippet"]["title"])
+        self.assertIn("Three stories in under a minute", meta["snippet"]["description"])
+        self.assertIn("Watch the full UK NOW briefing", meta["snippet"]["description"])
         self.assertIn("Short one", meta["snippet"]["description"])
+        self.assertNotIn("The latest UK headlines.", meta["snippet"]["description"])
         self.assertIn("#Shorts", meta["snippet"]["description"])
         self.assertEqual(meta["status"]["privacyStatus"], "public")
 
