@@ -243,6 +243,25 @@ jobs:
             git pull --rebase origin main
             git push origin main
           fi
+      - name: Email approval request
+        if: ${{ !inputs.upload_video_url }}
+        continue-on-error: true
+        env:
+          APPROVAL_EMAIL_TO: ${{ secrets.APPROVAL_EMAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          SMTP_SECURITY: ${{ vars.SMTP_SECURITY }}
+          SMTP_TIMEOUT: ${{ vars.SMTP_TIMEOUT }}
+          APPROVAL_EMAIL_HOURS: ${{ vars.APPROVAL_EMAIL_HOURS }}
+          UKNOW_DASHBOARD_URL: ${{ vars.UKNOW_DASHBOARD_URL || vars.NETLIFY_SITE_URL || secrets.NETLIFY_SITE_URL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: python scripts/notify_approval.py
       - uses: actions/upload-artifact@v4
         with:
           name: uknow-production-${{ github.run_id }}

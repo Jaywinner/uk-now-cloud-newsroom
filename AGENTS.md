@@ -140,6 +140,15 @@ python scripts/generate_narration.py
   publishes only headline, source, URL, date and category in
   `frontend/data/stories.json`. Do not republish publisher summaries or RSS
   images in the public dashboard.
+- `scripts/notify_approval.py` runs after the dashboard commit and emails the
+  new run's pending videos with preview, metadata, dashboard and run links.
+  Configure `APPROVAL_EMAIL_TO`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`,
+  `SMTP_PASSWORD` and `SMTP_FROM` as repository secrets; set
+  `UKNOW_DASHBOARD_URL` (or `NETLIFY_SITE_URL`) so the approval button points
+  at the dashboard. `APPROVAL_EMAIL_HOURS` defaults to `6,18` because the
+  workflow runs every two hours; use `*` for every run. Missing SMTP settings
+  are a clean skip. Keep the step `continue-on-error` so email cannot block
+  production. `APPROVAL_EMAIL_DRY_RUN=1` prints the message without sending.
 - `USE_RSS_IMAGES` defaults to false. The pipeline leaves `image_url` empty and
   the Remotion composition uses original category gradients, rings and
   typography. Set it to true only when the publisher images are licensed.

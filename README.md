@@ -100,6 +100,42 @@ The Node and Netlify APIs authenticate the research endpoint with `ADMIN_TOKEN`.
 
 The API uses a timing-safe comparison and rejects requests without the token. The static page and the JSON files are public; the videos are public too. Do not use sensitive or embargoed footage in this mode.
 
+### Email alerts for new editions
+
+`daily.yml` can email you after it commits a new edition to the dashboard. The message includes preview links for the landscape video and Short, the production run, and a button to the approval queue. The workflow runs every two hours, but emails default to 06:00 and 18:00 UTC to match the upload cadence; a manual dispatch sends immediately. The step is skipped when SMTP settings are missing, so email can never block production.
+
+Add these repository secrets under **Settings → Secrets and variables → Actions → Secrets**:
+
+- `APPROVAL_EMAIL_TO` — your email address; comma-separate multiple recipients.
+- `SMTP_HOST` — for example `smtp.gmail.com`.
+- `SMTP_PORT` — usually `587` for STARTTLS or `465` for SSL.
+- `SMTP_USERNAME` — the SMTP account username.
+- `SMTP_PASSWORD` — the SMTP password or app password.
+- `SMTP_FROM` — the sender address; defaults to `SMTP_USERNAME`.
+
+Optional repository variables:
+
+- `UKNOW_DASHBOARD_URL` — the dashboard URL used in the email. It falls back to `NETLIFY_SITE_URL` (variable or secret); set one of them to include the approval button.
+- `APPROVAL_EMAIL_HOURS` — comma-separated UTC hours; defaults to `6,18`. Set `*` to email on every scheduled run.
+- `SMTP_SECURITY` — `starttls`, `ssl` or `none`. It defaults to `ssl` on port 465 and `starttls` otherwise.
+- `SMTP_TIMEOUT` — connection timeout in seconds; defaults to `30`.
+
+For Gmail, turn on two-step verification and create an app password, then use that app password for `SMTP_PASSWORD`. Do not use your normal Google password.
+
+To preview the message without sending it:
+
+```bash
+APPROVAL_EMAIL_DRY_RUN=1 \
+UKNOW_DASHBOARD_URL=https://your-dashboard.example \
+GITHUB_REPOSITORY=owner/repo \
+GITHUB_RUN_ID=123 \
+python scripts/notify_approval.py
+```
+
+To test the real delivery path without producing a new edition, run **Actions → Test approval email → Run workflow**. It emails the current pending videos using the same repository secrets.
+
+If YouTube OAuth is configured, the workflow uploads private videos before the email. The email is still the review alert: approve or reject in the dashboard, then publish or manage the private upload in YouTube Studio. To upload only after approval, leave the YouTube secrets unset or set `YOUTUBE_UPLOAD_FORMATS` to `none`; use the dashboard upload button after approval.
+
 ## How the data and videos move
 
 The production workflow:
@@ -111,6 +147,7 @@ The production workflow:
 5. Uploads `uk-now-landscape.mp4` and `uk-now-vertical.mp4` as assets on the `latest` GitHub Release.
 6. Uploads to YouTube when the OAuth secrets are configured. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media. A quota error is logged without failing the edition.
 7. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`. The public stories JSON contains headlines, sources and links only; publisher summaries and images are not republished. The JSON includes a `youtube_url` when an upload succeeded.
+8. Sends an approval email with dashboard and preview links when the SMTP secrets are configured.
 
 The dashboard fetches:
 
