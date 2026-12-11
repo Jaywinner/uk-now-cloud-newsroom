@@ -1,5 +1,35 @@
 [
   {
+    "id": "uk-now-landscape-48730536603",
+    "title": "BBC News Technology of Business Coverage Overview · Landscape · 11 December 2026, 07:19 UTC",
+    "format": "landscape",
+    "status": "pending",
+    "created_at": "2026-12-11T07:19:35+00:00",
+    "youtube_url": "https://youtu.be/bBkUhBKsmsw",
+    "youtube_id": "bBkUhBKsmsw",
+    "youtube_privacy": "private",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLDl5Q1Rpy7fY",
+    "youtube_playlist_title": "UK NOW Daily | 11 December 2026",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48730536603.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-landscape-48730536603.mp4"
+  },
+  {
+    "id": "uk-now-vertical-48730536603",
+    "title": "BBC News Business Technology Updates Section · Short · 11 December 2026, 07:19 UTC",
+    "format": "vertical",
+    "status": "pending",
+    "created_at": "2026-12-11T07:19:35+00:00",
+    "youtube_url": "https://youtu.be/AgX-khgDc4k",
+    "youtube_id": "AgX-khgDc4k",
+    "youtube_privacy": "private",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLDl5Q1Rpy7fY",
+    "youtube_playlist_title": "UK NOW Daily | 11 December 2026",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48730536603.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-vertical-48730536603.mp4"
+  },
+  {
     "id": "uk-now-landscape-48730261968",
     "title": "UK NOW Evening Research Bulletin · Landscape · 11 December 2026, 07:07 UTC",
     "format": "landscape",
