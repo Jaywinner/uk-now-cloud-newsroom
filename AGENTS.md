@@ -190,9 +190,9 @@ python scripts/generate_narration.py
   `AI-ASSISTED` label stays visible.
 - `gemini_script` asks for an 8-story, 8-10 minute landscape bulletin with
   points and a why-it-matters line, plus 3 short vertical summaries. The
-  fallback uses 10 headlines but is shorter; the Gemini path is the long-form
-  path.
-- The production workflow uses CRF 24 and 192 kbps audio.
+  fallback uses 10 headlines plus RSS summaries and compacts them for the
+  Short; the Gemini path is the long-form path.
+- The production workflow uses CRF 18, the slow x264 preset and 256 kbps audio.
   The `latest` release keeps the current two MP4s; the `archive` release keeps
   every edition up to 500 assets.
 - Without `GEMINI_API_KEY`, the script can use `fallback_script` in

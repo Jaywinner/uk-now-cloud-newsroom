@@ -15,14 +15,15 @@ def read_json(path, default):
         return default
 
 
-def edition_title(title, fmt, created):
+def edition_title(title, fmt, created, short_title=""):
     try:
         when = datetime.fromisoformat(created)
         stamp = f"{when.day} {when.strftime('%B %Y')}, {when.strftime('%H:%M')} UTC"
     except ValueError:
         stamp = created
     label = "Short" if fmt == "vertical" else "Landscape"
-    return f"{title} · {label} · {stamp}"
+    headline = (short_title or title) if fmt == "vertical" else title
+    return f"{headline} · {label} · {stamp}"
 
 
 def main():
@@ -35,6 +36,7 @@ def main():
     stories = read_json(OUT / "stories.json", [])
     youtube = read_json(OUT / "youtube.json", {})
     title = script.get("title") or "UK NOW Daily News"
+    short_title = script.get("short_title") or ""
     created = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     base = f"https://github.com/{repo}/releases/download/latest"
     archive_base = f"https://github.com/{repo}/releases/download/archive"
@@ -49,7 +51,7 @@ def main():
         yt = youtube.get(fmt) or {}
         common = {
             "id": f"uk-now-{fmt}-{run_id}",
-            "title": edition_title(title, fmt, created),
+            "title": edition_title(title, fmt, created, short_title=short_title),
             "format": fmt,
             "status": "pending",
             "created_at": created,

@@ -24,6 +24,15 @@ const TODAY = new Intl.DateTimeFormat("en-GB", {
 
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
 
+function trimToSentence(value, limit) {
+  const text = String(value || "").replace(/\s+/g, " ").trim();
+  if (text.length <= limit) return text;
+  const cut = text.slice(0, limit);
+  const end = Math.max(cut.lastIndexOf("."), cut.lastIndexOf("!"), cut.lastIndexOf("?"));
+  if (end > limit * 0.55) return cut.slice(0, end + 1);
+  return cut.replace(/\s+\S*$/, "") + "…";
+}
+
 const gridStyle = {
   backgroundImage:
     "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
@@ -543,7 +552,7 @@ function VerticalProgress({index, total}) {
         position: "absolute",
         top: 166,
         left: 54,
-        right: 190,
+        right: 140,
         display: "flex",
         gap: 8,
         zIndex: 20,
@@ -577,8 +586,9 @@ function VerticalIntro({script}) {
   const top = stories[0] || {};
   const title = script.short_title || top.headline || script.title || "UK NOW Daily News";
   const words = String(title).split(/\s+/).filter(Boolean);
-  const titleSize = words.length > 10 ? 64 : 78;
+  const titleSize = words.length > 12 ? 56 : words.length > 9 ? 64 : 78;
   const categories = [...new Set(stories.map((story) => categoryFor(story)))].slice(0, 3);
+  const isResearch = /research/i.test(script.title || "");
   const kicker = spring({frame: frame + 24, fps, config: {damping: 18}});
   const chip = spring({frame: frame + 30, fps, config: {damping: 18}});
 
@@ -587,14 +597,22 @@ function VerticalIntro({script}) {
       <StoryBackdrop story={top} vertical duration={durationInFrames} index={0} />
       <Orbs vertical frame={frame} />
       <Grid />
-      <VerticalTopBar index={-1} total={stories.length} label="3 STORIES" />
+      <VerticalTopBar
+        index={-1}
+        total={stories.length}
+        label={
+          isResearch
+            ? "RESEARCH BRIEF"
+            : `${stories.length} ${stories.length === 1 ? "STORY" : "STORIES"}`
+        }
+      />
       <div
         style={{
           position: "absolute",
           left: 54,
-          right: 190,
-          top: 300,
-          bottom: 390,
+          right: 140,
+          top: 260,
+          bottom: 300,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -668,7 +686,7 @@ function VerticalIntro({script}) {
               {String(stories.length).padStart(2, "0")}
             </span>
             <span style={{fontSize: 16, color: red, letterSpacing: 3, fontWeight: 900}}>
-              STORIES
+              {stories.length === 1 ? "STORY" : "STORIES"}
             </span>
           </div>
           {categories.map((category) => (
@@ -701,6 +719,65 @@ function VerticalIntro({script}) {
           <span style={{color: red, fontWeight: 900, letterSpacing: 2}}>STAY TO THE END</span>
           <span style={{color: "#b9c8da"}}>for the full picture.</span>
         </div>
+        {stories.length ? (
+          <div
+            style={{
+              marginTop: 34,
+              maxWidth: 880,
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+            }}
+          >
+            <div style={{fontSize: 12, color: muted, letterSpacing: 3, fontWeight: 900}}>
+              IN THIS BRIEF
+            </div>
+            {stories.slice(0, 3).map((story, index) => {
+              const reveal = spring({
+                frame: frame + 46 + index * 4,
+                fps,
+                config: {damping: 18},
+              });
+              return (
+                <div
+                  key={index}
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: 14,
+                    opacity: clamp01(reveal),
+                    transform: `translateY(${interpolate(reveal, [0, 1], [16, 0], {
+                      extrapolateRight: "clamp",
+                    })}px)`,
+                  }}
+                >
+                  <span
+                    style={{
+                      width: 22,
+                      paddingTop: 3,
+                      color: red,
+                      fontSize: 13,
+                      fontWeight: 900,
+                      letterSpacing: 1,
+                    }}
+                  >
+                    0{index + 1}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: 20,
+                      lineHeight: 1.28,
+                      color: "#dbe6f3",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {story.headline}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
       </div>
       <div
         style={{
@@ -731,9 +808,9 @@ function VerticalStory({story, index, total, duration, nextHeadline}) {
   const category = categoryFor(story);
   const accent = CATEGORY_COLORS[category] || red;
   const points = Array.isArray(story.points) ? story.points.filter(Boolean) : [];
-  const point = String(points[0] || "").trim();
-  const why = String(story.why_it_matters || "").trim();
-  const context = !point && !why ? String(story.summary || "").trim().slice(0, 180) : "";
+  const point = trimToSentence(points[0], 170);
+  const why = trimToSentence(story.why_it_matters, 150);
+  const context = !point && !why ? trimToSentence(story.summary, 190) : "";
 
   return (
     <AbsoluteFill style={{color: "white", overflow: "hidden"}}>
@@ -746,9 +823,9 @@ function VerticalStory({story, index, total, duration, nextHeadline}) {
         style={{
           position: "absolute",
           left: 54,
-          right: 190,
-          top: 300,
-          bottom: 420,
+          right: 140,
+          top: 260,
+          bottom: 260,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -757,6 +834,7 @@ function VerticalStory({story, index, total, duration, nextHeadline}) {
         <div
           style={{
             position: "relative",
+            flexShrink: 0,
             overflow: "hidden",
             padding: "32px 32px 26px",
             borderRadius: 28,
@@ -923,34 +1001,31 @@ function VerticalStory({story, index, total, duration, nextHeadline}) {
             <Waveform vertical />
           </div>
         </div>
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 54,
-          right: 190,
-          bottom: 560,
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          opacity: clamp01(enter) * 0.9,
-        }}
-      >
-        <span style={{fontSize: 12, color: red, letterSpacing: 2.8, fontWeight: 900}}>NEXT</span>
-        <span style={{width: 34, height: 2, background: red, flexShrink: 0}} />
-        <span
+        <div
           style={{
-            maxWidth: 660,
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
-            fontSize: 16,
-            color: "#dbe6f3",
-            letterSpacing: 0.4,
+            marginTop: 28,
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            opacity: clamp01(enter) * 0.9,
           }}
         >
-          {nextHeadline || "The wrap-up"}
-        </span>
+          <span style={{fontSize: 12, color: red, letterSpacing: 2.8, fontWeight: 900}}>NEXT</span>
+          <span style={{width: 34, height: 2, background: red, flexShrink: 0}} />
+          <span
+            style={{
+              maxWidth: 720,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+              fontSize: 16,
+              color: "#dbe6f3",
+              letterSpacing: 0.4,
+            }}
+          >
+            {nextHeadline || "The wrap-up"}
+          </span>
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -962,6 +1037,15 @@ function VerticalOutro({script}) {
   const enter = spring({frame: frame + 12, fps, config: {damping: 16}});
   const stories = Array.isArray(script.stories) ? script.stories : [];
   const categories = [...new Set(stories.map((story) => categoryFor(story)))].slice(0, 3);
+  const outro = String(script.outro || "").trim();
+  const isResearch = /research/i.test(`${script.title || ""} ${outro}`);
+  const closingTop = isResearch ? "More research." : "Tomorrow.";
+  const closingBottom = isResearch ? "Same channel." : "Same time.";
+  const closingLine =
+    outro ||
+    (isResearch
+      ? "Follow UK NOW for more research briefings."
+      : "Follow UK NOW for the full briefing and tomorrow's headlines.");
   return (
     <AbsoluteFill style={{background: navy, overflow: "hidden", color: "white"}}>
       <Orbs vertical frame={frame} />
@@ -971,9 +1055,9 @@ function VerticalOutro({script}) {
         style={{
           position: "absolute",
           left: 54,
-          right: 190,
-          top: 300,
-          bottom: 390,
+          right: 140,
+          top: 260,
+          bottom: 300,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -1012,9 +1096,9 @@ function VerticalOutro({script}) {
             letterSpacing: -1.8,
           }}
         >
-          Tomorrow.
+          {closingTop}
           <br />
-          Same time.
+          {closingBottom}
         </div>
         <div
           style={{
@@ -1025,7 +1109,7 @@ function VerticalOutro({script}) {
             color: "#c9d6e6",
           }}
         >
-          Follow UK NOW for the full briefing and tomorrow's headlines.
+          {closingLine}
         </div>
         <div
           style={{
@@ -1658,9 +1742,7 @@ export function UKNews({script, format, audioAvailable, audioDurationInSeconds, 
               index={index}
               total={stories.length}
               duration={starts[index].duration}
-              nextHeadline={
-                stories[index + 1]?.headline || "The wrap-up and tomorrow's briefing"
-              }
+              nextHeadline={stories[index + 1]?.headline || "The wrap-up"}
             />
           ) : (
             <Story

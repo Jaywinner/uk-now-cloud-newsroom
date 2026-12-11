@@ -10,7 +10,7 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 - The Research desk can search the latest coverage, choose a specific story, or accept a public article URL. It dispatches a focused research video with a matching Short.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
 - YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media.
-- The vertical Short is built for retention: a two-second hook, three 12-16 second chapters, a next-story tease, and a Shorts-safe text card that stays above YouTube's bottom controls and left of the right-hand action rail. It targets 50-65 seconds and uses its own short title, intro and outro instead of the long bulletin copy.
+- The vertical Short is built for retention: a two-second hook, up to three 12-16 second chapters, a next-story tease, and a Shorts-safe text card that stays above YouTube's bottom controls and left of the right-hand action rail. The daily Short targets 45-65 seconds and uses its own short title, intro and outro instead of the long bulletin copy.
 - RSS images are off by default. The videos use original animated category visuals, and the public stories JSON contains headlines, sources and links only. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images.
 - The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Netlify deploys.
 - The only required Netlify setting is `ADMIN_TOKEN`, a password you choose.
@@ -85,7 +85,7 @@ Open **Research** in the dashboard. You can:
 - select **Use story** on one result, or paste a public article URL directly;
 - select **Create video from story** to dispatch the production workflow.
 
-A specific article URL produces a focused 2-4 minute landscape explainer and a 45-65 second Short from that one story. A topic without a selected article produces a research briefing from the top three results. The pipeline asks Gemini for research-aware narration and falls back to a headline-based draft if Gemini is unavailable.
+A specific article URL produces a focused 2-4 minute landscape explainer and a focused Short from that one story. A topic without a selected article produces a research briefing from the top three results. The pipeline asks Gemini for research-aware narration and falls back to a headline-based draft if Gemini is unavailable.
 
 The same controls are available as manual workflow inputs: `research_query`, `research_url`, `research_title` and `research_summary`. They set `UKNOW_RESEARCH_QUERY`, `UKNOW_RESEARCH_URL`, `UKNOW_RESEARCH_TITLE` and `UKNOW_RESEARCH_SUMMARY` for `pipeline/run.py`. Leave all four empty for the normal daily bulletin. The research lookup needs no extra API key.
 

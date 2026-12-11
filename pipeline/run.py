@@ -272,6 +272,76 @@ def as_text(value):
     return value.strip() if isinstance(value, str) else ""
 
 
+def trim_words(text, limit, ellipsis="…"):
+    words = str(text or "").split()
+    if len(words) <= limit:
+        return " ".join(words)
+    return " ".join(words[:limit]).rstrip(" ,;:") + ellipsis
+
+
+def first_sentences(text, max_words, ellipsis="…"):
+    text = clean(text)
+    if not text:
+        return ""
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+    selected = []
+    count = 0
+    for sentence in sentences:
+        words = sentence.split()
+        if selected and count + len(words) > max_words:
+            break
+        if not selected and len(words) > max_words:
+            return trim_words(sentence, max_words, ellipsis)
+        selected.append(sentence)
+        count += len(words)
+    return " ".join(selected).strip()
+
+
+def fallback_narration(story, short=False):
+    title = clean(story.get("title") or story.get("headline") or "")
+    source = clean(story.get("source") or story.get("source_name") or "")
+    detail = first_sentences(story.get("summary"), 45 if short else 90, ellipsis=".")
+    if detail and detail.lower().rstrip(".") == title.lower().rstrip("."):
+        detail = ""
+    lead = f"{source} reports: " if source else ""
+    if detail:
+        text = f"{lead}{detail}"
+        return text if short else f"{text} The original report has the full details."
+    if title:
+        if short:
+            return f"{lead}{title}. The original report has more detail."
+        return f"{lead}{title}. The original report has the full details; we are checking the latest information."
+    return "The original report has more detail."
+
+
+def short_intro_line(first, count, research=False, specific=False):
+    hook = (first.get("headline") or "UK NOW Daily News").rstrip(".!?")
+    number = {1: "One", 2: "Two", 3: "Three"}.get(count, str(count))
+    label = "story" if count == 1 else "stories"
+    if specific:
+        return f"One research story in under a minute. {hook}."
+    if research:
+        return f"{number} research {label} in under a minute. First: {hook}."
+    return f"{number} {label} in under a minute. First: {hook}."
+
+
+def compact_short_row(story):
+    summary = story.get("summary") or story.get("narration", "")
+    return {
+        **story,
+        "narration": fallback_narration(
+            {
+                "headline": story.get("headline"),
+                "summary": summary,
+                "source_name": story.get("source_name"),
+            },
+            short=True,
+        ),
+        "points": (story.get("points") or [])[:1],
+        "why_it_matters": story.get("why_it_matters", ""),
+    }
+
+
 def normalise_script(script, stories, research=False, specific=False):
     if not isinstance(script, dict):
         raise RuntimeError("Gemini did not return a JSON object")
@@ -337,8 +407,13 @@ def normalise_script(script, stories, research=False, specific=False):
         raise RuntimeError("Gemini returned no usable stories")
 
     clip_rows = [s for s in (normalise_story(x) for x in script.get("short_clips", []) or []) if s]
-    if not clip_rows:
-        clip_rows = story_rows[:3]
+    if clip_rows:
+        clip_rows = [
+            {**row, "narration": first_sentences(row["narration"], 55, ellipsis=".")}
+            for row in clip_rows
+        ]
+    else:
+        clip_rows = [compact_short_row(row) for row in story_rows[:3]]
 
     first = story_rows[0] if story_rows else {"headline": "UK NOW Daily News"}
     return {
@@ -355,13 +430,7 @@ def normalise_script(script, stories, research=False, specific=False):
         ),
         "short_title": as_text(script.get("short_title")) or first["headline"],
         "short_intro": as_text(script.get("short_intro"))
-        or (
-            f"One research story in under a minute. First: {first['headline']}."
-            if specific
-            else f"Three research stories in under a minute. First: {first['headline']}."
-            if research
-            else f"Three stories in under a minute. First: {first['headline']}."
-        ),
+        or short_intro_line(first, len(clip_rows), research=research, specific=specific),
         "short_outro": as_text(script.get("short_outro"))
         or (
             "Follow UK NOW for more research briefings."
@@ -379,14 +448,9 @@ def fallback_script(stories, focus="", research=False, specific=False):
 
     def story_row(story, short=False):
         source = story.get("source", "")
-        narration = f"{source} reports: {story['title']}."
-        if not short:
-            narration += (
-                " The original report has the full details; we are checking the latest information."
-            )
         return {
             "headline": story["title"],
-            "narration": narration,
+            "narration": fallback_narration(story, short=short),
             "source_name": source,
             "source_url": story.get("url", ""),
             "caveat": "Headline-based draft; verify the original source before publication.",
@@ -400,10 +464,13 @@ def fallback_script(stories, focus="", research=False, specific=False):
     short_rows = [story_row(s, short=True) for s in selected[:3]]
     top = short_rows[0]["headline"] if short_rows else "UK NOW Daily News"
     short_intro = (
-        f"One research story in under a minute. First: {top}."
-        if specific
-        else f"Three research stories in under a minute. First: {top}."
-        if research
+        short_intro_line(
+            short_rows[0],
+            len(short_rows),
+            research=research,
+            specific=specific,
+        )
+        if short_rows
         else f"Three stories in under a minute. First: {top}."
     )
     return {

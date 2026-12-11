@@ -76,22 +76,42 @@ class VerticalScriptTests(unittest.TestCase):
         normalised = normalise_script(script, self.stories)
         vertical = build_vertical(normalised)
         self.assertEqual(vertical["short_title"], "Top story")
-        self.assertIn("Three stories in under a minute", vertical["intro"])
+        self.assertIn("One story in under a minute", vertical["intro"])
         self.assertIn("Follow UK NOW", vertical["outro"])
 
     def test_fallback_script_has_short_fields(self):
         fallback = fallback_script(self.stories)
         self.assertTrue(fallback["short_title"])
-        self.assertIn("Three stories in under a minute", fallback["short_intro"])
+        self.assertIn("One story in under a minute", fallback["short_intro"])
+        self.assertIn("Top story", fallback["short_intro"])
         self.assertIn("UK NOW briefing", fallback["outro"])
         self.assertIn("tomorrow", fallback["short_outro"])
         self.assertEqual(len(fallback["short_clips"]), 1)
 
+    def test_fallback_narration_uses_summary(self):
+        fallback = fallback_script(self.stories)
+        narration = fallback["short_clips"][0]["narration"]
+        self.assertIn("A short summary", narration)
+        self.assertNotEqual(narration, "BBC News reports: Top story.")
+
+    def test_missing_short_clips_are_compacted(self):
+        script = {
+            **self.script,
+            "short_clips": [],
+        }
+        normalised = normalise_script(script, self.stories)
+        clip = normalised["short_clips"][0]
+        self.assertIn("A short summary", clip["narration"])
+        self.assertLessEqual(len(clip["narration"].split()), 55)
+
     def test_specific_research_fallback_uses_one_story(self):
         fallback = fallback_script(self.stories, research=True, specific=True)
         self.assertEqual(len(fallback["stories"]), 1)
+
+    def test_single_research_story_uses_singular_intro(self):
+        fallback = fallback_script(self.stories, research=True)
+        self.assertIn("One research story in under a minute", fallback["short_intro"])
         self.assertIn("Research briefing", fallback["title"])
-        self.assertIn("One research story", fallback["short_intro"])
 
 
 if __name__ == "__main__":
