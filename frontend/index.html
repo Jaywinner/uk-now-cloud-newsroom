@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body class="auth-mode">
   <div class="site-shell">
@@ -23,6 +23,7 @@
       </a>
       <nav class="main-nav" aria-label="Newsroom sections">
         <a href="#overview">Overview</a>
+        <a href="#researchPanel">Research</a>
         <a href="#queuePanel">Review</a>
         <a href="#historyPanel">Archive</a>
         <a href="#youtubePanel">YouTube</a>
@@ -123,6 +124,34 @@
                 <a id="workflowLink" class="text-link" href="#" target="_blank" rel="noopener noreferrer">Open workflow <span aria-hidden="true">↗</span></a>
               </div>
               <p id="runMessage" class="inline-message" role="status"></p>
+            </section>
+
+            <section id="researchPanel" class="card research-card">
+              <div class="card-head">
+                <div><p class="eyebrow">RESEARCH DESK</p><h2>Make a video from a specific story</h2></div>
+                <span class="pill">Live search</span>
+              </div>
+              <p class="card-intro">Search the latest coverage, choose one specific story, or paste a public article URL. UK NOW will build a focused research explainer and a Short around that source.</p>
+              <div class="research-presets" aria-label="Research presets">
+                <button class="research-chip" type="button" data-research-preset="UK science research">Latest research news</button>
+                <button class="research-chip" type="button" data-research-preset="UK artificial intelligence research">AI research</button>
+                <button class="research-chip" type="button" data-research-preset="UK health research">Health research</button>
+                <button class="research-chip" type="button" data-research-preset="UK climate research">Climate research</button>
+              </div>
+              <div class="field-grid">
+                <label>Research topic
+                  <input id="researchQuery" placeholder="e.g. UK AI research, NHS waiting lists, climate study">
+                </label>
+                <label>Specific article URL <span class="optional">optional</span>
+                  <input id="researchUrl" type="url" placeholder="https://www.bbc.co.uk/news/...">
+                </label>
+              </div>
+              <div class="composer-actions">
+                <button id="researchFindBtn" class="btn btn-quiet" type="button">Find latest stories</button>
+                <button id="researchRunBtn" class="btn btn-primary" type="button">Create video from story</button>
+              </div>
+              <p id="researchMessage" class="inline-message" role="status"></p>
+              <div id="researchResults" class="research-results" aria-live="polite"></div>
             </section>
 
             <section id="runPanel" class="card" hidden>
@@ -230,7 +259,7 @@
   </dialog>
 
   <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
-  <script src="config.js?v=3"></script>
-  <script src="app.js?v=4"></script>
+  <script src="config.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

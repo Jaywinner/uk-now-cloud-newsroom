@@ -4,7 +4,8 @@ import re
 import time
 import hashlib
 import pathlib
-from urllib.parse import urljoin
+from html import unescape
+from urllib.parse import parse_qs, quote_plus, urljoin, urlparse
 
 import feedparser
 import requests
@@ -17,6 +18,8 @@ OUT = pathlib.Path("output")
 OUT.mkdir(exist_ok=True)
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 USER_AGENT = "UKNOWNewsroomBot/1.0 (+https://github.com/)"
+GOOGLE_NEWS_RSS = "https://news.google.com/rss/search?q={query}&hl=en-GB&gl=GB&ceid=GB:en"
+BING_NEWS_RSS = "https://www.bing.com/news/search?q={query}&format=rss&mkt=en-GB&setlang=en-gb"
 FEEDS = [
     ("BBC News", "https://feeds.bbci.co.uk/news/uk/rss.xml"),
     ("Sky News", "https://feeds.skynews.com/feeds/rss/uk.xml"),
@@ -28,7 +31,8 @@ FEEDS = [
 
 
 def clean(value):
-    return re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", value or "")).strip()
+    text = unescape(value or "")
+    return re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", text)).strip()
 
 
 CATEGORY_RULES = [
@@ -117,6 +121,130 @@ def collect():
     return rows
 
 
+def direct_article_link(link):
+    if "bing.com/news/apiclick.aspx" in link:
+        target = parse_qs(urlparse(link).query).get("url", [""])[0]
+        return target or link
+    return link
+
+
+def collect_query(query):
+    query = (query or "").strip()
+    if not query:
+        return []
+    rows = []
+    seen = set()
+    for feed_url in (
+        BING_NEWS_RSS.format(query=quote_plus(query)),
+        GOOGLE_NEWS_RSS.format(query=quote_plus(query)),
+    ):
+        try:
+            response = requests.get(feed_url, timeout=25, headers={"User-Agent": USER_AGENT})
+            response.raise_for_status()
+            feed = feedparser.parse(response.content)
+            for entry in feed.entries[:20]:
+                link = direct_article_link(entry.get("link", ""))
+                title = clean(entry.get("title", ""))
+                if not title or not link or link in seen:
+                    continue
+                seen.add(link)
+                source = entry.get("source") or {}
+                source_name = clean(source.get("title", "")) if isinstance(source, dict) else ""
+                if not source_name:
+                    source_name = urlparse(link).netloc.removeprefix("www.") or "Research source"
+                row = {
+                    "id": hashlib.sha256(link.encode()).hexdigest()[:24],
+                    "title": title,
+                    "source": source_name,
+                    "url": link,
+                    "summary": clean(entry.get("summary", ""))[:700],
+                    "published_at": entry.get("published", entry.get("updated", "")),
+                    "image": "",
+                }
+                row["category"] = category_for(row)
+                rows.append(row)
+        except Exception as ex:
+            print("Research feed error", ex)
+        if rows:
+            break
+    return rows
+
+
+def meta_value(page, names):
+    for name in names:
+        escaped = re.escape(name)
+        patterns = (
+            rf'<meta[^>]+(?:property|name)=["\']{escaped}["\'][^>]*content=["\']([^"\']*)',
+            rf'<meta[^>]+content=["\']([^"\']*)["\'][^>]*(?:property|name)=["\']{escaped}["\']',
+        )
+        for pattern in patterns:
+            match = re.search(pattern, page, re.I)
+            if match:
+                return clean(match.group(1))
+    return ""
+
+
+def collect_article(url, title="", supplied_summary=""):
+    if not url:
+        raise RuntimeError("A research article URL is required")
+    page = ""
+    final_url = url
+    try:
+        response = requests.get(
+            url,
+            timeout=25,
+            headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
+            allow_redirects=True,
+        )
+        response.raise_for_status()
+        final_url = response.url
+        page = response.text[:2_000_000]
+    except Exception as ex:
+        print("Research article fetch failed:", ex)
+        if not title:
+            raise RuntimeError("Could not fetch the research article") from ex
+
+    title_match = re.search(r"<title[^>]*>([\s\S]*?)</title>", page, re.I)
+    page_title = (
+        meta_value(page, ("og:title", "twitter:title"))
+        or clean(title_match.group(1) if title_match else "")
+    )
+    generic = not page_title or page_title.lower() in {"google news", "news"}
+    if title and (generic or "news.google.com" in urlparse(final_url).netloc):
+        headline = title
+    else:
+        headline = page_title or title
+    if not headline:
+        raise RuntimeError("The research article did not expose a usable headline")
+    summary = (
+        meta_value(page, ("og:description", "description", "twitter:description"))
+        or supplied_summary
+        or ""
+    )[:700]
+    source = meta_value(page, ("og:site_name", "application-name"))
+    if not source:
+        source = urlparse(final_url).netloc.removeprefix("www.") or "Research source"
+    row = {
+        "id": hashlib.sha256(final_url.encode()).hexdigest()[:24],
+        "title": headline,
+        "source": source,
+        "url": final_url,
+        "summary": summary,
+        "published_at": meta_value(
+            page, ("article:published_time", "date", "pubdate", "datePublished")
+        ),
+        "image": "",
+    }
+    row["category"] = category_for(row)
+    return row
+
+
+def collect_research(query="", url="", title="", summary=""):
+    if url:
+        return [collect_article(url, title, summary)]
+    return collect_query(query)
+
+
 def save_stories(stories):
     (OUT / "stories.json").write_text(json.dumps(stories, indent=2, ensure_ascii=False))
     if not API:
@@ -144,7 +272,7 @@ def as_text(value):
     return value.strip() if isinstance(value, str) else ""
 
 
-def normalise_script(script, stories):
+def normalise_script(script, stories, research=False, specific=False):
     if not isinstance(script, dict):
         raise RuntimeError("Gemini did not return a JSON object")
 
@@ -214,21 +342,39 @@ def normalise_script(script, stories):
 
     first = story_rows[0] if story_rows else {"headline": "UK NOW Daily News"}
     return {
-        "title": as_text(script.get("title")) or "UK NOW Daily News",
-        "intro": as_text(script.get("intro")) or "The latest UK headlines.",
+        "title": as_text(script.get("title"))
+        or (f"Research briefing: {first['headline']}" if research else "UK NOW Daily News"),
+        "intro": as_text(script.get("intro"))
+        or ("A focused research briefing." if research else "The latest UK headlines."),
         "stories": story_rows,
-        "outro": as_text(script.get("outro")) or "That is your UK NOW briefing.",
+        "outro": as_text(script.get("outro"))
+        or (
+            "That is your research briefing. Check the original sources before sharing."
+            if research
+            else "That is your UK NOW briefing."
+        ),
         "short_title": as_text(script.get("short_title")) or first["headline"],
         "short_intro": as_text(script.get("short_intro"))
-        or f"Three stories in under a minute. First: {first['headline']}.",
+        or (
+            f"One research story in under a minute. First: {first['headline']}."
+            if specific
+            else f"Three research stories in under a minute. First: {first['headline']}."
+            if research
+            else f"Three stories in under a minute. First: {first['headline']}."
+        ),
         "short_outro": as_text(script.get("short_outro"))
-        or "Follow UK NOW for tomorrow's briefing.",
-        "short_clips": clip_rows[:3],
+        or (
+            "Follow UK NOW for more research briefings."
+            if research
+            else "Follow UK NOW for tomorrow's briefing."
+        ),
+        "short_clips": clip_rows[:1] if specific else clip_rows[:3],
     }
 
 
-def fallback_script(stories, focus=""):
-    selected = stories[:10]
+def fallback_script(stories, focus="", research=False, specific=False):
+    limit = 1 if specific else 3 if research else 10
+    selected = stories[:limit]
     sources = ", ".join(dict.fromkeys(s["source"] for s in selected if s.get("source")))
 
     def story_row(story, short=False):
@@ -253,14 +399,34 @@ def fallback_script(stories, focus=""):
 
     short_rows = [story_row(s, short=True) for s in selected[:3]]
     top = short_rows[0]["headline"] if short_rows else "UK NOW Daily News"
+    short_intro = (
+        f"One research story in under a minute. First: {top}."
+        if specific
+        else f"Three research stories in under a minute. First: {top}."
+        if research
+        else f"Three stories in under a minute. First: {top}."
+    )
     return {
-        "title": "UK NOW Daily News",
-        "intro": f"The latest UK headlines from {sources}." if sources else "The latest UK headlines.",
+        "title": f"Research briefing: {top}" if research else "UK NOW Daily News",
+        "intro": (
+            f"A focused research briefing from {sources}." if research and sources
+            else "A focused research briefing." if research
+            else f"The latest UK headlines from {sources}." if sources
+            else "The latest UK headlines."
+        ),
         "stories": [story_row(s) for s in selected],
-        "outro": "That is your UK NOW briefing. Check the original sources before sharing.",
+        "outro": (
+            "That is your research briefing. Check the original sources before sharing."
+            if research
+            else "That is your UK NOW briefing. Check the original sources before sharing."
+        ),
         "short_title": top,
-        "short_intro": f"Three stories in under a minute. First: {top}.",
-        "short_outro": "Follow UK NOW for tomorrow's briefing.",
+        "short_intro": short_intro,
+        "short_outro": (
+            "Follow UK NOW for more research briefings."
+            if research
+            else "Follow UK NOW for tomorrow's briefing."
+        ),
         "short_clips": short_rows,
     }
 
@@ -321,10 +487,10 @@ def load_feedback():
     return reasons[:20]
 
 
-def gemini_script(stories, focus=""):
+def gemini_script(stories, focus="", research=False, specific=False):
     if not GEMINI:
-        return fallback_script(stories, focus)
-    selected = stories[:12]
+        return fallback_script(stories, focus, research=research, specific=specific)
+    selected = stories[:1] if specific else stories[:3] if research else stories[:12]
     feedback = load_feedback()
     feedback_block = ""
     if feedback:
@@ -333,18 +499,25 @@ def gemini_script(stories, focus=""):
             + "\n".join(f"- {reason}" for reason in feedback)
             + "\n"
         )
+    clip_count = 1 if specific else min(3, len(selected))
+    if research:
+        format_block = f"""Create an original focused research explainer video from the supplied research notes.
+Use exactly {len(selected)} stor{'ies' if len(selected) != 1 else 'y'}. Each story needs 160-220 words of narration explaining what the research says, the method or context, what is still uncertain, and why it matters. Write a 20-30 second intro and a 15-20 second outro. Focus: {focus or 'the supplied research story'}.
+The video should feel like a calm research briefing, not a news bulletin. Attribute every claim to the supplied source and distinguish findings, forecasts, allegations and opinion."""
+    else:
+        format_block = """Create an original 8-10 minute landscape news bulletin with 8 stories. Each story needs 110-135 words of narration explaining what happened, the context and why it matters. Write a 30-40 second intro and a 20-30 second outro. Focus: """ + (focus or "top UK developments") + "."
     prompt = f"""You are the editorial research assistant for UK NOW, a UK news explainer channel.
 Use ONLY the supplied RSS titles and summaries as research notes. Do not invent facts, quotes, statistics, dates or context.
 If a summary is insufficient, say so and avoid making a factual claim beyond the headline.
 Write original British English copy. Do not quote or closely paraphrase the supplied summaries, and do not reproduce article text.
-Create an original 8-10 minute landscape news bulletin with 8 stories. Each story needs 110-135 words of narration explaining what happened, the context and why it matters. Write a 30-40 second intro and a 20-30 second outro. Focus: {focus or 'top UK developments'}.
+{format_block}
 Write for a calm, warm human newsreader, not a press release. Use short, clear sentences, mostly 10-20 words, with one idea per sentence and gentle transitions. Leave room to breathe. Do not open every story with "According to..." or repeat the source name mechanically; attribute naturally once. Avoid urgency, exclamation marks, rhetorical questions, dramatic adjectives and long lists of numbers. Use British English and pronunciation-friendly phrasing; write names and organisations in full on first use where an abbreviation could be misread.
 For each story include points (2-3 short factual bullets, max 18 words each) and why_it_matters (one calm sentence, max 30 words).
-Also create a 50-65 second vertical Short for YouTube Shorts. The first two seconds must earn attention without misleading the viewer.
+Also create a 45-65 second vertical Short for YouTube Shorts. The first two seconds must earn attention without misleading the viewer.
 short_title: max 55 characters, accurate and specific, no clickbait, no emojis, no "you won't believe".
-short_intro: 12-20 words (5-7 seconds), open with the strongest fact and promise the next two stories. Do not open with a slow welcome or channel ident.
-short_clips: 3 vertical summaries of 12-16 seconds each (30-40 words). Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
-short_outro: 8-14 words (3-5 seconds), ask viewers to follow for tomorrow's briefing or say which story matters most. No false urgency.
+short_intro: 12-20 words (5-7 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident.
+short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 12-16 seconds each (30-40 words). Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
+short_outro: 8-14 words (3-5 seconds), ask viewers to follow for more research briefings or say which finding matters most. No false urgency.
 Editorial standards:
 - Attribute every factual claim to its source.
 - Distinguish confirmed facts, allegations, forecasts and developing reports.
@@ -353,7 +526,7 @@ Editorial standards:
 - Do not imply UK NOW has footage or images from the source.
 - Avoid sensational or misleading headlines.
 {feedback_block}
-Return ONLY valid JSON with keys title, intro, stories (array of objects with headline, narration, source_name, source_url, caveat, category, points, why_it_matters), outro, short_title, short_intro, short_outro, short_clips (array of 3 objects with headline, narration, source_name, source_url, category, points, why_it_matters).
+Return ONLY valid JSON with keys title, intro, stories (array of objects with headline, narration, source_name, source_url, caveat, category, points, why_it_matters), outro, short_title, short_intro, short_outro, short_clips (array of {clip_count} objects with headline, narration, source_name, source_url, category, points, why_it_matters).
 Each story must include its source URL and one of these categories: Politics, Economy, Local, Health, Weather, Technology, UK News.
 INPUT:
 {json.dumps(selected, ensure_ascii=False)}"""
@@ -408,7 +581,7 @@ INPUT:
                 script = json.loads(strip_fences(text))
             except json.JSONDecodeError as ex:
                 raise RuntimeError(f"Gemini returned invalid JSON: {ex}") from ex
-            return normalise_script(script, stories)
+            return normalise_script(script, stories, research=research, specific=specific)
 
     raise RuntimeError(f"Gemini request failed for all models: {last_error}")
 
@@ -488,16 +661,40 @@ def validate_images(script):
 
 
 def main():
-    stories = collect()
+    focus = os.environ.get("UKNOW_FOCUS", "")
+    research_url = os.environ.get("UKNOW_RESEARCH_URL", "").strip()
+    research_query = os.environ.get("UKNOW_RESEARCH_QUERY", "").strip()
+    research_title = os.environ.get("UKNOW_RESEARCH_TITLE", "").strip()
+    research_summary = os.environ.get("UKNOW_RESEARCH_SUMMARY", "").strip()
+    research = bool(research_url or research_query)
+    specific = bool(research_url)
+
+    if research:
+        stories = collect_research(research_query, research_url, research_title, research_summary)
+        if not stories and research_query:
+            terms = {word.lower() for word in re.findall(r"[a-z0-9]{3,}", research_query)}
+            stories = [
+                story
+                for story in collect()
+                if terms & set(re.findall(r"[a-z0-9]{3,}", f"{story.get('title', '')} {story.get('summary', '')}".lower()))
+            ]
+        print(
+            "Research mode:",
+            "specific article" if specific else f"query={research_query!r}",
+            "stories=", len(stories),
+        )
+    else:
+        stories = collect()
+
     if not stories:
-        raise RuntimeError("No RSS stories collected")
+        raise RuntimeError("No stories collected")
     save_stories(stories)
 
     try:
-        script = gemini_script(stories, os.environ.get("UKNOW_FOCUS", ""))
+        script = gemini_script(stories, focus, research=research, specific=specific)
     except Exception as ex:
         print("Gemini script unavailable; using fallback:", ex)
-        script = fallback_script(stories, os.environ.get("UKNOW_FOCUS", ""))
+        script = fallback_script(stories, focus, research=research, specific=specific)
     validate_images(script)
     vertical = build_vertical(script)
 
@@ -520,6 +717,7 @@ def main():
     print(
         json.dumps(
             {
+                "mode": "research" if research else "daily",
                 "stories": len(stories),
                 "title": script["title"],
                 "landscape_stories": len(script["stories"]),

@@ -1,5 +1,6 @@
 import { getStore } from "@netlify/blobs";
 import { timingSafeEqual } from "node:crypto";
+import { fetchArticle, fetchResearch, safeHttpUrl } from "../../shared/research.mjs";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -25,6 +26,53 @@ function isAuthorised(request) {
 
 async function readDecisions(store) {
   return (await store.get("decisions", { type: "json" })) || {};
+}
+
+function text(value, max = 1000) {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+function researchInputs(payload) {
+  const researchUrl = text(payload.research_url, 2000);
+  if (researchUrl && !safeHttpUrl(researchUrl)) {
+    throw Object.assign(new Error("Enter a public http(s) research URL"), {status: 400});
+  }
+  return {
+    focus: text(payload.focus, 500),
+    research_query: researchUrl ? "" : text(payload.research_query, 300),
+    research_url: researchUrl,
+    research_title: text(payload.research_title, 300),
+    research_summary: text(payload.research_summary, 700),
+  };
+}
+
+async function dispatchWorkflow(inputs) {
+  const repo = process.env.GITHUB_REPO || "Jaywinner/uk-now-cloud-newsroom";
+  const ghToken = process.env.GITHUB_TOKEN || "";
+  if (!ghToken) {
+    throw Object.assign(new Error("GITHUB_TOKEN is not configured in Netlify"), {status: 500});
+  }
+  const workflow = process.env.GITHUB_WORKFLOW || "daily.yml";
+  const response = await fetch(
+    `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${ghToken}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      body: JSON.stringify({ ref: "main", inputs }),
+    },
+  );
+  if (!response.ok) {
+    throw Object.assign(
+      new Error(`GitHub dispatch failed: ${response.status} ${await response.text()}`),
+      {status: 502},
+    );
+  }
+  return `https://github.com/${repo}/actions/workflows/${workflow}`;
 }
 
 export default async (request) => {
@@ -73,50 +121,52 @@ export default async (request) => {
     return json({ ok: true, decision: decisions[id] });
   }
 
-  if (request.method === "POST" && route === "run") {
+  if (request.method === "GET" && route === "research") {
+    const articleUrl = url.searchParams.get("url") || "";
+    const query = url.searchParams.get("q") || "";
+    try {
+      if (articleUrl) {
+        const safe = safeHttpUrl(articleUrl);
+        if (!safe) return json({ error: "Enter a public http(s) article URL" }, 400);
+        const result = await fetchArticle(safe);
+        return json({ mode: "url", query: "", results: [result] });
+      }
+      if (!query.trim()) return json({ error: "A research query is required" }, 400);
+      const results = await fetchResearch(query);
+      return json({ mode: "query", query, results });
+    } catch (error) {
+      return json({ error: error.message || "Research lookup failed" }, 502);
+    }
+  }
+
+  if (request.method === "POST" && (route === "run" || route === "research/run")) {
     let payload = {};
     try {
       payload = await request.json();
     } catch {
       // An empty body is fine for a manual run request.
     }
-    const repo = process.env.GITHUB_REPO || "Jaywinner/uk-now-cloud-newsroom";
-    const ghToken = process.env.GITHUB_TOKEN || "";
-    if (!ghToken) {
-      return json({ error: "GITHUB_TOKEN is not configured in Netlify" }, 500);
+    try {
+      const inputs = researchInputs(payload);
+      if (route === "research/run" && !inputs.research_url && !inputs.research_query) {
+        return json({ error: "Enter a research topic or article URL" }, 400);
+      }
+      const runUrl = await dispatchWorkflow(inputs);
+      const jobId = `job-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      await store.setJSON(`jobs/${jobId}`, {
+        id: jobId,
+        type: typeof payload.type === "string" ? payload.type : "daily",
+        focus: inputs.focus,
+        research_query: inputs.research_query,
+        research_url: inputs.research_url,
+        created_at: new Date().toISOString(),
+        status: "dispatched",
+        run_url: runUrl,
+      });
+      return json({ job_id: jobId, status: "dispatched", run_url: runUrl });
+    } catch (error) {
+      return json({ error: error.message || "Dispatch failed" }, error.status || 500);
     }
-    const workflow = process.env.GITHUB_WORKFLOW || "daily.yml";
-    const focus = typeof payload.focus === "string" ? payload.focus.slice(0, 500) : "";
-    const response = await fetch(
-      `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${ghToken}`,
-          Accept: "application/vnd.github+json",
-          "Content-Type": "application/json",
-          "X-GitHub-Api-Version": "2022-11-28",
-        },
-        body: JSON.stringify({ ref: "main", inputs: { focus } }),
-      },
-    );
-    if (!response.ok) {
-      return json(
-        { error: `GitHub dispatch failed: ${response.status} ${await response.text()}` },
-        502,
-      );
-    }
-    const jobId = `job-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const runUrl = `https://github.com/${repo}/actions/workflows/${workflow}`;
-    await store.setJSON(`jobs/${jobId}`, {
-      id: jobId,
-      type: typeof payload.type === "string" ? payload.type : "daily",
-      focus,
-      created_at: new Date().toISOString(),
-      status: "dispatched",
-      run_url: runUrl,
-    });
-    return json({ job_id: jobId, status: "dispatched", run_url: runUrl });
   }
 
   if (request.method === "POST" && route === "youtube") {

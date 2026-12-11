@@ -2,7 +2,8 @@
 
 UK NOW is an approval-gated UK news video pipeline. GitHub Actions collects RSS
 news and renders two editions with Remotion. Netlify hosts the dashboard and a
-serverless API (Functions + Blobs) for login, approvals and job records. Videos
+serverless API (Functions + Blobs) for login, approvals and job records; the
+`server/` Node app provides the same dashboard/API on Render. Videos
 live as assets on the `latest` GitHub Release; dashboard JSON lives on `main`.
 
 ## Commands
@@ -10,6 +11,12 @@ live as assets on the `latest` GitHub Release; dashboard JSON lives on `main`.
 ```bash
 # Netlify function syntax
 node --check netlify/functions/api.mjs
+
+# Render server and shared research syntax/tests
+node --check server/index.mjs
+node --check server/store.mjs
+node --check shared/research.mjs
+node --test server/*.test.mjs
 
 # Approval script tests
 python -m unittest discover -s scripts -p 'test_*.py'
@@ -57,8 +64,28 @@ python scripts/generate_narration.py
   - `netlify` (default): static JSON from GitHub raw + `/api/*` Netlify Function.
   - `github`: static JSON + GitHub Issues approvals, no backend.
   - `worker`: optional Cloudflare Worker API; set `API_BASE`.
+  - `render`: the Node server injects `MODE: "render"` at `/config.js`, serves
+    `frontend/` and `/data/*`, and exposes the same `/api/*` routes as Netlify.
+    Its `DATA_BASE` points at `raw.githubusercontent.com/.../frontend/data`, so
+    daily data commits do not need a Render deploy. `render.yaml` ignores
+    `frontend/data/**` in its build filter for the same reason. The server's
+    decision store is a JSON file in `UKNOW_DATA_DIR` (default `.data/`; `/tmp`
+    on the Render free plan), so free-plan approvals reset on restart. Netlify
+    Blobs remains the durable default.
 - `frontend/data/*.json` is the dashboard data written by the production workflow.
-  The Netlify frontend reads it from `raw.githubusercontent.com` on `main`.
+  The Netlify and Render dashboards read it from `raw.githubusercontent.com` on
+  `main`; the Render server also exposes `/data/*` for local use.
+- `shared/research.mjs` is the dependency-free Bing News RSS + article-metadata
+  helper shared by the Netlify function and the Render server. It decodes Bing
+  `apiclick.aspx` links to publisher URLs, falls back to Google News RSS, strips
+  HTML/CDATA and blocks localhost/private-IP targets. Keep the Node helper and
+  `pipeline/run.py` research collectors in sync.
+- The Research desk dispatches `daily.yml` with `research_query`, `research_url`,
+  `research_title` or `research_summary`. `pipeline/run.py` reads
+  `UKNOW_RESEARCH_QUERY`, `UKNOW_RESEARCH_URL`, `UKNOW_RESEARCH_TITLE` and
+  `UKNOW_RESEARCH_SUMMARY`. A specific URL limits the script to one story and
+  one Short clip; a query uses up to three stories.
+  Do not add an API key requirement for research lookup.
 - `netlify.toml` skips builds when only `frontend/data` changes. Keep that
   behavior so scheduled production does not spend Netlify deploy credits.
 - The production workflow uploads the latest two MP4s to the `latest` GitHub

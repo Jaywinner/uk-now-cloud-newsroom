@@ -8,6 +8,22 @@ on:
         description: "Optional editorial focus"
         required: false
         default: ""
+      research_query:
+        description: "Optional latest-research query; creates a focused research video"
+        required: false
+        default: ""
+      research_url:
+        description: "Optional specific article URL; creates a video from that story"
+        required: false
+        default: ""
+      research_title:
+        description: "Optional headline for the specific research URL"
+        required: false
+        default: ""
+      research_summary:
+        description: "Optional summary for the specific research URL"
+        required: false
+        default: ""
       upload_video_url:
         description: "Optional archived video URL to upload instead of the rendered edition"
         required: false
@@ -73,6 +89,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           UKNOW_FOCUS: ${{ inputs.focus }}
+          UKNOW_RESEARCH_QUERY: ${{ inputs.research_query }}
+          UKNOW_RESEARCH_URL: ${{ inputs.research_url }}
+          UKNOW_RESEARCH_TITLE: ${{ inputs.research_title }}
+          UKNOW_RESEARCH_SUMMARY: ${{ inputs.research_summary }}
         run: python pipeline/run.py
       - name: Generate narration with natural TTS
         if: ${{ !inputs.upload_video_url }}

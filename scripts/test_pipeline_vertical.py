@@ -83,7 +83,15 @@ class VerticalScriptTests(unittest.TestCase):
         fallback = fallback_script(self.stories)
         self.assertTrue(fallback["short_title"])
         self.assertIn("Three stories in under a minute", fallback["short_intro"])
+        self.assertIn("UK NOW briefing", fallback["outro"])
+        self.assertIn("tomorrow", fallback["short_outro"])
         self.assertEqual(len(fallback["short_clips"]), 1)
+
+    def test_specific_research_fallback_uses_one_story(self):
+        fallback = fallback_script(self.stories, research=True, specific=True)
+        self.assertEqual(len(fallback["stories"]), 1)
+        self.assertIn("Research briefing", fallback["title"])
+        self.assertIn("One research story", fallback["short_intro"])
 
 
 if __name__ == "__main__":

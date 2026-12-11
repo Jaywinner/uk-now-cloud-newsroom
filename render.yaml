@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: uk-now-newsroom
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: node server/index.mjs
+    healthCheckPath: /api/health
+    autoDeploy: true
+    buildFilter:
+      ignoredPaths:
+        - frontend/data/**
+    envVars:
+      - key: NODE_VERSION
+        value: "20.11.1"
+      - key: GITHUB_REPO
+        value: Jaywinner/uk-now-cloud-newsroom
+      - key: GITHUB_BRANCH
+        value: main
+      - key: GITHUB_WORKFLOW
+        value: daily.yml
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: UKNOW_DATA_DIR
+        value: /tmp/uknow-data

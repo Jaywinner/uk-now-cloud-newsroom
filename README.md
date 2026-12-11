@@ -1,12 +1,13 @@
 # UK NOW — Cloud Newsroom MVP
 
-A mobile-first, approval-gated UK news production system that runs on free GitHub and Netlify services.
+A mobile-first, approval-gated UK news production system that runs on free GitHub, Netlify or Render services.
 
 ## What this does
 
 - GitHub Actions collects UK news, drafts a script, renders a long-form landscape briefing and a vertical short, and publishes them.
-- Netlify hosts the responsive newsroom dashboard and a serverless API for login, approvals, one-click production dispatch and YouTube requests.
-- Netlify Blobs stores approval decisions and job records. There is no database to create and no database ID to copy.
+- Netlify hosts the responsive newsroom dashboard and a serverless API for login, approvals, one-click production dispatch and YouTube requests. A small Node server (`server/index.mjs`) provides the same dashboard, API and research desk on Render.
+- Netlify Blobs stores approval decisions and job records on Netlify. The Render service uses a local JSON file at `UKNOW_DATA_DIR`; see the Render section for the free-plan caveat.
+- The Research desk can search the latest coverage, choose a specific story, or accept a public article URL. It dispatches a focused research video with a matching Short.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
 - YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media.
 - The vertical Short is built for retention: a two-second hook, three 12-16 second chapters, a next-story tease, and a Shorts-safe text card that stays above YouTube's bottom controls and left of the right-hand action rail. It targets 50-65 seconds and uses its own short title, intro and outro instead of the long bulletin copy.
@@ -28,16 +29,21 @@ flowchart LR
   F --> G[Netlify Function<br/>login + approvals]
   G --> H[(Netlify Blobs)]
   E --> G
+  E --> H2[Render<br/>Node server]
+  H2 --> H3[(local JSON)]
 ```
 
 ```text
 .
 ├── frontend/            # static dashboard, PWA and data JSON
 ├── netlify/functions/   # serverless API (auth, approvals, job records)
+├── server/              # Render dashboard/API server + local decision store
+├── shared/              # research RSS/article helpers used by Netlify + Render
 ├── pipeline/            # RSS collection + optional Gemini script
 ├── remotion/            # landscape + vertical compositions
 ├── scripts/             # data updates + approval automation
 ├── worker/              # optional Cloudflare Worker backend
+├── render.yaml          # Render Blueprint for the dashboard/API service
 └── .github/workflows/   # daily production, GitHub-mode approvals, CI
 ```
 
@@ -55,6 +61,35 @@ After the first run, the dashboard shows the edition. On Android Chrome use **Ad
 The first production run creates the `latest` GitHub Release automatically. Do not delete it.
 
 If you rename the repository or fork it, update `REPO` in `frontend/config.js` to the new `owner/repo`.
+
+## Deploy on Render
+
+`render.yaml` defines a free Node web service for the dashboard, API and research desk. Production still runs in GitHub Actions, so the video rendering and YouTube uploads keep the same free pipeline.
+
+1. Push this repository to GitHub.
+2. In Render, choose **New → Blueprint**, connect the repository, and apply `render.yaml`.
+3. Set `GITHUB_TOKEN` as a secret environment variable. Use a fine-grained token with **Actions: write** and **Contents: read** for this repository. Render generates `ADMIN_TOKEN`; copy its value from the environment settings.
+4. Deploy and open the Render URL. Sign in with `ADMIN_TOKEN`.
+
+Render injects a `render`-mode `config.js`; the dashboard reads JSON from `main` on GitHub, so daily data commits do not need a Render deploy. It also serves `/data/*` for local use and exposes `/api/health`, `/api/decisions`, `/api/approve`, `/api/run`, `/api/research`, `/api/research/run` and `/api/youtube`. The browser never sees `GITHUB_TOKEN`.
+
+The Blueprint ignores `frontend/data/**` in its build filter, so daily data commits do not restart the service; code changes still deploy automatically. `UKNOW_DATA_DIR` defaults to `/tmp/uknow-data` on the free plan. That directory is ephemeral: approval decisions reset when the service restarts or redeploys. For durable decisions, attach a Render disk and set `UKNOW_DATA_DIR` to the mount path, or keep using Netlify Blobs. The free service also spins down after inactivity, so the first request can be slow.
+
+The optional overrides are `GITHUB_REPO` (default `Jaywinner/uk-now-cloud-newsroom`), `GITHUB_BRANCH` (default `main`) and `GITHUB_WORKFLOW` (default `daily.yml`).
+
+## Research desk
+
+Open **Research** in the dashboard. You can:
+
+- enter a topic and select **Find latest stories** to search Bing News RSS (with Google News RSS as a fallback). The **Latest research news** preset searches `UK science research`;
+- select **Use story** on one result, or paste a public article URL directly;
+- select **Create video from story** to dispatch the production workflow.
+
+A specific article URL produces a focused 2-4 minute landscape explainer and a 45-65 second Short from that one story. A topic without a selected article produces a research briefing from the top three results. The pipeline asks Gemini for research-aware narration and falls back to a headline-based draft if Gemini is unavailable.
+
+The same controls are available as manual workflow inputs: `research_query`, `research_url`, `research_title` and `research_summary`. They set `UKNOW_RESEARCH_QUERY`, `UKNOW_RESEARCH_URL`, `UKNOW_RESEARCH_TITLE` and `UKNOW_RESEARCH_SUMMARY` for `pipeline/run.py`. Leave all four empty for the normal daily bulletin. The research lookup needs no extra API key.
+
+The Node and Netlify APIs authenticate the research endpoint with `ADMIN_TOKEN`. Article fetching rejects non-HTTP targets, localhost and private IP ranges; it still fetches public publisher pages, so review the selected source before publishing.
 
 ## Approving a video
 
@@ -109,7 +144,7 @@ Free tiers change. Verify current terms before a production launch.
 - The vertical is the Shorts format. The landscape is now the long-form 8-10 minute bulletin, which is the format that can build 4,000 watch hours. Keep the human review; the long-form script is AI-assisted and must be checked. The two-hour schedule produces more editions than the channel uploads; the YouTube default is two a day. See `docs/youtube-compliance.md`.
 - YouTube does not let an ordinary channel restrict viewing to the UK. Set your country of residence truthfully; target UK viewers with British English, UK topics, GBP and UK times, then measure the UK share in YouTube Analytics. See `docs/youtube-compliance.md`.
 - AI-assisted production is disclosed on screen, in the YouTube description and through the API `containsSyntheticMedia` flag. Keep the disclosure; do not describe the videos as human-written or human-presented.
-- The `Start news production` button records a job in Netlify Blobs; it does not dispatch GitHub Actions. The workflow runs automatically every 2 hours; use the Actions tab only for an immediate edition.
+- The `Start news production` button dispatches `daily.yml` through the Netlify function or Render server and records a job. It needs `GITHUB_TOKEN` with **Actions: write**. The scheduled workflow still runs automatically every 2 hours; the Actions tab is the fallback for an immediate edition.
 - GitHub Actions scheduled jobs can be delayed. The workflow runs every 2 hours at 00:00, 02:00 and so on, UTC. YouTube uploads default to two editions per day at 06:00 and 18:00 UTC.
 - The dashboard shows the latest edition. The `latest` release assets are replaced on every run.
 
@@ -124,6 +159,15 @@ Set `MODE: "github"` in `frontend/config.js`, enable **Settings → Pages → De
 The `worker/` directory contains the original Worker API, D1 schema and route tests. It is optional and is not used by the default workflow. To use it, set `MODE: "worker"` and `API_BASE` in `frontend/config.js`, deploy the Worker, and add an upload step to `.github/workflows/daily.yml`. The Worker tests run in CI.
 
 ## Local development
+
+Render server and research tests:
+
+```bash
+ADMIN_TOKEN=dev PORT=10000 node server/index.mjs
+node --test server/*.test.mjs
+```
+
+The server serves `frontend/`, injects `render` mode and stores approvals in `.data/decisions.json` unless `UKNOW_DATA_DIR` is set.
 
 Frontend:
 

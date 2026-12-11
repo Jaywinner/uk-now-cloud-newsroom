@@ -21,6 +21,7 @@ const state = {
   historyQuery: "",
   historyLimit: 12,
   decisions: {},
+  research: {results: [], selected: null, loading: false},
 };
 const videoIndex = new Map();
 
@@ -50,7 +51,9 @@ function safeUrl(value) {
 }
 
 function dataUrl(path) {
-  if (MODE === "netlify") return `${DATA_BASE}/${path}?v=${Date.now()}`;
+  if (MODE === "netlify" || MODE === "render") {
+    return `${DATA_BASE}/${path}?v=${Date.now()}`;
+  }
   return new URL(path, location.href).href;
 }
 
@@ -61,8 +64,10 @@ async function fetchJson(path) {
 }
 
 async function request(path, opts = {}) {
-  const base = MODE === "netlify" ? "" : API;
-  if (!base && MODE !== "netlify") throw new Error("Set API_BASE in frontend/config.js");
+  const base = MODE === "netlify" || MODE === "render" ? "" : API;
+  if (!base && MODE !== "netlify" && MODE !== "render") {
+    throw new Error("Set API_BASE in frontend/config.js");
+  }
   const response = await fetch(base + path, {
     ...opts,
     cache: "no-store",
@@ -128,6 +133,7 @@ function setModeUi() {
   const github = MODE === "github";
   $("logoutBtn").hidden = github;
   $("createPanel").hidden = github;
+  $("researchPanel").hidden = github;
   $("runPanel").hidden = !github;
   $("approvalHint").hidden = !github;
   $("githubLinks").hidden = false;
@@ -714,6 +720,142 @@ async function startRun() {
   }
 }
 
+function renderResearchResults() {
+  const container = $("researchResults");
+  if (!container) return;
+  if (state.research.loading) {
+    container.innerHTML = `<div class="research-empty">Searching the latest sources…</div>`;
+    return;
+  }
+  if (!state.research.results.length) {
+    container.innerHTML = `<div class="research-empty">Search a topic or paste a public article URL to see research results.</div>`;
+    return;
+  }
+  const selectedUrl = state.research.selected?.url || "";
+  container.innerHTML = state.research.results
+    .map((item, index) => {
+      const href = safeUrl(item.url);
+      const selected = item.url === selectedUrl;
+      const meta = [item.source || "Source", item.published_at || ""]
+        .filter(Boolean)
+        .map(esc)
+        .join(" · ");
+      return `<article class="research-result${selected ? " is-selected" : ""}">
+        <div class="research-result-head">
+          <div>
+            <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(item.title || "Untitled story")}</a>
+            <p class="research-meta">${meta}</p>
+          </div>
+          <button class="btn ${selected ? "btn-primary" : "btn-quiet"} research-select" data-research-index="${index}" type="button">${selected ? "Selected" : "Use story"}</button>
+        </div>
+        ${item.summary ? `<p class="research-summary">${esc(item.summary)}</p>` : ""}
+      </article>`;
+    })
+    .join("");
+  container.querySelectorAll("[data-research-index]").forEach((button) => {
+    button.onclick = () => selectResearch(Number(button.dataset.researchIndex));
+  });
+}
+
+async function findResearch() {
+  const button = $("researchFindBtn");
+  const message = $("researchMessage");
+  if (MODE !== "netlify" && MODE !== "render") {
+    if (message) message.textContent = "The research desk needs the Netlify or Render backend.";
+    return;
+  }
+  const query = $("researchQuery")?.value.trim() || "";
+  const articleUrl = $("researchUrl")?.value.trim() || "";
+  if (!query && !articleUrl) {
+    if (message) message.textContent = "Enter a topic or a public article URL first.";
+    return;
+  }
+  if (button) button.disabled = true;
+  state.research.loading = true;
+  renderResearchResults();
+  if (message) message.textContent = "Searching the latest sources…";
+  try {
+    const path = articleUrl
+      ? `/api/research?url=${encodeURIComponent(articleUrl)}`
+      : `/api/research?q=${encodeURIComponent(query)}`;
+    const data = await request(path);
+    state.research.results = Array.isArray(data.results) ? data.results : [];
+    state.research.selected = articleUrl ? state.research.results[0] || null : null;
+    if (state.research.selected) $("researchUrl").value = state.research.selected.url || articleUrl;
+    if (message) {
+      message.textContent = state.research.results.length
+        ? `${state.research.results.length} research ${state.research.results.length === 1 ? "story" : "stories"} found. Choose one, then create the video.`
+        : "No research stories found. Try a broader topic or paste the article URL directly.";
+    }
+  } catch (error) {
+    if (message) message.textContent = error.message;
+    handleError(error);
+  } finally {
+    state.research.loading = false;
+    if (button) button.disabled = false;
+    renderResearchResults();
+  }
+}
+
+function selectResearch(index) {
+  const item = state.research.results[index];
+  if (!item) return;
+  state.research.selected = item;
+  if ($("researchUrl")) $("researchUrl").value = item.url || "";
+  if ($("researchMessage")) {
+    $("researchMessage").textContent = `Selected: ${item.title || "research story"}. The video will focus on this source.`;
+  }
+  renderResearchResults();
+}
+
+async function startResearchRun() {
+  const button = $("researchRunBtn");
+  const message = $("researchMessage");
+  if (MODE !== "netlify" && MODE !== "render") {
+    if (message) message.textContent = "The research desk needs the Netlify or Render backend.";
+    return;
+  }
+  const query = $("researchQuery")?.value.trim() || "";
+  const articleUrl = $("researchUrl")?.value.trim() || "";
+  const selected = state.research.selected;
+  const researchUrl = articleUrl || selected?.url || "";
+  const researchQuery = researchUrl ? "" : query;
+  if (!researchUrl && !researchQuery) {
+    if (message) message.textContent = "Enter a topic or choose a research story first.";
+    return;
+  }
+  if (button) button.disabled = true;
+  if (message) message.textContent = "Queueing the research video…";
+  try {
+    const result = await request("/api/research/run", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        type: "research",
+        focus: researchUrl
+          ? (selected && selected.url === researchUrl ? selected.title : "")
+          : query,
+        research_query: researchQuery,
+        research_url: researchUrl,
+        research_title: selected && selected.url === researchUrl ? selected.title : "",
+        research_summary: selected && selected.url === researchUrl ? selected.summary || "" : "",
+      }),
+    });
+    const run = safeUrl(result.run_url || workflowUrl());
+    if (message) {
+      message.innerHTML = `Research video queued. ${
+        run === "#" ? "" : `<a href="${esc(run)}" target="_blank" rel="noopener noreferrer">Follow the run ↗</a>`
+      }`;
+    }
+    toast("Research video queued. The desk will update when it is ready.", "success", 6000);
+  } catch (error) {
+    if (message) message.textContent = error.message;
+    handleError(error);
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
 function openWatch(video) {
   const dialog = $("watchDialog");
   const player = $("watchPlayer");
@@ -797,6 +939,14 @@ function init() {
   $("refreshBtn").onclick = refreshDesk;
   $("logoutBtn").onclick = () => signOut("");
   $("runBtn").onclick = startRun;
+  $("researchFindBtn").onclick = findResearch;
+  $("researchRunBtn").onclick = startResearchRun;
+  document.querySelectorAll("[data-research-preset]").forEach((button) => {
+    button.onclick = () => {
+      $("researchQuery").value = button.dataset.researchPreset || "";
+      findResearch();
+    };
+  });
   $("uploadLandscapeBtn").onclick = () => uploadLatest("landscape");
   $("uploadVerticalBtn").onclick = () => uploadLatest("vertical");
   $("watchClose").onclick = closeWatch;

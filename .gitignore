@@ -10,3 +10,5 @@ remotion/out/
 remotion/public/narration-*.mp3
 remotion/public/narration-*.wav
 *.zip
+
+.data/
