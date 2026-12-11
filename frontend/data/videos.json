@@ -1,32 +1,32 @@
 [
   {
-    "id": "uk-now-landscape-48738101918",
-    "title": "UK NOW: Visa Rules, Pandemic Fraud Warnings, and Health Disparities · Landscape · 11 December 2026, 08:07 UTC",
+    "id": "uk-now-landscape-48838097859",
+    "title": "UK NOW Evening Bulletin: Economy Stalls, NHS Costs Rise, and Defence Investments · Landscape · 11 December 2026, 18:08 UTC",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-11T08:07:01+00:00",
-    "youtube_url": "https://youtu.be/zEdlMXA341I",
-    "youtube_id": "zEdlMXA341I",
+    "created_at": "2026-12-11T18:08:39+00:00",
+    "youtube_url": "https://youtu.be/TB-oy0ulfpw",
+    "youtube_id": "TB-oy0ulfpw",
     "youtube_privacy": "private",
     "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLDl5Q1Rpy7fY",
     "youtube_playlist_title": "UK NOW Daily | 11 December 2026",
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48738101918.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48838097859.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48738101918"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=48838097859"
   },
   {
-    "id": "uk-now-vertical-48738101918",
-    "title": "UK Visa Changes, Covid Fraud & Petrol Price Warnings · Short · 11 December 2026, 08:07 UTC",
+    "id": "uk-now-vertical-48838097859",
+    "title": "UK news update: Economy, NHS budget and oil prices · Short · 11 December 2026, 18:08 UTC",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-11T08:07:01+00:00",
-    "youtube_url": "https://youtu.be/YLqNuEO_U80",
-    "youtube_id": "YLqNuEO_U80",
+    "created_at": "2026-12-11T18:08:39+00:00",
+    "youtube_url": "https://youtu.be/j387uH-lG9c",
+    "youtube_id": "j387uH-lG9c",
     "youtube_privacy": "private",
     "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLDl5Q1Rpy7fY",
     "youtube_playlist_title": "UK NOW Daily | 11 December 2026",
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48738101918.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-48838097859.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48738101918"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=48838097859"
   }
 ]
