@@ -2,7 +2,12 @@ import os
 
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-SCOPES = ["https://www.googleapis.com/auth/youtube"]
+SCOPES = [
+    (
+        os.environ.get("YOUTUBE_OAUTH_SCOPE")
+        or "https://www.googleapis.com/auth/youtube"
+    ).strip()
+]
 
 
 def main():

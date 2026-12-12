@@ -478,6 +478,7 @@ def main():
                             {
                                 "kind": segment["kind"],
                                 "index": segment["index"],
+                                "text": segment["text"],
                                 "duration": round(duration, 3),
                                 "words": word_count(segment["text"]),
                                 "target_wpm": segment_wpm(segment["kind"]),

@@ -584,7 +584,8 @@ function VerticalIntro({script}) {
   const {fps, durationInFrames} = useVideoConfig();
   const stories = Array.isArray(script.stories) ? script.stories : [];
   const top = stories[0] || {};
-  const title = script.short_title || top.headline || script.title || "UK NOW Daily News";
+  const title =
+    script.short_hook || script.short_title || top.headline || script.title || "UK NOW Daily News";
   const words = String(title).split(/\s+/).filter(Boolean);
   const titleSize = words.length > 12 ? 56 : words.length > 9 ? 64 : 78;
   const categories = [...new Set(stories.map((story) => categoryFor(story)))].slice(0, 3);
@@ -1168,7 +1169,7 @@ function Intro({script, vertical}) {
   const mark = spring({frame, fps, config: {damping: 14, mass: 0.8}});
   const line = spring({frame: Math.max(0, frame - 20), fps, config: {damping: 20}});
   const intro = spring({frame: Math.max(0, frame - 24), fps, config: {damping: 18}});
-  const words = String(script.title || "UK NOW Daily News").split(" ");
+  const words = String(script.hook || script.title || "UK NOW Daily News").split(" ");
   const stories = Array.isArray(script.stories) ? script.stories : [];
   const categories = [...new Set(stories.map((story) => categoryFor(story)))].slice(0, 4);
 
@@ -1702,6 +1703,215 @@ function Outro({script, vertical}) {
           BRITAIN, INFORMED.
         </div>
       </AbsoluteFill>
+    </AbsoluteFill>
+  );
+}
+
+export function Thumbnail({script, format}) {
+  const vertical = format === "vertical";
+  const stories = Array.isArray(script?.stories) ? script.stories : [];
+  const top = stories[0] || {};
+  const [failed, setFailed] = React.useState(false);
+  const text = String(
+    script?.thumbnail_text || script?.short_title || top.headline || script?.title || "UK NOW",
+  ).trim();
+  const words = text.split(/\s+/).filter(Boolean).slice(0, 6);
+  const category = categoryFor(top);
+  const accent = CATEGORY_COLORS[category] || red;
+  const image = top.image_url;
+  const size = vertical
+    ? words.length > 5
+      ? 96
+      : words.length > 3
+        ? 118
+        : 146
+    : words.length > 5
+      ? 78
+      : words.length > 3
+        ? 98
+        : 124;
+
+  return (
+    <AbsoluteFill style={{background: navy, color: "white", overflow: "hidden"}}>
+      {image && !failed ? (
+        <Img
+          src={image}
+          onError={() => setFailed(true)}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: vertical ? "center 30%" : "center",
+            opacity: 0.72,
+            filter: "saturate(1.08) contrast(1.06)",
+          }}
+        />
+      ) : (
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(circle at 76% 22%, ${accent}66 0%, transparent 52%), linear-gradient(135deg, #071331 0%, #050b2e 60%, #020617 100%)`,
+          }}
+        />
+      )}
+      <AbsoluteFill
+        style={{
+          background: vertical
+            ? "linear-gradient(180deg, rgba(5,11,46,0.12) 0%, rgba(5,11,46,0.54) 42%, rgba(5,11,46,0.98) 100%)"
+            : "linear-gradient(90deg, rgba(5,11,46,0.98) 0%, rgba(5,11,46,0.84) 55%, rgba(5,11,46,0.28) 100%)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: vertical ? -60 : -40,
+          right: vertical ? -60 : -40,
+          top: vertical ? "62%" : "57%",
+          height: vertical ? 18 : 14,
+          background: red,
+          transform: "rotate(-5deg)",
+          boxShadow: "0 0 28px rgba(225,29,46,0.55)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: vertical ? 54 : 64,
+          top: vertical ? 54 : 46,
+          display: "flex",
+          alignItems: "center",
+          gap: vertical ? 18 : 20,
+        }}
+      >
+        <BrandMark size={vertical ? 74 : 78} />
+        <div>
+          <div style={{fontSize: vertical ? 36 : 38, fontWeight: 900, letterSpacing: 3}}>
+            UK NOW
+          </div>
+          <div
+            style={{
+              marginTop: 4,
+              fontSize: vertical ? 15 : 16,
+              color: red,
+              letterSpacing: 4,
+              fontWeight: 800,
+            }}
+          >
+            UK NEWS EXPLAINED
+          </div>
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          right: vertical ? 54 : 64,
+          top: vertical ? 58 : 46,
+          padding: vertical ? "11px 18px" : "10px 16px",
+          border: `2px solid ${red}`,
+          borderRadius: 999,
+          fontSize: vertical ? 18 : 17,
+          fontWeight: 900,
+          letterSpacing: 2,
+          color: "white",
+          background: "rgba(5,11,46,0.55)",
+        }}
+      >
+        {vertical ? "60-SECOND BRIEF" : "THE BIG STORY"}
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: vertical ? 54 : 64,
+          right: vertical ? 54 : 220,
+          top: vertical ? 300 : 170,
+          bottom: vertical ? 430 : 150,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+        }}
+      >
+        <div
+          style={{
+            alignSelf: "flex-start",
+            padding: vertical ? "10px 18px" : "9px 16px",
+            borderRadius: 999,
+            background: accent,
+            fontSize: vertical ? 21 : 20,
+            fontWeight: 900,
+            letterSpacing: 3,
+            textTransform: "uppercase",
+          }}
+        >
+          {category}
+        </div>
+        <div
+          style={{
+            marginTop: vertical ? 28 : 24,
+            fontSize: size,
+            fontWeight: 900,
+            lineHeight: 0.92,
+            letterSpacing: -3,
+            textTransform: "uppercase",
+            textShadow: "0 10px 36px rgba(0,0,0,0.75)",
+            WebkitTextStroke: "2px rgba(0,0,0,0.18)",
+          }}
+        >
+          {words.map((word, index) => (
+            <span
+              key={index}
+              style={{
+                display: "inline-block",
+                marginRight: vertical ? 18 : 16,
+                color: index === words.length - 1 && words.length > 2 ? "#ffd166" : "white",
+              }}
+            >
+              {word}
+            </span>
+          ))}
+        </div>
+        <div
+          style={{
+            marginTop: vertical ? 34 : 30,
+            display: "flex",
+            alignItems: "center",
+            gap: 16,
+            flexWrap: "wrap",
+          }}
+        >
+          <span
+            style={{
+              background: red,
+              padding: vertical ? "12px 20px" : "11px 18px",
+              borderRadius: 8,
+              fontSize: vertical ? 23 : 21,
+              fontWeight: 900,
+              letterSpacing: 2,
+            }}
+          >
+            FULL BRIEFING
+          </span>
+          <span
+            style={{
+              fontSize: vertical ? 18 : 17,
+              color: "#dbe6f3",
+              letterSpacing: 2,
+            }}
+          >
+            {TODAY}
+          </span>
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          right: vertical ? 54 : 64,
+          bottom: vertical ? 54 : 42,
+          fontSize: vertical ? 17 : 16,
+          color: muted,
+          letterSpacing: 3,
+        }}
+      >
+        BRITAIN, INFORMED.
+      </div>
     </AbsoluteFill>
   );
 }

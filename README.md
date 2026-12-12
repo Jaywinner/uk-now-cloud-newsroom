@@ -258,12 +258,16 @@ If a model is unavailable, the pipeline tries the next one. The chosen provider 
 
 The workflow can upload the landscape video, the vertical Short, or both to a YouTube channel. It is skipped when the OAuth secrets are missing, so the dashboard and release keep working without it.
 
-Each landscape upload gets search-friendly metadata: a dated title led by the top story, chapter timestamps built from the exact narration timings, a description with the story list and sources, UK-focused tags, and three hashtags. Chapters start at `00:00`, so viewers can tap straight to the story they want. The vertical Short keeps `#Shorts` and does not get long-video chapters.
+Each upload now uses the full YouTube metadata surface available to the API: an attention-led title, a 3-second spoken and on-screen hook, a 2-5 word thumbnail caption, a description with the hook, story list, sources, location, subscribe CTA and 5 hashtags, UK-focused tags plus current UK news trend terms, chapters for the long video, `en-GB` language, category 25, made-for-kids, synthetic-media, embeddable, licence and public-stats flags, and a `recordingDate`.
 
-Each day's landscape and Short are added to a daily playlist such as `UK NOW Daily | 9 December 2026`. The playlist is reused if it already exists, so both uploads land in the same place. Daily playlists need the `.../auth/youtube` scope; if you already have a refresh token from the upload-only setup, re-run the helper and replace `YOUTUBE_REFRESH_TOKEN` once.
+The workflow renders two custom thumbnails (`1280x720` landscape and `1080x1920` vertical) and uploads them with `thumbnails.set`. It also generates and uploads an English (UK) SRT caption track from the exact narration timings, adds a first comment with an engagement question, and adds each video to the daily playlist plus an evergreen `UK NOW | UK News Explained` playlist. The vertical Short also goes into `UK NOW Shorts`. The description is updated once with the daily playlist link.
+
+Each day's landscape and Short are added to a daily playlist such as `UK NOW Daily | 9 December 2026`. The playlist is reused if it already exists, so both uploads land in the same place. Daily playlists, thumbnails, captions and comments need the `.../auth/youtube` scope; if you already have a refresh token from the upload-only setup, re-run the helper and replace `YOUTUBE_REFRESH_TOKEN` once. Captions and comments may still return a scope warning if the refresh token was created before those features; the upload itself continues.
+
+YouTube deprecated and now clears `recordingDetails.locationDescription` and `recordingDetails.location` on insert and update. The workflow therefore writes `Location: United Kingdom` into the description and sets `recordingDetails.recordingDate`; if you need the Studio location field populated, set it manually in YouTube Studio. This is a YouTube API limitation, not a workflow setting.
 
 1. Create a Google Cloud project and enable **YouTube Data API v3**.
-2. Configure the OAuth consent screen as **External** and add your Google account as a test user. Publish the app when you are ready: while the app is in testing, refresh tokens expire after 7 days. Add the `.../auth/youtube` scope. The upload-only scope cannot create or update playlists.
+2. Configure the OAuth consent screen as **External** and add your Google account as a test user. Publish the app when you are ready: while the app is in testing, refresh tokens expire after 7 days. Add the `.../auth/youtube` scope for uploads and playlists. For captions and first comments as well, use `.../auth/youtube.force-ssl` and set `YOUTUBE_OAUTH_SCOPE` to that value in the helper and in GitHub variables.
 3. Create an OAuth client ID of type **Desktop app**.
 4. Install the helper dependencies and run the helper locally:
 
@@ -272,9 +276,12 @@ Each day's landscape and Short are added to a daily playlist such as `UK NOW Dai
    YOUTUBE_CLIENT_ID=... YOUTUBE_CLIENT_SECRET=... python scripts/youtube_auth.py
    ```
 
+   For captions and comments, add `YOUTUBE_OAUTH_SCOPE=https://www.googleapis.com/auth/youtube.force-ssl` to that command and set the same repository variable.
+
    Sign in with the Google account that owns the channel. If Google shows a channel chooser, choose the **UK NOW** brand account, not your personal channel. The helper prints a refresh token.
 5. Add repository secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN` in **Settings → Secrets and variables → Actions**.
 6. Add repository variables (optional):
+   - `YOUTUBE_OAUTH_SCOPE`: `https://www.googleapis.com/auth/youtube` (default). Set `https://www.googleapis.com/auth/youtube.force-ssl` when you want caption and comment uploads.
    - `YOUTUBE_PRIVACY_STATUS`: `private` (default), `unlisted` or `public`. Keep `private` until your review process is reliable. Set `public` only if you want the workflow to publish without a manual review.
    - `YOUTUBE_UPLOAD_FORMATS`: `landscape,vertical` (default; landscape full video plus vertical Short) or `landscape`.
    - `YOUTUBE_UPLOAD_HOURS`: `6,18` (default; two editions per day) or a comma list of UTC hours. Set `*` to upload on every scheduled run.
@@ -282,6 +289,24 @@ Each day's landscape and Short are added to a daily playlist such as `UK NOW Dai
    - `YOUTUBE_SYNTHETIC_MEDIA`: `true` (default). Keep it true so the upload sets YouTube's synthetic-media disclosure.
    - `YOUTUBE_PLAYLIST_ENABLED`: `true` (default). Set `false` to stop creating daily playlists.
    - `YOUTUBE_PLAYLIST_PRIVACY`: `public` (default), `unlisted` or `private`.
+   - `YOUTUBE_SERIES_PLAYLIST_ENABLED`: `true` (default). Adds every video to the evergreen series playlist.
+   - `YOUTUBE_SERIES_PLAYLIST_TITLE`: `UK NOW | UK News Explained` (default).
+   - `YOUTUBE_SHORTS_PLAYLIST_ENABLED`: `true` (default). Adds Shorts to the Shorts playlist.
+   - `YOUTUBE_SHORTS_PLAYLIST_TITLE`: `UK NOW Shorts` (default).
+   - `YOUTUBE_THUMBNAIL_ENABLED`: `true` (default). Uploads the rendered custom thumbnail.
+   - `YOUTUBE_CAPTIONS_ENABLED`: `true` (default). Uploads the generated English (UK) SRT track.
+   - `YOUTUBE_COMMENT_ENABLED`: `true` (default). Adds a first engagement comment.
+   - `YOUTUBE_TRENDS_ENABLED`: `true` (default). Adds current UK news trend terms to tags via `videos.list` most-popular.
+   - `YOUTUBE_TRENDS_REGION`: `GB` (default).
+   - `YOUTUBE_NOTIFY_SUBSCRIBERS`: `true` (default). Notifies subscribers when the video is published.
+   - `YOUTUBE_LOCATION`: `United Kingdom` (default). Written into the description; YouTube no longer accepts location metadata through the API.
+   - `YOUTUBE_MADE_FOR_KIDS`: `false` (default).
+   - `YOUTUBE_EMBEDDABLE`: `true` (default).
+   - `YOUTUBE_PUBLIC_STATS`: `true` (default).
+   - `YOUTUBE_LICENSE`: `youtube` (default) or `creativeCommon`.
+   - `YOUTUBE_PUBLISH_AT`: optional RFC 3339 schedule time. Only used when privacy is `private`.
+   - `YOUTUBE_CHANNEL_URL`: optional subscribe/channel link added to the description.
+   - `YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST`: `true` (default). Appends the daily playlist link after upload.
 7. Run the workflow manually once to test. A manual run uploads regardless of the cadence; scheduled runs use the cadence. The first upload is private; open YouTube Studio → Content to review and publish it.
 
 ### Dashboard YouTube controls
@@ -292,7 +317,7 @@ The dashboard has a **Publish to YouTube** panel. Choose **Private**, **Unlisted
 - **Upload latest Short** to upload the current vertical Short.
 - **Upload to YouTube** on any archived edition to upload that specific file.
 
-The dashboard sends the request to the Netlify function, which dispatches the GitHub workflow with the video URL, format, title, privacy and the archive metadata sidecar URL. The sidecar carries the original script and narration timings, so manual archive uploads get the same SEO title, description, chapters, tags and daily playlist as automatic uploads. Add `GITHUB_TOKEN` in Netlify (a fine-grained token with **Actions: write** and **Contents: read**) so the function can dispatch the workflow and start productions. `GITHUB_REPO` and `GITHUB_WORKFLOW` are optional overrides.
+The dashboard sends the request to the Netlify function, which dispatches the GitHub workflow with the video URL, format, title, privacy and the archive metadata sidecar URL. The sidecar carries the original script, narration timings and thumbnail URLs, so manual archive uploads get the same SEO title, description, chapters, tags, custom thumbnail and daily playlist as automatic uploads. Add `GITHUB_TOKEN` in Netlify (a fine-grained token with **Actions: write** and **Contents: read**) so the function can dispatch the workflow and start productions. `GITHUB_REPO` and `GITHUB_WORKFLOW` are optional overrides.
 
 Archived editions also have a **Watch** button that opens the video in a player, and **Open video** remains for a direct download.
 When a daily playlist was created, the card also shows a **Daily playlist** link.

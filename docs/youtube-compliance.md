@@ -31,6 +31,11 @@ detail.
   Nigeria. Do not claim UK residence to look British. The content can still be entirely
   UK-focused. Check the current YouTube Partner Programme availability list for your
   country.
+- **The API no longer stores a recording location.** YouTube deprecated
+  `recordingDetails.locationDescription` and `recordingDetails.location`; both are cleared
+  on insert and update. The workflow writes `Location: United Kingdom` in the description
+  and sets `recordingDetails.recordingDate`. Set the Studio location field manually if you
+  need it; do not claim a location that is not true.
 
 ## What the pipeline now does
 
@@ -257,36 +262,54 @@ inauthentic-content reviews expect.
 
 The upload script now prepares the YouTube listing before it calls the API:
 
-- **Title:** `UK News Today: <top story> | UK NOW | <date>, <time> UTC` for the
-  landscape, and the top story plus the same date/time and `#Shorts` for the
-  vertical. A manual `YOUTUBE_TITLE` override still wins.
-- **Description:** the intro, a dated line, tap-to-jump chapters, the story
-  list with why-it-matters notes, source URLs, editorial caveats, the AI
-  disclosure and three hashtags.
+- **Title:** a Gemini-written `youtube_title` that front-loads the UK keyword
+  and curiosity gap, then `| UK NOW | <date>, <time> UTC` for the landscape and
+  the same date/time plus `#Shorts` for the vertical. A manual `YOUTUBE_TITLE`
+  override still wins.
+- **Hook:** the script writes a 3-second spoken hook and a shorter Short hook;
+  the pipeline prepends the hook to the narration and the Remotion intro shows
+  the same line on screen.
+- **Thumbnail:** a custom `1280x720` landscape and `1080x1920` vertical image
+  with a 2-5 word caption, high-contrast category chip, red diagonal, UK NOW
+  brand and date. Uploaded with `thumbnails.set`; the vertical falls back to
+  the landscape image if YouTube rejects the vertical file.
+- **Description:** the hook, intro, dated line, `Location: United Kingdom`,
+  tap-to-jump chapters, the story list with why-it-matters notes, source URLs,
+  subscribe CTA, editorial caveats, the AI disclosure and five hashtags.
 - **Chapters:** built from the exact narration timings, so the timestamps match
   the rendered video. YouTube needs at least three chapters, a `00:00` first
   chapter and at least ten seconds per chapter; the script omits chapters when
   those conditions are not met. Shorts do not get long-video chapters.
-- **Tags:** UK news, British news, the source names, story categories, date and
-  relevant headline keywords, capped at YouTube's 500-character limit.
-- **Daily playlist:** `UK NOW Daily | <date>`. The script reuses an existing
-  playlist with the same title and skips duplicate video IDs, so a rerun does
-  not add the same video twice.
+- **Tags:** UK news, British news, the source names, story categories, date,
+  relevant headline keywords and current UK news trend terms from
+  `videos.list?chart=mostPopular&regionCode=GB`, capped at YouTube's
+  500-character limit.
+- **Captions:** an English (UK) SRT track generated from the exact narration
+  timings and uploaded with `captions.insert` when the token has the scope.
+- **Engagement:** a first comment asks which story to follow next.
+- **Playlists:** `UK NOW Daily | <date>`, the evergreen
+  `UK NOW | UK News Explained` library, and `UK NOW Shorts`. The script reuses
+  an existing playlist with the same title and skips duplicate video IDs, so a
+  rerun does not add the same video twice.
 
 Manual archive uploads use the same preparation. Each archive edition has a
-`uk-now-metadata-<run_id>.json` sidecar with the original script and narration
-timings. The dashboard passes its URL as `YOUTUBE_METADATA_URL`; the upload
-script downloads it and derives the title, description, chapters, tags and
-playlist date from the archived edition. Archive entries created before
-sidecars still upload with the edition title and standard description/tags, but
-they cannot have accurate chapters without the original timings.
+`uk-now-metadata-<run_id>.json` sidecar with the original script, narration
+timings and custom thumbnail URLs. The dashboard passes its URL as
+`YOUTUBE_METADATA_URL`; the upload script downloads it and derives the title,
+description, chapters, tags, custom thumbnail and playlist date from the
+archived edition. Archive entries created before sidecars still upload with the
+edition title and standard description/tags, but they cannot have accurate
+chapters or custom thumbnails without the original assets.
 
-Chapters and playlists need the full `https://www.googleapis.com/auth/youtube`
-scope. The upload-only scope can upload videos but cannot create playlists. If
-the playlist step logs a permission warning, re-run `scripts/youtube_auth.py`
-and replace `YOUTUBE_REFRESH_TOKEN`. Set `YOUTUBE_PLAYLIST_ENABLED=false` to
-disable daily playlists, and use `YOUTUBE_PLAYLIST_PRIVACY` to choose
-`public`, `unlisted` or `private`.
+Chapters, playlists, thumbnails and captions need the full
+`https://www.googleapis.com/auth/youtube` scope; captions and comments also
+need `https://www.googleapis.com/auth/youtube.force-ssl`. The upload-only scope
+can upload videos but cannot manage playlists, captions or comments. If a step
+logs a permission warning, re-run `scripts/youtube_auth.py` with
+`YOUTUBE_OAUTH_SCOPE=https://www.googleapis.com/auth/youtube.force-ssl`, set
+the same repository variable, and replace `YOUTUBE_REFRESH_TOKEN`. Set
+`YOUTUBE_PLAYLIST_ENABLED=false` to disable daily playlists, and use
+`YOUTUBE_PLAYLIST_PRIVACY` to choose `public`, `unlisted` or `private`.
 
 ## Checklist
 

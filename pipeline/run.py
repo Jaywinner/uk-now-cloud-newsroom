@@ -325,6 +325,24 @@ def short_intro_line(first, count, research=False, specific=False):
     return f"{number} {label} in under a minute. First: {hook}."
 
 
+def thumbnail_text_for(script, stories=None):
+    raw = (
+        script.get("thumbnail_text")
+        or script.get("short_title")
+        or ((stories or [{}])[0].get("headline") if stories else "")
+        or script.get("title")
+        or "UK NOW"
+    )
+    raw = re.sub(r"^(research briefing|uk news today|uk now)\s*[:\-]\s*", "", raw, flags=re.I)
+    words = re.findall(r"[A-Za-z0-9£$%'’\-]+", raw)
+    return " ".join(words[:5])[:42].strip()
+
+
+def hook_for(story):
+    headline = (story.get("headline") or story.get("title") or "UK NOW Daily News").strip()
+    return headline.rstrip(".!?") + "."
+
+
 def compact_short_row(story):
     summary = story.get("summary") or story.get("narration", "")
     return {
@@ -416,11 +434,25 @@ def normalise_script(script, stories, research=False, specific=False):
         clip_rows = [compact_short_row(row) for row in story_rows[:3]]
 
     first = story_rows[0] if story_rows else {"headline": "UK NOW Daily News"}
+    hook = as_text(script.get("hook")) or hook_for(first)
+    short_hook = as_text(script.get("short_hook"))
+    intro = as_text(script.get("intro")) or (
+        "A focused research briefing." if research else "The latest UK headlines."
+    )
+    if hook and hook.lower() not in intro.lower():
+        intro = f"{hook} {intro}"
+    short_intro = as_text(script.get("short_intro")) or short_intro_line(
+        first, len(clip_rows), research=research, specific=specific
+    )
+    if short_hook and short_hook.lower() not in short_intro.lower():
+        short_intro = f"{short_hook} {short_intro}"
     return {
         "title": as_text(script.get("title"))
         or (f"Research briefing: {first['headline']}" if research else "UK NOW Daily News"),
-        "intro": as_text(script.get("intro"))
-        or ("A focused research briefing." if research else "The latest UK headlines."),
+        "intro": intro,
+        "hook": hook,
+        "youtube_title": as_text(script.get("youtube_title"))[:90],
+        "thumbnail_text": thumbnail_text_for(script, story_rows),
         "stories": story_rows,
         "outro": as_text(script.get("outro"))
         or (
@@ -429,8 +461,8 @@ def normalise_script(script, stories, research=False, specific=False):
             else "That is your UK NOW briefing."
         ),
         "short_title": as_text(script.get("short_title")) or first["headline"],
-        "short_intro": as_text(script.get("short_intro"))
-        or short_intro_line(first, len(clip_rows), research=research, specific=specific),
+        "short_intro": short_intro,
+        "short_hook": short_hook or as_text(script.get("hook")),
         "short_outro": as_text(script.get("short_outro"))
         or (
             "Follow UK NOW for more research briefings."
@@ -463,6 +495,8 @@ def fallback_script(stories, focus="", research=False, specific=False):
 
     short_rows = [story_row(s, short=True) for s in selected[:3]]
     top = short_rows[0]["headline"] if short_rows else "UK NOW Daily News"
+    hook = hook_for(short_rows[0]) if short_rows else "The latest UK news, explained."
+    short_hook = hook
     short_intro = (
         short_intro_line(
             short_rows[0],
@@ -473,14 +507,18 @@ def fallback_script(stories, focus="", research=False, specific=False):
         if short_rows
         else f"Three stories in under a minute. First: {top}."
     )
+    intro = (
+        f"A focused research briefing from {sources}." if research and sources
+        else "A focused research briefing." if research
+        else f"The latest UK headlines from {sources}." if sources
+        else "The latest UK headlines."
+    )
     return {
         "title": f"Research briefing: {top}" if research else "UK NOW Daily News",
-        "intro": (
-            f"A focused research briefing from {sources}." if research and sources
-            else "A focused research briefing." if research
-            else f"The latest UK headlines from {sources}." if sources
-            else "The latest UK headlines."
-        ),
+        "intro": f"{hook} {intro}",
+        "hook": hook,
+        "youtube_title": "",
+        "thumbnail_text": thumbnail_text_for({"thumbnail_text": top}),
         "stories": [story_row(s) for s in selected],
         "outro": (
             "That is your research briefing. Check the original sources before sharing."
@@ -488,7 +526,8 @@ def fallback_script(stories, focus="", research=False, specific=False):
             else "That is your UK NOW briefing. Check the original sources before sharing."
         ),
         "short_title": top,
-        "short_intro": short_intro,
+        "short_intro": f"{short_hook} {short_intro}",
+        "short_hook": short_hook,
         "short_outro": (
             "Follow UK NOW for more research briefings."
             if research
@@ -582,9 +621,13 @@ Write for a calm, warm human newsreader, not a press release. Use short, clear s
 For each story include points (2-3 short factual bullets, max 18 words each) and why_it_matters (one calm sentence, max 30 words).
 Also create a 45-65 second vertical Short for YouTube Shorts. The first two seconds must earn attention without misleading the viewer.
 short_title: max 55 characters, accurate and specific, no clickbait, no emojis, no "you won't believe".
+hook: one spoken sentence, 6-10 words, for the first 3 seconds. Lead with the most consequential fact or concrete stakes. No greeting, no slow welcome, no generic "today".
+short_hook: one spoken sentence, 4-7 words, for the first 2 seconds of the Short. Make the viewer need the answer without misleading them.
+youtube_title: max 90 characters, front-load the strongest UK search keyword and a curiosity gap. Accurate, specific, no clickbait, no emojis, no all-caps. Do not repeat "UK NOW".
+thumbnail_text: 2-5 words, max 32 characters, concrete and high-contrast for mobile. No misleading claim, no emojis.
 short_intro: 12-20 words (5-7 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident.
 short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 12-16 seconds each (30-40 words). Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
-short_outro: 8-14 words (3-5 seconds), ask viewers to follow for more research briefings or say which finding matters most. No false urgency.
+short_outro: 8-14 words (3-5 seconds), ask viewers to follow for more research briefings or say which finding matters most. No false urgency. If possible, loop back to the opening hook.
 Editorial standards:
 - Attribute every factual claim to its source.
 - Distinguish confirmed facts, allegations, forecasts and developing reports.
@@ -593,7 +636,7 @@ Editorial standards:
 - Do not imply UK NOW has footage or images from the source.
 - Avoid sensational or misleading headlines.
 {feedback_block}
-Return ONLY valid JSON with keys title, intro, stories (array of objects with headline, narration, source_name, source_url, caveat, category, points, why_it_matters), outro, short_title, short_intro, short_outro, short_clips (array of {clip_count} objects with headline, narration, source_name, source_url, category, points, why_it_matters).
+Return ONLY valid JSON with keys title, intro, hook, youtube_title, thumbnail_text, stories (array of objects with headline, narration, source_name, source_url, caveat, category, points, why_it_matters), outro, short_title, short_hook, short_intro, short_outro, short_clips (array of {clip_count} objects with headline, narration, source_name, source_url, category, points, why_it_matters).
 Each story must include its source URL and one of these categories: Politics, Economy, Local, Health, Weather, Technology, UK News.
 INPUT:
 {json.dumps(selected, ensure_ascii=False)}"""
@@ -660,6 +703,9 @@ def build_vertical(script):
         "title": script["title"],
         "short_title": script.get("short_title") or top,
         "intro": script.get("short_intro") or f"Three stories in under a minute. First: {top}.",
+        "hook": script.get("short_hook") or script.get("hook") or top,
+        "youtube_title": script.get("youtube_title") or "",
+        "thumbnail_text": script.get("thumbnail_text") or thumbnail_text_for(script, clips),
         "stories": clips,
         "outro": script.get("short_outro") or "Follow UK NOW for tomorrow's briefing.",
     }

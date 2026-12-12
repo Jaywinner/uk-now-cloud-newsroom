@@ -1,5 +1,7 @@
+import tempfile
 import unittest
 from datetime import datetime, timezone
+from pathlib import Path
 from unittest import mock
 
 import upload_youtube as yt
@@ -196,6 +198,138 @@ class YouTubeMetadataTests(unittest.TestCase):
         self.assertFalse(yt.should_upload(at_five, 4))
         self.assertTrue(yt.should_upload(at_five, 1))
         self.assertTrue(yt.should_upload(at_five, 0))
+
+    def test_attention_title_uses_generated_youtube_title(self):
+        script = {
+            **self.script,
+            "youtube_title": "UK mortgage costs: what changed and who pays",
+        }
+        landscape = yt.build_title(script, "landscape", self.now)
+        vertical = yt.build_title(script, "vertical", self.now)
+        self.assertTrue(landscape.startswith("UK mortgage costs"))
+        self.assertIn("UK NOW", landscape)
+        self.assertTrue(vertical.startswith("UK mortgage costs"))
+        self.assertIn("#Shorts", vertical)
+        self.assertLessEqual(len(landscape), 100)
+        self.assertLessEqual(len(vertical), 100)
+
+    def test_metadata_fills_growth_and_location_fields(self):
+        script = {
+            **self.script,
+            "hook": "A quiet change could affect millions of UK households.",
+            "youtube_title": "UK mortgage costs: what changed",
+            "thumbnail_text": "MORTGAGE SHOCK",
+        }
+        meta = yt.build_metadata(
+            script,
+            "landscape",
+            "private",
+            now=self.now,
+            trend_terms=["cost of living", "interest rates"],
+            location="United Kingdom",
+            made_for_kids=False,
+            embeddable=True,
+            license_type="youtube",
+            public_stats=True,
+        )
+        self.assertIn("A quiet change", meta["snippet"]["description"])
+        self.assertIn("Location: United Kingdom", meta["snippet"]["description"])
+        self.assertIn("Subscribe to UK NOW", meta["snippet"]["description"])
+        self.assertIn("cost of living", meta["snippet"]["tags"])
+        self.assertTrue(meta["status"]["embeddable"])
+        self.assertEqual(meta["status"]["license"], "youtube")
+        self.assertTrue(meta["status"]["publicStatsViewable"])
+        self.assertIn("recordingDate", meta["recordingDetails"])
+
+    def test_captions_are_built_from_segment_timings(self):
+        script = {
+            **self.script,
+            "intro": "The opening hook.",
+            "outro": "The closing line.",
+        }
+        timings = {
+            "segments": [
+                {"duration": 2.0},
+                {"duration": 3.0},
+                {"duration": 2.0},
+            ]
+        }
+        srt = yt.build_captions(script, timings)
+        self.assertIn("00:00:00,000 -->", srt)
+        self.assertIn("The opening hook.", srt)
+        self.assertIn("The closing line.", srt)
+        self.assertIn("\n2\n", srt)
+
+    def test_captions_prefer_timing_text_for_vertical_short(self):
+        script = {
+            **self.script,
+            "intro": "Landscape intro that does not match the Short.",
+            "outro": "Landscape outro that does not match the Short.",
+        }
+        timings = {
+            "segments": [
+                {"text": "Short hook.", "duration": 2.0},
+                {"text": "Short story.", "duration": 3.0},
+            ]
+        }
+        srt = yt.build_captions(script, timings)
+        self.assertIn("Short hook.", srt)
+        self.assertIn("Short story.", srt)
+        self.assertNotIn("Landscape intro", srt)
+
+    def test_thumbnail_upload_uses_generated_image(self):
+        youtube = mock.MagicMock()
+        youtube.thumbnails.return_value.set.return_value.execute.return_value = {
+            "items": [
+                {
+                    "thumbnails": {
+                        "high": {"url": "https://i.ytimg.com/vi/abc/hqdefault.jpg"}
+                    }
+                }
+            ]
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "thumb.jpg"
+            path.write_bytes(b"fake")
+            with mock.patch.object(yt, "thumbnail_path", return_value=path):
+                url, error = yt.set_thumbnail(youtube, "video-1", "landscape")
+        self.assertEqual(url, "https://i.ytimg.com/vi/abc/hqdefault.jpg")
+        self.assertEqual(error, "")
+        self.assertEqual(
+            youtube.thumbnails.return_value.set.call_args.kwargs["videoId"], "video-1"
+        )
+
+    def test_series_playlist_is_created_when_missing(self):
+        youtube = mock.MagicMock()
+        youtube.playlists.return_value.list.return_value.execute.return_value = {"items": []}
+        youtube.playlists.return_value.list_next.return_value = None
+        youtube.playlists.return_value.insert.return_value.execute.return_value = {
+            "id": "PL-series"
+        }
+        playlist_id = yt.ensure_playlist(
+            youtube, "UK NOW | UK News Explained", "The library.", "public"
+        )
+        self.assertEqual(playlist_id, "PL-series")
+        body = youtube.playlists.return_value.insert.call_args.kwargs["body"]
+        self.assertEqual(body["snippet"]["title"], "UK NOW | UK News Explained")
+
+    def test_trending_news_terms_extracts_uk_news_keywords(self):
+        youtube = mock.MagicMock()
+        youtube.videos.return_value.list.return_value.execute.return_value = {
+            "items": [
+                {"snippet": {"title": "UK interest rates fall as inflation eases"}},
+                {"snippet": {"title": "Storm warning for northern England"}},
+            ]
+        }
+        terms = yt.trending_news_terms(youtube)
+        self.assertIn("interest", terms)
+        self.assertIn("inflation", terms)
+        self.assertIn("Storm", terms)
+
+    def test_hashtags_include_shorts_and_category(self):
+        tags = yt.hashtags_for("vertical", [{"category": "Politics"}])
+        self.assertIn("#Shorts", tags)
+        self.assertIn("#Politics", tags)
 
 
 if __name__ == "__main__":

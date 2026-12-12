@@ -1,7 +1,7 @@
 import React from "react";
 import {registerRoot, Composition, staticFile} from "remotion";
 import {getAudioDurationInSeconds} from "@remotion/media-utils";
-import {UKNews} from "./news";
+import {Thumbnail, UKNews} from "./news";
 import {getTimeline} from "./timeline";
 
 const FPS = 30;
@@ -80,6 +80,38 @@ const Root = () => (
         },
       }}
       calculateMetadata={makeMetadata("vertical")}
+    />
+    <Composition
+      id="UKNowThumbnailLandscape"
+      component={Thumbnail}
+      durationInFrames={1}
+      fps={FPS}
+      width={1280}
+      height={720}
+      defaultProps={{
+        format: "landscape",
+        script: {
+          title: "UK NOW Daily News",
+          thumbnail_text: "The UK story that matters",
+          stories: [],
+        },
+      }}
+    />
+    <Composition
+      id="UKNowThumbnailVertical"
+      component={Thumbnail}
+      durationInFrames={1}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{
+        format: "vertical",
+        script: {
+          title: "UK NOW News Brief",
+          thumbnail_text: "The UK story that matters",
+          stories: [],
+        },
+      }}
     />
   </>
 );

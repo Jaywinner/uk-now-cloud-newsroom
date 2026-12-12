@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import textwrap
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -8,12 +9,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output"
 REMOTION_OUT = ROOT / "remotion" / "out"
-API_SCOPE = "https://www.googleapis.com/auth/youtube"
+API_SCOPE = (
+    os.environ.get("YOUTUBE_OAUTH_SCOPE") or "https://www.googleapis.com/auth/youtube"
+).strip()
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 CATEGORY_ID = "25"
 FPS = 30
 CHAPTER_MIN_SECONDS = 10
 MAX_TAGS = 30
+DEFAULT_LOCATION = "United Kingdom"
 DISCLAIMER = (
     "AI-assisted production. The script, narration and graphics are generated with AI "
     "assistance. Check the original sources before relying on any detail."
@@ -58,6 +62,11 @@ def env(name, default=""):
     return (os.environ.get(name) or default).strip()
 
 
+def env_bool(name, default=True):
+    value = env(name, "true" if default else "false").lower()
+    return value not in {"0", "false", "no", "off"}
+
+
 def should_upload(now, interval_hours):
     if interval_hours <= 1:
         return True
@@ -87,6 +96,81 @@ def format_timestamp(seconds):
     if hours:
         return f"{hours}:{minutes:02d}:{secs:02d}"
     return f"{minutes:02d}:{secs:02d}"
+
+
+def srt_timestamp(seconds):
+    total_ms = max(0, int(round(float(seconds) * 1000)))
+    hours, remainder = divmod(total_ms, 3_600_000)
+    minutes, remainder = divmod(remainder, 60_000)
+    secs, millis = divmod(remainder, 1000)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d},{millis:03d}"
+
+
+def caption_cues(text):
+    """Split narration into short, mobile-readable caption cues."""
+    sentences = [
+        part.strip()
+        for part in re.split(r"(?<=[.!?])\s+", " ".join(str(text or "").split()))
+        if part.strip()
+    ]
+    cues = []
+    for sentence in sentences:
+        lines = textwrap.wrap(sentence, width=42, break_long_words=False)
+        for index in range(0, len(lines), 2):
+            cue = "\n".join(lines[index : index + 2]).strip()
+            if cue:
+                cues.append(cue)
+    return cues
+
+
+def narration_parts(script):
+    stories = script.get("stories") or []
+    return [script.get("intro") or ""] + [
+        story.get("narration") or "" for story in stories
+    ] + [script.get("outro") or ""]
+
+
+def build_captions(script, timings):
+    """Build an SRT from the exact narration segment durations."""
+    if not isinstance(timings, dict):
+        return ""
+    segments = timings.get("segments")
+    if not isinstance(segments, list):
+        return ""
+    timing_texts = [str(segment.get("text") or "") for segment in segments]
+    if all(timing_texts):
+        parts = timing_texts
+    else:
+        parts = narration_parts(script)
+        if len(segments) != len(parts):
+            return ""
+    entries = []
+    cursor = 0.0
+    number = 1
+    for text, segment in zip(parts, segments):
+        try:
+            duration = float(segment.get("duration"))
+        except (TypeError, ValueError):
+            return ""
+        if duration <= 0:
+            return ""
+        cues = caption_cues(text)
+        if not cues:
+            cursor += duration
+            continue
+        weights = [max(1, len(cue.replace("\n", " "))) for cue in cues]
+        total_weight = sum(weights)
+        cue_cursor = cursor
+        for cue, weight in zip(cues, weights):
+            cue_duration = duration * weight / total_weight
+            entries.append(
+                f"{number}\n{srt_timestamp(cue_cursor)} --> "
+                f"{srt_timestamp(cue_cursor + cue_duration)}\n{cue}"
+            )
+            number += 1
+            cue_cursor += cue_duration
+        cursor += duration
+    return "\n\n".join(entries) + ("\n" if entries else "")
 
 
 def build_chapters(script, timings):
@@ -151,9 +235,18 @@ def build_title(script, fmt, now, title_override=""):
         suffix = f" | {edition_stamp(now)} #Shorts"
         lead_limit = max(20, 100 - len(suffix) - 1)
         lead = shorten(
-            script.get("short_title") or top or script.get("title") or "UK NOW Daily News",
+            script.get("youtube_title")
+            or script.get("short_title")
+            or top
+            or script.get("title")
+            or "UK NOW Daily News",
             lead_limit,
         )
+        base = f"{lead}{suffix}"
+    elif script.get("youtube_title"):
+        suffix = f" | UK NOW | {edition_stamp(now)}"
+        lead_limit = max(20, 100 - len(suffix) - 1)
+        lead = shorten(script["youtube_title"], lead_limit)
         base = f"{lead}{suffix}"
     else:
         prefix = "UK News Today: "
@@ -189,7 +282,7 @@ def limit_tags(tags):
     return result
 
 
-def build_tags(script, stories, fmt, now):
+def build_tags(script, stories, fmt, now, trend_terms=None):
     tags = [
         "UK news",
         "UK news today",
@@ -202,6 +295,7 @@ def build_tags(script, stories, fmt, now):
     ]
     if fmt == "vertical":
         tags += ["Shorts", "YouTube Shorts", "UK news Shorts"]
+    tags.extend(trend_terms or [])
     for story in stories:
         source = (story.get("source_name") or "").strip()
         category = (story.get("category") or "").strip()
@@ -218,13 +312,38 @@ def build_tags(script, stories, fmt, now):
     return limit_tags(tags)
 
 
-def hashtags_for(fmt):
+def hashtags_for(fmt, stories=None):
+    tags = ["#UKNews", "#UKNOW", "#BritishNews", "#News"]
     if fmt == "vertical":
-        return "#Shorts #UKNews #UKNOW"
-    return "#UKNews #UKNOW #DailyNews"
+        tags.insert(0, "#Shorts")
+    categories = {
+        (story.get("category") or "").strip().replace(" ", "")
+        for story in (stories or [])
+        if (story.get("category") or "").strip()
+    }
+    for category in sorted(categories):
+        if category.lower() not in {"uknews", "news"}:
+            tags = tags[:4] + [f"#{category}"]
+            break
+    return " ".join(tags[:5])
 
 
-def build_metadata(script, fmt, privacy, synthetic=True, title_override="", timings=None, now=None):
+def build_metadata(
+    script,
+    fmt,
+    privacy,
+    synthetic=True,
+    title_override="",
+    timings=None,
+    now=None,
+    trend_terms=None,
+    location=DEFAULT_LOCATION,
+    made_for_kids=False,
+    embeddable=True,
+    license_type="youtube",
+    public_stats=True,
+    publish_at="",
+):
     now = now or datetime.now(timezone.utc)
     stories = script.get("short_clips") if fmt == "vertical" else script.get("stories")
     stories = stories or script.get("stories") or []
@@ -235,12 +354,16 @@ def build_metadata(script, fmt, privacy, synthetic=True, title_override="", timi
     intro = (
         (script.get("short_intro") if fmt == "vertical" else script.get("intro")) or ""
     ).strip()
+    hook = (script.get("short_hook") if fmt == "vertical" else script.get("hook")) or ""
+    if hook and hook.lower() not in intro.lower():
+        lines += [hook.strip(), ""]
     if intro:
         lines += [intro, ""]
     if fmt == "vertical":
         lines += ["Watch the full UK NOW briefing on the channel.", ""]
     lines += [
         f"UK NOW Daily News for {date_label(now)}. Top UK news, headlines and analysis.",
+        f"Location: {location or DEFAULT_LOCATION}.",
         "",
     ]
     if chapters:
@@ -263,6 +386,14 @@ def build_metadata(script, fmt, privacy, synthetic=True, title_override="", timi
                     lines.append(f"  - {point}")
         lines.append("")
 
+    lines += [
+        "Subscribe to UK NOW for the next briefing. Which story should we follow next? Tell us in the comments.",
+    ]
+    channel_url = env("YOUTUBE_CHANNEL_URL")
+    if channel_url:
+        lines.append(channel_url)
+    lines.append("")
+
     lines += ["Sources:"]
     for story in stories:
         url = (story.get("source_url") or "").strip()
@@ -277,26 +408,36 @@ def build_metadata(script, fmt, privacy, synthetic=True, title_override="", timi
         lines += ["", "Editorial notes:"] + [f"- {note}" for note in caveats[:4]]
     lines += ["", DISCLAIMER]
 
-    hashtag_line = hashtags_for(fmt)
+    hashtag_line = hashtags_for(fmt, stories)
     limit = 5000 - len(hashtag_line) - 2
     description = "\n".join(lines).strip()
     if len(description) > limit:
         description = description[:limit].rstrip()
     description = f"{description}\n\n{hashtag_line}"
 
+    status = {
+        "privacyStatus": privacy,
+        "selfDeclaredMadeForKids": bool(made_for_kids),
+        "containsSyntheticMedia": synthetic,
+        "embeddable": bool(embeddable),
+        "license": license_type if license_type in {"youtube", "creativeCommon"} else "youtube",
+        "publicStatsViewable": bool(public_stats),
+    }
+    if publish_at:
+        status["publishAt"] = publish_at
+
     return {
         "snippet": {
             "title": title,
             "description": description,
-            "tags": build_tags(script, stories, fmt, now),
+            "tags": build_tags(script, stories, fmt, now, trend_terms=trend_terms),
             "categoryId": CATEGORY_ID,
             "defaultLanguage": "en-GB",
             "defaultAudioLanguage": "en-GB",
         },
-        "status": {
-            "privacyStatus": privacy,
-            "selfDeclaredMadeForKids": False,
-            "containsSyntheticMedia": synthetic,
+        "status": status,
+        "recordingDetails": {
+            "recordingDate": now.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
         },
     }
 
@@ -316,15 +457,15 @@ def get_service():
     return build("youtube", "v3", credentials=credentials, cache_discovery=False)
 
 
-def upload_video(youtube, path, metadata):
+def upload_video(youtube, path, metadata, notify_subscribers=True):
     from googleapiclient.http import MediaFileUpload
 
     media = MediaFileUpload(str(path), mimetype="video/mp4", resumable=True)
     request = youtube.videos().insert(
-        part="snippet,status",
+        part="snippet,status,recordingDetails",
         body=metadata,
         media_body=media,
-        notifySubscribers=False,
+        notifySubscribers=notify_subscribers,
     )
     response = None
     while response is None:
@@ -332,6 +473,105 @@ def upload_video(youtube, path, metadata):
         if status:
             print(f"  upload {int(status.progress() * 100)}%")
     return response
+
+
+def thumbnail_path(fmt):
+    for suffix in (".jpg", ".jpeg", ".png"):
+        path = REMOTION_OUT / f"uk-now-thumbnail-{fmt}{suffix}"
+        if path.exists():
+            return path
+    return None
+
+
+def set_thumbnail(youtube, video_id, fmt):
+    from googleapiclient.http import MediaFileUpload
+
+    path = thumbnail_path(fmt)
+    if not path:
+        return "", f"missing thumbnail for {fmt}"
+    mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    media = MediaFileUpload(str(path), mimetype=mime, resumable=False)
+    response = youtube.thumbnails().set(videoId=video_id, media_body=media).execute()
+    items = response.get("items") or []
+    thumbnails = (items[0] if items else {}).get("thumbnails") or {}
+    for key in ("maxres", "standard", "high", "medium", "default"):
+        url = (thumbnails.get(key) or {}).get("url")
+        if url:
+            return url, ""
+    return "", ""
+
+
+def upload_captions(youtube, video_id, fmt, script, timings):
+    from googleapiclient.http import MediaFileUpload
+
+    srt = build_captions(script, timings)
+    if not srt:
+        return False, "no narration timings"
+    path = REMOTION_OUT / f"uk-now-captions-{fmt}.srt"
+    path.write_text(srt, encoding="utf-8")
+    media = MediaFileUpload(str(path), mimetype="application/octet-stream", resumable=False)
+    youtube.captions().insert(
+        part="snippet",
+        body={
+            "snippet": {
+                "videoId": video_id,
+                "language": "en-GB",
+                "name": "English (UK)",
+                "isDraft": False,
+            }
+        },
+        media_body=media,
+    ).execute()
+    return True, ""
+
+
+def first_comment_text(script, fmt):
+    stories = script.get("short_clips") if fmt == "vertical" else script.get("stories")
+    stories = stories or script.get("stories") or []
+    headline = ""
+    if stories:
+        headline = " ".join(
+            (stories[0].get("headline") or stories[0].get("title") or "").split()
+        )
+    question = "Which story should UK NOW follow next? Tell us in the comments."
+    if headline:
+        question = f"What should UK NOW follow next after “{headline}”? Tell us below."
+    return f"{question}\n\nSubscribe for the next UK NOW briefing."
+
+
+def add_first_comment(youtube, video_id, script, fmt):
+    youtube.commentThreads().insert(
+        part="snippet",
+        body={
+            "snippet": {
+                "videoId": video_id,
+                "topLevelComment": {
+                    "snippet": {"textOriginal": first_comment_text(script, fmt)}
+                },
+            }
+        },
+    ).execute()
+
+
+def trending_news_terms(youtube, region="GB"):
+    response = (
+        youtube.videos()
+        .list(
+            part="snippet",
+            chart="mostPopular",
+            regionCode=region,
+            videoCategoryId=CATEGORY_ID,
+            maxResults=10,
+        )
+        .execute()
+    )
+    terms = []
+    for item in response.get("items") or []:
+        title = ((item.get("snippet") or {}).get("title") or "").strip()
+        for word in re.findall(r"[A-Za-z][A-Za-z'-]{3,}", title):
+            if word.lower() not in STOPWORDS:
+                terms.append(word)
+    return limit_tags(terms)[:8]
 
 
 def playlist_title(now):
@@ -357,17 +597,41 @@ def find_playlist(youtube, title):
     return None
 
 
-def ensure_daily_playlist(youtube, now, privacy):
-    title = playlist_title(now)
+def ensure_playlist(youtube, title, description, privacy):
     existing = find_playlist(youtube, title)
     if existing:
         return existing
     body = {
-        "snippet": {"title": title, "description": playlist_description(now)},
+        "snippet": {"title": title, "description": description},
         "status": {"privacyStatus": privacy},
     }
     response = youtube.playlists().insert(part="snippet,status", body=body).execute()
     return response["id"]
+
+
+def ensure_daily_playlist(youtube, now, privacy):
+    return ensure_playlist(
+        youtube, playlist_title(now), playlist_description(now), privacy
+    )
+
+
+def series_playlist_title():
+    return env("YOUTUBE_SERIES_PLAYLIST_TITLE", "UK NOW | UK News Explained")
+
+
+def series_playlist_description():
+    return (
+        "The full UK NOW news library: clear, calm explainers on the UK stories that matter. "
+        "New briefings every day."
+    )
+
+
+def shorts_playlist_title():
+    return env("YOUTUBE_SHORTS_PLAYLIST_TITLE", "UK NOW Shorts")
+
+
+def shorts_playlist_description():
+    return "The fastest UK NOW headlines, in 60 seconds or less."
 
 
 def add_video_to_playlist(youtube, playlist_id, video_id):
@@ -466,11 +730,26 @@ def main():
     privacy = env("YOUTUBE_PRIVACY_STATUS", "private").lower()
     if privacy not in {"private", "unlisted", "public"}:
         privacy = "private"
-    synthetic = env("YOUTUBE_SYNTHETIC_MEDIA", "true").lower() not in {"0", "false", "no"}
-    playlist_enabled = env("YOUTUBE_PLAYLIST_ENABLED", "true").lower() not in {"0", "false", "no"}
+    synthetic = env_bool("YOUTUBE_SYNTHETIC_MEDIA", True)
+    playlist_enabled = env_bool("YOUTUBE_PLAYLIST_ENABLED", True)
     playlist_privacy = env("YOUTUBE_PLAYLIST_PRIVACY", "public").lower()
     if playlist_privacy not in {"private", "unlisted", "public"}:
         playlist_privacy = "public"
+    thumbnail_enabled = env_bool("YOUTUBE_THUMBNAIL_ENABLED", True)
+    captions_enabled = env_bool("YOUTUBE_CAPTIONS_ENABLED", True)
+    comment_enabled = env_bool("YOUTUBE_COMMENT_ENABLED", True)
+    series_playlist_enabled = env_bool("YOUTUBE_SERIES_PLAYLIST_ENABLED", True)
+    shorts_playlist_enabled = env_bool("YOUTUBE_SHORTS_PLAYLIST_ENABLED", True)
+    trends_enabled = env_bool("YOUTUBE_TRENDS_ENABLED", True)
+    notify_subscribers = env_bool("YOUTUBE_NOTIFY_SUBSCRIBERS", True)
+    made_for_kids = env_bool("YOUTUBE_MADE_FOR_KIDS", False)
+    embeddable = env_bool("YOUTUBE_EMBEDDABLE", True)
+    public_stats = env_bool("YOUTUBE_PUBLIC_STATS", True)
+    update_description = env_bool("YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST", True)
+    location = env("YOUTUBE_LOCATION", DEFAULT_LOCATION)
+    license_type = env("YOUTUBE_LICENSE", "youtube")
+    publish_at = env("YOUTUBE_PUBLISH_AT")
+    trends_region = env("YOUTUBE_TRENDS_REGION", "GB")
     title_override = env("YOUTUBE_TITLE")
     video_url = env("YOUTUBE_VIDEO_URL")
     forced_format = env("YOUTUBE_FORMAT").lower()
@@ -534,15 +813,35 @@ def main():
         print(f"::warning::YouTube authentication failed: {ex}")
         return
 
+    trend_terms = []
+    if trends_enabled:
+        try:
+            trend_terms = trending_news_terms(youtube, trends_region)
+            if trend_terms:
+                print(f"YouTube trending UK news terms: {', '.join(trend_terms)}")
+        except Exception as ex:
+            print(f"::warning::YouTube trend lookup unavailable: {ex}")
+
     results = {}
     daily_playlist_id = None
-    playlist_error = None
+    series_playlist_id = None
+    shorts_playlist_id = None
     for fmt in formats:
         path = REMOTION_OUT / f"uk-now-{fmt}.mp4"
         if not path.exists():
             print(f"::warning::YouTube upload skipped: {path} is missing")
             continue
         timings = timings_by_format.get(fmt) if video_url else load_timings(fmt)
+        if video_url and isinstance(sidecar, dict):
+            sidecar_thumbnail = (sidecar.get("thumbnails") or {}).get(fmt)
+            if sidecar_thumbnail:
+                try:
+                    download_video(
+                        sidecar_thumbnail,
+                        REMOTION_OUT / f"uk-now-thumbnail-{fmt}.jpg",
+                    )
+                except Exception as ex:
+                    print(f"::warning::Archive thumbnail unavailable for {fmt}: {ex}")
         metadata = build_metadata(
             script,
             fmt,
@@ -551,9 +850,18 @@ def main():
             title_override,
             timings=timings,
             now=metadata_now,
+            trend_terms=trend_terms,
+            location=location,
+            made_for_kids=made_for_kids,
+            embeddable=embeddable,
+            license_type=license_type,
+            public_stats=public_stats,
+            publish_at=publish_at if privacy == "private" else "",
         )
         try:
-            video = upload_video(youtube, path, metadata)
+            video = upload_video(
+                youtube, path, metadata, notify_subscribers=notify_subscribers
+            )
         except Exception as ex:
             message = str(ex)
             if "quotaExceeded" in message or "quota" in message.lower():
@@ -562,8 +870,53 @@ def main():
                 print(f"::warning::YouTube upload failed for {fmt}: {ex}")
             continue
         url = f"https://youtu.be/{video['id']}"
-        result = {"id": video["id"], "url": url, "privacy": privacy}
-        if playlist_enabled and not playlist_error:
+        result = {
+            "id": video["id"],
+            "url": url,
+            "privacy": privacy,
+            "title": metadata["snippet"]["title"],
+        }
+        if thumbnail_enabled:
+            try:
+                thumbnail_url, thumbnail_error = set_thumbnail(youtube, video["id"], fmt)
+                if thumbnail_url:
+                    result["thumbnail_url"] = thumbnail_url
+                elif thumbnail_error:
+                    result["thumbnail_error"] = thumbnail_error
+                    print(f"::warning::YouTube thumbnail skipped for {fmt}: {thumbnail_error}")
+            except Exception as ex:
+                result["thumbnail_error"] = str(ex)
+                print(f"::warning::YouTube thumbnail failed for {fmt}: {ex}")
+                if fmt == "vertical":
+                    try:
+                        fallback_url, _ = set_thumbnail(youtube, video["id"], "landscape")
+                        if fallback_url:
+                            result["thumbnail_url"] = fallback_url
+                            result["thumbnail_fallback"] = "landscape"
+                    except Exception as fallback_ex:
+                        print(
+                            f"::warning::YouTube landscape thumbnail fallback failed: "
+                            f"{fallback_ex}"
+                        )
+        if captions_enabled:
+            try:
+                uploaded, caption_error = upload_captions(
+                    youtube, video["id"], fmt, script, timings
+                )
+                result["captions_uploaded"] = uploaded
+                if caption_error:
+                    result["captions_error"] = caption_error
+            except Exception as ex:
+                result["captions_error"] = str(ex)
+                print(f"::warning::YouTube captions failed for {fmt}: {ex}")
+        if comment_enabled:
+            try:
+                add_first_comment(youtube, video["id"], script, fmt)
+                result["first_comment"] = True
+            except Exception as ex:
+                result["comment_error"] = str(ex)
+                print(f"::warning::YouTube first comment failed for {fmt}: {ex}")
+        if playlist_enabled:
             try:
                 if daily_playlist_id is None:
                     daily_playlist_id = ensure_daily_playlist(
@@ -579,16 +932,78 @@ def main():
                     }
                 )
             except Exception as ex:
-                playlist_error = str(ex)
-                result["playlist_error"] = playlist_error
+                result["playlist_error"] = str(ex)
                 print(
-                    f"::warning::YouTube playlist unavailable for {fmt}: {ex}. "
-                    "Re-authorise with the .../auth/youtube scope to enable daily playlists."
+                    f"::warning::YouTube daily playlist unavailable for {fmt}: {ex}. "
+                    "Re-authorise with the .../auth/youtube scope to enable playlists."
                 )
+        if series_playlist_enabled:
+            try:
+                if series_playlist_id is None:
+                    series_playlist_id = ensure_playlist(
+                        youtube,
+                        series_playlist_title(),
+                        series_playlist_description(),
+                        playlist_privacy,
+                    )
+                added = add_video_to_playlist(youtube, series_playlist_id, video["id"])
+                result.update(
+                    {
+                        "series_playlist_id": series_playlist_id,
+                        "series_playlist_title": series_playlist_title(),
+                        "series_playlist_url": f"https://www.youtube.com/playlist?list={series_playlist_id}",
+                        "series_playlist_added": added,
+                    }
+                )
+            except Exception as ex:
+                result["series_playlist_error"] = str(ex)
+                print(f"::warning::YouTube series playlist unavailable for {fmt}: {ex}")
+        if fmt == "vertical" and shorts_playlist_enabled:
+            try:
+                if shorts_playlist_id is None:
+                    shorts_playlist_id = ensure_playlist(
+                        youtube,
+                        shorts_playlist_title(),
+                        shorts_playlist_description(),
+                        playlist_privacy,
+                    )
+                added = add_video_to_playlist(youtube, shorts_playlist_id, video["id"])
+                result.update(
+                    {
+                        "shorts_playlist_id": shorts_playlist_id,
+                        "shorts_playlist_title": shorts_playlist_title(),
+                        "shorts_playlist_url": f"https://www.youtube.com/playlist?list={shorts_playlist_id}",
+                        "shorts_playlist_added": added,
+                    }
+                )
+            except Exception as ex:
+                result["shorts_playlist_error"] = str(ex)
+                print(f"::warning::YouTube Shorts playlist unavailable for {fmt}: {ex}")
+        if update_description and result.get("playlist_url"):
+            try:
+                description = metadata["snippet"]["description"].rstrip()
+                playlist_url = result["playlist_url"]
+                if playlist_url not in description:
+                    metadata["snippet"]["description"] = (
+                        f"{description}\n\nDaily playlist: {playlist_url}"
+                    )
+                    youtube.videos().update(
+                        part="snippet",
+                        body={
+                            "id": video["id"],
+                            "snippet": metadata["snippet"],
+                        },
+                    ).execute()
+                    result["description_updated"] = True
+            except Exception as ex:
+                result["description_error"] = str(ex)
+                print(f"::warning::YouTube description update failed for {fmt}: {ex}")
         results[fmt] = result
         print(f"YouTube uploaded {fmt}: {url} ({privacy})")
         if result.get("playlist_url"):
-            print(f"YouTube playlist: {result['playlist_url']}")
+            print(f"YouTube daily playlist: {result['playlist_url']}")
+        if result.get("thumbnail_url"):
+            print(f"YouTube thumbnail: {result['thumbnail_url']}")
 
     if results:
         OUT.mkdir(parents=True, exist_ok=True)

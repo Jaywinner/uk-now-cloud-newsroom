@@ -118,6 +118,12 @@ jobs:
           mkdir -p out
           npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
           npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
+      - name: Render YouTube thumbnails
+        if: ${{ !inputs.upload_video_url }}
+        working-directory: remotion
+        run: |
+          npx remotion still src/index.jsx UKNowThumbnailLandscape out/uk-now-thumbnail-landscape.jpg --props=../output/landscape-props.json --image-format=jpeg --jpeg-quality=92
+          npx remotion still src/index.jsx UKNowThumbnailVertical out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
       - name: Validate rendered videos with FFmpeg
         if: ${{ !inputs.upload_video_url }}
         run: |
@@ -157,6 +163,8 @@ jobs:
           gh release upload latest \
             remotion/out/uk-now-landscape.mp4 \
             remotion/out/uk-now-vertical.mp4 \
+            remotion/out/uk-now-thumbnail-landscape.jpg \
+            remotion/out/uk-now-thumbnail-vertical.jpg \
             --clobber
       - name: Archive edition videos
         if: ${{ !inputs.upload_video_url }}
@@ -171,6 +179,8 @@ jobs:
           fi
           cp remotion/out/uk-now-landscape.mp4 "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4"
           cp remotion/out/uk-now-vertical.mp4 "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4"
+          cp remotion/out/uk-now-thumbnail-landscape.jpg "remotion/out/uk-now-thumbnail-landscape-${GITHUB_RUN_ID}.jpg"
+          cp remotion/out/uk-now-thumbnail-vertical.jpg "remotion/out/uk-now-thumbnail-vertical-${GITHUB_RUN_ID}.jpg"
           python - <<'PY'
           import json
           import os
@@ -178,23 +188,32 @@ jobs:
           from datetime import datetime, timezone
 
           root = pathlib.Path(".")
+          run_id = os.environ["GITHUB_RUN_ID"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          archive = f"https://github.com/{repo}/releases/download/archive"
           metadata = {
-              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_id": run_id,
               "created_at": datetime.now(timezone.utc).isoformat(),
               "script": json.loads((root / "output/script.json").read_text()),
               "timings": {},
+              "thumbnails": {
+                  fmt: f"{archive}/uk-now-thumbnail-{fmt}-{run_id}.jpg"
+                  for fmt in ("landscape", "vertical")
+              },
           }
           for fmt in ("landscape", "vertical"):
               path = root / "remotion/public" / f"narration-timings-{fmt}.json"
               if path.exists():
                   metadata["timings"][fmt] = json.loads(path.read_text())
-          (root / "remotion/out" / f"uk-now-metadata-{os.environ['GITHUB_RUN_ID']}.json").write_text(
+          (root / "remotion/out" / f"uk-now-metadata-{run_id}.json").write_text(
               json.dumps(metadata, indent=2) + "\n"
           )
           PY
           gh release upload archive \
             "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4" \
             "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4" \
+            "remotion/out/uk-now-thumbnail-landscape-${GITHUB_RUN_ID}.jpg" \
+            "remotion/out/uk-now-thumbnail-vertical-${GITHUB_RUN_ID}.jpg" \
             "remotion/out/uk-now-metadata-${GITHUB_RUN_ID}.json" \
             --clobber
           count=$(gh release view archive --json assets --jq '.assets | length')
@@ -212,6 +231,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_OAUTH_SCOPE: ${{ vars.YOUTUBE_OAUTH_SCOPE }}
           YOUTUBE_VIDEO_URL: ${{ inputs.upload_video_url }}
           YOUTUBE_METADATA_URL: ${{ inputs.upload_metadata_url }}
           YOUTUBE_FORMAT: ${{ inputs.upload_video_url != '' && inputs.upload_format || '' }}
@@ -223,6 +243,24 @@ jobs:
           YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA }}
           YOUTUBE_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_PLAYLIST_ENABLED }}
           YOUTUBE_PLAYLIST_PRIVACY: ${{ vars.YOUTUBE_PLAYLIST_PRIVACY }}
+          YOUTUBE_SERIES_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_SERIES_PLAYLIST_ENABLED }}
+          YOUTUBE_SERIES_PLAYLIST_TITLE: ${{ vars.YOUTUBE_SERIES_PLAYLIST_TITLE }}
+          YOUTUBE_SHORTS_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_SHORTS_PLAYLIST_ENABLED }}
+          YOUTUBE_SHORTS_PLAYLIST_TITLE: ${{ vars.YOUTUBE_SHORTS_PLAYLIST_TITLE }}
+          YOUTUBE_THUMBNAIL_ENABLED: ${{ vars.YOUTUBE_THUMBNAIL_ENABLED }}
+          YOUTUBE_CAPTIONS_ENABLED: ${{ vars.YOUTUBE_CAPTIONS_ENABLED }}
+          YOUTUBE_COMMENT_ENABLED: ${{ vars.YOUTUBE_COMMENT_ENABLED }}
+          YOUTUBE_TRENDS_ENABLED: ${{ vars.YOUTUBE_TRENDS_ENABLED }}
+          YOUTUBE_TRENDS_REGION: ${{ vars.YOUTUBE_TRENDS_REGION }}
+          YOUTUBE_NOTIFY_SUBSCRIBERS: ${{ vars.YOUTUBE_NOTIFY_SUBSCRIBERS }}
+          YOUTUBE_LOCATION: ${{ vars.YOUTUBE_LOCATION }}
+          YOUTUBE_MADE_FOR_KIDS: ${{ vars.YOUTUBE_MADE_FOR_KIDS }}
+          YOUTUBE_EMBEDDABLE: ${{ vars.YOUTUBE_EMBEDDABLE }}
+          YOUTUBE_PUBLIC_STATS: ${{ vars.YOUTUBE_PUBLIC_STATS }}
+          YOUTUBE_LICENSE: ${{ vars.YOUTUBE_LICENSE }}
+          YOUTUBE_PUBLISH_AT: ${{ vars.YOUTUBE_PUBLISH_AT }}
+          YOUTUBE_CHANNEL_URL: ${{ vars.YOUTUBE_CHANNEL_URL }}
+          YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST: ${{ vars.YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST }}
         run: python scripts/upload_youtube.py
       - name: Update dashboard data
         if: ${{ !inputs.upload_video_url }}

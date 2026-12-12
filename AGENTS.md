@@ -37,6 +37,8 @@ cd remotion && npm install
 npm run studio
 npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
 npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
+npx remotion still src/index.jsx UKNowThumbnailLandscape out/uk-now-thumbnail-landscape.jpg --props=../output/landscape-props.json --image-format=jpeg --jpeg-quality=92
+npx remotion still src/index.jsx UKNowThumbnailVertical out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
 
 # Pipeline (writes output/, no API required)
 python pipeline/run.py
@@ -132,14 +134,24 @@ python scripts/generate_narration.py
   reasons to the Gemini prompt as recent editorial rejection feedback. Keep the
   file committed so the next run sees the notes. The workflow step is
   `continue-on-error`.
-- `scripts/update_newsroom.py` adds `youtube_url`, playlist fields and a
-  `metadata_url` sidecar link to `videos.json` from `output/youtube.json` when
-  an upload succeeded, appends both formats to
-  `frontend/data/video-history.json` with the `archive` release URL and sidecar
-  link, and
-  publishes only headline, source, URL, date and category in
-  `frontend/data/stories.json`. Do not republish publisher summaries or RSS
-  images in the public dashboard.
+- `scripts/update_newsroom.py` adds `youtube_url`, YouTube title, thumbnail,
+  daily/series/Shorts playlist fields, caption status and a `metadata_url`
+  sidecar link to `videos.json` from `output/youtube.json` when an upload
+  succeeded, appends both formats to `frontend/data/video-history.json` with the
+  `archive` release URL and sidecar link, and publishes only headline, source,
+  URL, date and category in `frontend/data/stories.json`. Do not republish
+  publisher summaries or RSS images in the public dashboard.
+- YouTube growth metadata lives in `scripts/upload_youtube.py`: the prompt
+  supplies `hook`, `short_hook`, `youtube_title` and `thumbnail_text`; the
+  uploader writes a 3-second hook, full description, 5 hashtags, trend terms,
+  `recordingDate`, full status flags, custom thumbnails, SRT captions, a first
+  comment and daily/series/Shorts playlists. YouTube clears
+  `recordingDetails.locationDescription` and `location`; the description line
+  `Location: United Kingdom` is the API-safe workaround. Keep the thumbnail
+  render step before upload so `thumbnails.set` has a file.
+- `scripts/generate_narration.py` includes each segment's text in
+  `narration-timings-*.json` so caption SRT files can be built for both formats,
+  including vertical Shorts whose stories differ from the landscape script.
 - `scripts/notify_approval.py` runs after the dashboard commit and emails the
   new run's pending videos with preview, metadata, dashboard and run links.
   Configure `APPROVAL_EMAIL_TO`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`,
