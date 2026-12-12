@@ -1,5 +1,109 @@
 [
   {
+    "id": "85414d562d98537b796546ef",
+    "title": "Burnham releases list of 54 events showing dealings with Manchester City",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/ckreglqz01e2o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Sat, 12 Dec 2026 08:06:20 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "dce7e69fe276926f423e10d4",
+    "title": "Burnham insists 10-year-plan will show he can face up to decisions",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cm5y1zypdy9no?at_medium=RSS&at_campaign=rss",
+    "published_at": "Sat, 12 Dec 2026 06:00:06 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "abe16060044b5a65d75189f2",
+    "title": "Joshua outpoints Fury as anticlimactic showdown ends in jeers",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/sport/boxing/articles/cry86e9jv18wo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Sat, 12 Dec 2026 04:32:38 GMT",
+    "category": "Local"
+  },
+  {
+    "id": "07c9c5932364f8b04a0463fc",
+    "title": "Outdated 'no water' advice for surgery patients scrapped by NHS",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c8zx9qzlpwk9o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Sat, 12 Dec 2026 00:11:39 GMT",
+    "category": "Health"
+  },
+  {
+    "id": "ba927a4b5a5dbc3f6774417f",
+    "title": "MP Sultana quits Your Party she founded with Corbyn",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cq2e8l7mvkelo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 11 Dec 2026 23:31:35 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "d99f13517d4a5e253696b73d",
+    "title": "Temperatures could reach 17C as exceptionally mild weather heads for the UK",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/weather/articles/c8g46w9rrr04o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Sat, 12 Dec 2026 01:03:27 GMT",
+    "category": "Weather"
+  },
+  {
+    "id": "ef04ca34f15957afccc309d7",
+    "title": "Blind BBC News correspondent has surgery to remove both eyes",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c6n4kn94j17wo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 11 Dec 2026 21:21:32 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "47cc2a9d9b87d91546a5086a",
+    "title": "Ministers urged to 'get a grip' on wellness industry",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cw1mdyvekl0jo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Sat, 12 Dec 2026 01:24:32 GMT",
+    "category": "Health"
+  },
+  {
+    "id": "2314a6a4c4a4c2ca51baee6d",
+    "title": "Catherine hosts annual royal carol service at Westminster Abbey",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmvg279qjj4eo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 11 Dec 2026 19:35:22 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "41ed4e703ac16a6a501a2680",
+    "title": "World's oldest person dies aged 117",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cj1dv1576x6qo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 11 Dec 2026 20:27:20 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "494d059b2ae15664f35f2c93",
+    "title": "Eritrea threatens UK with 'reciprocal measures' over visa ban",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/ck0evj8pw5j7o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 11 Dec 2026 19:32:10 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "e59bede90fe8c00e9c5e4e82",
+    "title": "Harry, Meghan and ex-PMs' passports appear to have been exposed in breach",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 11 Dec 2026 20:56:01 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "99b452b9874b052dc4f66545",
+    "title": "Driving tests facing disruption from strike action next week",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c6y0x4zdyx2po?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 11 Dec 2026 22:00:53 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "0ce2ec645c041ea8e4bf9d75",
     "title": "UK economy stalls in October but overall growth robust",
     "source": "BBC News",
@@ -8,123 +112,27 @@
     "category": "UK News"
   },
   {
-    "id": "8e6f22dc0d238e262f11bfc5",
-    "title": "Fury v Joshua superfight sees atmosphere build in Cardiff as crowds arrive",
+    "id": "626df6d8ca92680a10f53d20",
+    "title": "Who is 'ethical hacker' behind apparent passport details leak?",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cv5y1xy407x5o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 16:46:49 GMT",
-    "category": "Local"
-  },
-  {
-    "id": "a1a3354677f62343112c9f53",
-    "title": "NHS contract with Palantir to cost three times original estimate",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c8vg2eyxppw9o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 13:44:53 GMT",
-    "category": "Health"
-  },
-  {
-    "id": "2314a6a4c4a4c2ca51baee6d",
-    "title": "Catherine to host annual royal carol service at Westminster Abbey",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmvg279qjj4eo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 16:14:52 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "3072230197a392c57547d4c6",
-    "title": "Hundreds of head-injury claims thrown out of landmark rugby case",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/sport/articles/c699e2zm99ryo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 12:58:42 GMT",
+    "url": "https://www.bbc.co.uk/news/videos/cr15eyep7l25o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 11 Dec 2026 18:21:46 GMT",
     "category": "UK News"
   },
   {
-    "id": "005ce7f82f0736773f488340",
-    "title": "Baby girl's rare condition spotted after she couldn't lift her head up",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cqvg28ljg6njo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 06:25:09 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "d342440f144b46d9b5d82e35",
-    "title": "RAF enlists AI and lasers in £3.85bn Typhoon fighter jet maintenance deal",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c5m2lj1e89pwo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 06:17:49 GMT",
-    "category": "Economy"
-  },
-  {
-    "id": "dfedc909c9b7423879306518",
-    "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 13:53:36 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "88df4e14ba9fefb445e926f2",
-    "title": "Eamonn Holmes death like losing a member of my family, says Hunniford",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmn0d778rdxro?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 17:07:37 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "1ccf87d39d29304f70c9183f",
-    "title": "Harry and Meghan surprise Invictus UK team",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cm15eywp4yx8o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 15:32:07 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "aabc54401af47d817c69e2f2",
-    "title": "Scot convicted in Thailand after 'phone theft mistake' hopes to be home for Christmas",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cx30gy550r0eo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 12:51:53 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "40df0fbb4734d2790e9d6bf2",
-    "title": "Mice destroy £10k of donated toys before Christmas",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cvkg50y01w5ko?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 06:19:42 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "9c2f88a49bd8f369e12bc397",
-    "title": "Professional footballers face 'double the risk' of motor neurone disease",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c6782k9gx8e5o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 00:18:04 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "1a60548a624e68baa4987b67",
-    "title": "Drivers charged up to 12p more per litre for petrol in 'blackspots'",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cky97rvwd9eyo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 13:47:05 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "9b2c675b0fd649289d85ef63",
-    "title": "More than £9bn lost to Covid fraud still to be recovered, MPs warn",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cw8dv2r19ev3o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 11 Dec 2026 01:34:21 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "5ceaf8117ee777c4cd1e66f5",
-    "title": "Podcaster sentenced to community service for attacking pregnant girlfriend",
+    "id": "5b2baa7f386f0684cedfd174",
+    "title": "Ryanair, Wizz Air and Jet2 customers among victims of cyber attacks",
     "source": "Sky News",
-    "url": "https://news.sky.com/story/podcaster-sentenced-to-community-service-for-attacking-pregnant-girlfriend-13590594",
-    "published_at": "Fri, 11 Dec 2026 09:00:00 +0000",
+    "url": "https://news.sky.com/story/half-a-million-ryanair-passengers-hit-by-data-breach-13622764",
+    "published_at": "Fri, 11 Dec 2026 18:35:00 +0000",
+    "category": "Technology"
+  },
+  {
+    "id": "cb764a6fe12d0cba702cecb7",
+    "title": "World's oldest person, Ethel Caterham, dies",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/worlds-oldest-person-ethel-caterham-dies-aged-117-13622752",
+    "published_at": "Fri, 11 Dec 2026 17:58:00 +0000",
     "category": "UK News"
   },
   {
@@ -192,12 +200,36 @@
     "category": "UK News"
   },
   {
-    "id": "1599256f67a31391a6c4fc03",
-    "title": "Chief executive of worst ranked NHS trust resigns amid staff's 'grave concern'",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/chief-executive-of-worst-ranked-nhs-trust-resigns-amid-staffs-grave-concern-13622486",
-    "published_at": "Thu, 10 Dec 2026 18:44:00 +0000",
-    "category": "Health"
+    "id": "65ae3a8428238546f792e689",
+    "title": "The United Kingdom will continue working with Syria and international partners to help secure a stable, prosperous and peaceful future for all Syrians: UK statement at the UN Security Council",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/speeches/the-united-kingdom-will-continue-working-with-syria-and-international-partners-to-help-secure-a-stable-prosperous-and-peaceful-future-for-all-syrians-",
+    "published_at": "2026-12-11T22:00:22+00:00",
+    "category": "Local"
+  },
+  {
+    "id": "608229a6327b8f65d284c8e9",
+    "title": "Change of British High Commissioner to Pakistan: Dr Richard Montgomery CMG",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/change-of-british-high-commissioner-to-pakistan-dr-richard-montgomery-cmg",
+    "published_at": "2026-12-11T21:02:15+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "1e22261f42d7fb7110a39fcc",
+    "title": "Intertrade UK holds Northern Ireland business event to unlock internal market growth",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/intertrade-uk-holds-northern-ireland-business-event-to-unlock-internal-market-growth",
+    "published_at": "2026-12-11T18:33:41+00:00",
+    "category": "Local"
+  },
+  {
+    "id": "f699a4ee2049384138c8dd17",
+    "title": "We welcome the UN Office for Central Africa's efforts to support credible and inclusive elections: UK statement at the UN Security Council",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/speeches/we-welcome-the-un-office-for-central-africas-efforts-to-support-credible-and-inclusive-elections-uk-statement-at-the-un-security-council",
+    "published_at": "2026-12-11T17:56:46+00:00",
+    "category": "Local"
   },
   {
     "id": "37472c3bb286ea64e7565a28",
@@ -288,75 +320,51 @@
     "category": "Local"
   },
   {
-    "id": "57822e8e487e22944ae4f59f",
-    "title": "Platform for change: Great Western Railway moves into public ownership with satellite wifi and more seats to improve journeys",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/platform-for-change-great-western-railway-moves-into-public-ownership-with-satellite-wifi-and-more-seats-to-improve-journeys",
-    "published_at": "2026-12-11T13:03:26+00:00",
+    "id": "0172ab88203d3fc6cd69d1b7",
+    "title": "Pharmacists warn of accidental overdose risk from cold remedies amid flu surge",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/accidental-overdose-flu-cold-over-the-counter-medication-b3101364.html",
+    "published_at": "Sat, 12 Dec 2026 00:01:00 GMT",
     "category": "UK News"
   },
   {
-    "id": "83b69f6109b436812d097227",
-    "title": "Rough Sleeping Programme: Factsheet and Mythbuster",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/rough-sleeping-programme-factsheet-and-mythbuster",
-    "published_at": "2026-12-11T12:54:36+00:00",
-    "category": "Politics"
-  },
-  {
-    "id": "afd1ac4ab5c25bea9db5b77e",
-    "title": "Council tax information letter 10/2026: Household Energy Payment and Council Tax Reduction Schemes",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/publications/council-tax-information-letter-102026-household-energy-payment-and-council-tax-reduction-schemes",
-    "published_at": "2026-12-11T12:19:50+00:00",
-    "category": "Politics"
-  },
-  {
-    "id": "a38289bb7df2f9eafbca95d5",
-    "title": "World class training hub will develop next generation of nuclear talent",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/world-class-training-hub-will-develop-next-generation-of-nuclear-talent",
-    "published_at": "2026-12-11T12:18:00+00:00",
+    "id": "d059beec8f23c7bd5bd0246b",
+    "title": "Millionaire in Newcastle-under-Lyme has one month to collect National Lottery winnings",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/millionaire-lotto-staffordshire-national-lottery-b3101448.html",
+    "published_at": "Fri, 11 Dec 2026 23:50:28 GMT",
     "category": "UK News"
   },
   {
-    "id": "08cec79fd4a7961e60052bda",
-    "title": "JD Vance says NHS is ‘one of the world’s worst healthcare systems’",
+    "id": "fa012b2bee16a21739a9e05e",
+    "title": "Burnham stockpiling dog food and bottled water as he warns public about ‘unpredictable’ world",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/jd-vance-nhs-worst-healthcare-systems-b3101289.html",
-    "published_at": "Fri, 11 Dec 2026 17:29:25 GMT",
-    "category": "Health"
-  },
-  {
-    "id": "0d85f745f5755b30203531c5",
-    "title": "Emails and passwords accessed in Gumtree cyber data breach",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/emails-passwords-accessed-gumtree-cyber-security-incident-b3101326.html",
-    "published_at": "Fri, 11 Dec 2026 17:27:42 GMT",
-    "category": "Technology"
-  },
-  {
-    "id": "d9576f55f0fc03c7009c9693",
-    "title": "Government vows to end IPP scandal in ‘supportive and safe’ way but rules out resentencing",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/crime/ipp-scandal-resentencing-mental-health-james-timpson-prisons-b3101061.html",
-    "published_at": "Fri, 11 Dec 2026 17:05:42 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "3bdfd211b2cd4a87825d4807",
-    "title": "Senior GP suspended after sexually harassing colleague on dancefloor at work Christmas party",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/paramathasan-dhanushan-peterborough-nhs-tribunal-b3101081.html",
-    "published_at": "Fri, 11 Dec 2026 12:08:46 GMT",
+    "url": "https://www.independent.co.uk/news/uk/home-news/burnham-dog-food-bottled-water-stockpile-global-threat-b3101485.html",
+    "published_at": "Fri, 11 Dec 2026 22:56:59 GMT",
     "category": "UK News"
   },
   {
-    "id": "be2145717887493ff3294492",
-    "title": "Man who petrol-bombed asylum hotel and said immigrants ‘make me sick’ jailed",
+    "id": "f61c696e7d1f266834de81fd",
+    "title": "Burnham says Britain must ‘use the resources we’ve got’ amid Rosebank row",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/crime/mark-neville-asylum-hotel-petrol-bomb-jailed-b3101319.html",
-    "published_at": "Fri, 11 Dec 2026 16:59:58 GMT",
+    "url": "https://www.independent.co.uk/news/uk/politics/britain-burnham-rosebank-oil-resources-b3101452.html",
+    "published_at": "Fri, 11 Dec 2026 22:34:41 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "5b7ef69723d13905212aecd5",
+    "title": "Zarah Sultana leaves Your Party as she hits out at ‘vindictive and harassing treatment’",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/zarah-sultana-your-party-row-jeremy-corbyn-b3101354.html",
+    "published_at": "Fri, 11 Dec 2026 22:10:10 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "dd8524f7e0f101fd67dd0c79",
+    "title": "Footage shows moment man tries to grab three-year-old girl from mother on busy London high street",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/streatham-london-attempted-kidnapping-man-mother-girl-b3101411.html",
+    "published_at": "Fri, 11 Dec 2026 21:22:59 GMT",
     "category": "Local"
   },
   {
@@ -364,80 +372,72 @@
     "title": "Burnham warns of cyber threat to Britain after Prince Harry, Meghan and ex-PMs’ passports exposed by hacker",
     "source": "The Independent",
     "url": "https://www.independent.co.uk/news/uk/politics/harry-meghan-passports-hacker-b3100911.html",
-    "published_at": "Fri, 11 Dec 2026 16:56:52 GMT",
+    "published_at": "Fri, 11 Dec 2026 20:57:05 GMT",
     "category": "Technology"
   },
   {
-    "id": "e265d406d9353c8ed3cf944e",
-    "title": "Prince Harry reveals what he really believes about Diana’s death",
+    "id": "3da8598d0afa22b148c561f3",
+    "title": "JP Morgan’s glass pyramid building could become UK’s biggest office",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/prince-harry-diana-death-conspiracies-b3101300.html",
-    "published_at": "Fri, 11 Dec 2026 16:39:30 GMT",
+    "url": "https://www.independent.co.uk/news/uk/home-news/jp-morgan-glass-pyramid-building-uk-biggest-office-b3101214.html",
+    "published_at": "Fri, 11 Dec 2026 20:55:12 GMT",
     "category": "UK News"
   },
   {
-    "id": "3666d24da920ed83b2093506",
-    "title": "The hidden cost of Britain’s energy crisis: ‘I live on one-and-a-half meals a day’",
+    "id": "cc13e98bc261598cb9328694",
+    "title": "British travellers do not need to replace passports, Government says after leak",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/uk-energy-bills-cost-of-living-b3101296.html",
-    "published_at": "Fri, 11 Dec 2026 16:37:54 GMT",
-    "category": "UK News"
+    "url": "https://www.independent.co.uk/news/uk/politics/british-andy-burnham-government-data-b3101430.html",
+    "published_at": "Fri, 11 Dec 2026 20:47:45 GMT",
+    "category": "Politics"
   },
   {
-    "id": "51d058788198ab99a939dfed",
-    "title": "‘Jealous’ man guilty of murdering ice cream vendor with hunting knife",
+    "id": "6aa95d0e9312e6d6cd868317",
+    "title": "Andy Burnham met Man City bosses 54 times, dossier shows",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/crime/zaher-zaarour-murder-ice-cream-man-shazad-khan-wembley-b3101286.html",
-    "published_at": "Fri, 11 Dec 2026 16:37:25 GMT",
-    "category": "UK News"
+    "url": "https://www.independent.co.uk/news/uk/politics/andy-burnham-man-city-owner-meetings-b3101365.html",
+    "published_at": "Fri, 11 Dec 2026 20:17:29 GMT",
+    "category": "Politics"
   },
   {
-    "id": "585b8d3dc68d269112272428",
-    "title": "El Nino could disrupt peak travel season, climate experts warn",
+    "id": "fbcb09168013d3fe34a97236",
+    "title": "Boots Online Doctor warns customers of data breach after cyber incident",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/el-nino-weather-travel-season-disruption-tourism-b3101248.html",
-    "published_at": "Fri, 11 Dec 2026 16:36:26 GMT",
-    "category": "Weather"
+    "url": "https://www.independent.co.uk/news/uk/home-news/boots-boots-online-doctor-data-breach-cyberattack-health-information-b3101406.html",
+    "published_at": "Fri, 11 Dec 2026 20:12:52 GMT",
+    "category": "Health"
   },
   {
-    "id": "77a15803504862e914eec99d",
-    "title": "Mapped: The parts of England where homes are most at risk of winter flooding",
+    "id": "d9576f55f0fc03c7009c9693",
+    "title": "Government vows to end IPP scandal in ‘supportive and safe’ way but rules out resentencing",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/flood-warnings-uk-map-b3101292.html",
-    "published_at": "Fri, 11 Dec 2026 16:34:02 GMT",
-    "category": "UK News"
+    "url": "https://www.independent.co.uk/news/uk/crime/ipp-scandal-resentencing-mental-health-james-timpson-prisons-b3101061.html",
+    "published_at": "Fri, 11 Dec 2026 18:46:19 GMT",
+    "category": "Politics"
   },
   {
-    "id": "5e093f3ac3af021d3ba74a36",
-    "title": "Anticyclonic gloom: The strange weather phenomenon that could explain why you’ve been feeling low",
+    "id": "37032a888bdb2bcf34c7a10b",
+    "title": "Energy firm restarts at-home support visits to help keep soaring bills down",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/anticyclonic-gloom-uk-sad-winter-weather-b3101287.html",
-    "published_at": "Fri, 11 Dec 2026 16:31:26 GMT",
-    "category": "Weather"
-  },
-  {
-    "id": "381f380131c92e06644e7551",
-    "title": "Morrisons expands one-hour delivery service to more than 440 stores",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/morrisons-one-hour-delivery-expansion-stores-b3101230.html",
-    "published_at": "Fri, 11 Dec 2026 16:27:29 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "d2ecfe23e3d4ae14ff93e56c",
-    "title": "December 2026 benefit and pension payment dates plus cost of living support",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/dwp-universal-credit-benefits-pip-pensions-december-2026-christmas-b3101285.html",
-    "published_at": "Fri, 11 Dec 2026 16:26:27 GMT",
+    "url": "https://www.independent.co.uk/news/business/octopus-energy-home-visits-price-cap-support-b3100920.html",
+    "published_at": "Fri, 11 Dec 2026 18:37:56 GMT",
     "category": "Economy"
   },
   {
-    "id": "baff365c97003dec80f5d7e0",
-    "title": "China says it has agreed to boost military ties with Britain",
+    "id": "ba6942b0b932f2769460dd83",
+    "title": "Ryanair data breach exposes personal details of 500,000 passengers",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/china-uk-military-spending-defence-b3100904.html",
-    "published_at": "Fri, 11 Dec 2026 15:50:27 GMT",
-    "category": "UK News"
+    "url": "https://www.independent.co.uk/news/uk/home-news/ryanair-data-breach-passenger-details-exposed-b3101370.html",
+    "published_at": "Fri, 11 Dec 2026 18:37:11 GMT",
+    "category": "Technology"
+  },
+  {
+    "id": "2b63138fc7ce75008b7d25a3",
+    "title": "900,000 workers could be missing out on basic rights because of bogus self-employment",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/workers-self-employment-rights-money-b3101291.html",
+    "published_at": "Fri, 11 Dec 2026 18:03:35 GMT",
+    "category": "Economy"
   },
   {
     "id": "be59622eebee6a3ed94af83a",
@@ -517,6 +517,14 @@
     "source": "ONS",
     "url": "https://www.ons.gov.uk/releases/lifeexpectancyforlocalareasoftheukbetween2001to2003and2023to2025",
     "published_at": "Thu, 10 Dec 2026 09:30:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "7cba36797f953ec98aaab075",
+    "title": "Yellow warning of ice affecting Grampian",
+    "source": "Met Office",
+    "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2026-12-12&id=542d7158-4abc-49b5-a12d-c965adf17ebb&referrer=rss",
+    "published_at": "",
     "category": "UK News"
   }
 ]
