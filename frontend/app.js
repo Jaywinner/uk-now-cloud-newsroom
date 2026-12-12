@@ -728,7 +728,7 @@ function renderResearchResults() {
     return;
   }
   if (!state.research.results.length) {
-    container.innerHTML = `<div class="research-empty">Search a topic or paste a public article URL to see research results.</div>`;
+    container.innerHTML = `<div class="research-empty">Search today's news or paste a public article URL to see research results.</div>`;
     return;
   }
   const selectedUrl = state.research.selected?.url || "";
@@ -785,7 +785,9 @@ async function findResearch() {
     if (message) {
       message.textContent = state.research.results.length
         ? `${state.research.results.length} research ${state.research.results.length === 1 ? "story" : "stories"} found. Choose one, then create the video.`
-        : "No research stories found. Try a broader topic or paste the article URL directly.";
+        : articleUrl
+          ? "No story found at that URL. Check the link or try another article."
+          : "No stories published today for that topic. Try a broader topic or paste today's article URL directly.";
     }
   } catch (error) {
     if (message) message.textContent = error.message;

@@ -1,3 +1,4 @@
+import sys
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -288,10 +289,18 @@ class YouTubeMetadataTests(unittest.TestCase):
                 }
             ]
         }
+        fake_google = mock.MagicMock()
+        fake_google.http.MediaFileUpload.return_value = mock.MagicMock()
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "thumb.jpg"
             path.write_bytes(b"fake")
-            with mock.patch.object(yt, "thumbnail_path", return_value=path):
+            with mock.patch.dict(
+                sys.modules,
+                {
+                    "googleapiclient": fake_google,
+                    "googleapiclient.http": fake_google.http,
+                },
+            ), mock.patch.object(yt, "thumbnail_path", return_value=path):
                 url, error = yt.set_thumbnail(youtube, "video-1", "landscape")
         self.assertEqual(url, "https://i.ytimg.com/vi/abc/hqdefault.jpg")
         self.assertEqual(error, "")

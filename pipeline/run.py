@@ -4,8 +4,11 @@ import re
 import time
 import hashlib
 import pathlib
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from html import unescape
 from urllib.parse import parse_qs, quote_plus, urljoin, urlparse
+from zoneinfo import ZoneInfo
 
 import feedparser
 import requests
@@ -28,6 +31,41 @@ FEEDS = [
     ("ONS", "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=10&page=1&release-type=type-published&sort=date-newest"),
     ("Met Office", "https://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK"),
 ]
+UK_TZ = ZoneInfo("Europe/London")
+
+
+def uk_today(now=None):
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    return now.astimezone(UK_TZ).date()
+
+
+def published_uk_date(entry):
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    if parsed:
+        try:
+            value = datetime(*parsed[:6], tzinfo=timezone.utc)
+            return value.astimezone(UK_TZ).date()
+        except (TypeError, ValueError, OverflowError):
+            pass
+    raw = entry.get("published") or entry.get("updated") or ""
+    if not raw:
+        return None
+    try:
+        value = parsedate_to_datetime(raw)
+    except (TypeError, ValueError):
+        try:
+            value = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(UK_TZ).date()
+
+
+def is_published_today(entry, today=None):
+    return published_uk_date(entry) == (today or uk_today())
 
 
 def clean(value):
@@ -132,12 +170,14 @@ def collect_query(query):
     query = (query or "").strip()
     if not query:
         return []
+    today = uk_today()
     rows = []
     seen = set()
     for feed_url in (
         BING_NEWS_RSS.format(query=quote_plus(query)),
         GOOGLE_NEWS_RSS.format(query=quote_plus(query)),
     ):
+        skipped = 0
         try:
             response = requests.get(feed_url, timeout=25, headers={"User-Agent": USER_AGENT})
             response.raise_for_status()
@@ -146,6 +186,9 @@ def collect_query(query):
                 link = direct_article_link(entry.get("link", ""))
                 title = clean(entry.get("title", ""))
                 if not title or not link or link in seen:
+                    continue
+                if not is_published_today(entry, today):
+                    skipped += 1
                     continue
                 seen.add(link)
                 source = entry.get("source") or {}
@@ -163,6 +206,10 @@ def collect_query(query):
                 }
                 row["category"] = category_for(row)
                 rows.append(row)
+            print(
+                f"Research feed {urlparse(feed_url).netloc}: kept {len(rows)} for {today}, "
+                f"skipped {skipped} older or undated"
+            )
         except Exception as ex:
             print("Research feed error", ex)
         if rows:
@@ -784,13 +831,6 @@ def main():
 
     if research:
         stories = collect_research(research_query, research_url, research_title, research_summary)
-        if not stories and research_query:
-            terms = {word.lower() for word in re.findall(r"[a-z0-9]{3,}", research_query)}
-            stories = [
-                story
-                for story in collect()
-                if terms & set(re.findall(r"[a-z0-9]{3,}", f"{story.get('title', '')} {story.get('summary', '')}".lower()))
-            ]
         print(
             "Research mode:",
             "specific article" if specific else f"query={research_query!r}",
@@ -800,6 +840,11 @@ def main():
         stories = collect()
 
     if not stories:
+        if research_query:
+            raise RuntimeError(
+                f"No stories published today in the UK for {research_query!r}. "
+                "Try a broader topic or paste a current article URL."
+            )
         raise RuntimeError("No stories collected")
     save_stories(stories)
 

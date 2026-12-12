@@ -25,6 +25,19 @@ test("parseRss extracts research candidates and strips HTML", () => {
   assert.match(rows[0].id, /^[a-f0-9]{24}$/);
 });
 
+test("parseRss can restrict results to today in UK time", () => {
+  const sameDay = parseRss(RSS, {
+    todayOnly: true,
+    now: new Date("2026-12-10T12:00:00Z"),
+  });
+  assert.equal(sameDay.length, 1);
+  const nextDay = parseRss(RSS, {
+    todayOnly: true,
+    now: new Date("2026-12-11T12:00:00Z"),
+  });
+  assert.equal(nextDay.length, 0);
+});
+
 test("parseArticle reads Open Graph metadata", () => {
   const html = `<html><head>
     <title>Fallback title</title>

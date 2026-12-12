@@ -80,13 +80,15 @@ python scripts/generate_narration.py
 - `shared/research.mjs` is the dependency-free Bing News RSS + article-metadata
   helper shared by the Netlify function and the Render server. It decodes Bing
   `apiclick.aspx` links to publisher URLs, falls back to Google News RSS, strips
-  HTML/CDATA and blocks localhost/private-IP targets. Keep the Node helper and
-  `pipeline/run.py` research collectors in sync.
+  HTML/CDATA and blocks localhost/private-IP targets. Topic searches keep only
+  items published today in `Europe/London`; undated items are discarded. Keep
+  the Node helper and `pipeline/run.py` research collectors in sync.
 - The Research desk dispatches `daily.yml` with `research_query`, `research_url`,
   `research_title` or `research_summary`. `pipeline/run.py` reads
   `UKNOW_RESEARCH_QUERY`, `UKNOW_RESEARCH_URL`, `UKNOW_RESEARCH_TITLE` and
   `UKNOW_RESEARCH_SUMMARY`. A specific URL limits the script to one story and
-  one Short clip; a query uses up to three stories.
+  one Short clip; a query uses up to three current-day stories. Never fall back
+  to older articles when a query has no current-day results.
   Do not add an API key requirement for research lookup.
 - `netlify.toml` skips builds when only `frontend/data` changes. Keep that
   behavior so scheduled production does not spend Netlify deploy credits.

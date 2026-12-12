@@ -6,6 +6,23 @@ const GOOGLE_NEWS_RSS =
   "https://news.google.com/rss/search?q={query}&hl=en-GB&gl=GB&ceid=GB:en";
 const BING_NEWS_RSS =
   "https://www.bing.com/news/search?q={query}&format=rss&mkt=en-GB&setlang=en-gb";
+const UK_TZ = "Europe/London";
+
+function ukDate(value = new Date()) {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: UK_TZ,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    })
+      .formatToParts(date)
+      .map((part) => [part.type, part.value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
 
 function hash(value) {
   return createHash("sha256").update(String(value || "")).digest("hex").slice(0, 24);
@@ -50,8 +67,9 @@ function directArticleLink(value) {
   return value;
 }
 
-export function parseRss(xml, {limit = 20} = {}) {
+export function parseRss(xml, {limit = 20, todayOnly = false, now = new Date()} = {}) {
   const rows = [];
+  const today = ukDate(now);
   const items = String(xml || "").matchAll(/<item\b[\s\S]*?<\/item>/gi);
   for (const item of items) {
     const block = item[0];
@@ -68,6 +86,7 @@ export function parseRss(xml, {limit = 20} = {}) {
     }
     const summary = stripHtml(textTag(block, "description")).slice(0, 700);
     const published = stripHtml(textTag(block, "pubDate")) || stripHtml(textTag(block, "updated"));
+    if (todayOnly && ukDate(published) !== today) continue;
     rows.push({
       id: hash(link),
       title,
@@ -179,7 +198,7 @@ async function fetchText(url, timeout = 15000) {
   return {text: await response.text(), url: finalUrl};
 }
 
-export async function fetchResearch(query, {limit = 12} = {}) {
+export async function fetchResearch(query, {limit = 12, todayOnly = true} = {}) {
   const clean = String(query || "").trim();
   if (!clean) throw new Error("A research query is required");
   let lastError;
@@ -187,7 +206,7 @@ export async function fetchResearch(query, {limit = 12} = {}) {
     try {
       const rssUrl = template.replace("{query}", encodeURIComponent(clean));
       const {text} = await fetchText(rssUrl);
-      const rows = parseRss(text, {limit});
+      const rows = parseRss(text, {limit, todayOnly});
       if (rows.length) return rows;
     } catch (error) {
       lastError = error;
