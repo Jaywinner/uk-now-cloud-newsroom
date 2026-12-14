@@ -177,16 +177,52 @@ class VerticalScriptTests(unittest.TestCase):
         ranked = rank_stories([politics, sport], trend_terms=["arsenal"])
         self.assertEqual(ranked[0]["url"], sport["url"])
 
-    def test_editorial_mix_keeps_sports_in_the_selection(self):
+    def test_editorial_mix_keeps_sport_in_a_broad_mix(self):
         stories = [
             {"url": f"https://example.com/news-{index}", "title": f"News {index}", "source": "BBC News", "summary": "", "category": "UK News"}
             for index in range(10)
         ] + [
             {"url": "https://example.com/sport", "title": "Arsenal win", "source": "BBC Sport", "summary": "", "category": "Sport"}
         ]
-        selected = editorial_mix(stories, 5)
-        self.assertEqual(len(selected), 5)
+        selected = editorial_mix(stories, 12)
+        self.assertEqual(len(selected), 11)
         self.assertIn("https://example.com/sport", {story["url"] for story in selected})
+
+    def test_editorial_mix_caps_sport_stories(self):
+        sports = [
+            {"url": f"https://example.com/sport-{index}", "title": title, "source": "BBC Sport", "summary": "", "category": "Sport"}
+            for index, title in enumerate(
+                ["Arsenal win", "Chelsea win", "Liverpool win", "Man City win", "Tottenham win"]
+            )
+        ]
+        news = [
+            {"url": f"https://example.com/news-{index}", "title": f"News {index}", "source": "BBC News", "summary": "", "category": "UK News"}
+            for index in range(10)
+        ]
+        selected = editorial_mix(sports + news, 8)
+        self.assertEqual(len(selected), 8)
+        self.assertLessEqual(
+            sum(1 for story in selected if story["category"] == "Sport"), 2
+        )
+
+    def test_general_news_outranks_sport_without_trend(self):
+        sport = {
+            "url": "https://example.com/sport",
+            "title": "Arsenal win title race thriller",
+            "source": "BBC Sport",
+            "summary": "Arsenal beat Chelsea in a dramatic title race.",
+            "published_at": "2026-12-14T05:00:00Z",
+        }
+        health = {
+            "url": "https://example.com/nhs",
+            "title": "NHS waiting lists hit record high",
+            "source": "BBC News",
+            "summary": "Hospitals warn the backlog is still growing.",
+            "published_at": "2026-12-14T05:00:00Z",
+        }
+        self.assertGreater(
+            story_engagement_score(health), story_engagement_score(sport)
+        )
 
 
 if __name__ == "__main__":

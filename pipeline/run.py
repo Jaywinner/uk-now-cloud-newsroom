@@ -314,8 +314,9 @@ def story_engagement_score(story, trend_terms=(), growth_brief=None, now=None):
     category = story.get("category") or category_for(story)
     score = 0.0
     if category == "Sport":
-        score += 14
-    score += 3 * min(3, sum(1 for entity in SPORT_ENTITIES if entity in text))
+        score += min(2, sum(1 for entity in SPORT_ENTITIES if entity in text))
+    else:
+        score += 3
     if ENGAGEMENT_TERMS.search(text):
         score += 2
     lowered_trends = [str(term).lower() for term in trend_terms if str(term).strip()]
@@ -365,30 +366,23 @@ def sport_key(story):
 
 
 def editorial_mix(stories, limit=12):
-    """Keep a sport-led mix without turning every edition into a sports bulletin."""
-    sports = [
-        story
-        for story in stories
-        if (story.get("category") or category_for(story)) == "Sport"
-    ]
+    """Keep a UK-news-first mix with sport as one category, not the default lead."""
     selected = []
+    selected_ids = set()
     sport_keys = set()
-    for story in sports:
-        key = sport_key(story)
-        if key in sport_keys:
-            continue
-        selected.append(story)
-        sport_keys.add(key)
-        if len(selected) >= min(3, limit):
-            break
-    selected_ids = {id(story) for story in selected}
+    max_sports = min(2, max(1, limit // 4))
+    sport_count = 0
     for story in stories:
         if len(selected) >= limit:
             break
-        if id(story) in selected_ids:
-            continue
         if (story.get("category") or category_for(story)) == "Sport":
-            continue
+            if sport_count >= max_sports:
+                continue
+            key = sport_key(story)
+            if key in sport_keys:
+                continue
+            sport_keys.add(key)
+            sport_count += 1
         selected.append(story)
         selected_ids.add(id(story))
     for story in stories:
@@ -1077,12 +1071,15 @@ def gemini_script(
         ]
         growth_block = (
             "\nGrowth-agent brief from recent YouTube performance:\n"
-            f"- Priority topics: {priorities or 'sport and high-stakes UK news'}.\n"
+            f"- Priority topics: {priorities or 'UK news, politics, economy, health, local and sport when relevant'}.\n"
             f"- Recent 14-day trend: {brief.get('recent_trend', 'flat')} "
             f"({brief.get('recent_confidence', 'low')} confidence); "
             f"top recent topic: {brief.get('recent_top_topic') or 'not enough data'}.\n"
+            "- Treat the top recent topic as performance context, not an instruction "
+            "to lead with it. The bulletin must still lead with the strongest UK news story.\n"
             "- If recent confidence is low, do not change the core format; keep "
-            "sport-first and test one variable at a time.\n"
+            "UK-news-first and test one variable at a time.\n"
+            f"- Lead angle: {brief.get('lead_angle', '')}\n"
             f"- Hook formula: {brief.get('hook_formula', '')}\n"
             f"- Thumbnail formula: {brief.get('thumbnail_formula', '')}\n"
             f"- Comment prompt style: {brief.get('comment_question', '')}\n"
@@ -1098,7 +1095,7 @@ def gemini_script(
 Use exactly {len(selected)} stor{'ies' if len(selected) != 1 else 'y'}. Each story needs 150-210 words of narration explaining what the research says, the method or context, what is still uncertain, and why it matters. Write a 20-30 second intro and a 15-20 second outro. Focus: {focus or 'the supplied research story'}.
 The video should feel like a sharp research briefing, not a press release. Attribute every claim to the supplied source and distinguish findings, forecasts, allegations and opinion."""
     else:
-        format_block = """Create an original 7-9 minute landscape news bulletin with 8 stories. Each story needs 90-120 words of narration explaining what happened, the context and why it matters. Write a 25-35 second intro and a 15-25 second outro. Lead with the strongest sport story when a sport story is genuinely among the most engaging. If there is a major football, cricket, rugby, F1, boxing or darts story, give it the sharpest hook and make it the first or second story. Focus: """ + (focus or "sport-first UK news with the highest-stakes stories") + "."
+        format_block = """Create an original 7-9 minute landscape news bulletin with 8 stories. Each story needs 90-120 words of narration explaining what happened, the context and why it matters. Write a 25-35 second intro and a 15-25 second outro. Lead with the strongest UK news story. Sport is one category, not the default: use a sport lead only when it is genuinely the most consequential or engaging UK story of the day, and include no more than two sport stories unless the editorial focus explicitly asks for sport. Cover a broad UK mix across politics, economy, health, local, technology, weather and sport. Focus: """ + (focus or "UK-news-first with the highest-stakes stories") + "."
     range_from = os.environ.get("UKNOW_RESEARCH_FROM", "").strip()
     range_to = os.environ.get("UKNOW_RESEARCH_TO", "").strip()
     if range_from or range_to:
@@ -1120,15 +1117,15 @@ Also create a 40-55 second vertical Short for YouTube Shorts with this structure
 short_title: max 55 characters, accurate, specific and curiosity-driven, no clickbait, no emojis.
 hook: one spoken sentence, 6-10 words, for the first 3 seconds of the landscape video. Lead with the most consequential fact or concrete stakes. No greeting.
 short_hook: one spoken sentence, 4-8 words, for the first 2 seconds of the Short. Use a specific stake, surprise or question. It must be true and understandable with no prior context.
-short_youtube_title: max 85 characters. Front-load the sport/team/person or strongest UK search keyword and the stakes. Use a curiosity gap only if the video pays it off. No emojis, no all-caps, no "you won't believe". Do not repeat "UK NOW".
+short_youtube_title: max 85 characters. Front-load the strongest UK search keyword, person, place or team and the stakes. Use a curiosity gap only if the video pays it off. No emojis, no all-caps, no "you won't believe". Do not repeat "UK NOW".
 youtube_title: max 90 characters for the landscape video. Same rules, but broader.
 thumbnail_text: 2-4 words, max 28 characters, concrete and high-contrast for mobile. Put the most clickable word last. No misleading claim, no emojis.
-short_thumbnail_text: 2-4 words, max 28 characters, made for the 9:16 Short thumbnail. Use a team, person, competition or stakes word.
+short_thumbnail_text: 2-4 words, max 28 characters, made for the 9:16 Short thumbnail. Use a person, place, team or stakes word.
 thumbnail_badge: 1-3 words, max 18 characters, e.g. "TITLE RACE", "RELEGATION", "RECORD", "NHS CRISIS".
 short_intro: 12-20 words (5-7 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident.
 short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 10-14 seconds each (25-38 words). Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
 short_outro: 8-14 words (3-5 seconds), ask a specific comment question or tell viewers what to do next. No false urgency. If possible, loop back to the opening hook.
-comment_question: one specific question, max 90 characters, that is easy to answer and invites a real opinion or prediction. For sport use a team/player/result angle; for other news use a consequence or priority angle. Do not ask "What do you think?".
+comment_question: one specific question, max 90 characters, that is easy to answer and invites a real opinion or prediction. Lead with the consequence or priority angle for UK news; when sport is the story, a team/player/result angle is fine. Do not ask "What do you think?".
 {trend_block}{growth_block}
 Editorial standards:
 - Attribute every factual claim to its source.
@@ -1335,7 +1332,7 @@ def main():
             collect(), trend_terms=trend_terms, growth_brief=growth_brief
         )
         print(
-            "Sport-led ranking:",
+            "UK news ranking:",
             [(story.get("category"), story.get("engagement_score")) for story in stories[:5]],
         )
 

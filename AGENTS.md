@@ -162,12 +162,13 @@ python scripts/generate_narration.py
   `recordingDetails.locationDescription` and `location`; the description line
   `Location: United Kingdom` is the API-safe workaround. Keep the thumbnail
   render step before upload so `thumbnails.set` has a file.
-- `pipeline/run.py` is sport-led by default. It collects BBC Sport and Sky
-  Sports alongside UK news, ranks stories by sport entity, engagement language,
-  recency and current Google Trends demand, and keeps up to three different
-  sport stories in the editorial mix. `fetch_trends()` uses the public Google
-  Trends RSS feed and needs no API key. Keep the ranking conservative: a sport
-  story must still be current and consequential, never invented or forced.
+- `pipeline/run.py` is UK-news-first by default. It collects BBC Sport and Sky
+  Sports alongside UK news, ranks stories by category balance, engagement
+  language, recency and current Google Trends demand, and caps sport at two
+  stories in the editorial mix. `fetch_trends()` uses the public Google Trends
+  RSS feed and needs no API key. Keep the ranking conservative: a sport story
+  must still be current and consequential, never invented or forced, and sport is
+  one category rather than the default lead.
 - `scripts/youtube_growth.py` is the daily growth agent. It reads channel and
   video statistics from the Data API, optionally reads watch time and Shorts
   views from YouTube Analytics, and writes `frontend/data/youtube-performance.json`
@@ -184,7 +185,7 @@ python scripts/generate_narration.py
   trend and top recent topic. Do not let recent data change strategy on a low
   sample: require at least 5 recent videos, 100 average views and first-seven-day
   analytics for both windows before applying recent-topic, format or title-pattern
-  advice; otherwise keep sport-first and test one variable. The YPP thresholds
+  advice; otherwise keep UK-news-first and test one variable. The YPP thresholds
   are 1,000 subscribers plus 4,000 public watch hours in 12 months, or 1,000
   subscribers plus 10M qualified Shorts views in 90 days. The analytics scope is
   `https://www.googleapis.com/auth/yt-analytics.readonly`; the Data API alone
@@ -251,12 +252,14 @@ python scripts/generate_narration.py
   animated visual intro/outro cards. Stories show 2-3 key points or a
   why-it-matters line. RSS images are optional and off by default; the
   `AI-ASSISTED` label stays visible.
-- `gemini_script` asks for an 8-story, 7-9 minute sport-led landscape bulletin
-  with points and a why-it-matters line, plus 3 short vertical summaries. The
-  prompt requires a separate Short title, Short thumbnail text, badge and
-  comment question. The fallback uses 10 headlines plus RSS summaries, keeps a
-  sport-led mix and compacts them for the Short; the Gemini path is the
-  long-form path.
+- `gemini_script` asks for an 8-story, 7-9 minute UK-news-first landscape
+  bulletin with points and a why-it-matters line, plus 3 short vertical
+  summaries. The prompt requires a separate Short title, Short thumbnail text,
+  badge and comment question. It leads with the strongest UK news story and
+  uses sport only when it is genuinely the biggest story, with no more than two
+  sport stories unless the focus explicitly asks for sport. The fallback uses 10
+  headlines plus RSS summaries, keeps a broad UK news mix and compacts them for
+  the Short; the Gemini path is the long-form path.
 - The production workflow renders landscape at CRF 14 and vertical at CRF 12
   with the slow x264 preset, 320 kbps audio, quality-100 intermediate frames and
   BT.709 colour metadata. The bundled Inter variable font is loaded with

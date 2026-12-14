@@ -1013,7 +1013,7 @@ async function pickResearchStories() {
     if (message) {
       message.textContent = data.ai
         ? `AI picked ${state.research.picks.length} stories for reach and comments. Review the picks, then create a video.`
-        : `Growth editor picked ${state.research.picks.length} stories using sport and engagement scoring. Add GEMINI_API_KEY to use Gemini ranking.`;
+        : `Growth editor picked ${state.research.picks.length} stories using UK news relevance and engagement scoring. Add GEMINI_API_KEY to use Gemini ranking.`;
     }
     if (state.research.picks.length) {
       const top = state.research.results.findIndex((item) => item.url === state.research.picks[0].url);

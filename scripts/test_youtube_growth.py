@@ -94,7 +94,7 @@ class VideoTests(unittest.TestCase):
 
 
 class BriefTests(unittest.TestCase):
-    def test_growth_brief_has_editorial_fields_and_sport_priority(self):
+    def test_growth_brief_has_editorial_fields_and_uk_news_priority(self):
         channel = {"subscribers": 500, "views": 10000, "videos": 20}
         videos = [
             {
@@ -112,12 +112,21 @@ class BriefTests(unittest.TestCase):
             channel, videos, analytics, now=datetime(2026, 12, 14, tzinfo=timezone.utc)
         )
         self.assertEqual(brief["status"], "ok")
+        self.assertEqual(brief["editorial_brief"]["priority_topics"][0], "UK News")
         self.assertIn("Sport", brief["editorial_brief"]["priority_topics"])
+        self.assertIn("UK-news-first", brief["editorial_brief"]["focus"])
+        self.assertTrue(brief["editorial_brief"]["lead_angle"])
         self.assertTrue(brief["editorial_brief"]["hook_formula"])
         self.assertTrue(brief["editorial_brief"]["thumbnail_formula"])
         self.assertTrue(brief["editorial_brief"]["comment_question"])
         self.assertTrue(brief["recommendations"])
         self.assertEqual(brief["performance"]["videos_checked"], 1)
+        self.assertTrue(
+            any("broad UK news mix" in item for item in brief["recommendations"])
+        )
+        self.assertFalse(
+            any("story in every edition" in item for item in brief["recommendations"])
+        )
 
     def test_growth_brief_owns_public_upload_and_discovery_policy(self):
         brief = growth.build_growth_brief(
@@ -229,13 +238,14 @@ class BriefTests(unittest.TestCase):
             {"available": True, "watch_hours_12m": 900, "shorts_views_90d": 200000},
             now=now,
         )
-        self.assertEqual(brief["editorial_brief"]["priority_topics"][0], "Sport")
+        self.assertEqual(brief["editorial_brief"]["priority_topics"][0], "UK News")
+        self.assertIn("Sport", brief["editorial_brief"]["priority_topics"])
         self.assertEqual(brief["editorial_brief"]["recent_top_topic"], "Sport")
         self.assertEqual(brief["performance"]["recent_cohort"]["videos"], 5)
         self.assertEqual(brief["performance"]["recent_cohort"]["basis"], "first_7_days")
         self.assertEqual(brief["performance"]["recent_cohort"]["confidence"], "medium")
         self.assertTrue(
-            any("Recent topic winner: Sport" in item for item in brief["recommendations"])
+            any("Most-viewed recent topic: Sport" in item for item in brief["recommendations"])
         )
         scorecard = brief["performance"]["video_scorecard"]
         sport_row = next(row for row in scorecard if row["id"] == "sport-0")
@@ -280,7 +290,8 @@ class BriefTests(unittest.TestCase):
         self.assertFalse(cohort["sample_sufficient"])
         self.assertEqual(cohort["confidence"], "low")
         self.assertEqual(brief["editorial_brief"]["recent_top_topic"], "")
-        self.assertEqual(brief["editorial_brief"]["priority_topics"][:2], ["Sport", "Economy"])
+        self.assertEqual(brief["editorial_brief"]["priority_topics"][:2], ["UK News", "Economy"])
+        self.assertIn("Sport", brief["editorial_brief"]["priority_topics"])
         self.assertTrue(
             any("Recent data is not reliable" in item for item in brief["recommendations"])
         )

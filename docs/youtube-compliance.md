@@ -231,11 +231,13 @@ last 14 days with the previous 14 days, scores recent topics, formats and title 
 and attaches first-seven-day analytics to recent videos where the API returns them. It
 will not change strategy on a low sample: recent-topic, format and title advice needs at
 least 5 recent videos, 100 average views and first-seven-day analytics for both windows;
-below that it keeps the sport-first default and tests one variable at a time. It prioritises
-sport because current football, cricket, rugby, F1, boxing and darts stories produce
-stronger hooks and repeat viewing, but every sport story must still be current,
-consequential and sourced. Do not force a sport angle onto unrelated news, and do not
-use a misleading thumbnail or title to chase the Shorts-view path.
+below that it keeps the UK-news-first default and tests one variable at a time. It
+covers a broad UK news mix and treats sport as one category. Sport can lead when it is
+genuinely the biggest story, and current football, cricket, rugby, F1, boxing and darts
+stories can produce strong hooks, but every sport story must still be current,
+consequential and sourced. Do not force a sport angle onto unrelated news, do not let
+sport take over the bulletin, and do not use a misleading thumbnail or title to chase the
+Shorts-view path.
 
 ## UK audience targeting
 

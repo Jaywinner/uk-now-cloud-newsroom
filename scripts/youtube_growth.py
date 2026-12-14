@@ -603,11 +603,6 @@ def monetisation_progress(subscribers, watch_hours, shorts_views_90d):
 def build_recommendations(progress, videos, top, analytics_available=True, cohort=None):
     recommendations = []
     cohort = cohort or {}
-    sports = [
-        video
-        for video in videos
-        if (video.get("topic") or infer_topic(video.get("title"))) == "Sport"
-    ]
     shorts = [video for video in videos if (video.get("format") or "landscape") == "short"]
     comments_per_1k = 0.0
     if videos:
@@ -615,17 +610,17 @@ def build_recommendations(progress, videos, top, analytics_available=True, cohor
         comments = sum(int(video.get("comments") or 0) for video in videos)
         comments_per_1k = round(comments / views * 1000, 2)
 
-    if sports:
-        best_sport = max(sports, key=video_score)
+    known_topics = [row for row in top or [] if row.get("topic") != "Other"]
+    if known_topics:
+        best_topic = known_topics[0]
         recommendations.append(
-            "Sport is your strongest reach lever: keep one football, cricket, rugby, F1, "
-            f"boxing or darts story in every edition. Best recent sport video: "
-            f"“{best_sport.get('title', '')}”."
+            f"Most-viewed recent topic: {best_topic['topic']} ({best_topic['views']} views). "
+            "Keep a broad UK news mix and lead with the strongest story, whatever the topic."
         )
     else:
         recommendations.append(
-            "Add one current sport story to every edition. Sport is the priority growth "
-            "vertical and gives Shorts a natural team/player/result hook."
+            "Keep a broad UK news mix across politics, economy, health, local, technology, "
+            "weather and sport. Sport is one category, not the default lead."
         )
     if shorts:
         recommendations.append(
@@ -639,13 +634,14 @@ def build_recommendations(progress, videos, top, analytics_available=True, cohor
         )
     if progress["paths"]["watch_hours"]["progress"] < progress["paths"]["shorts_views"]["progress"]:
         recommendations.append(
-            "The fastest YPP path is currently Shorts views. Post at least one sport Short "
-            "daily and reuse the best long-form story as a 3-part Short series."
+            "The fastest YPP path is currently Shorts views. Post at least one Short daily "
+            "from the strongest story, whatever the topic, and reuse the best long-form "
+            "story as a 3-part Short series."
         )
     else:
         recommendations.append(
             "The fastest YPP path is currently watch hours. Tighten the landscape bulletin "
-            "to 7-9 minutes, put the strongest sport story first and cut slow intros."
+            "to 7-9 minutes, put the strongest UK news story first and cut slow intros."
         )
     if cohort.get("videos", 0) >= 3:
         basis = (
@@ -656,7 +652,7 @@ def build_recommendations(progress, videos, top, analytics_available=True, cohor
         if cohort.get("confidence") == "low":
             recommendations.append(
                 f"Recent data is not reliable enough to change strategy: {cohort['videos']} "
-                f"videos average {cohort['average_views']:.0f} {basis}. Keep the sport-first "
+                f"videos average {cohort['average_views']:.0f} {basis}. Keep the UK-news-first "
                 f"default and test one variable at a time until the 14-day cohort has at least "
                 f"{MIN_COHORT_VIDEOS} videos, {MIN_COHORT_AVERAGE_VIEWS} average views and "
                 "first-7-day analytics for both windows."
@@ -731,11 +727,11 @@ def build_recommendations(progress, videos, top, analytics_available=True, cohor
         )
     recommendations.append(
         "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the "
-        "team, player, competition or stakes word, not the channel name."
+        "person, place, team or stakes word, not the channel name."
     )
     recommendations.append(
-        "Title rule: front-load the team/person and the consequence in the first 40 characters; "
-        "use a question only when the video answers it."
+        "Title rule: front-load the person/place/team and the consequence in the first 40 "
+        "characters; use a question only when the video answers it."
     )
     return recommendations
 
@@ -767,15 +763,25 @@ def build_growth_brief(
         analytics_available=bool(analytics.get("available")),
         cohort=cohort,
     )
-    priority = [row["topic"] for row in recent_topics if row["topic"] != "Other"][:4]
-    if "Sport" not in priority:
-        priority.insert(0, "Sport")
+    priority = ["UK News"]
+    for row in recent_topics:
+        topic = row["topic"]
+        if topic in {"Other", "Sport", "UK News"} or topic in priority:
+            continue
+        priority.append(topic)
+        if len(priority) >= 4:
+            break
+    for topic in ("Sport", "Politics", "Economy", "Health", "Local"):
+        if len(priority) >= 5:
+            break
+        if topic not in priority:
+            priority.append(topic)
     discovery = build_discovery(recent_topics, ranked_recent or ranked)
     top_recent = [
         row for row in cohort.get("top_topics") or [] if row.get("name") != "Other"
     ]
     editorial_brief = {
-        "focus": "Sport-first UK news with a strong comment prompt",
+        "focus": "UK-news-first with sport as one part of the mix and a strong comment prompt",
         "priority_topics": priority[:5],
         "search_terms": discovery["search_terms"][:10],
         "recent_trend": cohort.get("trend", "flat"),
@@ -784,31 +790,32 @@ def build_growth_brief(
         "recent_top_topic": (
             top_recent[0]["name"] if cohort["confidence"] != "low" and top_recent else ""
         ),
-        "sports_angle": (
-            "Lead with the biggest current football, cricket, rugby, F1, boxing or darts "
-            "story. Name the team, player or competition in the first two seconds."
+        "lead_angle": (
+            "Lead with the strongest UK news story. Sport is one category: use it when it "
+            "is genuinely the biggest story, and never force a sport angle onto unrelated news."
         ),
         "hook_formula": (
-            "4-8 word true stake, then an open loop. Example shape: 'Arsenal just made the "
-            "title race uncomfortable.' No greeting, no 'today', no fake shock."
+            "4-8 word true stake, then an open loop. Example shape: 'NHS waiting lists just "
+            "hit another record.' No greeting, no 'today', no fake shock."
         ),
         "thumbnail_formula": (
-            "2-4 words, one yellow keyword, one red badge, high contrast. Put the team, "
-            "player, competition or consequence in the last word."
+            "2-4 words, one yellow keyword, one red badge, high contrast. Put the person, "
+            "place, team or consequence in the last word."
         ),
         "comment_question": (
-            "Ask one binary prediction or identity question: 'Who wins it from here?' or "
-            "'Should he stay?'. Avoid 'What do you think?'."
+            "Ask one binary priority or prediction question: 'Should this be the first fix?' "
+            "or 'Would this change your vote?'. Avoid 'What do you think?'."
         ),
         "title_formula": (
-            "Front-load the team/person and stakes in the first 40 characters; keep the "
-            "curiosity gap honest and pay it off in the video."
+            "Front-load the person, place or team and the stakes in the first 40 characters; "
+            "keep the curiosity gap honest and pay it off in the video."
         ),
         "avoid": [
             "Generic 'UK news today' openings",
             "Clickbait the video cannot pay off",
             "Invented quotes, conflict or statistics",
             "Slow channel idents before the hook",
+            "Sport-only framing of unrelated news",
         ],
     }
     return {

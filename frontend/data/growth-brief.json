@@ -832,20 +832,21 @@
     "analytics_error": ""
   },
   "recommendations": [
-    "Sport is your strongest reach lever: keep one football, cricket, rugby, F1, boxing or darts story in every edition. Best recent sport video: “British Heavyweight Boxing Era Ends as Fury and Joshua Depart  #Shorts”.",
+    "Most-viewed recent topic: Sport. Keep a broad UK news mix and lead with the strongest story, whatever the topic.",
     "Use Shorts as the discovery engine: lead with a 2-second true stake, then an open loop and a 45-55 second payoff. Do not make the Short a trailer for the long video.",
-    "The fastest YPP path is currently watch hours. Tighten the landscape bulletin to 7-9 minutes, put the strongest sport story first and cut slow intros.",
-    "Recent data is not reliable enough to change strategy: 37 videos average 9 views. Keep the sport-first default and test one variable at a time until the 14-day cohort has at least 5 videos, 100 average views and first-7-day analytics for both windows.",
-    "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the team, player, competition or stakes word, not the channel name.",
-    "Title rule: front-load the team/person and the consequence in the first 40 characters; use a question only when the video answers it."
+    "The fastest YPP path is currently watch hours. Tighten the landscape bulletin to 7-9 minutes, put the strongest UK news story first and cut slow intros.",
+    "Recent data is not reliable enough to change strategy: 37 videos average 9 views. Keep the UK-news-first default and test one variable at a time until the 14-day cohort has at least 5 videos, 100 average views and first-7-day analytics for both windows.",
+    "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the person, place, team or stakes word, not the channel name.",
+    "Title rule: front-load the person/place/team and the consequence in the first 40 characters; use a question only when the video answers it."
   ],
   "editorial_brief": {
-    "focus": "Sport-first UK news with a strong comment prompt",
+    "focus": "UK-news-first with sport as one part of the mix and a strong comment prompt",
     "priority_topics": [
-      "Sport",
+      "UK News",
       "Health",
       "Politics",
-      "Economy"
+      "Economy",
+      "Sport"
     ],
     "search_terms": [
       "UK news",
@@ -863,11 +864,11 @@
     "recent_confidence": "low",
     "recent_sample_sufficient": false,
     "recent_top_topic": "",
-    "sports_angle": "Lead with the biggest current football, cricket, rugby, F1, boxing or darts story. Name the team, player or competition in the first two seconds.",
-    "hook_formula": "4-8 word true stake, then an open loop. Example shape: 'Arsenal just made the title race uncomfortable.' No greeting, no 'today', no fake shock.",
-    "thumbnail_formula": "2-4 words, one yellow keyword, one red badge, high contrast. Put the team, player, competition or consequence in the last word.",
-    "comment_question": "Ask one binary prediction or identity question: 'Who wins it from here?' or 'Should he stay?'. Avoid 'What do you think?'.",
-    "title_formula": "Front-load the team/person and stakes in the first 40 characters; keep the curiosity gap honest and pay it off in the video.",
+    "lead_angle": "Lead with the strongest UK news story. Sport is one category: use it when it is genuinely the biggest story, and never force a sport angle onto unrelated news.",
+    "hook_formula": "4-8 word true stake, then an open loop. Example shape: 'NHS waiting lists just hit another record.' No greeting, no 'today', no fake shock.",
+    "thumbnail_formula": "2-4 words, one yellow keyword, one red badge, high contrast. Put the person, place, team or consequence in the last word.",
+    "comment_question": "Ask one binary priority or prediction question: 'Should this be the first fix?' or 'Would this change your vote?'. Avoid 'What do you think?'.",
+    "title_formula": "Front-load the person, place or team and the stakes in the first 40 characters; keep the curiosity gap honest and pay it off in the video.",
     "avoid": [
       "Generic 'UK news today' openings",
       "Clickbait the video cannot pay off",
