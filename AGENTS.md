@@ -130,7 +130,9 @@ python scripts/generate_narration.py
   inside 10,000 units. Raise those flags only after a quota increase. The
   helper `scripts/youtube_auth.py` obtains the refresh token. A manual run
   bypasses the cadence. The upload step is `continue-on-error`; a YouTube
-  failure must not block the dashboard. The README also documents the Google
+  failure must not block the dashboard. A channel-level `uploadLimitExceeded` is
+  separate from API quota; when it appears, stop manual uploads for the day and
+  let the next scheduled run retry after the reset. The README also documents the Google
   OAuth 2.0 Playground as a no-PC route; that route uses a Web application
   client with the `https://developers.google.com/oauthplayground` redirect URI,
   and the refresh token must belong to the same client ID/secret. The upload
