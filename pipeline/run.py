@@ -1070,6 +1070,11 @@ def gemini_script(
     growth_block = ""
     if brief:
         priorities = ", ".join(str(item) for item in brief.get("priority_topics", []) if item)
+        search_terms = [
+            str(term).strip()
+            for term in (brief.get("search_terms") or [])
+            if str(term).strip()
+        ]
         growth_block = (
             "\nGrowth-agent brief from recent YouTube performance:\n"
             f"- Priority topics: {priorities or 'sport and high-stakes UK news'}.\n"
@@ -1077,6 +1082,9 @@ def gemini_script(
             f"- Thumbnail formula: {brief.get('thumbnail_formula', '')}\n"
             f"- Comment prompt style: {brief.get('comment_question', '')}\n"
             f"- Title formula: {brief.get('title_formula', '')}\n"
+            f"- Rankable search terms: {', '.join(search_terms) or 'UK news, UK headlines'}.\n"
+            "- Put the strongest relevant search term in the first 40 characters of "
+            "youtube_title and short_youtube_title. Use it naturally; never keyword-stuff.\n"
             "- Do not sacrifice accuracy for a hook. Never invent stakes, conflict or quotes.\n"
         )
     clip_count = 1 if specific else min(3, len(selected))
@@ -1355,6 +1363,13 @@ def main():
         print("Gemini script unavailable; using fallback:", ex)
         script = fallback_script(stories, focus, research=research, specific=specific)
     script["trend_terms"] = trend_terms[:10]
+    discovery = growth_brief.get("discovery") or {}
+    script["search_terms"] = [
+        str(term).strip()
+        for term in (discovery.get("search_terms") or [])
+        if str(term).strip()
+    ]
+    script["promotion"] = growth_brief.get("promotion") or {}
     validate_images(script)
     vertical = build_vertical(script)
 

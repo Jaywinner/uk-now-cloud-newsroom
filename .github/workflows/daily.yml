@@ -51,7 +51,7 @@ on:
       upload_privacy:
         description: "private, unlisted or public"
         required: false
-        default: "private"
+        default: "public"
       upload_metadata_url:
         description: "Optional archive metadata sidecar for a manual YouTube upload"
         required: false

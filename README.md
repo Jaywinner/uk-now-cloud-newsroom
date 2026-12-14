@@ -9,7 +9,7 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 - Netlify Blobs stores approval decisions and job records on Netlify. The Render service uses a local JSON file at `UKNOW_DATA_DIR`; see the Render section for the free-plan caveat.
 - The Research desk can search a UK publication date range, verify each publisher's own date, choose a specific story, or let Gemini rank the best stories for reach and engagement. It dispatches a focused research video with a matching Short.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
-- YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media.
+- YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working. The growth brief controls the default: two editions per day, public, with a landscape full video and a vertical Short, and marked as synthetic media.
 - The vertical Short is built for retention: a two-second hook, an open loop, up to three 10-14 second chapters, a next-story tease, and a Shorts-safe text card that stays above YouTube's bottom controls and left of the right-hand action rail. The daily Short targets 40-55 seconds and uses its own short title, thumbnail text, intro, comment question and outro instead of the long bulletin copy.
 - The daily edition is sport-led: current BBC Sport and Sky Sports stories are ranked alongside UK news, up to three different sport stories lead the mix, and Google Trends search demand is used to sharpen hooks and tags. The growth agent closes the loop from YouTube performance back into story selection and metadata.
 - RSS images are off by default. The videos use original animated category visuals, and the public stories JSON contains headlines, sources and links only. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images.
@@ -138,7 +138,7 @@ python scripts/notify_approval.py
 
 To test the real delivery path without producing a new edition, run **Actions → Test approval email → Run workflow**. It emails the current pending videos using the same repository secrets.
 
-If YouTube OAuth is configured, the workflow uploads private videos before the email. The email is still the review alert: approve or reject in the dashboard, then publish or manage the private upload in YouTube Studio. To upload only after approval, leave the YouTube secrets unset or set `YOUTUBE_UPLOAD_FORMATS` to `none`; use the dashboard upload button after approval.
+If YouTube OAuth is configured, the workflow uploads public videos before the email. The email is still the review alert: approve or reject in the dashboard, then review or manage the public upload in YouTube Studio. To upload only after approval, set `YOUTUBE_PRIVACY_STATUS=private`, leave the YouTube secrets unset, or set `YOUTUBE_UPLOAD_FORMATS` to `none`; use the dashboard upload button after approval.
 
 ## How the data and videos move
 
@@ -149,7 +149,7 @@ The production workflow:
 3. Generates narration with Gemini TTS, falling back to the calm Edge neural voice if Gemini is rate-limited or unavailable.
 4. Renders `uk-now-landscape.mp4` as an 8-10 minute long-form bulletin with 8 stories, key points and a why-it-matters line, plus `uk-now-vertical.mp4` as the short. Both use the UK NOW logo, the logo palette (navy, red, blue and white), original category visuals, a headline ticker and a waveform. RSS images are off by default.
 5. Uploads `uk-now-landscape.mp4` and `uk-now-vertical.mp4` as assets on the `latest` GitHub Release.
-6. Uploads to YouTube when the OAuth secrets are configured. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media. A quota error is logged without failing the edition.
+6. Uploads to YouTube when the OAuth secrets are configured. The growth brief controls the default: two editions per day, public, with a landscape full video and a vertical Short, and marked as synthetic media. A quota error is logged without failing the edition.
 7. Writes `frontend/data/stories.json` and `frontend/data/videos.json` and commits them to `main`. The public stories JSON contains headlines, sources and links only; publisher summaries and images are not republished. The JSON includes a `youtube_url` when an upload succeeded.
 8. Sends an approval email with dashboard and preview links when the SMTP secrets are configured.
 
@@ -181,7 +181,7 @@ Free tiers change. Verify current terms before a production launch.
 - The Remotion composition uses the UK NOW logo, the logo palette (navy, red, blue and white), original animated category visuals, kinetic headlines, a headline ticker and a waveform. Stories show key points and a why-it-matters line instead of repeating the narration, and the intro and outro use visual cards rather than full paragraphs. It is not a photorealistic avatar or lip-sync.
 - RSS images are off by default. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images; otherwise the videos use original gradients, rings and category graphics.
 - The pipeline uses RSS headlines and summaries as research notes. The public dashboard republishes only headlines, sources and links, not the publisher summaries or images.
-- The YouTube upload is private by default and limited to two editions per day. Publishing is a human step: review the private upload, the sources and the AI disclosure, then make it public in YouTube Studio.
+- The YouTube upload is public by default through the growth brief and limited to two editions per day. Review the public upload, the sources and the AI disclosure; set `YOUTUBE_PRIVACY_STATUS=private` if you want to restore a human publishing gate.
 - The vertical is the Shorts format. The landscape is now the long-form 8-10 minute bulletin, which is the format that can build 4,000 watch hours. Keep the human review; the long-form script is AI-assisted and must be checked. The two-hour schedule produces more editions than the channel uploads; the YouTube default is two a day. See `docs/youtube-compliance.md`.
 - YouTube does not let an ordinary channel restrict viewing to the UK. Set your country of residence truthfully; target UK viewers with British English, UK topics, GBP and UK times, then measure the UK share in YouTube Analytics. See `docs/youtube-compliance.md`.
 - AI-assisted production is disclosed on screen, in the YouTube description and through the API `containsSyntheticMedia` flag. Keep the disclosure; do not describe the videos as human-written or human-presented.
@@ -262,7 +262,7 @@ If a model is unavailable, the pipeline tries the next one. The chosen provider 
 
 The workflow can upload the landscape video, the vertical Short, or both to a YouTube channel. It is skipped when the OAuth secrets are missing, so the dashboard and release keep working without it.
 
-Each upload now uses the full YouTube metadata surface available to the API: an attention-led title, a separate `short_youtube_title` for Shorts, a 3-second spoken and on-screen hook, a 2-4 word thumbnail caption plus a red `thumbnail_badge`, a specific `comment_question`, a description with the hook, story list, sources, location, subscribe CTA and 5 hashtags, UK-focused tags plus Google Trends and YouTube trend terms, chapters for the long video, `en-GB` language, category 25, made-for-kids, synthetic-media, embeddable, licence and public-stats flags, and a `recordingDate`.
+Each upload now uses the full YouTube metadata surface available to the API: an attention-led title, a separate `short_youtube_title` for Shorts, a 3-second spoken and on-screen hook, a 2-4 word thumbnail caption plus a red `thumbnail_badge`, a specific `comment_question`, a description with the hook, story list, sources, location, growth-promotion CTA, rankable search-term line, subscribe CTA and 5 hashtags, UK-focused tags plus growth search terms, Google Trends and YouTube trend terms, chapters for the long video, `en-GB` language, category 25, made-for-kids, synthetic-media, embeddable, licence and public-stats flags, and a `recordingDate`.
 
 The workflow renders two custom thumbnails (`1280x720` landscape and `1080x1920` vertical) and uploads them with `thumbnails.set`. It also generates and uploads an English (UK) SRT caption track from the exact narration timings, adds a first comment with an engagement question, and adds each video to the daily playlist plus an evergreen `UK NOW | UK News Explained` playlist. The vertical Short also goes into `UK NOW Shorts`. The description is updated once with the daily playlist link.
 
@@ -275,7 +275,7 @@ Each day's landscape and Short are added to a daily playlist such as `UK NOW Dai
 - `frontend/data/youtube-performance.json` for the dashboard panel.
 - `frontend/data/growth-brief.json` for the next production run.
 
-The brief names priority topics, a sport-first angle, hook and thumbnail formulas, a comment-question style and the main monetisation gap. `pipeline/run.py` reads it before Gemini writes the next edition, so the agent's recommendations change story selection and metadata automatically. The dashboard shows subscribers, watch hours, Shorts views, monetisation progress and the current recommendations.
+The brief names priority topics, a sport-first angle, hook and thumbnail formulas, a comment-question style, rankable search terms and the main monetisation gap. It also owns the `upload_policy` (public by default, notify subscribers, United Kingdom location, category and language), `discovery` terms and channel `promotion` copy. `pipeline/run.py` reads it before Gemini writes the next edition, so the agent's recommendations change story selection and metadata automatically. `scripts/upload_youtube.py` reads the same brief, so the next upload follows the growth policy without a separate setting. The dashboard shows subscribers, watch hours, Shorts views, monetisation progress and the current recommendations.
 
 The YPP targets encoded in the agent are the current official ones: 1,000 subscribers plus 4,000 qualified public watch hours in 12 months, or 1,000 subscribers plus 10 million qualified Shorts views in 90 days. The agent reports both paths and the smaller gap. The Data API alone cannot prove watch hours, so re-run `scripts/youtube_auth.py` after adding the analytics scope; the helper now requests both `.../auth/youtube` and `.../auth/yt-analytics.readonly` by default. The workflow skips cleanly if the YouTube secrets are missing and does not block production.
 
@@ -297,7 +297,7 @@ YouTube deprecated and now clears `recordingDetails.locationDescription` and `re
 5. Add repository secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN` in **Settings → Secrets and variables → Actions**.
 6. Add repository variables (optional):
    - `YOUTUBE_OAUTH_SCOPE`: `https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/yt-analytics.readonly` (default). Add `https://www.googleapis.com/auth/youtube.force-ssl` when you want caption and comment uploads. If you override this variable, keep the analytics scope or the growth agent cannot read watch time.
-   - `YOUTUBE_PRIVACY_STATUS`: `private` (default), `unlisted` or `public`. Keep `private` until your review process is reliable. Set `public` only if you want the workflow to publish without a manual review.
+   - `YOUTUBE_PRIVACY_STATUS`: optional override: `private`, `unlisted` or `public`. The growth brief sets the default to `public`. Use `private` if you want to restore the human review gate.
    - `YOUTUBE_UPLOAD_FORMATS`: `landscape,vertical` (default; landscape full video plus vertical Short) or `landscape`.
    - `YOUTUBE_UPLOAD_HOURS`: `6,18` (default; two editions per day) or a comma list of UTC hours. Set `*` to upload on every scheduled run.
    - `YOUTUBE_UPLOAD_EVERY_HOURS`: only used with `YOUTUBE_UPLOAD_HOURS=*`; default `2`. Use `4` to reduce.
@@ -322,7 +322,7 @@ YouTube deprecated and now clears `recordingDetails.locationDescription` and `re
    - `YOUTUBE_PUBLISH_AT`: optional RFC 3339 schedule time. Only used when privacy is `private`.
    - `YOUTUBE_CHANNEL_URL`: optional subscribe/channel link added to the description.
    - `YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST`: `true` (default). Appends the daily playlist link after upload.
-7. Run the workflow manually once to test. A manual run uploads regardless of the cadence; scheduled runs use the cadence. The first upload is private; open YouTube Studio → Content to review and publish it.
+7. Run the workflow manually once to test. A manual run uploads regardless of the cadence; scheduled runs use the cadence. The growth brief makes the upload public by default; set `YOUTUBE_PRIVACY_STATUS=private` or choose **Private** on a manual run if you want to review first.
 
 ### Dashboard YouTube controls
 
@@ -374,7 +374,7 @@ python youtube_auth.py
 
 The helper prompts for the Desktop client ID and secret, opens the browser, and prints the refresh token. The rest of the repository is not required.
 
-The default YouTube quota allows about six uploads per day; the four-upload default (two editions, each landscape plus Short) leaves headroom. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud before uploading every run. The four-upload default is deliberate: YouTube's inauthentic-content policy treats mass-produced, repetitive uploads as a monetisation risk. The videos are private until you publish them. The dashboard links a private upload to **YouTube Studio**, because a private watch link asks the viewer to sign in; set `YOUTUBE_PRIVACY_STATUS=unlisted` if you want the normal watch link to work without a Google login. See `docs/youtube-compliance.md` for the editorial and monetisation rules.
+The default YouTube quota allows about six uploads per day; the four-upload default (two editions, each landscape plus Short) leaves headroom. If a run hits the quota, the log shows a warning and the dashboard edition still publishes. Request a quota increase in Google Cloud before uploading every run. The four-upload default is deliberate: YouTube's inauthentic-content policy treats mass-produced, repetitive uploads as a monetisation risk. The growth brief makes videos public by default. Set `YOUTUBE_PRIVACY_STATUS=private` if you want a review gate; a private watch link asks the viewer to sign in, so the dashboard links it to **YouTube Studio**. See `docs/youtube-compliance.md` for the editorial and monetisation rules.
 
 ### Video archive and dashboard history
 

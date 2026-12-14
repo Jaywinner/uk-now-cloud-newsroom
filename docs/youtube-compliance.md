@@ -53,9 +53,9 @@ detail.
 - The video shows an `AI-ASSISTED` label. The YouTube upload sets
   `status.containsSyntheticMedia`, `defaultLanguage` and `defaultAudioLanguage` to
   `en-GB`, and the description carries the AI disclosure and sources.
-- YouTube uploads default to **private** and **two editions per day** (06:00 and 18:00
-  UTC). Publishing is a human step. Do not switch to public until your review process is
-  reliable.
+- YouTube uploads default to **public** through the growth brief, with **two editions per
+  day** (06:00 and 18:00 UTC). Set `YOUTUBE_PRIVACY_STATUS=private` when you need a human
+  publishing gate.
 
 ## Channel setup
 
@@ -255,14 +255,15 @@ not just total views. Adjust the schedule after about 30 days of data.
 3. Generate an original script with AI assistance.
 4. Check names, dates, numbers, quotes, allegations and uncertainty.
 5. Render the video with original visuals and the AI label.
-6. Upload to YouTube as **private**.
-7. A human reviews the video, sources, thumbnail and description.
-8. Publish in YouTube Studio when satisfied.
+6. Upload to YouTube as **public** under the growth brief's `upload_policy`.
+7. Review the public video, sources, thumbnail and description after upload.
+8. Use `YOUTUBE_PRIVACY_STATUS=private` when you need a human gate before publishing.
 9. Keep the dashboard approval record for your own audit trail.
 
-Do not set `YOUTUBE_PRIVACY_STATUS=public` until the review step is reliable. Automatic
-public publishing removes the human gate that YouTube's reused-content and
-inauthentic-content reviews expect.
+Automatic public publishing removes the pre-publish human gate. Keep the
+editorial checks, source links and synthetic-media disclosure in place, and
+switch to `YOUTUBE_PRIVACY_STATUS=private` if the review process is not reliable.
+YouTube's reused-content and inauthentic-content rules still apply.
 
 ## Video metadata, chapters and daily playlists
 
@@ -280,19 +281,22 @@ The upload script now prepares the YouTube listing before it calls the API:
   brand and date. Uploaded with `thumbnails.set`; the vertical falls back to
   the landscape image if YouTube rejects the vertical file.
 - **Description:** the hook, intro, dated line, `Location: United Kingdom`,
-  tap-to-jump chapters, the story list with why-it-matters notes, source URLs,
-  subscribe CTA, editorial caveats, the AI disclosure and five hashtags.
+  growth-promotion line, tap-to-jump chapters, the story list with
+  why-it-matters notes, source URLs, subscribe CTA, rankable search-term line,
+  editorial caveats, the AI disclosure and five hashtags.
 - **Chapters:** built from the exact narration timings, so the timestamps match
   the rendered video. YouTube needs at least three chapters, a `00:00` first
   chapter and at least ten seconds per chapter; the script omits chapters when
   those conditions are not met. Shorts do not get long-video chapters.
-- **Tags:** UK news, British news, the source names, story categories, date,
-  relevant headline keywords and current UK news trend terms from
+- **Tags:** the growth brief's rankable search terms, UK news, British news, the
+  source names, story categories, date, relevant headline keywords and current
+  UK news trend terms from
   `videos.list?chart=mostPopular&regionCode=GB`, capped at YouTube's
   500-character limit.
 - **Captions:** an English (UK) SRT track generated from the exact narration
   timings and uploaded with `captions.insert` when the token has the scope.
-- **Engagement:** a first comment asks which story to follow next.
+- **Engagement:** a first comment asks which story to follow next and carries
+  the growth brief's subscribe CTA.
 - **Playlists:** `UK NOW Daily | <date>`, the evergreen
   `UK NOW | UK News Explained` library, and `UK NOW Shorts`. The script reuses
   an existing playlist with the same title and skips duplicate video IDs, so a

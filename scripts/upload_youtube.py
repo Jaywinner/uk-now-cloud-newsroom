@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output"
 REMOTION_OUT = ROOT / "remotion" / "out"
+GROWTH_BRIEF = ROOT / "frontend" / "data" / "growth-brief.json"
 API_SCOPE = (
     os.environ.get("YOUTUBE_OAUTH_SCOPE") or "https://www.googleapis.com/auth/youtube"
 ).strip()
@@ -18,6 +19,16 @@ FPS = 30
 CHAPTER_MIN_SECONDS = 10
 MAX_TAGS = 30
 DEFAULT_LOCATION = "United Kingdom"
+DEFAULT_SEARCH_TERMS = [
+    "UK news",
+    "UK news today",
+    "UK headlines",
+    "British news",
+    "UK news explained",
+    "UK politics",
+    "UK economy",
+    "UK sport",
+]
 DISCLAIMER = (
     "AI-assisted production. The script, narration and graphics are generated with AI "
     "assistance. Check the original sources before relying on any detail."
@@ -65,6 +76,40 @@ def env(name, default=""):
 def env_bool(name, default=True):
     value = env(name, "true" if default else "false").lower()
     return value not in {"0", "false", "no", "off"}
+
+
+def load_growth_brief():
+    try:
+        data = json.loads(GROWTH_BRIEF.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def resolve_privacy(value, policy=None):
+    policy = policy or {}
+    candidate = str(value or policy.get("privacy_status") or "public").strip().lower()
+    return candidate if candidate in {"private", "unlisted", "public"} else "public"
+
+
+def resolve_location(value, policy=None):
+    policy = policy or {}
+    return str(value or policy.get("location") or DEFAULT_LOCATION).strip()
+
+
+def unique_terms(*groups, limit=30):
+    terms = []
+    seen = set()
+    for group in groups:
+        for term in group or []:
+            clean = " ".join(str(term or "").split()).strip(" ,.;:-")
+            key = clean.lower()
+            if clean and key not in seen:
+                seen.add(key)
+                terms.append(clean)
+            if len(terms) >= limit:
+                return terms
+    return terms
 
 
 def should_upload(now, interval_hours):
@@ -283,7 +328,7 @@ def limit_tags(tags):
     return result
 
 
-def build_tags(script, stories, fmt, now, trend_terms=None):
+def build_tags(script, stories, fmt, now, trend_terms=None, search_terms=None):
     tags = [
         "UK news",
         "UK news today",
@@ -294,6 +339,7 @@ def build_tags(script, stories, fmt, now, trend_terms=None):
         "news",
         "United Kingdom news",
     ]
+    tags.extend(search_terms or [])
     if fmt == "vertical":
         tags += ["Shorts", "YouTube Shorts", "UK news Shorts"]
     sport_text = " ".join(
@@ -333,10 +379,10 @@ def build_tags(script, stories, fmt, now, trend_terms=None):
     return limit_tags(tags)
 
 
-def hashtags_for(fmt, stories=None):
-    tags = ["#UKNews", "#UKNOW", "#BritishNews", "#News"]
-    if fmt == "vertical":
-        tags.insert(0, "#Shorts")
+def hashtags_for(fmt, stories=None, growth_hashtags=None):
+    mandatory = ["#Shorts"] if fmt == "vertical" else []
+    mandatory += ["#UKNews", "#UKNOW"]
+    category_tags = []
     categories = {
         (story.get("category") or "").strip().replace(" ", "")
         for story in (stories or [])
@@ -344,8 +390,15 @@ def hashtags_for(fmt, stories=None):
     }
     for category in sorted(categories):
         if category.lower() not in {"uknews", "news"}:
-            tags = tags[:4] + [f"#{category}"]
+            category_tags.append(f"#{category}")
             break
+    tags = unique_terms(
+        mandatory,
+        growth_hashtags or [],
+        category_tags,
+        ["#BritishNews", "#News"],
+        limit=10,
+    )
     return " ".join(tags[:5])
 
 
@@ -364,10 +417,23 @@ def build_metadata(
     license_type="youtube",
     public_stats=True,
     publish_at="",
+    search_terms=None,
+    promotion=None,
+    growth_hashtags=None,
+    category_id=CATEGORY_ID,
+    default_language="en-GB",
+    default_audio_language="en-GB",
 ):
     now = now or datetime.now(timezone.utc)
     stories = script.get("short_clips") if fmt == "vertical" else script.get("stories")
     stories = stories or script.get("stories") or []
+    promotion = promotion or {}
+    search_terms = unique_terms(
+        search_terms or [],
+        script.get("search_terms") or [],
+        DEFAULT_SEARCH_TERMS,
+        limit=18,
+    )
     title = build_title(script, fmt, now, title_override)
     chapters = build_chapters(script, timings) if fmt == "landscape" else []
 
@@ -387,6 +453,9 @@ def build_metadata(
         f"Location: {location or DEFAULT_LOCATION}.",
         "",
     ]
+    promo_intro = str(promotion.get("description_intro") or "").strip()
+    if promo_intro:
+        lines += [promo_intro, ""]
     if chapters:
         lines += ["Chapters:"] + [f"{chapter['time']} {chapter['title']}" for chapter in chapters]
         lines.append("")
@@ -410,13 +479,21 @@ def build_metadata(
     comment_question = (script.get("comment_question") or "").strip()
     if comment_question:
         lines += [comment_question, ""]
+    channel_cta = str(promotion.get("channel_cta") or "").strip()
     lines += [
-        "Subscribe to UK NOW for the next briefing. Which story should we follow next? Tell us in the comments.",
+        channel_cta
+        or "Subscribe to UK NOW for the next briefing. Which story should we follow next? Tell us in the comments."
     ]
-    channel_url = env("YOUTUBE_CHANNEL_URL")
+    channel_url = env("YOUTUBE_CHANNEL_URL") or str(promotion.get("channel_url") or "").strip()
     if channel_url:
         lines.append(channel_url)
     lines.append("")
+
+    if search_terms:
+        lines += [
+            "More UK coverage: " + ", ".join(search_terms[:8]) + ".",
+            "",
+        ]
 
     lines += ["Sources:"]
     for story in stories:
@@ -432,7 +509,7 @@ def build_metadata(
         lines += ["", "Editorial notes:"] + [f"- {note}" for note in caveats[:4]]
     lines += ["", DISCLAIMER]
 
-    hashtag_line = hashtags_for(fmt, stories)
+    hashtag_line = hashtags_for(fmt, stories, growth_hashtags)
     limit = 5000 - len(hashtag_line) - 2
     description = "\n".join(lines).strip()
     if len(description) > limit:
@@ -454,10 +531,17 @@ def build_metadata(
         "snippet": {
             "title": title,
             "description": description,
-            "tags": build_tags(script, stories, fmt, now, trend_terms=trend_terms),
-            "categoryId": CATEGORY_ID,
-            "defaultLanguage": "en-GB",
-            "defaultAudioLanguage": "en-GB",
+            "tags": build_tags(
+                script,
+                stories,
+                fmt,
+                now,
+                trend_terms=trend_terms,
+                search_terms=search_terms,
+            ),
+            "categoryId": category_id,
+            "defaultLanguage": default_language,
+            "defaultAudioLanguage": default_audio_language,
         },
         "status": status,
         "recordingDetails": {
@@ -549,7 +633,7 @@ def upload_captions(youtube, video_id, fmt, script, timings):
     return True, ""
 
 
-def first_comment_text(script, fmt):
+def first_comment_text(script, fmt, promotion=None):
     stories = script.get("short_clips") if fmt == "vertical" else script.get("stories")
     stories = stories or script.get("stories") or []
     headline = ""
@@ -562,17 +646,21 @@ def first_comment_text(script, fmt):
         question = "Which story should UK NOW follow next? Tell us in the comments."
         if headline:
             question = f"What should UK NOW follow next after “{headline}”? Tell us below."
-    return f"{question}\n\nSubscribe for the next UK NOW briefing."
+    promotion = promotion or {}
+    cta = str(promotion.get("channel_cta") or promotion.get("pinned_comment") or "").strip()
+    if not cta:
+        cta = "Subscribe for the next UK NOW briefing."
+    return f"{question}\n\n{cta}"
 
 
-def add_first_comment(youtube, video_id, script, fmt):
+def add_first_comment(youtube, video_id, script, fmt, promotion=None):
     youtube.commentThreads().insert(
         part="snippet",
         body={
             "snippet": {
                 "videoId": video_id,
                 "topLevelComment": {
-                    "snippet": {"textOriginal": first_comment_text(script, fmt)}
+                    "snippet": {"textOriginal": first_comment_text(script, fmt, promotion)}
                 },
             }
         },
@@ -753,12 +841,18 @@ def main():
             print(f"YouTube upload skipped: UTC hour {now.hour} is not divisible by {interval}")
             return
 
-    privacy = env("YOUTUBE_PRIVACY_STATUS", "private").lower()
-    if privacy not in {"private", "unlisted", "public"}:
-        privacy = "private"
+    growth_brief = load_growth_brief()
+    upload_policy = growth_brief.get("upload_policy") or {}
+    discovery = growth_brief.get("discovery") or {}
+    promotion = growth_brief.get("promotion") or {}
+
+    privacy = resolve_privacy(env("YOUTUBE_PRIVACY_STATUS"), upload_policy)
     synthetic = env_bool("YOUTUBE_SYNTHETIC_MEDIA", True)
     playlist_enabled = env_bool("YOUTUBE_PLAYLIST_ENABLED", True)
-    playlist_privacy = env("YOUTUBE_PLAYLIST_PRIVACY", "public").lower()
+    playlist_privacy = (
+        env("YOUTUBE_PLAYLIST_PRIVACY")
+        or str(upload_policy.get("playlist_privacy") or "public")
+    ).lower()
     if playlist_privacy not in {"private", "unlisted", "public"}:
         playlist_privacy = "public"
     thumbnail_enabled = env_bool("YOUTUBE_THUMBNAIL_ENABLED", True)
@@ -767,13 +861,22 @@ def main():
     series_playlist_enabled = env_bool("YOUTUBE_SERIES_PLAYLIST_ENABLED", True)
     shorts_playlist_enabled = env_bool("YOUTUBE_SHORTS_PLAYLIST_ENABLED", True)
     trends_enabled = env_bool("YOUTUBE_TRENDS_ENABLED", True)
-    notify_subscribers = env_bool("YOUTUBE_NOTIFY_SUBSCRIBERS", True)
-    made_for_kids = env_bool("YOUTUBE_MADE_FOR_KIDS", False)
-    embeddable = env_bool("YOUTUBE_EMBEDDABLE", True)
-    public_stats = env_bool("YOUTUBE_PUBLIC_STATS", True)
+    notify_subscribers = env_bool(
+        "YOUTUBE_NOTIFY_SUBSCRIBERS", bool(upload_policy.get("notify_subscribers", True))
+    )
+    made_for_kids = env_bool(
+        "YOUTUBE_MADE_FOR_KIDS", bool(upload_policy.get("made_for_kids", False))
+    )
+    embeddable = env_bool("YOUTUBE_EMBEDDABLE", bool(upload_policy.get("embeddable", True)))
+    public_stats = env_bool(
+        "YOUTUBE_PUBLIC_STATS", bool(upload_policy.get("public_stats", True))
+    )
     update_description = env_bool("YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST", True)
-    location = env("YOUTUBE_LOCATION", DEFAULT_LOCATION)
-    license_type = env("YOUTUBE_LICENSE", "youtube")
+    location = resolve_location(env("YOUTUBE_LOCATION"), upload_policy)
+    license_type = env("YOUTUBE_LICENSE") or str(upload_policy.get("license") or "youtube")
+    category_id = str(upload_policy.get("category_id") or CATEGORY_ID)
+    default_language = str(upload_policy.get("default_language") or "en-GB")
+    default_audio_language = str(upload_policy.get("default_audio_language") or "en-GB")
     publish_at = env("YOUTUBE_PUBLISH_AT")
     trends_region = env("YOUTUBE_TRENDS_REGION", "GB")
     title_override = env("YOUTUBE_TITLE")
@@ -792,9 +895,12 @@ def main():
             return
         formats = [target_format]
     else:
+        format_setting = env("YOUTUBE_UPLOAD_FORMATS") or ",".join(
+            upload_policy.get("upload_formats") or ["landscape", "vertical"]
+        )
         formats = [forced_format] if forced_format else [
             item.strip().lower()
-            for item in env("YOUTUBE_UPLOAD_FORMATS", "landscape,vertical").split(",")
+            for item in format_setting.split(",")
             if item.strip()
         ]
     formats = list(dict.fromkeys(item for item in formats if item in {"landscape", "vertical"}))
@@ -873,6 +979,13 @@ def main():
             for term in (script.get("trend_terms") or [])
             if str(term).strip()
         ]
+        growth_search_terms = unique_terms(
+            discovery.get("search_terms") or [],
+            script.get("search_terms") or [],
+            DEFAULT_SEARCH_TERMS,
+            limit=18,
+        )
+        video_promotion = promotion or script.get("promotion") or {}
         metadata = build_metadata(
             script,
             fmt,
@@ -888,6 +1001,12 @@ def main():
             license_type=license_type,
             public_stats=public_stats,
             publish_at=publish_at if privacy == "private" else "",
+            search_terms=growth_search_terms,
+            promotion=video_promotion,
+            growth_hashtags=discovery.get("hashtags") or [],
+            category_id=category_id,
+            default_language=default_language,
+            default_audio_language=default_audio_language,
         )
         try:
             video = upload_video(
@@ -942,7 +1061,7 @@ def main():
                 print(f"::warning::YouTube captions failed for {fmt}: {ex}")
         if comment_enabled:
             try:
-                add_first_comment(youtube, video["id"], script, fmt)
+                add_first_comment(youtube, video["id"], script, fmt, video_promotion)
                 result["first_comment"] = True
             except Exception as ex:
                 result["comment_error"] = str(ex)

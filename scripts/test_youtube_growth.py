@@ -88,6 +88,34 @@ class BriefTests(unittest.TestCase):
         self.assertTrue(brief["recommendations"])
         self.assertEqual(brief["performance"]["videos_checked"], 1)
 
+    def test_growth_brief_owns_public_upload_and_discovery_policy(self):
+        brief = growth.build_growth_brief(
+            {"subscribers": 500, "views": 10000, "videos": 20},
+            [
+                {
+                    "title": "Arsenal win the Premier League title race",
+                    "views": 5000,
+                    "likes": 250,
+                    "comments": 100,
+                    "duration_seconds": 45,
+                    "format": "short",
+                    "topic": "Sport",
+                }
+            ],
+            {"available": True, "watch_hours_12m": 900, "shorts_views_90d": 200000},
+            now=datetime(2026, 12, 14, tzinfo=timezone.utc),
+        )
+        policy = brief["upload_policy"]
+        self.assertEqual(policy["privacy_status"], "public")
+        self.assertTrue(policy["notify_subscribers"])
+        self.assertEqual(policy["location"], "United Kingdom")
+        self.assertEqual(policy["default_language"], "en-GB")
+        self.assertTrue(any("sport" in term.lower() for term in brief["discovery"]["search_terms"]))
+        self.assertTrue(brief["discovery"]["description_line"])
+        self.assertTrue(brief["promotion"]["channel_cta"])
+        self.assertTrue(brief["promotion"]["pinned_comment"])
+        self.assertIn("search_terms", brief["editorial_brief"])
+
     def test_missing_analytics_recommends_reauthorisation(self):
         brief = growth.build_growth_brief(
             {"subscribers": 0, "views": 0, "videos": 0},

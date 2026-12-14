@@ -97,9 +97,10 @@ python scripts/generate_narration.py
   `main`. The archive keeps 500 assets; the workflow prunes the oldest.
 - `scripts/upload_youtube.py` is optional. It uses `YOUTUBE_CLIENT_ID`,
   `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
-  they are missing. Defaults: `landscape,vertical`, `private`, two editions per
-  day at 06:00 and 18:00 UTC (four uploads: a full landscape video and a vertical
-  Short). Set `YOUTUBE_UPLOAD_HOURS=*` to upload every scheduled run (then
+  they are missing. Defaults: `landscape,vertical`, `public` from the growth
+  brief, two editions per day at 06:00 and 18:00 UTC (four uploads: a full
+  landscape video and a vertical Short). Set `YOUTUBE_PRIVACY_STATUS=private` to
+  restore the human review gate. Set `YOUTUBE_UPLOAD_HOURS=*` to upload every scheduled run (then
   `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence). A manual
   dashboard upload sets `YOUTUBE_VIDEO_URL`, `YOUTUBE_FORMAT`, `YOUTUBE_TITLE`,
   `YOUTUBE_PRIVACY_STATUS` and optionally `YOUTUBE_METADATA_URL`; the script
@@ -127,10 +128,10 @@ python scripts/generate_narration.py
   OAuth 2.0 Playground as a no-PC route; that route uses a Web application
   client with the `https://developers.google.com/oauthplayground` redirect URI,
   and the refresh token must belong to the same client ID/secret. The upload
-  writes `id`, `url`, `privacy` and playlist fields to `output/youtube.json`. A
-  private upload is linked to YouTube Studio in the dashboard because a private
-  watch link asks the viewer to sign in; `YOUTUBE_PRIVACY_STATUS=unlisted`
-  makes the watch link work without login.
+  writes `id`, `url`, `privacy` and playlist fields to `output/youtube.json`. The
+  growth brief makes uploads public by default. Set `YOUTUBE_PRIVACY_STATUS=private`
+  to restore the review gate; a private upload is linked to YouTube Studio in the
+  dashboard because a private watch link asks the viewer to sign in.
 - `scripts/sync_feedback.py` merges rejection reasons from the Netlify
   decisions (`NETLIFY_SITE_URL` + `NETLIFY_ADMIN_TOKEN`) and GitHub rejection
   issues (`GITHUB_TOKEN` + `GITHUB_REPOSITORY`) into
@@ -149,11 +150,12 @@ python scripts/generate_narration.py
   supplies `hook`, `short_hook`, `youtube_title`, `short_youtube_title`,
   `thumbnail_text`, `short_thumbnail_text`, `thumbnail_badge` and
   `comment_question`; the uploader writes a 3-second hook, full description,
-  5 hashtags, trend terms, `recordingDate`, full status flags, custom
-  thumbnails, SRT captions, a first comment and daily/series/Shorts playlists.
-  YouTube clears `recordingDetails.locationDescription` and `location`; the
-  description line `Location: United Kingdom` is the API-safe workaround. Keep
-  the thumbnail render step before upload so `thumbnails.set` has a file.
+  growth search terms, promotion CTA, 5 hashtags, trend terms, `recordingDate`,
+  full status flags, custom thumbnails, SRT captions, a first comment and
+  daily/series/Shorts playlists. YouTube clears
+  `recordingDetails.locationDescription` and `location`; the description line
+  `Location: United Kingdom` is the API-safe workaround. Keep the thumbnail
+  render step before upload so `thumbnails.set` has a file.
 - `pipeline/run.py` is sport-led by default. It collects BBC Sport and Sky
   Sports alongside UK news, ranks stories by sport entity, engagement language,
   recency and current Google Trends demand, and keeps up to three different
@@ -164,8 +166,11 @@ python scripts/generate_narration.py
   video statistics from the Data API, optionally reads watch time and Shorts
   views from YouTube Analytics, and writes `frontend/data/youtube-performance.json`
   for the dashboard plus `frontend/data/growth-brief.json` for the pipeline.
-  The brief drives priority topics, hook/thumbnail/title formulas and the
-  comment-question style in `gemini_script`. The YPP thresholds are 1,000
+  The brief drives priority topics, hook/thumbnail/title formulas, the
+  comment-question style and rankable search terms in `gemini_script`. It also
+  carries `upload_policy` (public, notify subscribers, United Kingdom location,
+  category and language), `discovery` terms and `promotion` copy. The uploader
+  reads the same brief, so growth policy controls the next upload. The YPP thresholds are 1,000
   subscribers plus 4,000 public watch hours in 12 months, or 1,000 subscribers
   plus 10M qualified Shorts views in 90 days. The analytics scope is
   `https://www.googleapis.com/auth/yt-analytics.readonly`; the Data API alone

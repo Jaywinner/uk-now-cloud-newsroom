@@ -55,6 +55,68 @@ TOPIC_RULES = {
     ),
 }
 
+DEFAULT_SEARCH_TERMS = [
+    "UK news",
+    "UK news today",
+    "UK headlines",
+    "British news",
+    "UK news explained",
+    "UK politics",
+    "UK economy",
+    "UK sport",
+]
+
+TOPIC_SEARCH_TERMS = {
+    "Sport": [
+        "UK sport",
+        "Premier League",
+        "football news",
+        "cricket news",
+        "rugby news",
+        "F1 news",
+    ],
+    "Politics": ["UK politics", "Westminster", "UK government"],
+    "Economy": ["UK economy", "cost of living", "inflation", "Bank of England"],
+    "Health": ["NHS news", "UK health"],
+    "Weather": ["UK weather", "Met Office"],
+    "Technology": ["UK technology", "AI news"],
+}
+
+STOPWORDS = {
+    "about",
+    "after",
+    "again",
+    "against",
+    "amid",
+    "among",
+    "before",
+    "being",
+    "between",
+    "could",
+    "from",
+    "have",
+    "into",
+    "more",
+    "over",
+    "says",
+    "story",
+    "than",
+    "that",
+    "their",
+    "there",
+    "these",
+    "they",
+    "this",
+    "under",
+    "what",
+    "when",
+    "where",
+    "which",
+    "while",
+    "with",
+    "would",
+}
+
 
 def env(name, default=""):
     return (os.environ.get(name) or default).strip()
@@ -140,6 +202,100 @@ def format_mix(videos):
         if fmt in mix:
             mix[fmt] += 1
     return mix
+
+
+def normalise_term(term):
+    term = " ".join(str(term or "").split()).strip(" ,.;:-")
+    if not term or len(term) > 30:
+        return ""
+    return term
+
+
+def title_keywords(videos, limit=10):
+    counts = {}
+    for video in videos[:8]:
+        for word in re.findall(r"[A-Za-z][A-Za-z'-]{3,}", str(video.get("title") or "")):
+            key = word.lower()
+            if key in STOPWORDS:
+                continue
+            counts[word] = counts.get(word, 0) + 1
+    ranked = sorted(counts, key=lambda word: (-counts[word], word.lower()))
+    return ranked[:limit]
+
+
+def rankable_search_terms(topics, videos, limit=18):
+    """Build a compact, repeatable keyword set from topics and winning titles."""
+    terms = []
+    seen = set()
+
+    def add(term):
+        clean = normalise_term(term)
+        key = clean.lower()
+        if clean and key not in seen:
+            seen.add(key)
+            terms.append(clean)
+
+    for term in DEFAULT_SEARCH_TERMS:
+        add(term)
+    for row in topics:
+        for term in TOPIC_SEARCH_TERMS.get(row.get("topic"), []):
+            add(term)
+    for term in title_keywords(videos):
+        add(term)
+    return terms[:limit]
+
+
+def build_upload_policy():
+    return {
+        "privacy_status": "public",
+        "notify_subscribers": True,
+        "location": "United Kingdom",
+        "category_id": "25",
+        "default_language": "en-GB",
+        "default_audio_language": "en-GB",
+        "made_for_kids": False,
+        "embeddable": True,
+        "license": "youtube",
+        "public_stats": True,
+        "playlist_privacy": "public",
+        "upload_formats": ["landscape", "vertical"],
+    }
+
+
+def build_discovery(topics, videos):
+    search_terms = rankable_search_terms(topics, videos)
+    hashtags = ["#UKNews", "#UKNOW", "#BritishNews"]
+    for row in topics[:3]:
+        topic = str(row.get("topic") or "").replace(" ", "")
+        if topic and topic != "Other":
+            hashtags.append(f"#{topic}")
+    return {
+        "search_terms": search_terms,
+        "hashtags": list(dict.fromkeys(hashtags))[:5],
+        "description_line": (
+            "UK NOW covers "
+            + ", ".join(search_terms[:4])
+            + " and the stories behind them, with clear context and original narration."
+        ),
+        "title_guidance": (
+            "Put the strongest rankable search term in the first 40 characters of the "
+            "landscape and Short titles, then add the consequence. Never keyword-stuff."
+        ),
+    }
+
+
+def build_promotion():
+    return {
+        "channel_cta": "Subscribe to UK NOW for a UK news briefing every day.",
+        "description_intro": (
+            "UK NOW explains the UK stories that matter, with clear context and original narration."
+        ),
+        "pinned_comment": (
+            "Which story should UK NOW follow next? Subscribe for the next UK news briefing."
+        ),
+        "playlist_cta": "Watch every UK NOW edition in the daily playlist.",
+        "channel_url": env("YOUTUBE_CHANNEL_URL"),
+    }
 
 
 def monetisation_progress(subscribers, watch_hours, shorts_views_90d):
@@ -274,9 +430,11 @@ def build_growth_brief(channel, videos, analytics, now=None, status="ok", error=
     priority = [row["topic"] for row in topics if row["topic"] != "Other"][:4]
     if "Sport" not in priority:
         priority.insert(0, "Sport")
+    discovery = build_discovery(topics, ranked)
     editorial_brief = {
         "focus": "Sport-first UK news with a strong comment prompt",
         "priority_topics": priority[:5],
+        "search_terms": discovery["search_terms"][:10],
         "sports_angle": (
             "Lead with the biggest current football, cricket, rugby, F1, boxing or darts "
             "story. Name the team, player or competition in the first two seconds."
@@ -328,6 +486,9 @@ def build_growth_brief(channel, videos, analytics, now=None, status="ok", error=
         },
         "recommendations": recommendations,
         "editorial_brief": editorial_brief,
+        "upload_policy": build_upload_policy(),
+        "discovery": discovery,
+        "promotion": build_promotion(),
     }
 
 

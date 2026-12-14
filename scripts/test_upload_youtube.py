@@ -241,6 +241,47 @@ class YouTubeMetadataTests(unittest.TestCase):
         self.assertLessEqual(len(landscape), 100)
         self.assertLessEqual(len(vertical), 100)
 
+    def test_growth_search_terms_and_promotion_fill_metadata(self):
+        promotion = {
+            "description_intro": "UK NOW explains the stories behind the headlines.",
+            "channel_cta": "Subscribe to UK NOW for the daily UK news briefing.",
+            "pinned_comment": "Follow UK NOW for the next UK news briefing.",
+            "channel_url": "https://www.youtube.com/@UKNOW",
+        }
+        meta = yt.build_metadata(
+            self.script,
+            "landscape",
+            "public",
+            now=self.now,
+            search_terms=["Premier League", "UK economy"],
+            promotion=promotion,
+            growth_hashtags=["#Sport"],
+        )
+        self.assertEqual(meta["status"]["privacyStatus"], "public")
+        self.assertIn("Premier League", meta["snippet"]["tags"])
+        self.assertIn("UK economy", meta["snippet"]["tags"])
+        self.assertIn("More UK coverage: Premier League, UK economy", meta["snippet"]["description"])
+        self.assertIn("UK NOW explains the stories", meta["snippet"]["description"])
+        self.assertIn("Subscribe to UK NOW for the daily", meta["snippet"]["description"])
+        self.assertIn("https://www.youtube.com/@UKNOW", meta["snippet"]["description"])
+        self.assertIn("#Sport", meta["snippet"]["description"])
+
+    def test_growth_policy_is_public_unless_explicitly_overridden(self):
+        self.assertEqual(yt.resolve_privacy("", {"privacy_status": "public"}), "public")
+        self.assertEqual(yt.resolve_privacy("", {}), "public")
+        self.assertEqual(yt.resolve_privacy("private", {"privacy_status": "public"}), "private")
+        self.assertEqual(yt.resolve_location("", {"location": "United Kingdom"}), "United Kingdom")
+
+    def test_first_comment_uses_growth_promotion(self):
+        promotion = {"pinned_comment": "Subscribe to UK NOW for the next briefing."}
+        text = yt.first_comment_text(
+            {**self.script, "comment_question": "Who wins it from here?"},
+            "vertical",
+            promotion,
+        )
+        self.assertIn("Who wins it from here?", text)
+        self.assertIn("Subscribe to UK NOW", text)
+
     def test_metadata_fills_growth_and_location_fields(self):
         script = {
             **self.script,
@@ -362,10 +403,11 @@ class YouTubeMetadataTests(unittest.TestCase):
         self.assertIn("inflation", terms)
         self.assertIn("Storm", terms)
 
-    def test_hashtags_include_shorts_and_category(self):
-        tags = yt.hashtags_for("vertical", [{"category": "Politics"}])
+    def test_hashtags_include_shorts_category_and_growth_terms(self):
+        tags = yt.hashtags_for("vertical", [{"category": "Politics"}], ["#Sport"])
         self.assertIn("#Shorts", tags)
         self.assertIn("#Politics", tags)
+        self.assertIn("#Sport", tags)
 
 
 if __name__ == "__main__":
