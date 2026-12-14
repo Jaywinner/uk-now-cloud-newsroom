@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T06:57:21.097969+00:00",
+  "generated_at": "2026-12-14T07:00:02.369617+00:00",
   "status": "ok",
   "error": "",
   "channel": {
@@ -260,12 +260,14 @@
       "short": 22,
       "landscape": 16
     },
-    "average_views": 11.8,
+    "average_views": 11.9,
     "recent_cohort": {
       "window_days": 14,
       "videos": 37,
       "basis": "mixed",
-      "average_views": 9.4,
+      "sample_sufficient": false,
+      "confidence": "low",
+      "average_views": 9.5,
       "median_views": 2.0,
       "previous_videos": 0,
       "previous_average_views": 0,
@@ -317,10 +319,10 @@
         {
           "name": "Other",
           "videos": 22,
-          "views": 93,
+          "views": 97,
           "engagement": 0.1576,
           "retention": 478.50000000000006,
-          "average_views": 4.2,
+          "average_views": 4.4,
           "average_engagement": 0.0072,
           "average_retention": 21.8
         },
@@ -339,10 +341,10 @@
         {
           "name": "short",
           "videos": 22,
-          "views": 287,
+          "views": 291,
           "engagement": 0.354,
           "retention": 477.09999999999997,
-          "average_views": 13.0,
+          "average_views": 13.2,
           "average_engagement": 0.0161,
           "average_retention": 21.7
         },
@@ -361,12 +363,12 @@
         {
           "pattern": "number",
           "videos": 28,
-          "average_views": 6.9
+          "average_views": 7.1
         },
         {
           "pattern": "colon",
           "videos": 31,
-          "average_views": 6.5
+          "average_views": 6.6
         },
         {
           "pattern": "short_title",
@@ -573,13 +575,13 @@
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 10.0,
-        "views": 10,
+        "views_per_day": 14.0,
+        "views": 14,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 10,
+        "comparison_views": 14,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -594,7 +596,7 @@
         "format": "short",
         "topic": "Sport",
         "grade": "strong",
-        "views_per_day": 93.4,
+        "views_per_day": 93.3,
         "views": 131,
         "likes": 0,
         "comments": 0,
@@ -803,7 +805,7 @@
       {
         "topic": "Other",
         "videos": 23,
-        "views": 154
+        "views": 158
       },
       {
         "topic": "Sport",
@@ -833,11 +835,7 @@
     "Sport is your strongest reach lever: keep one football, cricket, rugby, F1, boxing or darts story in every edition. Best recent sport video: “British Heavyweight Boxing Era Ends as Fury and Joshua Depart  #Shorts”.",
     "Use Shorts as the discovery engine: lead with a 2-second true stake, then an open loop and a 45-55 second payoff. Do not make the Short a trailer for the long video.",
     "The fastest YPP path is currently watch hours. Tighten the landscape bulletin to 7-9 minutes, put the strongest sport story first and cut slow intros.",
-    "Recent 14-day cohort: 37 videos average 9 views.",
-    "Recent topic winner: Sport averages 25 views across 6 videos. Give it a regular slot.",
-    "Recent format winner: short averages 13 views. Use it as the discovery format.",
-    "Recent title pattern: number averages 7 views across 28 videos.",
-    "Recent median retention is 14.1%. If long-video retention is below 35%, cut the intro and tighten the first story.",
+    "Recent sample is too small to change strategy: 37 videos average 10 views. Keep the sport-first default and test one variable at a time until the 14-day cohort averages at least 100 views across 5 videos.",
     "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the team, player, competition or stakes word, not the channel name.",
     "Title rule: front-load the team/person and the consequence in the first 40 characters; use a question only when the video answers it."
   ],
@@ -862,6 +860,8 @@
       "football news"
     ],
     "recent_trend": "flat",
+    "recent_confidence": "low",
+    "recent_sample_sufficient": false,
     "recent_top_topic": "Sport",
     "sports_angle": "Lead with the biggest current football, cricket, rugby, F1, boxing or darts story. Name the team, player or competition in the first two seconds.",
     "hook_formula": "4-8 word true stake, then an open loop. Example shape: 'Arsenal just made the title race uncomfortable.' No greeting, no 'today', no fake shock.",
