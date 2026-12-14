@@ -170,7 +170,12 @@ python scripts/generate_narration.py
   comment-question style and rankable search terms in `gemini_script`. It also
   carries `upload_policy` (public, notify subscribers, United Kingdom location,
   category and language), `discovery` terms and `promotion` copy. The uploader
-  reads the same brief, so growth policy controls the next upload. The YPP thresholds are 1,000
+  reads the same brief, so growth policy controls the next upload. The agent
+  computes a 14-day recent cohort against the previous 14 days, plus per-video,
+  topic, format and title-pattern scorecards. Best-effort first-seven-day
+  Analytics metrics are attached to up to 30 recent videos; when both windows
+  have them, the trend compares like-for-like. The next prompt gets the recent
+  trend and top recent topic. The YPP thresholds are 1,000
   subscribers plus 4,000 public watch hours in 12 months, or 1,000 subscribers
   plus 10M qualified Shorts views in 90 days. The analytics scope is
   `https://www.googleapis.com/auth/yt-analytics.readonly`; the Data API alone
