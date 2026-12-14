@@ -1,13 +1,13 @@
 [
   {
-    "id": "uk-now-landscape-49219372668",
-    "title": "Arsenal Lead Premier League by Six Points Following Bournemouth Win · Landscape · 14 December 2026, 05:53 UTC",
+    "id": "uk-now-landscape-49223959789",
+    "title": "UK NOW News Bulletin: BP Exit, Grooming Inquiry, BBC Funding and Weather · Landscape · 14 December 2026, 06:31 UTC",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-14T05:53:13+00:00",
-    "youtube_url": "https://youtu.be/kAAItGq6BpY",
-    "youtube_id": "kAAItGq6BpY",
-    "youtube_title": "Arsenal Premier League Lead Reaches Six Points After… | UK NOW | 14 December 2026, 05:53 UTC",
+    "created_at": "2026-12-14T06:31:20+00:00",
+    "youtube_url": "https://youtu.be/5WxkvaMHwBo",
+    "youtube_id": "5WxkvaMHwBo",
+    "youtube_title": "UK Energy Shift: BP Sells North Sea Assets After 60 Years | UK NOW | 14 December 2026, 06:31 UTC",
     "youtube_privacy": "private",
     "youtube_thumbnail_url": "",
     "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLaJqjGcFaEg8",
@@ -15,19 +15,19 @@
     "youtube_series_playlist_url": "https://www.youtube.com/playlist?list=PLCC3kzRRaQ-Y",
     "youtube_shorts_playlist_url": "",
     "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49219372668.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49223959789.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=49219372668"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=49223959789"
   },
   {
-    "id": "uk-now-vertical-49219372668",
-    "title": "Arsenal Go Six Points Clear in Premier League · Short · 14 December 2026, 05:53 UTC",
+    "id": "uk-now-vertical-49223959789",
+    "title": "BP Exits North Sea in $3.6 Billion Deal · Short · 14 December 2026, 06:31 UTC",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-14T05:53:13+00:00",
-    "youtube_url": "https://youtu.be/R35j3KVffFU",
-    "youtube_id": "R35j3KVffFU",
-    "youtube_title": "Arsenal Premier League Lead Reaches Six Points After… | 14 December 2026, 05:53 UTC #Shorts",
+    "created_at": "2026-12-14T06:31:20+00:00",
+    "youtube_url": "https://youtu.be/Q2duSqvOJXc",
+    "youtube_id": "Q2duSqvOJXc",
+    "youtube_title": "UK Energy Shift: BP Sells North Sea Assets After 60 Years | 14 December 2026, 06:31 UTC #Shorts",
     "youtube_privacy": "private",
     "youtube_thumbnail_url": "",
     "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLaJqjGcFaEg8",
@@ -35,8 +35,8 @@
     "youtube_series_playlist_url": "https://www.youtube.com/playlist?list=PLCC3kzRRaQ-Y",
     "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
     "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49219372668.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49223959789.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=49219372668"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=49223959789"
   }
 ]
