@@ -1,14 +1,17 @@
 {
-  "generated_at": "2026-12-14T05:27:55.938192+00:00",
-  "status": "no_credentials",
+  "generated_at": "2026-12-14T06:16:57.950024+00:00",
+  "status": "ok",
   "error": "",
   "channel": {
-    "subscribers": 0,
-    "views": 0,
-    "videos": 0
+    "id": "UCus55O2Fh6OaOPJyFk3HavA",
+    "title": "UK NOW",
+    "subscribers": 4,
+    "views": 407,
+    "videos": 23,
+    "uploads_playlist": "UUus55O2Fh6OaOPJyFk3HavA"
   },
   "monetisation": {
-    "subscribers": 0,
+    "subscribers": 4,
     "watch_hours_12m": 0.0,
     "shorts_views_90d": 0,
     "thresholds": {
@@ -21,7 +24,7 @@
         "label": "1,000 subscribers + 4,000 public watch hours (12 months)",
         "progress": 0.0,
         "gap": {
-          "subscribers": 1000,
+          "subscribers": 996,
           "watch_hours": 4000.0
         }
       },
@@ -29,7 +32,7 @@
         "label": "1,000 subscribers + 10M qualified Shorts views (90 days)",
         "progress": 0.0,
         "gap": {
-          "subscribers": 1000,
+          "subscribers": 996,
           "shorts_views": 10000000
         }
       }
@@ -39,23 +42,183 @@
     "eligible": false
   },
   "performance": {
-    "videos_checked": 0,
-    "best_videos": [],
-    "weakest_videos": [],
+    "videos_checked": 35,
+    "best_videos": [
+      {
+        "id": "W2ADl8QA2jU",
+        "title": "British Heavyweight Boxing Era Ends as Fury and Joshua Depart  #Shorts",
+        "published_at": "2026-12-12T21:17:16Z",
+        "views": 131,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 30,
+        "format": "short",
+        "topic": "Sport",
+        "url": "https://youtu.be/W2ADl8QA2jU"
+      },
+      {
+        "id": "jsHJLvalLOk",
+        "title": "Apprentice star's 'Belief Coding' rejected by health experts | 10 December 2026, 06:42 UTC #Shorts",
+        "published_at": "2026-12-10T07:00:46Z",
+        "views": 96,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 112,
+        "format": "short",
+        "topic": "Health",
+        "url": "https://youtu.be/jsHJLvalLOk"
+      },
+      {
+        "id": "18ImIZ7VFgM",
+        "title": "UK Life Expectancy Record, Flu Cases and Visa Rules | 11 December 2026, 01:40 UTC #Shorts",
+        "published_at": "2026-12-11T05:49:30Z",
+        "views": 15,
+        "likes": 1,
+        "comments": 0,
+        "duration_seconds": 49,
+        "format": "short",
+        "topic": "Other",
+        "url": "https://youtu.be/18ImIZ7VFgM"
+      },
+      {
+        "id": "36QfFqsrcis",
+        "title": "NHS Surgery Water Rules Scrapped in Major UK Policy Shift | 12 December 2026, 09:45 UTC #Shorts",
+        "published_at": "2026-12-12T09:58:07Z",
+        "views": 14,
+        "likes": 1,
+        "comments": 0,
+        "duration_seconds": 53,
+        "format": "short",
+        "topic": "Politics",
+        "url": "https://youtu.be/36QfFqsrcis"
+      },
+      {
+        "id": "D3fxg0ETQC8",
+        "title": "UK NOW: Landscape News Bulletin #Shorts",
+        "published_at": "2026-12-09T05:53:57Z",
+        "views": 11,
+        "likes": 1,
+        "comments": 0,
+        "duration_seconds": 107,
+        "format": "short",
+        "topic": "Other",
+        "url": "https://youtu.be/D3fxg0ETQC8"
+      },
+      {
+        "id": "jQLkl6cDG4Q",
+        "title": "UK News Today: UK Life Expectancy Reaches Record High Amid… | UK NOW | 11 December 2026, 01:40 UTC",
+        "published_at": "2026-12-11T05:50:19Z",
+        "views": 23,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 415,
+        "format": "landscape",
+        "topic": "Other",
+        "url": "https://youtu.be/jQLkl6cDG4Q"
+      },
+      {
+        "id": "4y__W8nqwgM",
+        "title": "UK Research Briefing: Health, Fuel Prices and Fraud | 11 December 2026, 07:07 UTC #Shorts",
+        "published_at": "2026-12-11T07:43:55Z",
+        "views": 8,
+        "likes": 1,
+        "comments": 0,
+        "duration_seconds": 54,
+        "format": "short",
+        "topic": "Health",
+        "url": "https://youtu.be/4y__W8nqwgM"
+      },
+      {
+        "id": "rRfJ-2K0m3A",
+        "title": "UK News Today: Maternity care overhaul to assign dedicated… | UK NOW | 10 December 2026, 09:37 UTC",
+        "published_at": "2026-12-10T14:37:26Z",
+        "views": 5,
+        "likes": 0,
+        "comments": 1,
+        "duration_seconds": 418,
+        "format": "landscape",
+        "topic": "Health",
+        "url": "https://youtu.be/rRfJ-2K0m3A"
+      }
+    ],
+    "weakest_videos": [
+      {
+        "id": "EVv_uB9FnZI",
+        "title": "Arsenal transfer news: Who is on their eight-player January… | UK NOW | 14 December 2026, 05:39 UTC",
+        "published_at": "2026-12-14T05:39:45Z",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 104,
+        "format": "short",
+        "topic": "Sport",
+        "url": "https://youtu.be/EVv_uB9FnZI"
+      },
+      {
+        "id": "7k6zbSWxZoY",
+        "title": "Arsenal transfer news: Who is on their eight-player January… | 14 December 2026, 05:39 UTC #Shorts",
+        "published_at": "2026-12-14T05:39:51Z",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 27,
+        "format": "short",
+        "topic": "Sport",
+        "url": "https://youtu.be/7k6zbSWxZoY"
+      },
+      {
+        "id": "kAAItGq6BpY",
+        "title": "Arsenal Premier League Lead Reaches Six Points After… | UK NOW | 14 December 2026, 05:53 UTC",
+        "published_at": "2026-12-14T05:53:00Z",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 104,
+        "format": "short",
+        "topic": "Sport",
+        "url": "https://youtu.be/kAAItGq6BpY"
+      }
+    ],
     "format_mix": {
-      "short": 0,
-      "landscape": 0
+      "short": 20,
+      "landscape": 15
     },
-    "average_views": 0
+    "average_views": 12.7
   },
   "insights": {
-    "top_topics": [],
+    "top_topics": [
+      {
+        "topic": "Other",
+        "videos": 20,
+        "views": 158
+      },
+      {
+        "topic": "Sport",
+        "videos": 6,
+        "views": 142
+      },
+      {
+        "topic": "Health",
+        "videos": 4,
+        "views": 110
+      },
+      {
+        "topic": "Politics",
+        "videos": 3,
+        "views": 21
+      },
+      {
+        "topic": "Economy",
+        "videos": 1,
+        "views": 10
+      }
+    ],
     "analytics_available": false,
-    "analytics_error": ""
+    "analytics_error": "<HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2025-12-14&endDate=2026-12-14&metrics=views%2CestimatedMinutesWatched%2CaverageViewDuration%2CaverageViewPercentage%2CsubscribersGained%2CsubscribersLost&alt=json returned \"YouTube Analytics API has not been used in project 7868374613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=7868374613 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\". Details: \"[{'message': 'YouTube Analytics API has not been used in project 7868374613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=7868374613 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.', 'domain': 'usageLimits', 'reason': 'accessNotConfigured', 'extendedHelp': 'https://console.developers.google.com'}]\">"
   },
   "recommendations": [
-    "Add one current sport story to every edition. Sport is the priority growth vertical and gives Shorts a natural team/player/result hook.",
-    "Comments are under-used. End every Short with one binary prediction question and pin the same question in the first comment.",
+    "Sport is your strongest reach lever: keep one football, cricket, rugby, F1, boxing or darts story in every edition. Best recent sport video: “British Heavyweight Boxing Era Ends as Fury and Joshua Depart  #Shorts”.",
+    "Use Shorts as the discovery engine: lead with a 2-second true stake, then an open loop and a 45-55 second payoff. Do not make the Short a trailer for the long video.",
     "The fastest YPP path is currently watch hours. Tighten the landscape bulletin to 7-9 minutes, put the strongest sport story first and cut slow intros.",
     "Re-authorise YouTube with the yt-analytics.readonly scope so the agent can read watch time, retention and traffic sources. The Data API alone cannot prove watch hours.",
     "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the team, player, competition or stakes word, not the channel name.",
@@ -64,7 +227,10 @@
   "editorial_brief": {
     "focus": "Sport-first UK news with a strong comment prompt",
     "priority_topics": [
-      "Sport"
+      "Sport",
+      "Health",
+      "Politics",
+      "Economy"
     ],
     "sports_angle": "Lead with the biggest current football, cricket, rugby, F1, boxing or darts story. Name the team, player or competition in the first two seconds.",
     "hook_formula": "4-8 word true stake, then an open loop. Example shape: 'Arsenal just made the title race uncomfortable.' No greeting, no 'today', no fake shock.",
