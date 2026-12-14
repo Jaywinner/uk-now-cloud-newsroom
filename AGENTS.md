@@ -115,9 +115,11 @@ python scripts/generate_narration.py
   are omitted. The vertical does not get long-video chapters.
   The upload also finds or creates a daily playlist named
   `UK NOW Daily | <date>` and adds both formats once. Playlist creation needs
-  the full `.../auth/youtube` scope; an upload-only refresh token still uploads
-  but logs a playlist warning. Re-run `scripts/youtube_auth.py` to replace the
-  token. The YouTube Data API quota is 1,600 units per upload plus small
+  the full `.../auth/youtube` scope; the growth agent additionally needs
+  `.../auth/yt-analytics.readonly`. An upload-only refresh token still uploads
+  but logs a playlist or analytics warning. Re-run `scripts/youtube_auth.py`
+  to replace the token; it now requests both scopes by default. The YouTube
+  Data API quota is 1,600 units per upload plus small
   playlist costs, so the default project allows about six uploads/day. The
   helper `scripts/youtube_auth.py` obtains the refresh token. A manual run
   bypasses the cadence. The upload step is `continue-on-error`; a YouTube
@@ -144,13 +146,32 @@ python scripts/generate_narration.py
   URL, date and category in `frontend/data/stories.json`. Do not republish
   publisher summaries or RSS images in the public dashboard.
 - YouTube growth metadata lives in `scripts/upload_youtube.py`: the prompt
-  supplies `hook`, `short_hook`, `youtube_title` and `thumbnail_text`; the
-  uploader writes a 3-second hook, full description, 5 hashtags, trend terms,
-  `recordingDate`, full status flags, custom thumbnails, SRT captions, a first
-  comment and daily/series/Shorts playlists. YouTube clears
-  `recordingDetails.locationDescription` and `location`; the description line
-  `Location: United Kingdom` is the API-safe workaround. Keep the thumbnail
-  render step before upload so `thumbnails.set` has a file.
+  supplies `hook`, `short_hook`, `youtube_title`, `short_youtube_title`,
+  `thumbnail_text`, `short_thumbnail_text`, `thumbnail_badge` and
+  `comment_question`; the uploader writes a 3-second hook, full description,
+  5 hashtags, trend terms, `recordingDate`, full status flags, custom
+  thumbnails, SRT captions, a first comment and daily/series/Shorts playlists.
+  YouTube clears `recordingDetails.locationDescription` and `location`; the
+  description line `Location: United Kingdom` is the API-safe workaround. Keep
+  the thumbnail render step before upload so `thumbnails.set` has a file.
+- `pipeline/run.py` is sport-led by default. It collects BBC Sport and Sky
+  Sports alongside UK news, ranks stories by sport entity, engagement language,
+  recency and current Google Trends demand, and keeps up to three different
+  sport stories in the editorial mix. `fetch_trends()` uses the public Google
+  Trends RSS feed and needs no API key. Keep the ranking conservative: a sport
+  story must still be current and consequential, never invented or forced.
+- `scripts/youtube_growth.py` is the daily growth agent. It reads channel and
+  video statistics from the Data API, optionally reads watch time and Shorts
+  views from YouTube Analytics, and writes `frontend/data/youtube-performance.json`
+  for the dashboard plus `frontend/data/growth-brief.json` for the pipeline.
+  The brief drives priority topics, hook/thumbnail/title formulas and the
+  comment-question style in `gemini_script`. The YPP thresholds are 1,000
+  subscribers plus 4,000 public watch hours in 12 months, or 1,000 subscribers
+  plus 10M qualified Shorts views in 90 days. The analytics scope is
+  `https://www.googleapis.com/auth/yt-analytics.readonly`; the Data API alone
+  cannot prove watch hours. The `YouTube growth agent` workflow runs at 20:30
+  UTC and commits the two JSON files to `main`. Missing secrets are a clean
+  skip; do not make production depend on the analytics call.
 - `scripts/generate_narration.py` includes each segment's text in
   `narration-timings-*.json` so caption SRT files can be built for both formats,
   including vertical Shorts whose stories differ from the landscape script.
@@ -211,10 +232,12 @@ python scripts/generate_narration.py
   animated visual intro/outro cards. Stories show 2-3 key points or a
   why-it-matters line. RSS images are optional and off by default; the
   `AI-ASSISTED` label stays visible.
-- `gemini_script` asks for an 8-story, 8-10 minute landscape bulletin with
-  points and a why-it-matters line, plus 3 short vertical summaries. The
-  fallback uses 10 headlines plus RSS summaries and compacts them for the
-  Short; the Gemini path is the long-form path.
+- `gemini_script` asks for an 8-story, 7-9 minute sport-led landscape bulletin
+  with points and a why-it-matters line, plus 3 short vertical summaries. The
+  prompt requires a separate Short title, Short thumbnail text, badge and
+  comment question. The fallback uses 10 headlines plus RSS summaries, keeps a
+  sport-led mix and compacts them for the Short; the Gemini path is the
+  long-form path.
 - The production workflow uses CRF 18, the slow x264 preset and 256 kbps audio.
   The `latest` release keeps the current two MP4s; the `archive` release keeps
   every edition up to 500 assets.

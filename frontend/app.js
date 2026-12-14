@@ -21,6 +21,7 @@ const state = {
   historyQuery: "",
   historyLimit: 12,
   decisions: {},
+  growth: null,
   research: {results: [], selected: null, loading: false},
 };
 const videoIndex = new Map();
@@ -61,6 +62,14 @@ async function fetchJson(path) {
   const response = await fetch(dataUrl(path), {cache: "no-store"});
   if (!response.ok) throw new Error(`${path} returned ${response.status}`);
   return response.json();
+}
+
+async function fetchOptionalJson(path) {
+  try {
+    return await fetchJson(path);
+  } catch {
+    return null;
+  }
 }
 
 async function request(path, opts = {}) {
@@ -261,6 +270,61 @@ function videoPreview(media) {
   return `<video class="preview" controls playsinline preload="metadata" src="${esc(media)}"></video>`;
 }
 
+function compactNumber(value) {
+  const number = Number(value || 0);
+  if (number >= 1000000) return `${(number / 1000000).toFixed(number >= 10000000 ? 0 : 1)}M`;
+  if (number >= 1000) return `${(number / 1000).toFixed(number >= 10000 ? 0 : 1)}K`;
+  return String(number);
+}
+
+function renderGrowth() {
+  const metrics = $("growthMetrics");
+  const list = $("growthRecommendations");
+  const status = $("growthStatus");
+  const next = $("growthNext");
+  if (!metrics || !list || !status || !next) return;
+  const growth = state.growth;
+  if (!growth || typeof growth !== "object") {
+    status.textContent = "No data";
+    metrics.innerHTML = `<div class="growth-empty">The growth agent has not published a brief yet. Run the <strong>YouTube growth agent</strong> workflow to connect analytics.</div>`;
+    list.innerHTML = "";
+    next.hidden = true;
+    return;
+  }
+  const monetisation = growth.monetisation || {};
+  const progress = Math.round(Number(monetisation.progress || 0) * 100);
+  const bestPath = monetisation.best_path === "shorts_views" ? "Shorts views" : "Watch hours";
+  status.textContent = String(growth.status || "ready").replaceAll("_", " ");
+  metrics.innerHTML = `
+    <div class="growth-metric"><span>Subscribers</span><strong>${esc(compactNumber(monetisation.subscribers))}</strong><small>target 1K</small></div>
+    <div class="growth-metric"><span>Watch hours</span><strong>${esc(compactNumber(monetisation.watch_hours_12m))}</strong><small>target 4K / 12 months</small></div>
+    <div class="growth-metric"><span>Shorts views</span><strong>${esc(compactNumber(monetisation.shorts_views_90d))}</strong><small>target 10M / 90 days</small></div>
+    <div class="growth-metric"><span>Best path</span><strong>${progress}%</strong><small>${esc(bestPath)}</small></div>
+    <div class="growth-metric growth-progress"><span>Monetisation progress</span><strong>${progress}%</strong><div class="growth-progress-track"><span style="width:${Math.min(100, Math.max(0, progress))}%"></span></div></div>
+  `;
+  const recommendations = Array.isArray(growth.recommendations) ? growth.recommendations : [];
+  list.innerHTML = recommendations.length
+    ? recommendations.slice(0, 6).map((item) => `<li>${esc(item)}</li>`).join("")
+    : `<li>No recommendations yet.</li>`;
+  if (growth.status && growth.status !== "ok") {
+    next.hidden = false;
+    next.textContent = growth.error
+      ? `Agent note: ${growth.error}`
+      : "The agent is missing YouTube analytics access. Re-authorise with the yt-analytics.readonly scope.";
+  } else {
+    next.hidden = true;
+  }
+}
+
+async function loadGrowth() {
+  const path =
+    MODE === "netlify" || MODE === "render"
+      ? "youtube-performance.json"
+      : "data/youtube-performance.json";
+  state.growth = await fetchOptionalJson(path);
+  renderGrowth();
+}
+
 async function loadGithub() {
   const [stories, videos, history, feedback] = await Promise.all([
     fetchJson("data/stories.json"),
@@ -335,6 +399,7 @@ async function loadData({silent = false} = {}) {
     if (MODE === "github") await loadGithub();
     else if (MODE === "worker") await loadWorker();
     else await loadNetlify();
+    await loadGrowth();
     setConnection(MODE === "github" ? "GitHub Pages" : "Live", "live");
     return true;
   } catch (error) {

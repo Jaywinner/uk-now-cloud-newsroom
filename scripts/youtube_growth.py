@@ -1,0 +1,558 @@
+"""Daily YouTube growth analyst for UK NOW.
+
+The agent reads channel and video performance, scores what is working, writes a
+machine-readable editorial brief for the production pipeline, and publishes a
+small performance panel for the dashboard. It intentionally has no LLM call:
+the analysis must stay repeatable and cheap enough to run every day.
+"""
+
+import json
+import os
+import pathlib
+import re
+from datetime import datetime, timedelta, timezone
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+DATA = ROOT / "frontend" / "data"
+OUT = ROOT / "output"
+TOKEN_URI = "https://oauth2.googleapis.com/token"
+YOUTUBE_SCOPE = "https://www.googleapis.com/auth/youtube"
+ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
+
+MONETISATION = {
+    "subscribers": 1000,
+    "watch_hours_12m": 4000,
+    "shorts_views_90d": 10_000_000,
+}
+
+TOPIC_RULES = {
+    "Sport": re.compile(
+        r"\b(football|premier league|arsenal|chelsea|liverpool|man utd|manchester united|"
+        r"man city|tottenham|aston villa|everton|newcastle|cricket|ashes|rugby|six nations|"
+        r"f1|formula one|boxing|darts|tennis|wimbledon|golf|sport|match|relegation|title)\b",
+        re.I,
+    ),
+    "Politics": re.compile(
+        r"\b(parliament|government|minister|mp|election|labour|conservative|westminster|"
+        r"politics|policy|council|burnham|starmer|farage)\b",
+        re.I,
+    ),
+    "Economy": re.compile(
+        r"\b(inflation|econom|bank of england|interest rate|jobs|housing|cost of living|"
+        r"pound|budget|tax|wages|mortgage|energy bills)\b",
+        re.I,
+    ),
+    "Health": re.compile(
+        r"\b(nhs|health|hospital|doctor|medicine|mental health|ambulance|care)\b", re.I
+    ),
+    "Weather": re.compile(
+        r"\b(weather|storm|rain|snow|flood|met office|temperature|heatwave|wind)\b", re.I
+    ),
+    "Technology": re.compile(
+        r"\b(tech|artificial intelligence|\bai\b|software|cyber|google|apple|microsoft|"
+        r"data|online|instagram|whatsapp)\b",
+        re.I,
+    ),
+}
+
+
+def env(name, default=""):
+    return (os.environ.get(name) or default).strip()
+
+
+def read_json(path, default):
+    try:
+        return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def write_json(path, payload):
+    path = pathlib.Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+
+
+def parse_duration(value):
+    match = re.fullmatch(
+        r"P(?:(?P<days>\d+)D)?(?:T(?:(?P<hours>\d+)H)?(?:(?P<minutes>\d+)M)?"
+        r"(?:(?P<seconds>\d+)S)?)?",
+        str(value or ""),
+    )
+    if not match:
+        return 0
+    parts = {key: int(value or 0) for key, value in match.groupdict().items()}
+    return (
+        parts["days"] * 86400
+        + parts["hours"] * 3600
+        + parts["minutes"] * 60
+        + parts["seconds"]
+    )
+
+
+def classify_format(duration_seconds):
+    return "short" if 0 < duration_seconds <= 180 else "landscape"
+
+
+def engagement_rate(views, likes, comments):
+    views = max(0, int(views or 0))
+    if not views:
+        return 0.0
+    return round((int(likes or 0) + int(comments or 0)) / views, 4)
+
+
+def video_score(video):
+    views = max(0, int(video.get("views") or 0))
+    rate = engagement_rate(
+        views, video.get("likes", 0), video.get("comments", 0)
+    )
+    reach = max(0.0, float(views)) ** 0.55
+    return round(reach * (1.0 + min(rate, 0.25) * 6.0), 2)
+
+
+def infer_topic(title):
+    text = str(title or "")
+    for topic, pattern in TOPIC_RULES.items():
+        if pattern.search(text):
+            return topic
+    return "Other"
+
+
+def top_topics(videos, limit=5):
+    grouped = {}
+    for video in videos:
+        topic = video.get("topic") or infer_topic(video.get("title"))
+        row = grouped.setdefault(topic, {"topic": topic, "videos": 0, "views": 0})
+        row["videos"] += 1
+        row["views"] += max(0, int(video.get("views") or 0))
+    rows = sorted(
+        grouped.values(),
+        key=lambda item: (item["views"], item["videos"]),
+        reverse=True,
+    )
+    return rows[:limit]
+
+
+def format_mix(videos):
+    mix = {"short": 0, "landscape": 0}
+    for video in videos:
+        fmt = video.get("format") or classify_format(video.get("duration_seconds", 0))
+        if fmt in mix:
+            mix[fmt] += 1
+    return mix
+
+
+def monetisation_progress(subscribers, watch_hours, shorts_views_90d):
+    subs = max(0, int(subscribers or 0))
+    watch = max(0.0, float(watch_hours or 0))
+    shorts = max(0, int(shorts_views_90d or 0))
+
+    def path(subs_target, watch_target=0, shorts_target=0):
+        parts = [min(1.0, subs / subs_target if subs_target else 0.0)]
+        if watch_target:
+            parts.append(min(1.0, watch / watch_target))
+        if shorts_target:
+            parts.append(min(1.0, shorts / shorts_target))
+        return round(min(parts), 4)
+
+    watch_path = {
+        "label": "1,000 subscribers + 4,000 public watch hours (12 months)",
+        "progress": path(MONETISATION["subscribers"], watch_target=MONETISATION["watch_hours_12m"]),
+        "gap": {
+            "subscribers": max(0, MONETISATION["subscribers"] - subs),
+            "watch_hours": round(max(0.0, MONETISATION["watch_hours_12m"] - watch), 1),
+        },
+    }
+    shorts_path = {
+        "label": "1,000 subscribers + 10M qualified Shorts views (90 days)",
+        "progress": path(
+            MONETISATION["subscribers"], shorts_target=MONETISATION["shorts_views_90d"]
+        ),
+        "gap": {
+            "subscribers": max(0, MONETISATION["subscribers"] - subs),
+            "shorts_views": max(0, MONETISATION["shorts_views_90d"] - shorts),
+        },
+    }
+    best = max(
+        (("watch_hours", watch_path), ("shorts_views", shorts_path)),
+        key=lambda item: item[1]["progress"],
+    )
+    return {
+        "subscribers": subs,
+        "watch_hours_12m": round(watch, 1),
+        "shorts_views_90d": shorts,
+        "thresholds": dict(MONETISATION),
+        "paths": {"watch_hours": watch_path, "shorts_views": shorts_path},
+        "best_path": best[0],
+        "progress": best[1]["progress"],
+        "eligible": bool(
+            subs >= MONETISATION["subscribers"]
+            and (
+                watch >= MONETISATION["watch_hours_12m"]
+                or shorts >= MONETISATION["shorts_views_90d"]
+            )
+        ),
+    }
+
+
+def build_recommendations(progress, videos, top, analytics_available=True):
+    recommendations = []
+    sports = [
+        video
+        for video in videos
+        if (video.get("topic") or infer_topic(video.get("title"))) == "Sport"
+    ]
+    shorts = [video for video in videos if (video.get("format") or "landscape") == "short"]
+    comments_per_1k = 0.0
+    if videos:
+        views = sum(max(1, int(video.get("views") or 0)) for video in videos)
+        comments = sum(int(video.get("comments") or 0) for video in videos)
+        comments_per_1k = round(comments / views * 1000, 2)
+
+    if sports:
+        best_sport = max(sports, key=video_score)
+        recommendations.append(
+            "Sport is your strongest reach lever: keep one football, cricket, rugby, F1, "
+            f"boxing or darts story in every edition. Best recent sport video: "
+            f"“{best_sport.get('title', '')}”."
+        )
+    else:
+        recommendations.append(
+            "Add one current sport story to every edition. Sport is the priority growth "
+            "vertical and gives Shorts a natural team/player/result hook."
+        )
+    if shorts:
+        recommendations.append(
+            "Use Shorts as the discovery engine: lead with a 2-second true stake, then an "
+            "open loop and a 45-55 second payoff. Do not make the Short a trailer for the long video."
+        )
+    if comments_per_1k < 2:
+        recommendations.append(
+            "Comments are under-used. End every Short with one binary prediction question "
+            "and pin the same question in the first comment."
+        )
+    if progress["paths"]["watch_hours"]["progress"] < progress["paths"]["shorts_views"]["progress"]:
+        recommendations.append(
+            "The fastest YPP path is currently Shorts views. Post at least one sport Short "
+            "daily and reuse the best long-form story as a 3-part Short series."
+        )
+    else:
+        recommendations.append(
+            "The fastest YPP path is currently watch hours. Tighten the landscape bulletin "
+            "to 7-9 minutes, put the strongest sport story first and cut slow intros."
+        )
+    if not analytics_available:
+        recommendations.append(
+            "Re-authorise YouTube with the yt-analytics.readonly scope so the agent can read "
+            "watch time, retention and traffic sources. The Data API alone cannot prove watch hours."
+        )
+    recommendations.append(
+        "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the "
+        "team, player, competition or stakes word, not the channel name."
+    )
+    recommendations.append(
+        "Title rule: front-load the team/person and the consequence in the first 40 characters; "
+        "use a question only when the video answers it."
+    )
+    return recommendations
+
+
+def build_growth_brief(channel, videos, analytics, now=None, status="ok", error=""):
+    now = now or datetime.now(timezone.utc)
+    analytics = analytics or {}
+    subscribers = int(channel.get("subscribers") or 0)
+    progress = monetisation_progress(
+        subscribers,
+        analytics.get("watch_hours_12m"),
+        analytics.get("shorts_views_90d"),
+    )
+    topics = top_topics(videos)
+    ranked = sorted(videos, key=video_score, reverse=True)
+    recommendations = build_recommendations(
+        progress, videos, topics, analytics_available=bool(analytics.get("available"))
+    )
+    priority = [row["topic"] for row in topics if row["topic"] != "Other"][:4]
+    if "Sport" not in priority:
+        priority.insert(0, "Sport")
+    editorial_brief = {
+        "focus": "Sport-first UK news with a strong comment prompt",
+        "priority_topics": priority[:5],
+        "sports_angle": (
+            "Lead with the biggest current football, cricket, rugby, F1, boxing or darts "
+            "story. Name the team, player or competition in the first two seconds."
+        ),
+        "hook_formula": (
+            "4-8 word true stake, then an open loop. Example shape: 'Arsenal just made the "
+            "title race uncomfortable.' No greeting, no 'today', no fake shock."
+        ),
+        "thumbnail_formula": (
+            "2-4 words, one yellow keyword, one red badge, high contrast. Put the team, "
+            "player, competition or consequence in the last word."
+        ),
+        "comment_question": (
+            "Ask one binary prediction or identity question: 'Who wins it from here?' or "
+            "'Should he stay?'. Avoid 'What do you think?'."
+        ),
+        "title_formula": (
+            "Front-load the team/person and stakes in the first 40 characters; keep the "
+            "curiosity gap honest and pay it off in the video."
+        ),
+        "avoid": [
+            "Generic 'UK news today' openings",
+            "Clickbait the video cannot pay off",
+            "Invented quotes, conflict or statistics",
+            "Slow channel idents before the hook",
+        ],
+    }
+    return {
+        "generated_at": now.isoformat(),
+        "status": status,
+        "error": error,
+        "channel": channel,
+        "monetisation": progress,
+        "performance": {
+            "videos_checked": len(videos),
+            "best_videos": ranked[:8],
+            "weakest_videos": list(reversed(ranked[-3:])) if ranked else [],
+            "format_mix": format_mix(videos),
+            "average_views": round(
+                sum(int(video.get("views") or 0) for video in videos) / len(videos), 1
+            )
+            if videos
+            else 0,
+        },
+        "insights": {
+            "top_topics": topics,
+            "analytics_available": bool(analytics.get("available")),
+            "analytics_error": analytics.get("error", ""),
+        },
+        "recommendations": recommendations,
+        "editorial_brief": editorial_brief,
+    }
+
+
+def get_youtube():
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+
+    credentials = Credentials(
+        token=None,
+        refresh_token=env("YOUTUBE_REFRESH_TOKEN"),
+        token_uri=TOKEN_URI,
+        client_id=env("YOUTUBE_CLIENT_ID"),
+        client_secret=env("YOUTUBE_CLIENT_SECRET"),
+        scopes=[YOUTUBE_SCOPE],
+    )
+    return build("youtube", "v3", credentials=credentials, cache_discovery=False)
+
+
+def get_analytics():
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+
+    credentials = Credentials(
+        token=None,
+        refresh_token=env("YOUTUBE_REFRESH_TOKEN"),
+        token_uri=TOKEN_URI,
+        client_id=env("YOUTUBE_CLIENT_ID"),
+        client_secret=env("YOUTUBE_CLIENT_SECRET"),
+        scopes=[ANALYTICS_SCOPE],
+    )
+    return build("youtubeAnalytics", "v2", credentials=credentials, cache_discovery=False)
+
+
+def fetch_channel(youtube):
+    response = (
+        youtube.channels()
+        .list(part="snippet,statistics,contentDetails", mine=True)
+        .execute()
+    )
+    items = response.get("items") or []
+    if not items:
+        return {}, []
+    item = items[0]
+    snippet = item.get("snippet") or {}
+    stats = item.get("statistics") or {}
+    uploads = ((item.get("contentDetails") or {}).get("relatedPlaylists") or {}).get(
+        "uploads", ""
+    )
+    channel = {
+        "id": item.get("id", ""),
+        "title": snippet.get("title", ""),
+        "subscribers": int(stats.get("subscriberCount") or 0),
+        "views": int(stats.get("viewCount") or 0),
+        "videos": int(stats.get("videoCount") or 0),
+        "uploads_playlist": uploads,
+    }
+    return channel, fetch_videos(youtube, uploads)
+
+
+def fetch_videos(youtube, uploads_playlist, limit=50):
+    if not uploads_playlist:
+        return []
+    video_ids = []
+    request = youtube.playlistItems().list(
+        part="contentDetails", playlistId=uploads_playlist, maxResults=50
+    )
+    while request and len(video_ids) < limit:
+        response = request.execute()
+        for item in response.get("items") or []:
+            video_id = (item.get("contentDetails") or {}).get("videoId")
+            if video_id and video_id not in video_ids:
+                video_ids.append(video_id)
+        request = youtube.playlistItems().list_next(request, response)
+    if not video_ids:
+        return []
+    response = (
+        youtube.videos()
+        .list(
+            part="snippet,statistics,contentDetails",
+            id=",".join(video_ids[:limit]),
+            maxResults=limit,
+        )
+        .execute()
+    )
+    videos = []
+    for item in response.get("items") or []:
+        snippet = item.get("snippet") or {}
+        stats = item.get("statistics") or {}
+        details = item.get("contentDetails") or {}
+        duration = parse_duration(details.get("duration"))
+        title = snippet.get("title", "")
+        videos.append(
+            {
+                "id": item.get("id", ""),
+                "title": title,
+                "published_at": snippet.get("publishedAt", ""),
+                "views": int(stats.get("viewCount") or 0),
+                "likes": int(stats.get("likeCount") or 0),
+                "comments": int(stats.get("commentCount") or 0),
+                "duration_seconds": duration,
+                "format": classify_format(duration),
+                "topic": infer_topic(title),
+                "url": f"https://youtu.be/{item.get('id', '')}",
+            }
+        )
+    return videos
+
+
+def analytics_rows(analytics, **kwargs):
+    response = analytics.reports().query(ids="channel==MINE", **kwargs).execute()
+    headers = [header.get("name") for header in response.get("columnHeaders") or []]
+    return [dict(zip(headers, row)) for row in response.get("rows") or []]
+
+
+def fetch_analytics(analytics):
+    today = datetime.now(timezone.utc).date()
+    start_365 = (today - timedelta(days=365)).isoformat()
+    start_90 = (today - timedelta(days=90)).isoformat()
+    end = today.isoformat()
+    result = {"available": False, "watch_hours_12m": None, "shorts_views_90d": None}
+    try:
+        totals = analytics_rows(
+            analytics,
+            startDate=start_365,
+            endDate=end,
+            metrics=(
+                "views,estimatedMinutesWatched,averageViewDuration,"
+                "averageViewPercentage,subscribersGained,subscribersLost"
+            ),
+        )
+        if totals:
+            row = totals[0]
+            minutes = float(row.get("estimatedMinutesWatched") or 0)
+            result.update(
+                {
+                    "available": True,
+                    "views_12m": int(row.get("views") or 0),
+                    "watch_hours_12m": round(minutes / 60, 1),
+                    "average_view_duration": float(row.get("averageViewDuration") or 0),
+                    "average_view_percentage": float(row.get("averageViewPercentage") or 0),
+                    "subscribers_gained": int(row.get("subscribersGained") or 0),
+                    "subscribers_lost": int(row.get("subscribersLost") or 0),
+                }
+            )
+    except Exception as ex:
+        result["error"] = str(ex)
+        return result
+    try:
+        shorts = analytics_rows(
+            analytics,
+            startDate=start_90,
+            endDate=end,
+            metrics="views",
+            dimensions="creatorContentType",
+        )
+        result["shorts_views_90d"] = sum(
+            int(row.get("views") or 0)
+            for row in shorts
+            if str(row.get("creatorContentType", "")).upper() == "SHORTS"
+        )
+    except Exception as ex:
+        result["shorts_error"] = str(ex)
+    return result
+
+
+def baseline_brief(status, error=""):
+    return build_growth_brief(
+        {"subscribers": 0, "views": 0, "videos": 0},
+        [],
+        {"available": False, "error": error},
+        status=status,
+        error=error,
+    )
+
+
+def main():
+    missing = [
+        name
+        for name in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN")
+        if not env(name)
+    ]
+    if missing:
+        print(f"::warning::YouTube growth agent skipped: missing {', '.join(missing)}")
+        if not (DATA / "youtube-performance.json").exists():
+            brief = baseline_brief("no_credentials")
+            write_json(DATA / "youtube-performance.json", brief)
+            write_json(DATA / "growth-brief.json", brief)
+        return 0
+
+    try:
+        youtube = get_youtube()
+        channel, videos = fetch_channel(youtube)
+    except Exception as ex:
+        print(f"::warning::YouTube growth agent could not read the channel: {ex}")
+        brief = baseline_brief("error", str(ex))
+        write_json(DATA / "youtube-performance.json", brief)
+        write_json(DATA / "growth-brief.json", brief)
+        return 0
+
+    analytics = {"available": False, "watch_hours_12m": None, "shorts_views_90d": None}
+    try:
+        analytics = fetch_analytics(get_analytics())
+    except Exception as ex:
+        analytics["error"] = str(ex)
+        print(f"::warning::YouTube Analytics unavailable: {ex}")
+
+    brief = build_growth_brief(channel, videos, analytics)
+    write_json(DATA / "youtube-performance.json", brief)
+    write_json(DATA / "growth-brief.json", brief)
+    OUT.mkdir(exist_ok=True)
+    write_json(OUT / "growth-brief.json", brief)
+    print(
+        json.dumps(
+            {
+                "status": brief["status"],
+                "subscribers": brief["channel"].get("subscribers", 0),
+                "monetisation_progress": brief["monetisation"]["progress"],
+                "best_path": brief["monetisation"]["best_path"],
+                "videos_checked": brief["performance"]["videos_checked"],
+                "analytics": brief["insights"]["analytics_available"],
+            }
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

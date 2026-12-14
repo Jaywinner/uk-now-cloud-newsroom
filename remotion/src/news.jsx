@@ -42,6 +42,7 @@ const gridStyle = {
 };
 
 const CATEGORY_COLORS = {
+  Sport: "#00d084",
   Politics: "#e11d2e",
   Economy: "#2f6bff",
   Local: "#5aa9ff",
@@ -52,6 +53,7 @@ const CATEGORY_COLORS = {
 };
 
 const CATEGORY_RULES = [
+  ["Sport", /\b(football|premier league|championship|arsenal|aston villa|bournemouth|brentford|brighton|chelsea|crystal palace|everton|fulham|liverpool|man city|manchester city|man utd|manchester united|newcastle|nottingham forest|tottenham|spurs|west ham|wolves|cricket|test match|ashes|rugby|six nations|f1|formula one|boxing|darts|tennis|wimbledon|golf|ryder cup|olympic|paralympic|sport|match report|kick-off|hat-trick|relegation|title race|sports personality)\b/i],
   ["Politics", /\b(parliament|government|minister|mp|election|labour|conservative|westminster|policy|bill|commons|lords|downing street)\b/i],
   ["Economy", /\b(inflation|econom|bank of england|interest rate|jobs|employment|housing|cost of living|pound|budget|tax|wages|mortgage)\b/i],
   ["Health", /\b(nhs|health|hospital|doctor|medicine|mental health|ambulance|care)\b/i],
@@ -590,6 +592,7 @@ function VerticalIntro({script}) {
   const titleSize = words.length > 12 ? 56 : words.length > 9 ? 64 : 78;
   const categories = [...new Set(stories.map((story) => categoryFor(story)))].slice(0, 3);
   const isResearch = /research/i.test(script.title || "");
+  const commentQuestion = String(script.comment_question || "").trim();
   const kicker = spring({frame: frame + 24, fps, config: {damping: 18}});
   const chip = spring({frame: frame + 30, fps, config: {damping: 18}});
 
@@ -717,9 +720,40 @@ function VerticalIntro({script}) {
             opacity: clamp01(chip),
           }}
         >
-          <span style={{color: red, fontWeight: 900, letterSpacing: 2}}>STAY TO THE END</span>
-          <span style={{color: "#b9c8da"}}>for the full picture.</span>
+          <span style={{color: red, fontWeight: 900, letterSpacing: 2}}>THE PAYOFF IS AT THE END</span>
+          <span style={{color: "#b9c8da"}}>stay for the full picture.</span>
         </div>
+        {commentQuestion ? (
+          <div
+            style={{
+              marginTop: 18,
+              display: "flex",
+              alignItems: "flex-start",
+              gap: 10,
+              maxWidth: 820,
+              opacity: clamp01(chip),
+            }}
+          >
+            <span
+              style={{
+                flexShrink: 0,
+                padding: "6px 10px",
+                borderRadius: 6,
+                background: "rgba(0,208,132,0.16)",
+                border: "1px solid rgba(0,208,132,0.45)",
+                color: "#7dffd0",
+                fontSize: 12,
+                fontWeight: 900,
+                letterSpacing: 2,
+              }}
+            >
+              COMMENT
+            </span>
+            <span style={{fontSize: 17, lineHeight: 1.35, color: "#dbe6f3"}}>
+              {commentQuestion}
+            </span>
+          </div>
+        ) : null}
         {stories.length ? (
           <div
             style={{
@@ -1040,10 +1074,12 @@ function VerticalOutro({script}) {
   const categories = [...new Set(stories.map((story) => categoryFor(story)))].slice(0, 3);
   const outro = String(script.outro || "").trim();
   const isResearch = /research/i.test(`${script.title || ""} ${outro}`);
+  const commentQuestion = String(script.comment_question || "").trim();
   const closingTop = isResearch ? "More research." : "Tomorrow.";
   const closingBottom = isResearch ? "Same channel." : "Same time.";
   const closingLine =
     outro ||
+    commentQuestion ||
     (isResearch
       ? "Follow UK NOW for more research briefings."
       : "Follow UK NOW for the full briefing and tomorrow's headlines.");
@@ -1156,7 +1192,7 @@ function VerticalOutro({script}) {
           ))}
         </div>
         <div style={{marginTop: 28, fontSize: 18, color: "#9fb1c8"}}>
-          Which story matters most? Tell us in the comments.
+          {commentQuestion || "COMMENT YOUR ANSWER · FOLLOW FOR THE NEXT BRIEFING"}
         </div>
       </div>
     </AbsoluteFill>
@@ -1719,17 +1755,23 @@ export function Thumbnail({script, format}) {
   const category = categoryFor(top);
   const accent = CATEGORY_COLORS[category] || red;
   const image = top.image_url;
+  const badge = String(
+    script?.thumbnail_badge || (vertical ? "60-SECOND BRIEF" : "THE BIG STORY"),
+  )
+    .trim()
+    .toUpperCase()
+    .slice(0, 18);
   const size = vertical
     ? words.length > 5
-      ? 96
+      ? 104
       : words.length > 3
-        ? 118
-        : 146
+        ? 126
+        : 158
     : words.length > 5
-      ? 78
+      ? 82
       : words.length > 3
-        ? 98
-        : 124;
+        ? 104
+        : 132;
 
   return (
     <AbsoluteFill style={{background: navy, color: "white", overflow: "hidden"}}>
@@ -1805,17 +1847,18 @@ export function Thumbnail({script, format}) {
           position: "absolute",
           right: vertical ? 54 : 64,
           top: vertical ? 58 : 46,
-          padding: vertical ? "11px 18px" : "10px 16px",
-          border: `2px solid ${red}`,
+          padding: vertical ? "12px 20px" : "11px 18px",
+          border: `2px solid rgba(255,255,255,0.18)`,
           borderRadius: 999,
-          fontSize: vertical ? 18 : 17,
+          fontSize: vertical ? 19 : 18,
           fontWeight: 900,
           letterSpacing: 2,
           color: "white",
-          background: "rgba(5,11,46,0.55)",
+          background: red,
+          boxShadow: "0 12px 32px rgba(225,29,46,0.38)",
         }}
       >
-        {vertical ? "60-SECOND BRIEF" : "THE BIG STORY"}
+        {badge}
       </div>
       <div
         style={{
@@ -1880,14 +1923,15 @@ export function Thumbnail({script, format}) {
           <span
             style={{
               background: red,
-              padding: vertical ? "12px 20px" : "11px 18px",
+              padding: vertical ? "13px 22px" : "12px 20px",
               borderRadius: 8,
-              fontSize: vertical ? 23 : 21,
+              fontSize: vertical ? 24 : 22,
               fontWeight: 900,
               letterSpacing: 2,
+              boxShadow: "0 12px 30px rgba(225,29,46,0.36)",
             }}
           >
-            FULL BRIEFING
+            ▶ WATCH NOW
           </span>
           <span
             style={{

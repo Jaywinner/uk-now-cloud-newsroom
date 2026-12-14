@@ -235,7 +235,8 @@ def build_title(script, fmt, now, title_override=""):
         suffix = f" | {edition_stamp(now)} #Shorts"
         lead_limit = max(20, 100 - len(suffix) - 1)
         lead = shorten(
-            script.get("youtube_title")
+            script.get("short_youtube_title")
+            or script.get("youtube_title")
             or script.get("short_title")
             or top
             or script.get("title")
@@ -295,6 +296,26 @@ def build_tags(script, stories, fmt, now, trend_terms=None):
     ]
     if fmt == "vertical":
         tags += ["Shorts", "YouTube Shorts", "UK news Shorts"]
+    sport_text = " ".join(
+        f"{story.get('headline') or ''} {story.get('title') or ''}"
+        for story in stories
+        if (story.get("category") or "").lower() == "sport"
+    ).lower()
+    if sport_text:
+        tags += ["UK sport", "sport news"]
+        if any(
+            term in sport_text
+            for term in ("football", "premier league", "arsenal", "united", "city", "villa")
+        ):
+            tags += ["football news", "Premier League"]
+        if "cricket" in sport_text:
+            tags += ["cricket news"]
+        if "rugby" in sport_text:
+            tags += ["rugby news"]
+        if any(term in sport_text for term in ("f1", "formula one")):
+            tags += ["F1 news"]
+        if "boxing" in sport_text:
+            tags += ["boxing news"]
     tags.extend(trend_terms or [])
     for story in stories:
         source = (story.get("source_name") or "").strip()
@@ -386,6 +407,9 @@ def build_metadata(
                     lines.append(f"  - {point}")
         lines.append("")
 
+    comment_question = (script.get("comment_question") or "").strip()
+    if comment_question:
+        lines += [comment_question, ""]
     lines += [
         "Subscribe to UK NOW for the next briefing. Which story should we follow next? Tell us in the comments.",
     ]
@@ -533,9 +557,11 @@ def first_comment_text(script, fmt):
         headline = " ".join(
             (stories[0].get("headline") or stories[0].get("title") or "").split()
         )
-    question = "Which story should UK NOW follow next? Tell us in the comments."
-    if headline:
-        question = f"What should UK NOW follow next after “{headline}”? Tell us below."
+    question = (script.get("comment_question") or "").strip()
+    if not question:
+        question = "Which story should UK NOW follow next? Tell us in the comments."
+        if headline:
+            question = f"What should UK NOW follow next after “{headline}”? Tell us below."
     return f"{question}\n\nSubscribe for the next UK NOW briefing."
 
 
@@ -842,6 +868,11 @@ def main():
                     )
                 except Exception as ex:
                     print(f"::warning::Archive thumbnail unavailable for {fmt}: {ex}")
+        script_trends = [
+            str(term).strip()
+            for term in (script.get("trend_terms") or [])
+            if str(term).strip()
+        ]
         metadata = build_metadata(
             script,
             fmt,
@@ -850,7 +881,7 @@ def main():
             title_override,
             timings=timings,
             now=metadata_now,
-            trend_terms=trend_terms,
+            trend_terms=list(dict.fromkeys([*trend_terms, *script_trends])),
             location=location,
             made_for_kids=made_for_kids,
             embeddable=embeddable,

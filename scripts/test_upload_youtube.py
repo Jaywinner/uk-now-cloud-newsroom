@@ -65,6 +65,33 @@ class YouTubeMetadataTests(unittest.TestCase):
         meta = yt.build_metadata(self.script, "vertical", "private", title_override="My Short")
         self.assertTrue(meta["snippet"]["title"].startswith("My Short #Shorts"))
 
+    def test_short_specific_title_and_comment_question(self):
+        script = {
+            **self.script,
+            "short_youtube_title": "Arsenal's title statement",
+            "comment_question": "Who wins the title from here?",
+        }
+        meta = yt.build_metadata(script, "vertical", "public")
+        self.assertIn("Arsenal's title statement", meta["snippet"]["title"])
+        self.assertIn("Who wins the title from here?", meta["snippet"]["description"])
+        self.assertIn("Who wins the title from here?", yt.first_comment_text(script, "vertical"))
+
+    def test_sport_stories_add_sport_tags(self):
+        script = {
+            **self.script,
+            "stories": [
+                {
+                    "headline": "Arsenal win title race",
+                    "source_url": "https://example.com/sport",
+                    "source_name": "BBC Sport",
+                    "category": "Sport",
+                }
+            ],
+        }
+        tags = yt.build_tags(script, script["stories"], "landscape", self.now)
+        self.assertIn("UK sport", tags)
+        self.assertIn("football news", tags)
+
     def test_titles_include_edition_time(self):
         morning = datetime(2026, 12, 9, 6, 0, tzinfo=timezone.utc)
         evening = datetime(2026, 12, 9, 18, 0, tzinfo=timezone.utc)

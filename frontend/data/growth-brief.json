@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-14T05:27:55.938192+00:00",
+  "status": "no_credentials",
+  "error": "",
+  "channel": {
+    "subscribers": 0,
+    "views": 0,
+    "videos": 0
+  },
+  "monetisation": {
+    "subscribers": 0,
+    "watch_hours_12m": 0.0,
+    "shorts_views_90d": 0,
+    "thresholds": {
+      "subscribers": 1000,
+      "watch_hours_12m": 4000,
+      "shorts_views_90d": 10000000
+    },
+    "paths": {
+      "watch_hours": {
+        "label": "1,000 subscribers + 4,000 public watch hours (12 months)",
+        "progress": 0.0,
+        "gap": {
+          "subscribers": 1000,
+          "watch_hours": 4000.0
+        }
+      },
+      "shorts_views": {
+        "label": "1,000 subscribers + 10M qualified Shorts views (90 days)",
+        "progress": 0.0,
+        "gap": {
+          "subscribers": 1000,
+          "shorts_views": 10000000
+        }
+      }
+    },
+    "best_path": "watch_hours",
+    "progress": 0.0,
+    "eligible": false
+  },
+  "performance": {
+    "videos_checked": 0,
+    "best_videos": [],
+    "weakest_videos": [],
+    "format_mix": {
+      "short": 0,
+      "landscape": 0
+    },
+    "average_views": 0
+  },
+  "insights": {
+    "top_topics": [],
+    "analytics_available": false,
+    "analytics_error": ""
+  },
+  "recommendations": [
+    "Add one current sport story to every edition. Sport is the priority growth vertical and gives Shorts a natural team/player/result hook.",
+    "Comments are under-used. End every Short with one binary prediction question and pin the same question in the first comment.",
+    "The fastest YPP path is currently watch hours. Tighten the landscape bulletin to 7-9 minutes, put the strongest sport story first and cut slow intros.",
+    "Re-authorise YouTube with the yt-analytics.readonly scope so the agent can read watch time, retention and traffic sources. The Data API alone cannot prove watch hours.",
+    "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the team, player, competition or stakes word, not the channel name.",
+    "Title rule: front-load the team/person and the consequence in the first 40 characters; use a question only when the video answers it."
+  ],
+  "editorial_brief": {
+    "focus": "Sport-first UK news with a strong comment prompt",
+    "priority_topics": [
+      "Sport"
+    ],
+    "sports_angle": "Lead with the biggest current football, cricket, rugby, F1, boxing or darts story. Name the team, player or competition in the first two seconds.",
+    "hook_formula": "4-8 word true stake, then an open loop. Example shape: 'Arsenal just made the title race uncomfortable.' No greeting, no 'today', no fake shock.",
+    "thumbnail_formula": "2-4 words, one yellow keyword, one red badge, high contrast. Put the team, player, competition or consequence in the last word.",
+    "comment_question": "Ask one binary prediction or identity question: 'Who wins it from here?' or 'Should he stay?'. Avoid 'What do you think?'.",
+    "title_formula": "Front-load the team/person and stakes in the first 40 characters; keep the curiosity gap honest and pay it off in the video.",
+    "avoid": [
+      "Generic 'UK news today' openings",
+      "Clickbait the video cannot pay off",
+      "Invented quotes, conflict or statistics",
+      "Slow channel idents before the hook"
+    ]
+  }
+}

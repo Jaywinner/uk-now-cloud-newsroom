@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body class="auth-mode">
   <div class="site-shell">
@@ -133,6 +133,7 @@
               </div>
               <p class="card-intro">Search today's UK coverage, choose one specific story, or paste a public article URL. Topic searches only return stories published today in the UK. UK NOW will build a focused research explainer and a Short around that source.</p>
               <div class="research-presets" aria-label="Research presets">
+                <button class="research-chip" type="button" data-research-preset="UK sport today">Sport lead</button>
                 <button class="research-chip" type="button" data-research-preset="UK science research">Latest research news</button>
                 <button class="research-chip" type="button" data-research-preset="UK artificial intelligence research">AI research</button>
                 <button class="research-chip" type="button" data-research-preset="UK health research">Health research</button>
@@ -222,6 +223,17 @@
               <p id="youtubeMessage" class="inline-message" role="status"></p>
             </section>
 
+            <section id="growthPanel" class="card growth-card">
+              <div class="card-head">
+                <div><p class="eyebrow">GROWTH AGENT</p><h2>YouTube performance</h2></div>
+                <span id="growthStatus" class="pill">Waiting</span>
+              </div>
+              <p class="card-intro">The daily agent reads channel analytics, scores recent videos and feeds a sport-first brief into the next production run.</p>
+              <div id="growthMetrics" class="growth-metrics" aria-live="polite"></div>
+              <p id="growthNext" class="inline-hint" hidden></p>
+              <ul id="growthRecommendations" class="growth-list" aria-live="polite"></ul>
+            </section>
+
             <section id="storiesPanel" class="card">
               <div class="card-head"><div><p class="eyebrow">NEWS INTELLIGENCE</p><h2>Latest stories</h2></div></div>
               <div id="stories" class="story-list" aria-live="polite">
@@ -260,6 +272,6 @@
 
   <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
   <script src="config.js?v=4"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

@@ -223,6 +223,12 @@ channel that uploads the same template many times a day is a monetisation risk e
 each video is technically allowed. Reduce volume, add original analysis, and keep human
 review in the loop.
 
+The daily growth agent reports both full-YPP paths and the smaller gap. It prioritises
+sport because current football, cricket, rugby, F1, boxing and darts stories produce
+stronger hooks and repeat viewing, but every sport story must still be current,
+consequential and sourced. Do not force a sport angle onto unrelated news, and do not
+use a misleading thumbnail or title to chase the Shorts-view path.
+
 ## UK audience targeting
 
 You cannot guarantee that only UK viewers see the channel. You can make it overwhelmingly

@@ -10,7 +10,8 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 - The Research desk can search today's UK coverage, choose a specific story, or accept a public article URL. Topic searches only return stories published today in the UK. It dispatches a focused research video with a matching Short.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
 - YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media.
-- The vertical Short is built for retention: a two-second hook, up to three 12-16 second chapters, a next-story tease, and a Shorts-safe text card that stays above YouTube's bottom controls and left of the right-hand action rail. The daily Short targets 45-65 seconds and uses its own short title, intro and outro instead of the long bulletin copy.
+- The vertical Short is built for retention: a two-second hook, an open loop, up to three 10-14 second chapters, a next-story tease, and a Shorts-safe text card that stays above YouTube's bottom controls and left of the right-hand action rail. The daily Short targets 40-55 seconds and uses its own short title, thumbnail text, intro, comment question and outro instead of the long bulletin copy.
+- The daily edition is sport-led: current BBC Sport and Sky Sports stories are ranked alongside UK news, up to three different sport stories lead the mix, and Google Trends search demand is used to sharpen hooks and tags. The growth agent closes the loop from YouTube performance back into story selection and metadata.
 - RSS images are off by default. The videos use original animated category visuals, and the public stories JSON contains headlines, sources and links only. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images.
 - The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Netlify deploys.
 - The only required Netlify setting is `ADMIN_TOKEN`, a password you choose.
@@ -44,7 +45,7 @@ flowchart LR
 ├── scripts/             # data updates + approval automation
 ├── worker/              # optional Cloudflare Worker backend
 ├── render.yaml          # Render Blueprint for the dashboard/API service
-└── .github/workflows/   # daily production, GitHub-mode approvals, CI
+└── .github/workflows/   # daily production, growth agent, approvals, CI
 ```
 
 ## Deploy in four steps
@@ -260,16 +261,27 @@ If a model is unavailable, the pipeline tries the next one. The chosen provider 
 
 The workflow can upload the landscape video, the vertical Short, or both to a YouTube channel. It is skipped when the OAuth secrets are missing, so the dashboard and release keep working without it.
 
-Each upload now uses the full YouTube metadata surface available to the API: an attention-led title, a 3-second spoken and on-screen hook, a 2-5 word thumbnail caption, a description with the hook, story list, sources, location, subscribe CTA and 5 hashtags, UK-focused tags plus current UK news trend terms, chapters for the long video, `en-GB` language, category 25, made-for-kids, synthetic-media, embeddable, licence and public-stats flags, and a `recordingDate`.
+Each upload now uses the full YouTube metadata surface available to the API: an attention-led title, a separate `short_youtube_title` for Shorts, a 3-second spoken and on-screen hook, a 2-4 word thumbnail caption plus a red `thumbnail_badge`, a specific `comment_question`, a description with the hook, story list, sources, location, subscribe CTA and 5 hashtags, UK-focused tags plus Google Trends and YouTube trend terms, chapters for the long video, `en-GB` language, category 25, made-for-kids, synthetic-media, embeddable, licence and public-stats flags, and a `recordingDate`.
 
 The workflow renders two custom thumbnails (`1280x720` landscape and `1080x1920` vertical) and uploads them with `thumbnails.set`. It also generates and uploads an English (UK) SRT caption track from the exact narration timings, adds a first comment with an engagement question, and adds each video to the daily playlist plus an evergreen `UK NOW | UK News Explained` playlist. The vertical Short also goes into `UK NOW Shorts`. The description is updated once with the daily playlist link.
 
 Each day's landscape and Short are added to a daily playlist such as `UK NOW Daily | 9 December 2026`. The playlist is reused if it already exists, so both uploads land in the same place. Daily playlists, thumbnails, captions and comments need the `.../auth/youtube` scope; if you already have a refresh token from the upload-only setup, re-run the helper and replace `YOUTUBE_REFRESH_TOKEN` once. Captions and comments may still return a scope warning if the refresh token was created before those features; the upload itself continues.
 
+### YouTube growth agent
+
+`scripts/youtube_growth.py` runs daily at 20:30 UTC (or manually through **YouTube growth agent**). It reads channel statistics and recent videos from the YouTube Data API, reads watch time and Shorts views from YouTube Analytics when the token has `yt-analytics.readonly`, scores recent videos by reach and engagement, and writes:
+
+- `frontend/data/youtube-performance.json` for the dashboard panel.
+- `frontend/data/growth-brief.json` for the next production run.
+
+The brief names priority topics, a sport-first angle, hook and thumbnail formulas, a comment-question style and the main monetisation gap. `pipeline/run.py` reads it before Gemini writes the next edition, so the agent's recommendations change story selection and metadata automatically. The dashboard shows subscribers, watch hours, Shorts views, monetisation progress and the current recommendations.
+
+The YPP targets encoded in the agent are the current official ones: 1,000 subscribers plus 4,000 qualified public watch hours in 12 months, or 1,000 subscribers plus 10 million qualified Shorts views in 90 days. The agent reports both paths and the smaller gap. The Data API alone cannot prove watch hours, so re-run `scripts/youtube_auth.py` after adding the analytics scope; the helper now requests both `.../auth/youtube` and `.../auth/yt-analytics.readonly` by default. The workflow skips cleanly if the YouTube secrets are missing and does not block production.
+
 YouTube deprecated and now clears `recordingDetails.locationDescription` and `recordingDetails.location` on insert and update. The workflow therefore writes `Location: United Kingdom` into the description and sets `recordingDetails.recordingDate`; if you need the Studio location field populated, set it manually in YouTube Studio. This is a YouTube API limitation, not a workflow setting.
 
 1. Create a Google Cloud project and enable **YouTube Data API v3**.
-2. Configure the OAuth consent screen as **External** and add your Google account as a test user. Publish the app when you are ready: while the app is in testing, refresh tokens expire after 7 days. Add the `.../auth/youtube` scope for uploads and playlists. For captions and first comments as well, use `.../auth/youtube.force-ssl` and set `YOUTUBE_OAUTH_SCOPE` to that value in the helper and in GitHub variables.
+2. Configure the OAuth consent screen as **External** and add your Google account as a test user. Publish the app when you are ready: while the app is in testing, refresh tokens expire after 7 days. Add the `.../auth/youtube` scope for uploads and playlists, and `.../auth/yt-analytics.readonly` for the growth agent's watch-time and Shorts-view reports. For captions and first comments as well, use `.../auth/youtube.force-ssl` and set `YOUTUBE_OAUTH_SCOPE` to that value plus `.../auth/yt-analytics.readonly` in the helper and in GitHub variables.
 3. Create an OAuth client ID of type **Desktop app**.
 4. Install the helper dependencies and run the helper locally:
 
@@ -278,12 +290,12 @@ YouTube deprecated and now clears `recordingDetails.locationDescription` and `re
    YOUTUBE_CLIENT_ID=... YOUTUBE_CLIENT_SECRET=... python scripts/youtube_auth.py
    ```
 
-   For captions and comments, add `YOUTUBE_OAUTH_SCOPE=https://www.googleapis.com/auth/youtube.force-ssl` to that command and set the same repository variable.
+   The helper requests `.../auth/youtube` and `.../auth/yt-analytics.readonly` by default. For captions and comments as well, set `YOUTUBE_OAUTH_SCOPE` to `https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly` in that command and as the same repository variable. A space- or comma-separated list works.
 
    Sign in with the Google account that owns the channel. If Google shows a channel chooser, choose the **UK NOW** brand account, not your personal channel. The helper prints a refresh token.
 5. Add repository secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN` in **Settings → Secrets and variables → Actions**.
 6. Add repository variables (optional):
-   - `YOUTUBE_OAUTH_SCOPE`: `https://www.googleapis.com/auth/youtube` (default). Set `https://www.googleapis.com/auth/youtube.force-ssl` when you want caption and comment uploads.
+   - `YOUTUBE_OAUTH_SCOPE`: `https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/yt-analytics.readonly` (default). Add `https://www.googleapis.com/auth/youtube.force-ssl` when you want caption and comment uploads. If you override this variable, keep the analytics scope or the growth agent cannot read watch time.
    - `YOUTUBE_PRIVACY_STATUS`: `private` (default), `unlisted` or `public`. Keep `private` until your review process is reliable. Set `public` only if you want the workflow to publish without a manual review.
    - `YOUTUBE_UPLOAD_FORMATS`: `landscape,vertical` (default; landscape full video plus vertical Short) or `landscape`.
    - `YOUTUBE_UPLOAD_HOURS`: `6,18` (default; two editions per day) or a comma list of UTC hours. Set `*` to upload on every scheduled run.
@@ -339,7 +351,7 @@ If you cannot run the helper locally, you can get the refresh token in a browser
 1. In the same Google Cloud project, create another OAuth client of type **Web application**. Add `https://developers.google.com/oauthplayground` as an authorised redirect URI. Copy its client ID and client secret.
 2. Open <https://developers.google.com/oauthplayground/>.
 3. Open the settings gear and tick **Use your own OAuth credentials**. Paste the Web client ID and secret.
-4. In Step 1, find **YouTube Data API v3**, select `https://www.googleapis.com/auth/youtube`, and click **Authorize APIs**.
+4. In Step 1, find **YouTube Data API v3**, select `https://www.googleapis.com/auth/youtube` and `https://www.googleapis.com/auth/yt-analytics.readonly`, then click **Authorize APIs**.
 5. Choose the Google account and the **UK NOW** channel, then allow the scope. If Google says the app is unverified, use **Advanced → Go to …**.
 6. In Step 2, click **Exchange authorization code for tokens**. Copy the `refresh_token` value.
 7. In GitHub, use the **Web client's** ID and secret for `YOUTUBE_CLIENT_ID` and `YOUTUBE_CLIENT_SECRET`, and the copied value for `YOUTUBE_REFRESH_TOKEN`.

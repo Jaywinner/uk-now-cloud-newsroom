@@ -1,0 +1,46 @@
+name: YouTube growth agent
+
+on:
+  schedule:
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uk-now-youtube-growth
+  cancel-in-progress: false
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install -r scripts/requirements-youtube.txt
+      - name: Analyse YouTube performance
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/youtube_growth.py
+      - name: Commit growth brief
+        run: |
+          git config user.name "UK NOW growth agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add frontend/data/youtube-performance.json frontend/data/growth-brief.json
+          if git diff --cached --quiet; then
+            echo "No growth changes to commit"
+            exit 0
+          fi
+          git commit -m "Update YouTube growth brief"
+          git pull --rebase origin main
+          git push origin main

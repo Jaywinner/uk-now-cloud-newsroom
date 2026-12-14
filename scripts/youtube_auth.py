@@ -2,12 +2,16 @@ import os
 
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-SCOPES = [
-    (
-        os.environ.get("YOUTUBE_OAUTH_SCOPE")
-        or "https://www.googleapis.com/auth/youtube"
-    ).strip()
+DEFAULT_SCOPES = [
+    "https://www.googleapis.com/auth/youtube",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
+_scope_env = os.environ.get("YOUTUBE_OAUTH_SCOPE", "").strip()
+SCOPES = (
+    [scope for scope in _scope_env.replace(",", " ").split() if scope]
+    if _scope_env
+    else DEFAULT_SCOPES
+)
 
 
 def main():
@@ -38,6 +42,7 @@ def main():
     print(f"YOUTUBE_CLIENT_ID={client_id}")
     print(f"YOUTUBE_CLIENT_SECRET={client_secret}")
     print(f"YOUTUBE_REFRESH_TOKEN={credentials.refresh_token}")
+    print("\nRequested scopes: " + ", ".join(SCOPES))
     print("\nKeep the refresh token private. Re-run this helper if it expires.")
 
 

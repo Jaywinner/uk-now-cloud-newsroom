@@ -26,11 +26,50 @@ BING_NEWS_RSS = "https://www.bing.com/news/search?q={query}&format=rss&mkt=en-GB
 FEEDS = [
     ("BBC News", "https://feeds.bbci.co.uk/news/uk/rss.xml"),
     ("Sky News", "https://feeds.skynews.com/feeds/rss/uk.xml"),
+    ("BBC Sport", "https://feeds.bbci.co.uk/sport/rss.xml"),
+    ("Sky Sports", "https://www.skysports.com/rss/12040"),
     ("GOV.UK", "https://www.gov.uk/search/news-and-communications.atom"),
     ("The Independent", "https://www.independent.co.uk/news/uk/rss"),
     ("ONS", "https://www.ons.gov.uk/releasecalendar?rss&highlight=true&limit=10&page=1&release-type=type-published&sort=date-newest"),
     ("Met Office", "https://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK"),
 ]
+SPORT_SOURCES = {"BBC Sport", "Sky Sports"}
+SPORT_PATTERN = re.compile(
+    r"\b(football|premier league|championship|arsenal|aston villa|bournemouth|brentford|"
+    r"brighton|chelsea|crystal palace|everton|fulham|liverpool|man city|manchester city|"
+    r"man utd|manchester united|newcastle|nottingham forest|tottenham|spurs|west ham|wolves|"
+    r"cricket|test match|ashes|rugby|six nations|f1|formula one|boxing|darts|tennis|"
+    r"wimbledon|golf|ryder cup|olympic|paralympic|sport|match report|kick-off|hat-trick|"
+    r"relegation|title race|sports personality)\b",
+    re.I,
+)
+SPORT_ENTITIES = (
+    "arsenal",
+    "aston villa",
+    "chelsea",
+    "liverpool",
+    "man city",
+    "manchester city",
+    "man utd",
+    "manchester united",
+    "tottenham",
+    "england",
+    "premier league",
+    "champions league",
+    "cricket",
+    "rugby",
+    "f1",
+    "boxing",
+    "darts",
+)
+ENGAGEMENT_TERMS = re.compile(
+    r"\b(relegation|title|record|fury|warning|warns|survival|crisis|ban|fight|wins|beats|"
+    r"hat-trick|crash|row|split|quit|resign|inflation|nhs|storm|strike|shortage|surge|"
+    r"collapse|emergency|scandal|probe|investigation|exclusive|first|last|who|why|how)\b",
+    re.I,
+)
+TRENDS_RSS = "https://trends.google.com/trending/rss?geo=GB"
+GROWTH_BRIEF_PATH = pathlib.Path("frontend/data/growth-brief.json")
 UK_TZ = ZoneInfo("Europe/London")
 
 
@@ -49,7 +88,12 @@ def published_uk_date(entry):
             return value.astimezone(UK_TZ).date()
         except (TypeError, ValueError, OverflowError):
             pass
-    raw = entry.get("published") or entry.get("updated") or ""
+    raw = (
+        entry.get("published")
+        or entry.get("updated")
+        or entry.get("published_at")
+        or ""
+    )
     if not raw:
         return None
     try:
@@ -64,6 +108,33 @@ def published_uk_date(entry):
     return value.astimezone(UK_TZ).date()
 
 
+def published_utc(entry):
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    if parsed:
+        try:
+            return datetime(*parsed[:6], tzinfo=timezone.utc)
+        except (TypeError, ValueError, OverflowError):
+            pass
+    raw = (
+        entry.get("published")
+        or entry.get("updated")
+        or entry.get("published_at")
+        or ""
+    )
+    if not raw:
+        return None
+    try:
+        value = parsedate_to_datetime(raw)
+    except (TypeError, ValueError):
+        try:
+            value = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
 def is_published_today(entry, today=None):
     return published_uk_date(entry) == (today or uk_today())
 
@@ -74,6 +145,7 @@ def clean(value):
 
 
 CATEGORY_RULES = [
+    ("Sport", SPORT_PATTERN),
     ("Politics", re.compile(r"\b(parliament|government|minister|mp|election|labour|conservative|westminster|policy|bill|commons|lords|downing street)\b", re.I)),
     ("Economy", re.compile(r"\b(inflation|econom|bank of england|interest rate|jobs|employment|housing|cost of living|pound|budget|tax|wages|mortgage)\b", re.I)),
     ("Health", re.compile(r"\b(nhs|health|hospital|doctor|medicine|mental health|ambulance|care)\b", re.I)),
@@ -84,6 +156,8 @@ CATEGORY_RULES = [
 
 
 def category_for(story):
+    if story.get("source") in SPORT_SOURCES:
+        return "Sport"
     text = f"{story.get('title', '')} {story.get('summary', '')}"
     for name, pattern in CATEGORY_RULES:
         if pattern.search(text):
@@ -157,6 +231,128 @@ def collect():
         except Exception as ex:
             print("Feed error", source, ex)
     return rows
+
+
+def fetch_trends(limit=10):
+    """Return current UK Google Trends search terms without requiring an API key."""
+    try:
+        response = requests.get(
+            TRENDS_RSS, timeout=20, headers={"User-Agent": USER_AGENT}
+        )
+        response.raise_for_status()
+        feed = feedparser.parse(response.content)
+    except Exception as ex:
+        print("Trend lookup unavailable:", type(ex).__name__)
+        return []
+    trends = []
+    for entry in feed.entries[:limit]:
+        term = clean(entry.get("title", ""))
+        if not term:
+            continue
+        traffic = clean(
+            entry.get("ht_approx_traffic") or entry.get("approx_traffic") or ""
+        )
+        trends.append({"term": term, "traffic": traffic})
+    return trends
+
+
+def load_growth_brief():
+    try:
+        data = json.loads(GROWTH_BRIEF_PATH.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def story_engagement_score(story, trend_terms=(), growth_brief=None, now=None):
+    text = f"{story.get('title', '')} {story.get('summary', '')}".lower()
+    category = story.get("category") or category_for(story)
+    score = 0.0
+    if category == "Sport":
+        score += 14
+    score += 3 * min(3, sum(1 for entity in SPORT_ENTITIES if entity in text))
+    if ENGAGEMENT_TERMS.search(text):
+        score += 2
+    lowered_trends = [str(term).lower() for term in trend_terms if str(term).strip()]
+    score += 5 * sum(1 for term in lowered_trends if term in text)
+    published = published_utc(story)
+    if published:
+        reference = now or datetime.now(timezone.utc)
+        age_hours = max(0.0, (reference - published).total_seconds() / 3600)
+        score += max(0.0, 8.0 - age_hours / 3.0)
+    if story.get("source") in {"BBC News", "BBC Sport", "Sky News", "Sky Sports"}:
+        score += 1
+    brief = growth_brief or {}
+    priority_topics = [
+        str(item).lower() for item in brief.get("editorial_brief", {}).get("priority_topics", [])
+    ]
+    if category.lower() in priority_topics:
+        score += 4
+    return round(score, 2)
+
+
+def rank_stories(stories, trend_terms=(), growth_brief=None):
+    now = datetime.now(timezone.utc)
+    indexed = list(enumerate(stories))
+    indexed.sort(
+        key=lambda item: (
+            -story_engagement_score(
+                item[1], trend_terms=trend_terms, growth_brief=growth_brief, now=now
+            ),
+            item[0],
+        )
+    )
+    ranked = []
+    for _, story in indexed:
+        story["engagement_score"] = story_engagement_score(
+            story, trend_terms=trend_terms, growth_brief=growth_brief, now=now
+        )
+        ranked.append(story)
+    return ranked
+
+
+def sport_key(story):
+    text = str(story.get("title") or story.get("headline") or "").lower()
+    for entity in SPORT_ENTITIES:
+        if entity in text:
+            return entity
+    return "sport"
+
+
+def editorial_mix(stories, limit=12):
+    """Keep a sport-led mix without turning every edition into a sports bulletin."""
+    sports = [
+        story
+        for story in stories
+        if (story.get("category") or category_for(story)) == "Sport"
+    ]
+    selected = []
+    sport_keys = set()
+    for story in sports:
+        key = sport_key(story)
+        if key in sport_keys:
+            continue
+        selected.append(story)
+        sport_keys.add(key)
+        if len(selected) >= min(3, limit):
+            break
+    selected_ids = {id(story) for story in selected}
+    for story in stories:
+        if len(selected) >= limit:
+            break
+        if id(story) in selected_ids:
+            continue
+        if (story.get("category") or category_for(story)) == "Sport":
+            continue
+        selected.append(story)
+        selected_ids.add(id(story))
+    for story in stories:
+        if len(selected) >= limit:
+            break
+        if id(story) not in selected_ids:
+            selected.append(story)
+            selected_ids.add(id(story))
+    return selected
 
 
 def direct_article_link(link):
@@ -493,6 +689,13 @@ def normalise_script(script, stories, research=False, specific=False):
     )
     if short_hook and short_hook.lower() not in short_intro.lower():
         short_intro = f"{short_hook} {short_intro}"
+    short_title = as_text(script.get("short_title")) or first["headline"]
+    short_thumbnail_text = as_text(script.get("short_thumbnail_text")) or thumbnail_text_for(
+        {"thumbnail_text": short_title}, clip_rows
+    )
+    comment_question = as_text(script.get("comment_question")) or (
+        "Which story matters most to you? Tell us below."
+    )
     return {
         "title": as_text(script.get("title"))
         or (f"Research briefing: {first['headline']}" if research else "UK NOW Daily News"),
@@ -500,6 +703,8 @@ def normalise_script(script, stories, research=False, specific=False):
         "hook": hook,
         "youtube_title": as_text(script.get("youtube_title"))[:90],
         "thumbnail_text": thumbnail_text_for(script, story_rows),
+        "thumbnail_badge": as_text(script.get("thumbnail_badge"))
+        or (first.get("category") or "UK NOW")[:18],
         "stories": story_rows,
         "outro": as_text(script.get("outro"))
         or (
@@ -507,7 +712,9 @@ def normalise_script(script, stories, research=False, specific=False):
             if research
             else "That is your UK NOW briefing."
         ),
-        "short_title": as_text(script.get("short_title")) or first["headline"],
+        "short_title": short_title,
+        "short_youtube_title": as_text(script.get("short_youtube_title"))[:90],
+        "short_thumbnail_text": short_thumbnail_text[:32],
         "short_intro": short_intro,
         "short_hook": short_hook or as_text(script.get("hook")),
         "short_outro": as_text(script.get("short_outro"))
@@ -516,13 +723,21 @@ def normalise_script(script, stories, research=False, specific=False):
             if research
             else "Follow UK NOW for tomorrow's briefing."
         ),
+        "comment_question": comment_question[:160],
+        "trend_terms": [
+            as_text(term)[:40] for term in (script.get("trend_terms") or []) if as_text(term)
+        ][:10],
         "short_clips": clip_rows[:1] if specific else clip_rows[:3],
     }
 
 
 def fallback_script(stories, focus="", research=False, specific=False):
     limit = 1 if specific else 3 if research else 10
-    selected = stories[:limit]
+    selected = (
+        stories[:limit]
+        if research or specific
+        else editorial_mix(stories, limit)
+    )
     sources = ", ".join(dict.fromkeys(s["source"] for s in selected if s.get("source")))
 
     def story_row(story, short=False):
@@ -560,12 +775,14 @@ def fallback_script(stories, focus="", research=False, specific=False):
         else f"The latest UK headlines from {sources}." if sources
         else "The latest UK headlines."
     )
+    top_category = (selected[0].get("category") if selected else "") or "UK NOW"
     return {
         "title": f"Research briefing: {top}" if research else "UK NOW Daily News",
         "intro": f"{hook} {intro}",
         "hook": hook,
         "youtube_title": "",
         "thumbnail_text": thumbnail_text_for({"thumbnail_text": top}),
+        "thumbnail_badge": top_category[:18],
         "stories": [story_row(s) for s in selected],
         "outro": (
             "That is your research briefing. Check the original sources before sharing."
@@ -573,6 +790,8 @@ def fallback_script(stories, focus="", research=False, specific=False):
             else "That is your UK NOW briefing. Check the original sources before sharing."
         ),
         "short_title": top,
+        "short_youtube_title": "",
+        "short_thumbnail_text": thumbnail_text_for({"thumbnail_text": top}),
         "short_intro": f"{short_hook} {short_intro}",
         "short_hook": short_hook,
         "short_outro": (
@@ -580,6 +799,8 @@ def fallback_script(stories, focus="", research=False, specific=False):
             if research
             else "Follow UK NOW for tomorrow's briefing."
         ),
+        "comment_question": "Which story matters most to you? Tell us below.",
+        "trend_terms": [],
         "short_clips": short_rows,
     }
 
@@ -640,10 +861,20 @@ def load_feedback():
     return reasons[:20]
 
 
-def gemini_script(stories, focus="", research=False, specific=False):
+def gemini_script(
+    stories, focus="", research=False, specific=False, trend_terms=None, growth_brief=None
+):
     if not GEMINI:
         return fallback_script(stories, focus, research=research, specific=specific)
-    selected = stories[:1] if specific else stories[:3] if research else stories[:12]
+    if specific:
+        selected = stories[:1]
+    elif research:
+        selected = stories[:3]
+    else:
+        selected = editorial_mix(stories, 12)
+    trend_terms = [str(term).strip() for term in (trend_terms or []) if str(term).strip()]
+    growth_brief = growth_brief or {}
+    brief = growth_brief.get("editorial_brief") or {}
     feedback = load_feedback()
     feedback_block = ""
     if feedback:
@@ -652,29 +883,54 @@ def gemini_script(stories, focus="", research=False, specific=False):
             + "\n".join(f"- {reason}" for reason in feedback)
             + "\n"
         )
+    trend_block = (
+        "\nCurrent UK search demand (Google Trends, use only where it genuinely fits a story):\n"
+        + "\n".join(f"- {term}" for term in trend_terms)
+        + "\n"
+        if trend_terms
+        else ""
+    )
+    growth_block = ""
+    if brief:
+        priorities = ", ".join(str(item) for item in brief.get("priority_topics", []) if item)
+        growth_block = (
+            "\nGrowth-agent brief from recent YouTube performance:\n"
+            f"- Priority topics: {priorities or 'sport and high-stakes UK news'}.\n"
+            f"- Hook formula: {brief.get('hook_formula', '')}\n"
+            f"- Thumbnail formula: {brief.get('thumbnail_formula', '')}\n"
+            f"- Comment prompt style: {brief.get('comment_question', '')}\n"
+            f"- Title formula: {brief.get('title_formula', '')}\n"
+            "- Do not sacrifice accuracy for a hook. Never invent stakes, conflict or quotes.\n"
+        )
     clip_count = 1 if specific else min(3, len(selected))
     if research:
         format_block = f"""Create an original focused research explainer video from the supplied research notes.
-Use exactly {len(selected)} stor{'ies' if len(selected) != 1 else 'y'}. Each story needs 160-220 words of narration explaining what the research says, the method or context, what is still uncertain, and why it matters. Write a 20-30 second intro and a 15-20 second outro. Focus: {focus or 'the supplied research story'}.
-The video should feel like a calm research briefing, not a news bulletin. Attribute every claim to the supplied source and distinguish findings, forecasts, allegations and opinion."""
+Use exactly {len(selected)} stor{'ies' if len(selected) != 1 else 'y'}. Each story needs 150-210 words of narration explaining what the research says, the method or context, what is still uncertain, and why it matters. Write a 20-30 second intro and a 15-20 second outro. Focus: {focus or 'the supplied research story'}.
+The video should feel like a sharp research briefing, not a press release. Attribute every claim to the supplied source and distinguish findings, forecasts, allegations and opinion."""
     else:
-        format_block = """Create an original 8-10 minute landscape news bulletin with 8 stories. Each story needs 110-135 words of narration explaining what happened, the context and why it matters. Write a 30-40 second intro and a 20-30 second outro. Focus: """ + (focus or "top UK developments") + "."
-    prompt = f"""You are the editorial research assistant for UK NOW, a UK news explainer channel.
+        format_block = """Create an original 7-9 minute landscape news bulletin with 8 stories. Each story needs 90-120 words of narration explaining what happened, the context and why it matters. Write a 25-35 second intro and a 15-25 second outro. Lead with the strongest sport story when a sport story is genuinely among the most engaging. If there is a major football, cricket, rugby, F1, boxing or darts story, give it the sharpest hook and make it the first or second story. Focus: """ + (focus or "sport-first UK news with the highest-stakes stories") + "."
+    prompt = f"""You are the growth editor for UK NOW, a UK news explainer channel competing for attention in a crowded feed.
 Use ONLY the supplied RSS titles and summaries as research notes. Do not invent facts, quotes, statistics, dates or context.
 If a summary is insufficient, say so and avoid making a factual claim beyond the headline.
 Write original British English copy. Do not quote or closely paraphrase the supplied summaries, and do not reproduce article text.
 {format_block}
-Write for a calm, warm human newsreader, not a press release. Use short, clear sentences, mostly 10-20 words, with one idea per sentence and gentle transitions. Leave room to breathe. Do not open every story with "According to..." or repeat the source name mechanically; attribute naturally once. Avoid urgency, exclamation marks, rhetorical questions, dramatic adjectives and long lists of numbers. Use British English and pronunciation-friendly phrasing; write names and organisations in full on first use where an abbreviation could be misread.
-For each story include points (2-3 short factual bullets, max 18 words each) and why_it_matters (one calm sentence, max 30 words).
-Also create a 45-65 second vertical Short for YouTube Shorts. The first two seconds must earn attention without misleading the viewer.
-short_title: max 55 characters, accurate and specific, no clickbait, no emojis, no "you won't believe".
-hook: one spoken sentence, 6-10 words, for the first 3 seconds. Lead with the most consequential fact or concrete stakes. No greeting, no slow welcome, no generic "today".
-short_hook: one spoken sentence, 4-7 words, for the first 2 seconds of the Short. Make the viewer need the answer without misleading them.
-youtube_title: max 90 characters, front-load the strongest UK search keyword and a curiosity gap. Accurate, specific, no clickbait, no emojis, no all-caps. Do not repeat "UK NOW".
-thumbnail_text: 2-5 words, max 32 characters, concrete and high-contrast for mobile. No misleading claim, no emojis.
+Write for a real person scrolling on a phone, not a press release. Use short, clear sentences, mostly 8-18 words, one idea per sentence. Open with stakes, tension or a concrete detail. Avoid a slow welcome, "today", "according to", or a generic channel ident. Attribute naturally once. No exclamation marks, no fake urgency, no invented conflict, no clickbait.
+The first two seconds of every Short must stop the scroll with a specific, true hook. Then create an open loop: state the question, tension or consequence, and pay it off later in the Short. Use pattern interrupts every 2-3 seconds: a number, a name, a contrast, a short pause, a visual change. Keep the language speakable and the pacing tight.
+For each story include points (2-3 short factual bullets, max 18 words each) and why_it_matters (one punchy sentence, max 30 words).
+Also create a 40-55 second vertical Short for YouTube Shorts with this structure: 0-2s scroll-stopping hook, 2-6s stakes/context, 6-35s the payoff with 2-3 concrete details, 35-45s the consequence or unresolved question, 45-55s a specific comment prompt and follow ask. The Short must work without sound through on-screen text.
+short_title: max 55 characters, accurate, specific and curiosity-driven, no clickbait, no emojis.
+hook: one spoken sentence, 6-10 words, for the first 3 seconds of the landscape video. Lead with the most consequential fact or concrete stakes. No greeting.
+short_hook: one spoken sentence, 4-8 words, for the first 2 seconds of the Short. Use a specific stake, surprise or question. It must be true and understandable with no prior context.
+short_youtube_title: max 85 characters. Front-load the sport/team/person or strongest UK search keyword and the stakes. Use a curiosity gap only if the video pays it off. No emojis, no all-caps, no "you won't believe". Do not repeat "UK NOW".
+youtube_title: max 90 characters for the landscape video. Same rules, but broader.
+thumbnail_text: 2-4 words, max 28 characters, concrete and high-contrast for mobile. Put the most clickable word last. No misleading claim, no emojis.
+short_thumbnail_text: 2-4 words, max 28 characters, made for the 9:16 Short thumbnail. Use a team, person, competition or stakes word.
+thumbnail_badge: 1-3 words, max 18 characters, e.g. "TITLE RACE", "RELEGATION", "RECORD", "NHS CRISIS".
 short_intro: 12-20 words (5-7 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident.
-short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 12-16 seconds each (30-40 words). Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
-short_outro: 8-14 words (3-5 seconds), ask viewers to follow for more research briefings or say which finding matters most. No false urgency. If possible, loop back to the opening hook.
+short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 10-14 seconds each (25-38 words). Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
+short_outro: 8-14 words (3-5 seconds), ask a specific comment question or tell viewers what to do next. No false urgency. If possible, loop back to the opening hook.
+comment_question: one specific question, max 90 characters, that is easy to answer and invites a real opinion or prediction. For sport use a team/player/result angle; for other news use a consequence or priority angle. Do not ask "What do you think?".
+{trend_block}{growth_block}
 Editorial standards:
 - Attribute every factual claim to its source.
 - Distinguish confirmed facts, allegations, forecasts and developing reports.
@@ -683,8 +939,8 @@ Editorial standards:
 - Do not imply UK NOW has footage or images from the source.
 - Avoid sensational or misleading headlines.
 {feedback_block}
-Return ONLY valid JSON with keys title, intro, hook, youtube_title, thumbnail_text, stories (array of objects with headline, narration, source_name, source_url, caveat, category, points, why_it_matters), outro, short_title, short_hook, short_intro, short_outro, short_clips (array of {clip_count} objects with headline, narration, source_name, source_url, category, points, why_it_matters).
-Each story must include its source URL and one of these categories: Politics, Economy, Local, Health, Weather, Technology, UK News.
+Return ONLY valid JSON with keys title, intro, hook, youtube_title, thumbnail_text, thumbnail_badge, comment_question, stories (array of objects with headline, narration, source_name, source_url, caveat, category, points, why_it_matters), outro, short_title, short_youtube_title, short_thumbnail_text, short_hook, short_intro, short_outro, short_clips (array of {clip_count} objects with headline, narration, source_name, source_url, category, points, why_it_matters).
+Each story must include its source URL and one of these categories: Sport, Politics, Economy, Local, Health, Weather, Technology, UK News.
 INPUT:
 {json.dumps(selected, ensure_ascii=False)}"""
     configured = os.environ.get("GEMINI_MODEL", "").strip()
@@ -751,8 +1007,15 @@ def build_vertical(script):
         "short_title": script.get("short_title") or top,
         "intro": script.get("short_intro") or f"Three stories in under a minute. First: {top}.",
         "hook": script.get("short_hook") or script.get("hook") or top,
-        "youtube_title": script.get("youtube_title") or "",
-        "thumbnail_text": script.get("thumbnail_text") or thumbnail_text_for(script, clips),
+        "youtube_title": script.get("short_youtube_title")
+        or script.get("youtube_title")
+        or "",
+        "thumbnail_text": script.get("short_thumbnail_text")
+        or script.get("thumbnail_text")
+        or thumbnail_text_for(script, clips),
+        "thumbnail_badge": script.get("thumbnail_badge") or "",
+        "comment_question": script.get("comment_question") or "",
+        "trend_terms": script.get("trend_terms") or [],
         "stories": clips,
         "outro": script.get("short_outro") or "Follow UK NOW for tomorrow's briefing.",
     }
@@ -829,6 +1092,15 @@ def main():
     research = bool(research_url or research_query)
     specific = bool(research_url)
 
+    trends = fetch_trends()
+    growth_brief = load_growth_brief()
+    trend_terms = [item["term"] for item in trends]
+    print(
+        "Growth signals:",
+        f"trends={len(trend_terms)}",
+        f"brief={'yes' if growth_brief else 'no'}",
+    )
+
     if research:
         stories = collect_research(research_query, research_url, research_title, research_summary)
         print(
@@ -837,7 +1109,13 @@ def main():
             "stories=", len(stories),
         )
     else:
-        stories = collect()
+        stories = rank_stories(
+            collect(), trend_terms=trend_terms, growth_brief=growth_brief
+        )
+        print(
+            "Sport-led ranking:",
+            [(story.get("category"), story.get("engagement_score")) for story in stories[:5]],
+        )
 
     if not stories:
         if research_query:
@@ -849,10 +1127,18 @@ def main():
     save_stories(stories)
 
     try:
-        script = gemini_script(stories, focus, research=research, specific=specific)
+        script = gemini_script(
+            stories,
+            focus,
+            research=research,
+            specific=specific,
+            trend_terms=trend_terms,
+            growth_brief=growth_brief,
+        )
     except Exception as ex:
         print("Gemini script unavailable; using fallback:", ex)
         script = fallback_script(stories, focus, research=research, specific=specific)
+    script["trend_terms"] = trend_terms[:10]
     validate_images(script)
     vertical = build_vertical(script)
 
