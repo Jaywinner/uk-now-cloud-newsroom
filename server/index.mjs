@@ -3,7 +3,7 @@ import { timingSafeEqual } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchArticle, fetchResearch, safeHttpUrl } from "../shared/research.mjs";
+import { fetchArticle, fetchResearch, pickResearch, safeHttpUrl } from "../shared/research.mjs";
 import { readDecisions, writeDecisions } from "./store.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -89,17 +89,56 @@ function text(value, max = 1000) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+function validDate(value) {
+  const raw = text(value, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return "";
+  const date = new Date(`${raw}T12:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === raw ? raw : "";
+}
+
+function storiesInput(value) {
+  if (!Array.isArray(value)) return "";
+  const rows = value
+    .slice(0, 12)
+    .map((item) => {
+      const url = safeHttpUrl(item?.url);
+      const title = text(item?.title, 220);
+      if (!url || !title) return null;
+      return {
+        title,
+        url,
+        source: text(item?.source, 120),
+        summary: text(item?.summary, 700),
+        published_at: text(item?.published_at, 80),
+        published_date: validDate(item?.published_date),
+      };
+    })
+    .filter(Boolean);
+  return rows.length ? JSON.stringify(rows).slice(0, 20000) : "";
+}
+
 function dispatchInputs(payload) {
   const researchUrl = text(payload.research_url, 2000);
   if (researchUrl && !safeHttpUrl(researchUrl)) {
     throw Object.assign(new Error("Enter a public http(s) research URL"), {status: 400});
   }
+  const researchStories = storiesInput(payload.research_stories);
+  const researchFrom = validDate(payload.research_from);
+  const researchTo = validDate(payload.research_to);
+  if (researchFrom && researchTo && researchTo < researchFrom) {
+    throw Object.assign(new Error("The end date must be on or after the start date"), {
+      status: 400,
+    });
+  }
   return {
     focus: text(payload.focus, 500),
-    research_query: researchUrl ? "" : text(payload.research_query, 300),
-    research_url: researchUrl,
-    research_title: text(payload.research_title, 300),
-    research_summary: text(payload.research_summary, 700),
+    research_query: researchUrl || researchStories ? "" : text(payload.research_query, 300),
+    research_url: researchStories ? "" : researchUrl,
+    research_title: researchStories ? "" : text(payload.research_title, 300),
+    research_summary: researchStories ? "" : text(payload.research_summary, 700),
+    research_from: researchFrom,
+    research_to: researchTo,
+    research_stories: researchStories,
   };
 }
 
@@ -163,6 +202,14 @@ async function handleApi(request, response, url) {
   if (request.method === "GET" && route === "research") {
     const articleUrl = url.searchParams.get("url") || "";
     const query = url.searchParams.get("q") || "";
+    const from = validDate(url.searchParams.get("from") || "");
+    const to = validDate(url.searchParams.get("to") || "");
+    if ((url.searchParams.get("from") && !from) || (url.searchParams.get("to") && !to)) {
+      return sendJson(response, 400, {error: "Dates must use YYYY-MM-DD"});
+    }
+    if (from && to && to < from) {
+      return sendJson(response, 400, {error: "The end date must be on or after the start date"});
+    }
     if (articleUrl) {
       const safe = safeHttpUrl(articleUrl);
       if (!safe) return sendJson(response, 400, {error: "Enter a public http(s) article URL"});
@@ -170,14 +217,37 @@ async function handleApi(request, response, url) {
       return sendJson(response, 200, {mode: "url", query: "", results: [result]});
     }
     if (!query.trim()) return sendJson(response, 400, {error: "A research query is required"});
-    const results = await fetchResearch(query);
-    return sendJson(response, 200, {mode: "query", query, results});
+    const research = await fetchResearch(query, {
+      from,
+      to,
+      todayOnly: !from && !to,
+    });
+    return sendJson(response, 200, {
+      mode: "query",
+      query,
+      results: research.results,
+      range: research.range,
+      verification: research.verification,
+    });
+  }
+
+  if (request.method === "POST" && route === "research/pick") {
+    const payload = await body(request);
+    try {
+      const ranked = await pickResearch(payload.results, {
+        query: text(payload.query, 300),
+        limit: 3,
+      });
+      return sendJson(response, 200, ranked);
+    } catch (error) {
+      return sendJson(response, 400, {error: error.message || "Could not rank research results"});
+    }
   }
 
   if (request.method === "POST" && route === "research/run") {
     const payload = await body(request);
     const inputs = dispatchInputs(payload);
-    if (!inputs.research_url && !inputs.research_query) {
+    if (!inputs.research_url && !inputs.research_query && !inputs.research_stories) {
       return sendJson(response, 400, {error: "Enter a research topic or article URL"});
     }
     return sendJson(response, 200, await dispatchWorkflow(inputs));

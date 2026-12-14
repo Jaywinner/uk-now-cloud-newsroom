@@ -24,5 +24,9 @@ services:
         generateValue: true
       - key: GITHUB_TOKEN
         sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
       - key: UKNOW_DATA_DIR
         value: /tmp/uknow-data

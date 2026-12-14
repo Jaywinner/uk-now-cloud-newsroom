@@ -24,6 +24,18 @@ on:
         description: "Optional summary for the specific research URL"
         required: false
         default: ""
+      research_from:
+        description: "Optional start date (YYYY-MM-DD) for topic research"
+        required: false
+        default: ""
+      research_to:
+        description: "Optional end date (YYYY-MM-DD) for topic research"
+        required: false
+        default: ""
+      research_stories:
+        description: "Optional JSON array of AI-picked stories to produce"
+        required: false
+        default: ""
       upload_video_url:
         description: "Optional archived video URL to upload instead of the rendered edition"
         required: false
@@ -93,6 +105,9 @@ jobs:
           UKNOW_RESEARCH_URL: ${{ inputs.research_url }}
           UKNOW_RESEARCH_TITLE: ${{ inputs.research_title }}
           UKNOW_RESEARCH_SUMMARY: ${{ inputs.research_summary }}
+          UKNOW_RESEARCH_FROM: ${{ inputs.research_from }}
+          UKNOW_RESEARCH_TO: ${{ inputs.research_to }}
+          UKNOW_RESEARCH_STORIES: ${{ inputs.research_stories }}
         run: python pipeline/run.py
       - name: Generate narration with natural TTS
         if: ${{ !inputs.upload_video_url }}

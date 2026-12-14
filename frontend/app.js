@@ -22,7 +22,16 @@ const state = {
   historyLimit: 12,
   decisions: {},
   growth: null,
-  research: {results: [], selected: null, loading: false},
+  research: {
+    results: [],
+    selected: null,
+    loading: false,
+    picks: [],
+    picking: false,
+    pickMeta: null,
+    range: null,
+    verification: null,
+  },
 };
 const videoIndex = new Map();
 
@@ -785,29 +794,115 @@ async function startRun() {
   }
 }
 
+function ukToday() {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/London",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    })
+      .formatToParts(new Date())
+      .map((part) => [part.type, part.value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+function researchRange() {
+  const from = $("researchFrom")?.value || "";
+  const to = $("researchTo")?.value || "";
+  if (from && to && to < from) throw new Error("The end date must be on or after the start date");
+  return {from: from || to || ukToday(), to: to || from || ukToday()};
+}
+
+function renderResearchPicks() {
+  const container = $("researchPicks");
+  if (!container) return;
+  if (state.research.picking) {
+    container.hidden = false;
+    container.innerHTML = `<div class="research-empty">AI editor is ranking the verified stories…</div>`;
+    return;
+  }
+  const picks = state.research.picks || [];
+  if (!picks.length) {
+    container.hidden = true;
+    container.innerHTML = "";
+    return;
+  }
+  const meta = state.research.pickMeta;
+  const label = meta?.ai ? "Gemini growth editor" : "Growth-editor scoring";
+  container.hidden = false;
+  container.innerHTML = `
+    <div class="research-picks-head">
+      <div>
+        <p class="eyebrow">AI EDITOR</p>
+        <h3>Top picks for views and followers</h3>
+        <p class="muted small">${esc(label)} ranked ${picks.length} of ${meta?.candidates || state.research.results.length} verified stories.</p>
+      </div>
+      <button class="btn btn-primary" data-picks-run type="button">Create video from AI picks</button>
+    </div>
+    <div class="research-pick-list">
+      ${picks
+        .map(
+          (pick, index) => `<article class="research-pick">
+            <div class="research-pick-rank">#${index + 1}</div>
+            <div class="research-pick-body">
+              <a href="${esc(safeUrl(pick.url))}" target="_blank" rel="noopener noreferrer">${esc(pick.title || "Untitled story")}</a>
+              <p class="research-meta">${esc(pick.source || "Source")} · ${esc(pick.published_date || pick.published_at || "")}</p>
+              <p class="research-pick-reason">${esc(pick.reason || "")}</p>
+              <dl class="research-pick-hooks">
+                <div><dt>Hook</dt><dd>${esc(pick.hook || "—")}</dd></div>
+                <div><dt>Thumbnail</dt><dd>${esc(pick.thumbnail_text || "—")}</dd></div>
+                <div><dt>Comment prompt</dt><dd>${esc(pick.comment_question || "—")}</dd></div>
+              </dl>
+              <button class="btn btn-quiet research-select" data-pick-index="${index}" type="button">Use this story</button>
+            </div>
+          </article>`,
+        )
+        .join("")}
+    </div>`;
+  container.querySelectorAll("[data-pick-index]").forEach((button) => {
+    button.onclick = () => {
+      const pick = state.research.picks[Number(button.dataset.pickIndex)];
+      if (!pick) return;
+      selectResearch(state.research.results.findIndex((item) => item.url === pick.url));
+    };
+  });
+  const run = container.querySelector("[data-picks-run]");
+  if (run) run.onclick = startResearchPicksRun;
+}
+
 function renderResearchResults() {
   const container = $("researchResults");
   if (!container) return;
+  renderResearchPicks();
   if (state.research.loading) {
     container.innerHTML = `<div class="research-empty">Searching the latest sources…</div>`;
     return;
   }
   if (!state.research.results.length) {
-    container.innerHTML = `<div class="research-empty">Search today's news or paste a public article URL to see research results.</div>`;
+    container.innerHTML = `<div class="research-empty">Search today's news, choose a date range, or paste a public article URL to see research results.</div>`;
     return;
   }
   const selectedUrl = state.research.selected?.url || "";
+  const pickRanks = new Map(state.research.picks.map((pick, index) => [pick.url, index + 1]));
   container.innerHTML = state.research.results
     .map((item, index) => {
       const href = safeUrl(item.url);
       const selected = item.url === selectedUrl;
-      const meta = [item.source || "Source", item.published_at || ""]
+      const rank = pickRanks.get(item.url);
+      const meta = [
+        item.source || "Source",
+        item.published_date || item.published_at || "",
+        item.date_verified ? "Date verified" : "Date unverified",
+      ]
         .filter(Boolean)
         .map(esc)
         .join(" · ");
-      return `<article class="research-result${selected ? " is-selected" : ""}">
+      return `<article class="research-result${selected ? " is-selected" : ""}${rank ? " is-ai-pick" : ""}">
         <div class="research-result-head">
           <div>
+            ${rank ? `<span class="research-rank">AI pick #${rank}</span>` : ""}
             <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(item.title || "Untitled story")}</a>
             <p class="research-meta">${meta}</p>
           </div>
@@ -824,6 +919,7 @@ function renderResearchResults() {
 
 async function findResearch() {
   const button = $("researchFindBtn");
+  const pickButton = $("researchPickBtn");
   const message = $("researchMessage");
   if (MODE !== "netlify" && MODE !== "render") {
     if (message) message.textContent = "The research desk needs the Netlify or Render backend.";
@@ -835,30 +931,97 @@ async function findResearch() {
     if (message) message.textContent = "Enter a topic or a public article URL first.";
     return;
   }
+  let range;
+  try {
+    range = researchRange();
+  } catch (error) {
+    if (message) message.textContent = error.message;
+    return;
+  }
   if (button) button.disabled = true;
   state.research.loading = true;
+  state.research.picks = [];
+  state.research.pickMeta = null;
   renderResearchResults();
-  if (message) message.textContent = "Searching the latest sources…";
+  if (message) message.textContent = "Searching and checking publisher dates…";
   try {
-    const path = articleUrl
-      ? `/api/research?url=${encodeURIComponent(articleUrl)}`
-      : `/api/research?q=${encodeURIComponent(query)}`;
-    const data = await request(path);
+    const params = new URLSearchParams();
+    if (articleUrl) params.set("url", articleUrl);
+    else {
+      params.set("q", query);
+      params.set("from", range.from);
+      params.set("to", range.to);
+    }
+    const data = await request(`/api/research?${params.toString()}`);
     state.research.results = Array.isArray(data.results) ? data.results : [];
+    state.research.range = data.range || range;
+    state.research.verification = data.verification || null;
     state.research.selected = articleUrl ? state.research.results[0] || null : null;
     if (state.research.selected) $("researchUrl").value = state.research.selected.url || articleUrl;
+    const verification = state.research.verification;
+    const removed = verification ? verification.stale + verification.unverified : 0;
     if (message) {
-      message.textContent = state.research.results.length
-        ? `${state.research.results.length} research ${state.research.results.length === 1 ? "story" : "stories"} found. Choose one, then create the video.`
-        : articleUrl
+      if (state.research.results.length) {
+        message.textContent = `${state.research.results.length} verified ${
+          state.research.results.length === 1 ? "story" : "stories"
+        } for ${range.from} to ${range.to}.${
+          removed ? ` ${removed} result${removed === 1 ? "" : "s"} rejected because the publisher date was outside that range or could not be verified.` : ""
+        }`;
+      } else {
+        message.textContent = articleUrl
           ? "No story found at that URL. Check the link or try another article."
-          : "No stories published today for that topic. Try a broader topic or paste today's article URL directly.";
+          : `No verified stories published between ${range.from} and ${range.to}. Try a wider date range or a broader topic.`;
+      }
     }
   } catch (error) {
     if (message) message.textContent = error.message;
     handleError(error);
   } finally {
     state.research.loading = false;
+    if (button) button.disabled = false;
+    if (pickButton) pickButton.disabled = !state.research.results.length;
+    renderResearchResults();
+  }
+}
+
+async function pickResearchStories() {
+  const button = $("researchPickBtn");
+  const message = $("researchMessage");
+  if (!state.research.results.length) {
+    if (message) message.textContent = "Find some verified stories first.";
+    return;
+  }
+  if (button) button.disabled = true;
+  state.research.picking = true;
+  renderResearchPicks();
+  if (message) message.textContent = "The AI editor is picking the strongest stories…";
+  try {
+    const data = await request("/api/research/pick", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        results: state.research.results,
+        query: $("researchQuery")?.value.trim() || "",
+        from: state.research.range?.from || "",
+        to: state.research.range?.to || "",
+      }),
+    });
+    state.research.picks = Array.isArray(data.picks) ? data.picks : [];
+    state.research.pickMeta = data;
+    if (message) {
+      message.textContent = data.ai
+        ? `AI picked ${state.research.picks.length} stories for reach and comments. Review the picks, then create a video.`
+        : `Growth editor picked ${state.research.picks.length} stories using sport and engagement scoring. Add GEMINI_API_KEY to use Gemini ranking.`;
+    }
+    if (state.research.picks.length) {
+      const top = state.research.results.findIndex((item) => item.url === state.research.picks[0].url);
+      if (top >= 0) selectResearch(top);
+    }
+  } catch (error) {
+    if (message) message.textContent = error.message;
+    handleError(error);
+  } finally {
+    state.research.picking = false;
     if (button) button.disabled = false;
     renderResearchResults();
   }
@@ -891,6 +1054,13 @@ async function startResearchRun() {
     if (message) message.textContent = "Enter a topic or choose a research story first.";
     return;
   }
+  let range;
+  try {
+    range = researchRange();
+  } catch (error) {
+    if (message) message.textContent = error.message;
+    return;
+  }
   if (button) button.disabled = true;
   if (message) message.textContent = "Queueing the research video…";
   try {
@@ -906,6 +1076,8 @@ async function startResearchRun() {
         research_url: researchUrl,
         research_title: selected && selected.url === researchUrl ? selected.title : "",
         research_summary: selected && selected.url === researchUrl ? selected.summary || "" : "",
+        research_from: range.from,
+        research_to: range.to,
       }),
     });
     const run = safeUrl(result.run_url || workflowUrl());
@@ -920,6 +1092,49 @@ async function startResearchRun() {
     handleError(error);
   } finally {
     if (button) button.disabled = false;
+  }
+}
+
+async function startResearchPicksRun() {
+  const message = $("researchMessage");
+  const picks = state.research.picks || [];
+  if (!picks.length) {
+    if (message) message.textContent = "Ask the AI editor to pick stories first.";
+    return;
+  }
+  if (MODE !== "netlify" && MODE !== "render") {
+    if (message) message.textContent = "The research desk needs the Netlify or Render backend.";
+    return;
+  }
+  const runButton = document.querySelector("[data-picks-run]");
+  if (runButton) runButton.disabled = true;
+  if (message) message.textContent = "Queueing the AI-picked research video…";
+  try {
+    const result = await request("/api/research/run", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        type: "research",
+        focus: $("researchQuery")?.value.trim() || "AI-picked UK stories",
+        research_query: "",
+        research_url: "",
+        research_stories: picks,
+        research_from: state.research.range?.from || "",
+        research_to: state.research.range?.to || "",
+      }),
+    });
+    const run = safeUrl(result.run_url || workflowUrl());
+    if (message) {
+      message.innerHTML = `AI-picked research video queued. ${
+        run === "#" ? "" : `<a href="${esc(run)}" target="_blank" rel="noopener noreferrer">Follow the run ↗</a>`
+      }`;
+    }
+    toast("AI-picked research video queued.", "success", 6000);
+  } catch (error) {
+    if (message) message.textContent = error.message;
+    handleError(error);
+  } finally {
+    if (runButton) runButton.disabled = false;
   }
 }
 
@@ -1008,6 +1223,10 @@ function init() {
   $("runBtn").onclick = startRun;
   $("researchFindBtn").onclick = findResearch;
   $("researchRunBtn").onclick = startResearchRun;
+  $("researchPickBtn").onclick = pickResearchStories;
+  const today = ukToday();
+  if ($("researchFrom") && !$("researchFrom").value) $("researchFrom").value = today;
+  if ($("researchTo") && !$("researchTo").value) $("researchTo").value = today;
   document.querySelectorAll("[data-research-preset]").forEach((button) => {
     button.onclick = () => {
       $("researchQuery").value = button.dataset.researchPreset || "";

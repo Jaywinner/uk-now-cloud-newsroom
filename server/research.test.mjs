@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseArticle, parseRss, safeHttpUrl } from "../shared/research.mjs";
+import {
+  normaliseRange,
+  parseArticle,
+  parseRss,
+  pickResearch,
+  safeHttpUrl,
+} from "../shared/research.mjs";
 
 const RSS = `<?xml version="1.0"?>
 <rss><channel>
@@ -58,4 +64,65 @@ test("safeHttpUrl rejects local and non-http targets", () => {
   assert.equal(safeHttpUrl("http://localhost/private"), "");
   assert.equal(safeHttpUrl("file:///etc/passwd"), "");
   assert.equal(safeHttpUrl("https://www.bbc.co.uk/news"), "https://www.bbc.co.uk/news");
+});
+
+test("parseRss supports an explicit UK date range", () => {
+  const rows = parseRss(RSS, {from: "2026-12-10", to: "2026-12-10"});
+  assert.equal(rows.length, 1);
+  const outside = parseRss(RSS, {from: "2026-12-11", to: "2026-12-12"});
+  assert.equal(outside.length, 0);
+});
+
+test("parseArticle reads JSON-LD publication dates", () => {
+  const html = `<html><head>
+    <title>Fallback</title>
+    <script type="application/ld+json">
+      {"@type":"NewsArticle","datePublished":"2026-12-13T22:30:00Z"}
+    </script>
+  </head></html>`;
+  const row = parseArticle(html, "https://www.bbc.co.uk/news/example");
+  assert.equal(row.published_date, "2026-12-13");
+  assert.equal(row.date_verified, true);
+});
+
+test("normaliseRange rejects a backwards date range", () => {
+  assert.throws(
+    () => normaliseRange({from: "2026-12-14", to: "2026-12-13"}),
+    /end date must be on or after/,
+  );
+});
+
+test("pickResearch puts sport and engagement first without Gemini", async () => {
+  const previous = process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  try {
+    const ranked = await pickResearch(
+      [
+        {
+          title: "Council approves new housing plan",
+          url: "https://example.com/council",
+          source: "Local Paper",
+          summary: "A council approved homes.",
+          published_date: "2026-12-14",
+          date_verified: true,
+        },
+        {
+          title: "Arsenal win title race after late winner",
+          url: "https://example.com/arsenal",
+          source: "BBC Sport",
+          summary: "Arsenal beat Chelsea to move top of the Premier League.",
+          published_date: "2026-12-14",
+          date_verified: true,
+        },
+      ],
+      {query: "UK news", limit: 1},
+    );
+    assert.equal(ranked.picks.length, 1);
+    assert.equal(ranked.picks[0].url, "https://example.com/arsenal");
+    assert.equal(ranked.ai, false);
+    assert.match(ranked.picks[0].comment_question, /Who wins/);
+  } finally {
+    if (previous === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = previous;
+  }
 });

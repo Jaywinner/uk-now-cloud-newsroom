@@ -131,7 +131,7 @@
                 <div><p class="eyebrow">RESEARCH DESK</p><h2>Make a video from a specific story</h2></div>
                 <span class="pill">Live search</span>
               </div>
-              <p class="card-intro">Search today's UK coverage, choose one specific story, or paste a public article URL. Topic searches only return stories published today in the UK. UK NOW will build a focused research explainer and a Short around that source.</p>
+              <p class="card-intro">Search a date range, verify each publisher's own publication date, choose one story, or let the AI editor pick the strongest sport and high-interest stories. UK NOW will build a focused research explainer and a Short from the result.</p>
               <div class="research-presets" aria-label="Research presets">
                 <button class="research-chip" type="button" data-research-preset="UK sport today">Sport lead</button>
                 <button class="research-chip" type="button" data-research-preset="UK science research">Latest research news</button>
@@ -147,11 +147,21 @@
                   <input id="researchUrl" type="url" placeholder="https://www.bbc.co.uk/news/...">
                 </label>
               </div>
+              <div class="field-grid research-dates">
+                <label>Published from
+                  <input id="researchFrom" type="date">
+                </label>
+                <label>Published to
+                  <input id="researchTo" type="date">
+                </label>
+              </div>
               <div class="composer-actions">
                 <button id="researchFindBtn" class="btn btn-quiet" type="button">Find latest stories</button>
+                <button id="researchPickBtn" class="btn btn-quiet" type="button" disabled>AI pick top stories</button>
                 <button id="researchRunBtn" class="btn btn-primary" type="button">Create video from story</button>
               </div>
               <p id="researchMessage" class="inline-message" role="status"></p>
+              <div id="researchPicks" class="research-picks" aria-live="polite" hidden></div>
               <div id="researchResults" class="research-results" aria-live="polite"></div>
             </section>
 

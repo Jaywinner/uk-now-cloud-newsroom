@@ -7,7 +7,7 @@ A mobile-first, approval-gated UK news production system that runs on free GitHu
 - GitHub Actions collects UK news, drafts a script, renders a long-form landscape briefing and a vertical short, and publishes them.
 - Netlify hosts the responsive newsroom dashboard and a serverless API for login, approvals, one-click production dispatch and YouTube requests. A small Node server (`server/index.mjs`) provides the same dashboard, API and research desk on Render.
 - Netlify Blobs stores approval decisions and job records on Netlify. The Render service uses a local JSON file at `UKNOW_DATA_DIR`; see the Render section for the free-plan caveat.
-- The Research desk can search today's UK coverage, choose a specific story, or accept a public article URL. Topic searches only return stories published today in the UK. It dispatches a focused research video with a matching Short.
+- The Research desk can search a UK publication date range, verify each publisher's own date, choose a specific story, or let Gemini rank the best stories for reach and engagement. It dispatches a focused research video with a matching Short.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
 - YouTube upload is optional. With OAuth credentials, the workflow pushes the rendered videos to your channel; without them, it skips the upload and keeps the dashboard and release working. The default is two editions per day, private, with a landscape full video and a vertical Short, and marked as synthetic media.
 - The vertical Short is built for retention: a two-second hook, an open loop, up to three 10-14 second chapters, a next-story tease, and a Shorts-safe text card that stays above YouTube's bottom controls and left of the right-hand action rail. The daily Short targets 40-55 seconds and uses its own short title, thumbnail text, intro, comment question and outro instead of the long bulletin copy.
@@ -53,7 +53,7 @@ flowchart LR
 No database, storage bucket, Worker, or resource ID.
 
 1. **Create a Netlify site.** Sign in with GitHub, choose **Add new site → Import an existing project**, and select this repository. Netlify reads `netlify.toml` automatically: it publishes `frontend` and deploys the function from `netlify/functions`. There is no build command.
-2. **Set the admin password.** In Netlify, open **Site configuration → Environment variables** and add `ADMIN_TOKEN`. A long random value is safest; for a private MVP, `admin` works but is weak.
+2. **Set the admin password.** In Netlify, open **Site configuration → Environment variables** and add `ADMIN_TOKEN`. A long random value is safest; for a private MVP, `admin` works but is weak. Add `GEMINI_API_KEY` there too if you want Gemini to rank the AI picks on the Research desk.
 3. **Deploy.** Netlify installs `@netlify/blobs` and deploys the site. Open the Netlify URL on your phone and sign in with `ADMIN_TOKEN`.
 4. **Run production.** The workflow runs automatically every 2 hours (00:00, 02:00, 04:00 and so on, UTC). To make an immediate edition, open **Actions → UK NOW Daily Newsroom → Run workflow**. Add the repository secret `GEMINI_API_KEY` first for the Gemini script and voice; without it, the headline fallback is used but narration will not run.
 
@@ -69,10 +69,10 @@ If you rename the repository or fork it, update `REPO` in `frontend/config.js` t
 
 1. Push this repository to GitHub.
 2. In Render, choose **New → Blueprint**, connect the repository, and apply `render.yaml`.
-3. Set `GITHUB_TOKEN` as a secret environment variable. Use a fine-grained token with **Actions: write** and **Contents: read** for this repository. Render generates `ADMIN_TOKEN`; copy its value from the environment settings.
+3. Set `GITHUB_TOKEN` as a secret environment variable. Use a fine-grained token with **Actions: write** and **Contents: read** for this repository. Add `GEMINI_API_KEY` if you want Gemini to rank research picks; without it the dashboard uses the deterministic growth score. Render generates `ADMIN_TOKEN`; copy its value from the environment settings.
 4. Deploy and open the Render URL. Sign in with `ADMIN_TOKEN`.
 
-Render injects a `render`-mode `config.js`; the dashboard reads JSON from `main` on GitHub, so daily data commits do not need a Render deploy. It also serves `/data/*` for local use and exposes `/api/health`, `/api/decisions`, `/api/approve`, `/api/run`, `/api/research`, `/api/research/run` and `/api/youtube`. The browser never sees `GITHUB_TOKEN`.
+Render injects a `render`-mode `config.js`; the dashboard reads JSON from `main` on GitHub, so daily data commits do not need a Render deploy. It also serves `/data/*` for local use and exposes `/api/health`, `/api/decisions`, `/api/approve`, `/api/run`, `/api/research`, `/api/research/pick`, `/api/research/run` and `/api/youtube`. The browser never sees `GITHUB_TOKEN` or `GEMINI_API_KEY`.
 
 The Blueprint ignores `frontend/data/**` in its build filter, so daily data commits do not restart the service; code changes still deploy automatically. `UKNOW_DATA_DIR` defaults to `/tmp/uknow-data` on the free plan. That directory is ephemeral: approval decisions reset when the service restarts or redeploys. For durable decisions, attach a Render disk and set `UKNOW_DATA_DIR` to the mount path, or keep using Netlify Blobs. The free service also spins down after inactivity, so the first request can be slow.
 
@@ -82,17 +82,18 @@ The optional overrides are `GITHUB_REPO` (default `Jaywinner/uk-now-cloud-newsro
 
 Open **Research** in the dashboard. You can:
 
-- enter a topic and select **Find latest stories** to search Bing News RSS (with Google News RSS as a fallback). The **Latest research news** preset searches `UK science research`;
+- choose a **Published from** and **Published to** date, then enter a topic and select **Find latest stories**. The search checks Bing News RSS and Google News RSS;
+- select **AI pick top stories** to rank the verified results for engagement, views, watch hours and follower growth. With `GEMINI_API_KEY`, Gemini ranks the stories and writes a hook, thumbnail caption and comment prompt for each. Without it, the deterministic growth-editor score still puts sport and high-interest UK news first;
 - select **Use story** on one result, or paste a public article URL directly;
-- select **Create video from story** to dispatch the production workflow.
+- select **Create video from AI picks** to use the ranked stories, or **Create video from story** to use one selected story.
 
-Topic searches only keep stories whose publication date is today in the UK (`Europe/London`). Older and undated results are discarded, including stale Bing entries. If today's feeds have no matching story, the desk returns no results instead of falling back to an older article. An explicit article URL is respected because you chose that source.
+The date range defaults to today in the UK (`Europe/London`). The desk does not trust the date printed by an aggregator. It follows Google News redirect links to the publisher, reads the publisher's own Open Graph, JSON-LD or `<time>` metadata, and drops any story whose real publication date is outside the requested range or cannot be verified. This prevents an article from yesterday being labelled as today's news. An explicit article URL is still respected because you chose that source; if you set a date range, it is checked too.
 
-A specific article URL produces a focused 2-4 minute landscape explainer and a focused Short from that one story. A topic without a selected article produces a research briefing from the top three current-day results. The pipeline asks Gemini for research-aware narration and falls back to a headline-based draft if Gemini is unavailable.
+A specific article URL produces a focused 2-4 minute landscape explainer and a focused Short from that one story. A topic without a selected article produces a research briefing from the top three verified results. AI-picked stories are re-fetched and re-checked at production time, so a stale pick cannot slip into the render. The pipeline asks Gemini for research-aware narration and falls back to a headline-based draft if Gemini is unavailable.
 
-The same controls are available as manual workflow inputs: `research_query`, `research_url`, `research_title` and `research_summary`. They set `UKNOW_RESEARCH_QUERY`, `UKNOW_RESEARCH_URL`, `UKNOW_RESEARCH_TITLE` and `UKNOW_RESEARCH_SUMMARY` for `pipeline/run.py`. Leave all four empty for the normal daily bulletin. The research lookup needs no extra API key.
+The same controls are available as manual workflow inputs: `research_query`, `research_url`, `research_title`, `research_summary`, `research_from`, `research_to` and `research_stories` (a JSON array of `{title, url, source, summary, published_date}` objects). They set `UKNOW_RESEARCH_QUERY`, `UKNOW_RESEARCH_URL`, `UKNOW_RESEARCH_TITLE`, `UKNOW_RESEARCH_SUMMARY`, `UKNOW_RESEARCH_FROM`, `UKNOW_RESEARCH_TO` and `UKNOW_RESEARCH_STORIES` for `pipeline/run.py`. Leave them empty for the normal daily bulletin. Date verification needs no extra API key; AI ranking uses `GEMINI_API_KEY` when it is available.
 
-The Node and Netlify APIs authenticate the research endpoint with `ADMIN_TOKEN`. Article fetching rejects non-HTTP targets, localhost and private IP ranges; it still fetches public publisher pages, so review the selected source before publishing.
+The Node and Netlify APIs authenticate the research endpoints with `ADMIN_TOKEN`. `GET /api/research` accepts `q`, `url`, `from` and `to`; `POST /api/research/pick` accepts `{results, query}` and returns ranked picks; `POST /api/research/run` accepts `research_stories`, `research_from` and `research_to` as well as the single-story fields. Article fetching rejects non-HTTP targets, localhost and private IP ranges; it still fetches public publisher pages, so review the selected source before publishing.
 
 ## Approving a video
 

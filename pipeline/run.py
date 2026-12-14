@@ -4,7 +4,7 @@ import re
 import time
 import hashlib
 import pathlib
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
 from urllib.parse import parse_qs, quote_plus, urljoin, urlparse
@@ -71,6 +71,22 @@ ENGAGEMENT_TERMS = re.compile(
 TRENDS_RSS = "https://trends.google.com/trending/rss?geo=GB"
 GROWTH_BRIEF_PATH = pathlib.Path("frontend/data/growth-brief.json")
 UK_TZ = ZoneInfo("Europe/London")
+GOOGLE_BATCHEXECUTE = "https://news.google.com/_/DotsSplashUi/data/batchexecute"
+GOOGLE_NEWS_CTX = [
+    ["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
+    "X",
+    "X",
+    1,
+    [1, 1, 1],
+    1,
+    1,
+    None,
+    0,
+    0,
+    None,
+    0,
+]
+_RESOLVED_GOOGLE_URLS = {}
 
 
 def uk_today(now=None):
@@ -78,6 +94,35 @@ def uk_today(now=None):
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
     return now.astimezone(UK_TZ).date()
+
+
+def parse_date_value(value):
+    text = str(value or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return None
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        return None
+
+
+def research_date_range(from_value="", to_value=""):
+    start = parse_date_value(from_value)
+    end = parse_date_value(to_value)
+    if str(from_value or "").strip() and not start:
+        raise RuntimeError("The start date must use YYYY-MM-DD")
+    if str(to_value or "").strip() and not end:
+        raise RuntimeError("The end date must use YYYY-MM-DD")
+    start = start or uk_today()
+    end = end or start
+    if end < start:
+        raise RuntimeError("The end date must be on or after the start date")
+    return start, end
+
+
+def in_date_range(value, start, end):
+    day = value if isinstance(value, date) else parse_date_value(value)
+    return bool(day and start <= day <= end)
 
 
 def published_uk_date(entry):
@@ -362,55 +407,142 @@ def direct_article_link(link):
     return link
 
 
-def collect_query(query):
+def resolve_google_news_url(url):
+    """Resolve a Google News RSS link to the publisher URL when Google provides one."""
+    if "news.google.com" not in urlparse(url).netloc:
+        return url
+    if url in _RESOLVED_GOOGLE_URLS:
+        return _RESOLVED_GOOGLE_URLS[url]
+    article_id = urlparse(url).path.rstrip("/").split("/")[-1]
+    if not article_id:
+        return url
+    try:
+        page = requests.get(
+            f"https://news.google.com/rss/articles/{article_id}?hl=en-GB&gl=GB&ceid=GB:en",
+            timeout=15,
+            headers={"User-Agent": USER_AGENT},
+        )
+        page.raise_for_status()
+        signature = re.search(r'data-n-a-sg="([^"]+)"', page.text)
+        timestamp = re.search(r'data-n-a-ts="([^"]+)"', page.text)
+        if not signature or not timestamp:
+            return url
+        inner = [
+            "garturlreq",
+            GOOGLE_NEWS_CTX,
+            article_id,
+            int(timestamp.group(1)),
+            signature.group(1),
+        ]
+        payload = [[["Fbv4je", json.dumps(inner, separators=(",", ":")), None, "0"]]]
+        response = requests.post(
+            GOOGLE_BATCHEXECUTE,
+            data={"f.req": json.dumps(payload, separators=(",", ":"))},
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                "User-Agent": USER_AGENT,
+            },
+            timeout=15,
+        )
+        response.raise_for_status()
+        match = re.search(r'garturlres\\?"\s*,\s*\\?"([^"\\]+)', response.text)
+        resolved = match.group(1).replace("\\/", "/") if match else url
+        if urlparse(resolved).scheme in {"http", "https"}:
+            _RESOLVED_GOOGLE_URLS[url] = resolved
+            return resolved
+    except Exception as ex:
+        print("Google News link resolution failed:", type(ex).__name__)
+    return url
+
+
+def published_from_page(page):
+    for name in (
+        "article:published_time",
+        "og:published_time",
+        "datePublished",
+        "dateCreated",
+        "publish-date",
+        "pubdate",
+        "date",
+        "uploadDate",
+        "article:modified_time",
+        "og:updated_time",
+    ):
+        value = meta_value(page, (name,))
+        if value:
+            return value
+    for script in re.findall(
+        r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>',
+        page,
+        re.I,
+    ):
+        for name in ("datePublished", "dateCreated", "uploadDate", "dateModified"):
+            match = re.search(rf'"{name}"\s*:\s*"([^"]+)"', script, re.I)
+            if match:
+                return clean(match.group(1))
+    time_match = re.search(r'<time[^>]+datetime=["\']([^"\']+)', page, re.I)
+    return clean(time_match.group(1)) if time_match else ""
+
+
+def collect_query(query, from_date="", to_date=""):
     query = (query or "").strip()
     if not query:
         return []
-    today = uk_today()
-    rows = []
+    start, end = research_date_range(from_date, to_date)
     seen = set()
-    for feed_url in (
-        BING_NEWS_RSS.format(query=quote_plus(query)),
-        GOOGLE_NEWS_RSS.format(query=quote_plus(query)),
-    ):
+    for template in (BING_NEWS_RSS, GOOGLE_NEWS_RSS):
+        dated_query = query
+        if template == GOOGLE_NEWS_RSS and (start, end) != (uk_today(), uk_today()):
+            dated_query = f"{query} after:{start.isoformat()} before:{(end + timedelta(days=1)).isoformat()}"
+        feed_url = template.format(query=quote_plus(dated_query))
+        if template == BING_NEWS_RSS:
+            feed_url += '&qft=sortbydate%3d"1"'
         skipped = 0
+        candidates = []
         try:
             response = requests.get(feed_url, timeout=25, headers={"User-Agent": USER_AGENT})
             response.raise_for_status()
             feed = feedparser.parse(response.content)
-            for entry in feed.entries[:20]:
+            for entry in feed.entries[:40]:
                 link = direct_article_link(entry.get("link", ""))
                 title = clean(entry.get("title", ""))
                 if not title or not link or link in seen:
                     continue
-                if not is_published_today(entry, today):
+                if not in_date_range(published_uk_date(entry), start, end):
                     skipped += 1
                     continue
                 seen.add(link)
-                source = entry.get("source") or {}
-                source_name = clean(source.get("title", "")) if isinstance(source, dict) else ""
-                if not source_name:
-                    source_name = urlparse(link).netloc.removeprefix("www.") or "Research source"
-                row = {
-                    "id": hashlib.sha256(link.encode()).hexdigest()[:24],
-                    "title": title,
-                    "source": source_name,
-                    "url": link,
-                    "summary": clean(entry.get("summary", ""))[:700],
-                    "published_at": entry.get("published", entry.get("updated", "")),
-                    "image": "",
-                }
-                row["category"] = category_for(row)
-                rows.append(row)
-            print(
-                f"Research feed {urlparse(feed_url).netloc}: kept {len(rows)} for {today}, "
-                f"skipped {skipped} older or undated"
-            )
+                candidates.append((link, title, entry))
         except Exception as ex:
             print("Research feed error", ex)
-        if rows:
-            break
-    return rows
+            continue
+        verified = []
+        for link, title, entry in candidates[:16]:
+            try:
+                row = collect_article(
+                    link,
+                    title=title,
+                    supplied_summary=clean(entry.get("summary", ""))[:700],
+                )
+            except Exception as ex:
+                print("Research article verification failed:", type(ex).__name__)
+                continue
+            published_day = parse_date_value(row.get("published_date"))
+            if not in_date_range(published_day, start, end):
+                continue
+            row["published_date"] = published_day.isoformat()
+            row["date_verified"] = True
+            row["category"] = category_for(row)
+            verified.append(row)
+            if len(verified) >= 12:
+                break
+        print(
+            f"Research feed {urlparse(feed_url).netloc}: verified {len(verified)} "
+            f"for {start.isoformat()}..{end.isoformat()}, skipped {skipped} by RSS date"
+        )
+        if verified:
+            return verified
+    return []
 
 
 def meta_value(page, names):
@@ -431,10 +563,12 @@ def collect_article(url, title="", supplied_summary=""):
     if not url:
         raise RuntimeError("A research article URL is required")
     page = ""
-    final_url = url
+    final_url = resolve_google_news_url(url)
+    if "news.google.com" in urlparse(final_url).netloc:
+        raise RuntimeError("Could not resolve that Google News link to the publisher")
     try:
         response = requests.get(
-            url,
+            final_url,
             timeout=25,
             headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"},
             allow_redirects=True,
@@ -467,25 +601,68 @@ def collect_article(url, title="", supplied_summary=""):
     source = meta_value(page, ("og:site_name", "application-name"))
     if not source:
         source = urlparse(final_url).netloc.removeprefix("www.") or "Research source"
+    published = published_from_page(page)
+    published_date = published_uk_date({"published_at": published}) if published else None
     row = {
         "id": hashlib.sha256(final_url.encode()).hexdigest()[:24],
         "title": headline,
         "source": source,
         "url": final_url,
         "summary": summary,
-        "published_at": meta_value(
-            page, ("article:published_time", "date", "pubdate", "datePublished")
-        ),
+        "published_at": published,
+        "published_date": published_date.isoformat() if published_date else "",
+        "date_verified": bool(published_date),
         "image": "",
     }
     row["category"] = category_for(row)
     return row
 
 
-def collect_research(query="", url="", title="", summary=""):
+def collect_selected_research(selected, from_date="", to_date=""):
+    start, end = research_date_range(from_date, to_date)
+    stories = []
+    seen = set()
+    for item in (selected or [])[:12]:
+        if not isinstance(item, dict):
+            continue
+        url = str(item.get("url") or "").strip()
+        if not url or url in seen:
+            continue
+        seen.add(url)
+        try:
+            row = collect_article(
+                url,
+                title=str(item.get("title") or "").strip(),
+                supplied_summary=str(item.get("summary") or "").strip(),
+            )
+        except Exception as ex:
+            print("Selected research fetch failed:", type(ex).__name__)
+            continue
+        published_day = parse_date_value(row.get("published_date"))
+        if not in_date_range(published_day, start, end):
+            print("Selected research dropped outside date range:", row.get("title", "")[:80])
+            continue
+        row["published_date"] = published_day.isoformat()
+        row["date_verified"] = True
+        row["category"] = category_for(row)
+        stories.append(row)
+    return stories
+
+
+def collect_research(query="", url="", title="", summary="", from_date="", to_date=""):
     if url:
-        return [collect_article(url, title, summary)]
-    return collect_query(query)
+        row = collect_article(url, title, summary)
+        if from_date or to_date:
+            start, end = research_date_range(from_date, to_date)
+            published_day = parse_date_value(row.get("published_date"))
+            if not in_date_range(published_day, start, end):
+                raise RuntimeError(
+                    f"The article is not dated between {start.isoformat()} and "
+                    f"{end.isoformat()} in the UK"
+                )
+        row["category"] = category_for(row)
+        return [row]
+    return collect_query(query, from_date=from_date, to_date=to_date)
 
 
 def save_stories(stories):
@@ -909,6 +1086,15 @@ Use exactly {len(selected)} stor{'ies' if len(selected) != 1 else 'y'}. Each sto
 The video should feel like a sharp research briefing, not a press release. Attribute every claim to the supplied source and distinguish findings, forecasts, allegations and opinion."""
     else:
         format_block = """Create an original 7-9 minute landscape news bulletin with 8 stories. Each story needs 90-120 words of narration explaining what happened, the context and why it matters. Write a 25-35 second intro and a 15-25 second outro. Lead with the strongest sport story when a sport story is genuinely among the most engaging. If there is a major football, cricket, rugby, F1, boxing or darts story, give it the sharpest hook and make it the first or second story. Focus: """ + (focus or "sport-first UK news with the highest-stakes stories") + "."
+    range_from = os.environ.get("UKNOW_RESEARCH_FROM", "").strip()
+    range_to = os.environ.get("UKNOW_RESEARCH_TO", "").strip()
+    if range_from or range_to:
+        format_block += (
+            f"\nThe requested publication window is {range_from or range_to} to "
+            f"{range_to or range_from}. Every story has been checked against its publisher "
+            "date inside that window. Do not describe a story as today's news unless its "
+            "verified date is today in the UK."
+        )
     prompt = f"""You are the growth editor for UK NOW, a UK news explainer channel competing for attention in a crowded feed.
 Use ONLY the supplied RSS titles and summaries as research notes. Do not invent facts, quotes, statistics, dates or context.
 If a summary is insufficient, say so and avoid making a factual claim beyond the headline.
@@ -1089,8 +1275,20 @@ def main():
     research_query = os.environ.get("UKNOW_RESEARCH_QUERY", "").strip()
     research_title = os.environ.get("UKNOW_RESEARCH_TITLE", "").strip()
     research_summary = os.environ.get("UKNOW_RESEARCH_SUMMARY", "").strip()
-    research = bool(research_url or research_query)
-    specific = bool(research_url)
+    research_from = os.environ.get("UKNOW_RESEARCH_FROM", "").strip()
+    research_to = os.environ.get("UKNOW_RESEARCH_TO", "").strip()
+    selected_research = []
+    raw_selected = os.environ.get("UKNOW_RESEARCH_STORIES", "").strip()
+    if raw_selected:
+        try:
+            parsed = json.loads(raw_selected)
+        except json.JSONDecodeError as ex:
+            raise RuntimeError("The selected research stories were not valid JSON") from ex
+        if not isinstance(parsed, list):
+            raise RuntimeError("The selected research stories must be a JSON array")
+        selected_research = parsed
+    research = bool(research_url or research_query or selected_research)
+    specific = bool(research_url) and not selected_research
 
     trends = fetch_trends()
     growth_brief = load_growth_brief()
@@ -1102,12 +1300,23 @@ def main():
     )
 
     if research:
-        stories = collect_research(research_query, research_url, research_title, research_summary)
-        print(
-            "Research mode:",
-            "specific article" if specific else f"query={research_query!r}",
-            "stories=", len(stories),
-        )
+        if selected_research:
+            stories = collect_selected_research(selected_research, research_from, research_to)
+            print("Research mode: AI-picked stories", "stories=", len(stories))
+        else:
+            stories = collect_research(
+                research_query,
+                research_url,
+                research_title,
+                research_summary,
+                from_date=research_from,
+                to_date=research_to,
+            )
+            print(
+                "Research mode:",
+                "specific article" if specific else f"query={research_query!r}",
+                "stories=", len(stories),
+            )
     else:
         stories = rank_stories(
             collect(), trend_terms=trend_terms, growth_brief=growth_brief
@@ -1118,10 +1327,17 @@ def main():
         )
 
     if not stories:
-        if research_query:
+        if selected_research:
             raise RuntimeError(
-                f"No stories published today in the UK for {research_query!r}. "
-                "Try a broader topic or paste a current article URL."
+                "None of the AI-picked stories could be verified inside the requested "
+                "UK publication dates."
+            )
+        if research_query:
+            start, end = research_date_range(research_from, research_to)
+            raise RuntimeError(
+                f"No stories published in the UK between {start.isoformat()} and "
+                f"{end.isoformat()} for {research_query!r}. Try a broader topic, a wider "
+                "date range, or paste a current article URL."
             )
         raise RuntimeError("No stories collected")
     save_stories(stories)

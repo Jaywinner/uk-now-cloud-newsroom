@@ -2,11 +2,22 @@ import pathlib
 import sys
 import unittest
 from datetime import datetime, timezone
+from types import SimpleNamespace
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from pipeline.run import is_published_today, published_uk_date, uk_today
+from pipeline.run import (
+    collect_query,
+    collect_selected_research,
+    in_date_range,
+    is_published_today,
+    parse_date_value,
+    published_uk_date,
+    research_date_range,
+    uk_today,
+)
 
 
 class ResearchDateTests(unittest.TestCase):
@@ -40,6 +51,84 @@ class ResearchDateTests(unittest.TestCase):
                 {"published": "Fri, 11 Dec 2026 23:30:24 GMT"}, uk_today(today)
             )
         )
+
+
+class ResearchVerificationTests(unittest.TestCase):
+    RSS = """<?xml version="1.0"?>
+    <rss><channel><item>
+      <title>RSS says today</title>
+      <link>https://example.com/story</link>
+      <pubDate>Sun, 14 Dec 2026 08:00:00 GMT</pubDate>
+      <description>A story</description>
+      <source url="https://example.com">Example</source>
+    </item></channel></rss>"""
+
+    def feed_response(self):
+        return SimpleNamespace(
+            content=self.RSS.encode("utf-8"),
+            raise_for_status=lambda: None,
+        )
+
+    def test_query_rejects_article_whose_publisher_date_is_yesterday(self):
+        article = {
+            "title": "RSS says today",
+            "source": "Example",
+            "url": "https://example.com/story",
+            "summary": "",
+            "published_date": "2026-12-13",
+            "date_verified": True,
+        }
+        with (
+            patch("pipeline.run.requests.get", return_value=self.feed_response()),
+            patch("pipeline.run.collect_article", return_value=article),
+        ):
+            rows = collect_query("test", "2026-12-14", "2026-12-14")
+        self.assertEqual(rows, [])
+
+    def test_query_keeps_article_verified_inside_range(self):
+        article = {
+            "title": "Verified story",
+            "source": "Example",
+            "url": "https://example.com/story",
+            "summary": "",
+            "published_date": "2026-12-14",
+            "date_verified": True,
+        }
+        with (
+            patch("pipeline.run.requests.get", return_value=self.feed_response()),
+            patch("pipeline.run.collect_article", return_value=article),
+        ):
+            rows = collect_query("test", "2026-12-14", "2026-12-14")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["published_date"], "2026-12-14")
+        self.assertTrue(rows[0]["date_verified"])
+
+    def test_selected_research_filters_outside_dates(self):
+        article = {
+            "title": "Yesterday",
+            "source": "Example",
+            "url": "https://example.com/story",
+            "summary": "",
+            "published_date": "2026-12-13",
+            "date_verified": True,
+        }
+        with patch("pipeline.run.collect_article", return_value=article):
+            rows = collect_selected_research(
+                [{"title": "Yesterday", "url": "https://example.com/story"}],
+                "2026-12-14",
+                "2026-12-14",
+            )
+        self.assertEqual(rows, [])
+
+    def test_date_range_validation(self):
+        self.assertEqual(parse_date_value("2026-12-14").isoformat(), "2026-12-14")
+        self.assertIsNone(parse_date_value("14/12/2026"))
+        with self.assertRaises(RuntimeError):
+            research_date_range("2026-12-15", "2026-12-14")
+        with self.assertRaises(RuntimeError):
+            research_date_range("not-a-date", "")
+        self.assertTrue(in_date_range("2026-12-14", *research_date_range("2026-12-14", "2026-12-14")))
+        self.assertFalse(in_date_range("2026-12-13", *research_date_range("2026-12-14", "2026-12-14")))
 
 
 if __name__ == "__main__":
