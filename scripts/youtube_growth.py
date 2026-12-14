@@ -417,9 +417,14 @@ def build_cohort_summary(videos, now=None, days=14):
         len(recent) >= MIN_COHORT_VIDEOS
         and recent_average >= MIN_COHORT_AVERAGE_VIEWS
     )
-    if sample_sufficient and len(recent) >= 10 and recent_average >= 500:
+    if (
+        sample_sufficient
+        and basis == "first_7_days"
+        and len(recent) >= 10
+        and recent_average >= 500
+    ):
         confidence = "high"
-    elif sample_sufficient:
+    elif sample_sufficient and basis == "first_7_days":
         confidence = "medium"
     else:
         confidence = "low"
@@ -648,12 +653,13 @@ def build_recommendations(progress, videos, top, analytics_available=True, cohor
             if cohort.get("basis") == "first_7_days"
             else "views"
         )
-        if not cohort.get("sample_sufficient", False):
+        if cohort.get("confidence") == "low":
             recommendations.append(
-                f"Recent sample is too small to change strategy: {cohort['videos']} videos "
-                f"average {cohort['average_views']:.0f} {basis}. Keep the sport-first default "
-                f"and test one variable at a time until the 14-day cohort averages at least "
-                f"{MIN_COHORT_AVERAGE_VIEWS} views across {MIN_COHORT_VIDEOS} videos."
+                f"Recent data is not reliable enough to change strategy: {cohort['videos']} "
+                f"videos average {cohort['average_views']:.0f} {basis}. Keep the sport-first "
+                f"default and test one variable at a time until the 14-day cohort has at least "
+                f"{MIN_COHORT_VIDEOS} videos, {MIN_COHORT_AVERAGE_VIEWS} average views and "
+                "first-7-day analytics for both windows."
             )
         else:
             recent = (
@@ -752,7 +758,7 @@ def build_growth_brief(
     ranked = sorted(videos, key=video_score, reverse=True)
     cohort = build_cohort_summary(videos, now)
     recent = recent_videos(videos, now, days=cohort["window_days"])
-    recent_topics = top_topics(recent) if cohort["sample_sufficient"] else topics
+    recent_topics = top_topics(recent) if cohort["confidence"] != "low" else topics
     ranked_recent = sorted(recent, key=video_score, reverse=True)
     recommendations = build_recommendations(
         progress,
@@ -776,7 +782,7 @@ def build_growth_brief(
         "recent_confidence": cohort.get("confidence", "low"),
         "recent_sample_sufficient": cohort.get("sample_sufficient", False),
         "recent_top_topic": (
-            top_recent[0]["name"] if cohort["sample_sufficient"] and top_recent else ""
+            top_recent[0]["name"] if cohort["confidence"] != "low" and top_recent else ""
         ),
         "sports_angle": (
             "Lead with the biggest current football, cricket, rugby, F1, boxing or darts "

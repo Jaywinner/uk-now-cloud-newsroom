@@ -227,12 +227,12 @@ The daily growth agent reports both full-YPP paths and the smaller gap. It compa
 last 14 days with the previous 14 days, scores recent topics, formats and title patterns,
 and attaches first-seven-day analytics to recent videos where the API returns them. It
 will not change strategy on a low sample: recent-topic, format and title advice needs at
-least 5 recent videos and 100 average views; below that it keeps the sport-first default
-and tests one variable at a time. It prioritises sport because current football, cricket,
-rugby, F1, boxing and darts stories produce stronger hooks and repeat viewing, but every
-sport story must still be current, consequential and sourced. Do not force a sport angle
-onto unrelated news, and do not use a misleading thumbnail or title to chase the
-Shorts-view path.
+least 5 recent videos, 100 average views and first-seven-day analytics for both windows;
+below that it keeps the sport-first default and tests one variable at a time. It prioritises
+sport because current football, cricket, rugby, F1, boxing and darts stories produce
+stronger hooks and repeat viewing, but every sport story must still be current,
+consequential and sourced. Do not force a sport angle onto unrelated news, and do not
+use a misleading thumbnail or title to chase the Shorts-view path.
 
 ## UK audience targeting
 

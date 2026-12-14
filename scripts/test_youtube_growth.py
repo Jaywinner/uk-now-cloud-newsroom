@@ -195,6 +195,14 @@ class BriefTests(unittest.TestCase):
                 "duration_seconds": 45,
                 "format": "short",
                 "topic": "Sport",
+                "analytics_7d": {
+                    "views": 1800 + index * 100,
+                    "estimatedMinutesWatched": 800,
+                    "averageViewDuration": 30,
+                    "averageViewPercentage": 62,
+                    "subscribersGained": 5,
+                    "subscribersLost": 1,
+                },
             }
             for index in range(3)
         ] + [
@@ -208,6 +216,10 @@ class BriefTests(unittest.TestCase):
                 "duration_seconds": 400,
                 "format": "landscape",
                 "topic": "Health",
+                "analytics_7d": {
+                    "views": 100 - index * 10,
+                    "averageViewPercentage": 35,
+                },
             }
             for index in range(2)
         ]
@@ -216,21 +228,11 @@ class BriefTests(unittest.TestCase):
             videos,
             {"available": True, "watch_hours_12m": 900, "shorts_views_90d": 200000},
             now=now,
-            video_analytics={
-                "sport-0": {
-                    "views": 1900,
-                    "estimatedMinutesWatched": 800,
-                    "averageViewDuration": 30,
-                    "averageViewPercentage": 62,
-                    "subscribersGained": 5,
-                    "subscribersLost": 1,
-                }
-            },
         )
         self.assertEqual(brief["editorial_brief"]["priority_topics"][0], "Sport")
         self.assertEqual(brief["editorial_brief"]["recent_top_topic"], "Sport")
         self.assertEqual(brief["performance"]["recent_cohort"]["videos"], 5)
-        self.assertEqual(brief["performance"]["recent_cohort"]["basis"], "mixed")
+        self.assertEqual(brief["performance"]["recent_cohort"]["basis"], "first_7_days")
         self.assertEqual(brief["performance"]["recent_cohort"]["confidence"], "medium")
         self.assertTrue(
             any("Recent topic winner: Sport" in item for item in brief["recommendations"])
@@ -280,7 +282,7 @@ class BriefTests(unittest.TestCase):
         self.assertEqual(brief["editorial_brief"]["recent_top_topic"], "")
         self.assertEqual(brief["editorial_brief"]["priority_topics"][:2], ["Sport", "Economy"])
         self.assertTrue(
-            any("Recent sample is too small" in item for item in brief["recommendations"])
+            any("Recent data is not reliable" in item for item in brief["recommendations"])
         )
 
     def test_missing_analytics_recommends_reauthorisation(self):
