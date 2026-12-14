@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T06:16:57.950024+00:00",
+  "generated_at": "2026-12-14T06:30:00.987591+00:00",
   "status": "ok",
   "error": "",
   "channel": {
@@ -7,13 +7,13 @@
     "title": "UK NOW",
     "subscribers": 4,
     "views": 407,
-    "videos": 23,
+    "videos": 25,
     "uploads_playlist": "UUus55O2Fh6OaOPJyFk3HavA"
   },
   "monetisation": {
     "subscribers": 4,
-    "watch_hours_12m": 0.0,
-    "shorts_views_90d": 0,
+    "watch_hours_12m": 0.8,
+    "shorts_views_90d": 115,
     "thresholds": {
       "subscribers": 1000,
       "watch_hours_12m": 4000,
@@ -22,10 +22,10 @@
     "paths": {
       "watch_hours": {
         "label": "1,000 subscribers + 4,000 public watch hours (12 months)",
-        "progress": 0.0,
+        "progress": 0.0002,
         "gap": {
           "subscribers": 996,
-          "watch_hours": 4000.0
+          "watch_hours": 3999.2
         }
       },
       "shorts_views": {
@@ -33,12 +33,12 @@
         "progress": 0.0,
         "gap": {
           "subscribers": 996,
-          "shorts_views": 10000000
+          "shorts_views": 9999885
         }
       }
     },
     "best_path": "watch_hours",
-    "progress": 0.0,
+    "progress": 0.0002,
     "eligible": false
   },
   "performance": {
@@ -143,30 +143,6 @@
     ],
     "weakest_videos": [
       {
-        "id": "EVv_uB9FnZI",
-        "title": "Arsenal transfer news: Who is on their eight-player January… | UK NOW | 14 December 2026, 05:39 UTC",
-        "published_at": "2026-12-14T05:39:45Z",
-        "views": 0,
-        "likes": 0,
-        "comments": 0,
-        "duration_seconds": 104,
-        "format": "short",
-        "topic": "Sport",
-        "url": "https://youtu.be/EVv_uB9FnZI"
-      },
-      {
-        "id": "7k6zbSWxZoY",
-        "title": "Arsenal transfer news: Who is on their eight-player January… | 14 December 2026, 05:39 UTC #Shorts",
-        "published_at": "2026-12-14T05:39:51Z",
-        "views": 0,
-        "likes": 0,
-        "comments": 0,
-        "duration_seconds": 27,
-        "format": "short",
-        "topic": "Sport",
-        "url": "https://youtu.be/7k6zbSWxZoY"
-      },
-      {
         "id": "kAAItGq6BpY",
         "title": "Arsenal Premier League Lead Reaches Six Points After… | UK NOW | 14 December 2026, 05:53 UTC",
         "published_at": "2026-12-14T05:53:00Z",
@@ -177,11 +153,35 @@
         "format": "short",
         "topic": "Sport",
         "url": "https://youtu.be/kAAItGq6BpY"
+      },
+      {
+        "id": "R35j3KVffFU",
+        "title": "Arsenal Premier League Lead Reaches Six Points After… | 14 December 2026, 05:53 UTC #Shorts",
+        "published_at": "2026-12-14T05:53:07Z",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 28,
+        "format": "short",
+        "topic": "Sport",
+        "url": "https://youtu.be/R35j3KVffFU"
+      },
+      {
+        "id": "P7JG5exQot8",
+        "title": "UK NOW upload check",
+        "published_at": "2026-12-14T06:16:06Z",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 3,
+        "format": "short",
+        "topic": "Other",
+        "url": "https://youtu.be/P7JG5exQot8"
       }
     ],
     "format_mix": {
-      "short": 20,
-      "landscape": 15
+      "short": 19,
+      "landscape": 16
     },
     "average_views": 12.7
   },
@@ -195,7 +195,7 @@
       {
         "topic": "Sport",
         "videos": 6,
-        "views": 142
+        "views": 143
       },
       {
         "topic": "Health",
@@ -213,14 +213,13 @@
         "views": 10
       }
     ],
-    "analytics_available": false,
-    "analytics_error": "<HttpError 403 when requesting https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate=2025-12-14&endDate=2026-12-14&metrics=views%2CestimatedMinutesWatched%2CaverageViewDuration%2CaverageViewPercentage%2CsubscribersGained%2CsubscribersLost&alt=json returned \"YouTube Analytics API has not been used in project 7868374613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=7868374613 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\". Details: \"[{'message': 'YouTube Analytics API has not been used in project 7868374613 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=7868374613 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.', 'domain': 'usageLimits', 'reason': 'accessNotConfigured', 'extendedHelp': 'https://console.developers.google.com'}]\">"
+    "analytics_available": true,
+    "analytics_error": ""
   },
   "recommendations": [
     "Sport is your strongest reach lever: keep one football, cricket, rugby, F1, boxing or darts story in every edition. Best recent sport video: “British Heavyweight Boxing Era Ends as Fury and Joshua Depart  #Shorts”.",
     "Use Shorts as the discovery engine: lead with a 2-second true stake, then an open loop and a 45-55 second payoff. Do not make the Short a trailer for the long video.",
     "The fastest YPP path is currently watch hours. Tighten the landscape bulletin to 7-9 minutes, put the strongest sport story first and cut slow intros.",
-    "Re-authorise YouTube with the yt-analytics.readonly scope so the agent can read watch time, retention and traffic sources. The Data API alone cannot prove watch hours.",
     "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the team, player, competition or stakes word, not the channel name.",
     "Title rule: front-load the team/person and the consequence in the first 40 characters; use a question only when the video answers it."
   ],
