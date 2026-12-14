@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T06:30:00.987591+00:00",
+  "generated_at": "2026-12-14T06:57:21.097969+00:00",
   "status": "ok",
   "error": "",
   "channel": {
@@ -42,7 +42,7 @@
     "eligible": false
   },
   "performance": {
-    "videos_checked": 35,
+    "videos_checked": 38,
     "best_videos": [
       {
         "id": "W2ADl8QA2jU",
@@ -54,7 +54,8 @@
         "duration_seconds": 30,
         "format": "short",
         "topic": "Sport",
-        "url": "https://youtu.be/W2ADl8QA2jU"
+        "url": "https://youtu.be/W2ADl8QA2jU",
+        "analytics_7d": {}
       },
       {
         "id": "jsHJLvalLOk",
@@ -66,7 +67,19 @@
         "duration_seconds": 112,
         "format": "short",
         "topic": "Health",
-        "url": "https://youtu.be/jsHJLvalLOk"
+        "url": "https://youtu.be/jsHJLvalLOk",
+        "analytics_7d": {
+          "window_days": 4.0,
+          "views": 62,
+          "estimatedMinutesWatched": 11.0,
+          "averageViewDuration": 23.0,
+          "averageViewPercentage": 20.88,
+          "subscribersGained": 0,
+          "subscribersLost": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        }
       },
       {
         "id": "18ImIZ7VFgM",
@@ -78,7 +91,19 @@
         "duration_seconds": 49,
         "format": "short",
         "topic": "Other",
-        "url": "https://youtu.be/18ImIZ7VFgM"
+        "url": "https://youtu.be/18ImIZ7VFgM",
+        "analytics_7d": {
+          "window_days": 3.0,
+          "views": 9,
+          "estimatedMinutesWatched": 2.0,
+          "averageViewDuration": 39.0,
+          "averageViewPercentage": 80.36,
+          "subscribersGained": 0,
+          "subscribersLost": 0,
+          "likes": 1,
+          "comments": 0,
+          "shares": 1
+        }
       },
       {
         "id": "36QfFqsrcis",
@@ -90,7 +115,8 @@
         "duration_seconds": 53,
         "format": "short",
         "topic": "Politics",
-        "url": "https://youtu.be/36QfFqsrcis"
+        "url": "https://youtu.be/36QfFqsrcis",
+        "analytics_7d": {}
       },
       {
         "id": "D3fxg0ETQC8",
@@ -102,7 +128,19 @@
         "duration_seconds": 107,
         "format": "short",
         "topic": "Other",
-        "url": "https://youtu.be/D3fxg0ETQC8"
+        "url": "https://youtu.be/D3fxg0ETQC8",
+        "analytics_7d": {
+          "window_days": 5.0,
+          "views": 8,
+          "estimatedMinutesWatched": 1.0,
+          "averageViewDuration": 15.0,
+          "averageViewPercentage": 14.3,
+          "subscribersGained": 0,
+          "subscribersLost": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        }
       },
       {
         "id": "jQLkl6cDG4Q",
@@ -114,7 +152,19 @@
         "duration_seconds": 415,
         "format": "landscape",
         "topic": "Other",
-        "url": "https://youtu.be/jQLkl6cDG4Q"
+        "url": "https://youtu.be/jQLkl6cDG4Q",
+        "analytics_7d": {
+          "window_days": 3.0,
+          "views": 14,
+          "estimatedMinutesWatched": 1.0,
+          "averageViewDuration": 17.0,
+          "averageViewPercentage": 4.31,
+          "subscribersGained": 0,
+          "subscribersLost": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        }
       },
       {
         "id": "4y__W8nqwgM",
@@ -126,7 +176,19 @@
         "duration_seconds": 54,
         "format": "short",
         "topic": "Health",
-        "url": "https://youtu.be/4y__W8nqwgM"
+        "url": "https://youtu.be/4y__W8nqwgM",
+        "analytics_7d": {
+          "window_days": 3.0,
+          "views": 5,
+          "estimatedMinutesWatched": 0.0,
+          "averageViewDuration": 11.0,
+          "averageViewPercentage": 21.48,
+          "subscribersGained": 0,
+          "subscribersLost": 0,
+          "likes": 1,
+          "comments": 0,
+          "shares": 0
+        }
       },
       {
         "id": "rRfJ-2K0m3A",
@@ -138,7 +200,19 @@
         "duration_seconds": 418,
         "format": "landscape",
         "topic": "Health",
-        "url": "https://youtu.be/rRfJ-2K0m3A"
+        "url": "https://youtu.be/rRfJ-2K0m3A",
+        "analytics_7d": {
+          "window_days": 3.7,
+          "views": 4,
+          "estimatedMinutesWatched": 3.0,
+          "averageViewDuration": 54.0,
+          "averageViewPercentage": 13.15,
+          "subscribersGained": 0,
+          "subscribersLost": 0,
+          "likes": 0,
+          "comments": 1,
+          "shares": 0
+        }
       }
     ],
     "weakest_videos": [
@@ -152,7 +226,8 @@
         "duration_seconds": 104,
         "format": "short",
         "topic": "Sport",
-        "url": "https://youtu.be/kAAItGq6BpY"
+        "url": "https://youtu.be/kAAItGq6BpY",
+        "analytics_7d": {}
       },
       {
         "id": "R35j3KVffFU",
@@ -164,7 +239,8 @@
         "duration_seconds": 28,
         "format": "short",
         "topic": "Sport",
-        "url": "https://youtu.be/R35j3KVffFU"
+        "url": "https://youtu.be/R35j3KVffFU",
+        "analytics_7d": {}
       },
       {
         "id": "P7JG5exQot8",
@@ -176,26 +252,563 @@
         "duration_seconds": 3,
         "format": "short",
         "topic": "Other",
-        "url": "https://youtu.be/P7JG5exQot8"
+        "url": "https://youtu.be/P7JG5exQot8",
+        "analytics_7d": {}
       }
     ],
     "format_mix": {
-      "short": 19,
+      "short": 22,
       "landscape": 16
     },
-    "average_views": 12.7
+    "average_views": 11.8,
+    "recent_cohort": {
+      "window_days": 14,
+      "videos": 37,
+      "basis": "mixed",
+      "average_views": 9.4,
+      "median_views": 2.0,
+      "previous_videos": 0,
+      "previous_average_views": 0,
+      "trend": "flat",
+      "average_retention": 14.1,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "top_topics": [
+        {
+          "name": "Sport",
+          "videos": 6,
+          "views": 151,
+          "engagement": 0.0,
+          "retention": 0.0,
+          "average_views": 25.2,
+          "average_engagement": 0.0,
+          "average_retention": 0.0
+        },
+        {
+          "name": "Health",
+          "videos": 4,
+          "views": 72,
+          "engagement": 0.325,
+          "retention": 117.4,
+          "average_views": 18.0,
+          "average_engagement": 0.0813,
+          "average_retention": 29.4
+        },
+        {
+          "name": "Politics",
+          "videos": 3,
+          "views": 21,
+          "engagement": 0.0714,
+          "retention": 12.6,
+          "average_views": 7.0,
+          "average_engagement": 0.0238,
+          "average_retention": 4.2
+        },
+        {
+          "name": "Economy",
+          "videos": 1,
+          "views": 7,
+          "engagement": 0.0,
+          "retention": 15.6,
+          "average_views": 7.0,
+          "average_engagement": 0.0,
+          "average_retention": 15.6
+        },
+        {
+          "name": "Other",
+          "videos": 22,
+          "views": 93,
+          "engagement": 0.1576,
+          "retention": 478.50000000000006,
+          "average_views": 4.2,
+          "average_engagement": 0.0072,
+          "average_retention": 21.8
+        },
+        {
+          "name": "Technology",
+          "videos": 1,
+          "views": 2,
+          "engagement": 0.0,
+          "retention": 13.0,
+          "average_views": 2.0,
+          "average_engagement": 0.0,
+          "average_retention": 13.0
+        }
+      ],
+      "formats": [
+        {
+          "name": "short",
+          "videos": 22,
+          "views": 287,
+          "engagement": 0.354,
+          "retention": 477.09999999999997,
+          "average_views": 13.0,
+          "average_engagement": 0.0161,
+          "average_retention": 21.7
+        },
+        {
+          "name": "landscape",
+          "videos": 15,
+          "views": 59,
+          "engagement": 0.2,
+          "retention": 160.0,
+          "average_views": 3.9,
+          "average_engagement": 0.0133,
+          "average_retention": 10.7
+        }
+      ],
+      "title_patterns": [
+        {
+          "pattern": "number",
+          "videos": 28,
+          "average_views": 6.9
+        },
+        {
+          "pattern": "colon",
+          "videos": 31,
+          "average_views": 6.5
+        },
+        {
+          "pattern": "short_title",
+          "videos": 8,
+          "average_views": 1.5
+        }
+      ]
+    },
+    "video_scorecard": [
+      {
+        "id": "Q2duSqvOJXc",
+        "title": "UK Energy Shift: BP Sells North Sea Assets After 60 Years | 14 December 2026, 06:31 UTC #Shorts",
+        "published_at": "2026-12-14T06:31:12Z",
+        "age_days": 0.0,
+        "format": "short",
+        "topic": "Other",
+        "grade": "weak",
+        "views_per_day": 0.0,
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 0,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "5WxkvaMHwBo",
+        "title": "UK Energy Shift: BP Sells North Sea Assets After 60 Years | UK NOW | 14 December 2026, 06:31 UTC",
+        "published_at": "2026-12-14T06:31:05Z",
+        "age_days": 0.0,
+        "format": "landscape",
+        "topic": "Other",
+        "grade": "weak",
+        "views_per_day": 0.0,
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 0,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "8YyEWjAfstU",
+        "title": "UK NOW upload check",
+        "published_at": "2026-12-14T06:30:14Z",
+        "age_days": 0.0,
+        "format": "short",
+        "topic": "Other",
+        "grade": "weak",
+        "views_per_day": 0.0,
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 0,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "7k6zbSWxZoY",
+        "title": "Arsenal transfer news: Who is on their eight-player January… | 14 December 2026, 05:39 UTC #Shorts",
+        "published_at": "2026-12-14T06:26:17Z",
+        "age_days": 0.0,
+        "format": "short",
+        "topic": "Sport",
+        "grade": "strong",
+        "views_per_day": 8.0,
+        "views": 8,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 8,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "EVv_uB9FnZI",
+        "title": "Arsenal transfer news: Who is on their eight-player January… | UK NOW | 14 December 2026, 05:39 UTC",
+        "published_at": "2026-12-14T06:26:08Z",
+        "age_days": 0.0,
+        "format": "short",
+        "topic": "Sport",
+        "grade": "weak",
+        "views_per_day": 1.0,
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 1,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "P7JG5exQot8",
+        "title": "UK NOW upload check",
+        "published_at": "2026-12-14T06:16:06Z",
+        "age_days": 0.0,
+        "format": "short",
+        "topic": "Other",
+        "grade": "weak",
+        "views_per_day": 0.0,
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 0,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "R35j3KVffFU",
+        "title": "Arsenal Premier League Lead Reaches Six Points After… | 14 December 2026, 05:53 UTC #Shorts",
+        "published_at": "2026-12-14T05:53:07Z",
+        "age_days": 0.0,
+        "format": "short",
+        "topic": "Sport",
+        "grade": "weak",
+        "views_per_day": 0.0,
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 0,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "kAAItGq6BpY",
+        "title": "Arsenal Premier League Lead Reaches Six Points After… | UK NOW | 14 December 2026, 05:53 UTC",
+        "published_at": "2026-12-14T05:53:00Z",
+        "age_days": 0.0,
+        "format": "short",
+        "topic": "Sport",
+        "grade": "weak",
+        "views_per_day": 0.0,
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 0,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "_llq0pCxw5w",
+        "title": "UK bread laws change and the future of the BBC licence fee… | UK NOW | 13 December 2026, 16:08 UTC",
+        "published_at": "2026-12-13T20:21:15Z",
+        "age_days": 0.4,
+        "format": "landscape",
+        "topic": "Other",
+        "grade": "strong",
+        "views_per_day": 8.0,
+        "views": 8,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 8,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "4QaRgVeXDNM",
+        "title": "UK bread laws change and the future of the BBC licence fee… | 13 December 2026, 16:08 UTC #Shorts",
+        "published_at": "2026-12-13T20:20:43Z",
+        "age_days": 0.4,
+        "format": "short",
+        "topic": "Other",
+        "grade": "strong",
+        "views_per_day": 10.0,
+        "views": 10,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 10,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "W2ADl8QA2jU",
+        "title": "British Heavyweight Boxing Era Ends as Fury and Joshua Depart  #Shorts",
+        "published_at": "2026-12-12T21:17:16Z",
+        "age_days": 1.4,
+        "format": "short",
+        "topic": "Sport",
+        "grade": "strong",
+        "views_per_day": 93.4,
+        "views": 131,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 131,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "sZ9eW7zsLoU",
+        "title": "British Heavyweight Boxing Era Ends as Fury and Joshua… | UK NOW | ",
+        "published_at": "2026-12-12T21:16:34Z",
+        "age_days": 1.4,
+        "format": "short",
+        "topic": "Sport",
+        "grade": "strong",
+        "views_per_day": 7.8,
+        "views": 11,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 11,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "JPHGgHXd1p4",
+        "title": "NHS Surgery Water Rules Scrapped in Major UK Policy Shift | UK NOW | 12 December 2026, 09:45 UTC",
+        "published_at": "2026-12-12T09:58:58Z",
+        "age_days": 1.9,
+        "format": "landscape",
+        "topic": "Politics",
+        "grade": "strong",
+        "views_per_day": 3.2,
+        "views": 6,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 6,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "36QfFqsrcis",
+        "title": "NHS Surgery Water Rules Scrapped in Major UK Policy Shift | 12 December 2026, 09:45 UTC #Shorts",
+        "published_at": "2026-12-12T09:58:07Z",
+        "age_days": 1.9,
+        "format": "short",
+        "topic": "Politics",
+        "grade": "strong",
+        "views_per_day": 7.5,
+        "views": 14,
+        "likes": 1,
+        "comments": 0,
+        "engagement_rate": 0.0714,
+        "analytics_views": 0,
+        "comparison_views": 14,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "TB-oy0ulfpw",
+        "title": "UK News Today: UK economy records zero growth in October | UK NOW | 11 December 2026, 18:08 UTC",
+        "published_at": "2026-12-11T19:01:44Z",
+        "age_days": 2.5,
+        "format": "landscape",
+        "topic": "Other",
+        "grade": "strong",
+        "views_per_day": 4.0,
+        "views": 10,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 5,
+        "comparison_views": 5,
+        "watch_minutes": 1.0,
+        "average_view_duration": 58.0,
+        "average_view_percentage": 12.7,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "j387uH-lG9c",
+        "title": "UK news update: Economy, NHS budget and oil prices | 11 December 2026, 18:08 UTC #Shorts",
+        "published_at": "2026-12-11T18:59:05Z",
+        "age_days": 2.5,
+        "format": "short",
+        "topic": "Economy",
+        "grade": "strong",
+        "views_per_day": 4.0,
+        "views": 10,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 7,
+        "comparison_views": 7,
+        "watch_minutes": 0.0,
+        "average_view_duration": 8.0,
+        "average_view_percentage": 15.6,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "zEdlMXA341I",
+        "title": "UK News Today: UK Imposes Visa Suspension on Eritrean… | UK NOW | 11 December 2026, 08:06 UTC",
+        "published_at": "2026-12-11T12:51:06Z",
+        "age_days": 2.8,
+        "format": "landscape",
+        "topic": "Other",
+        "grade": "weak",
+        "views_per_day": 1.1,
+        "views": 3,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 0,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "YLqNuEO_U80",
+        "title": "UK Visa Changes, Covid Fraud & Petrol Price Warnings | 11 December 2026, 08:06 UTC #Shorts",
+        "published_at": "2026-12-11T12:49:13Z",
+        "age_days": 2.8,
+        "format": "short",
+        "topic": "Other",
+        "grade": "strong",
+        "views_per_day": 4.0,
+        "views": 11,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 4,
+        "comparison_views": 4,
+        "watch_minutes": 0.0,
+        "average_view_duration": 50.0,
+        "average_view_percentage": 96.3,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "bBkUhBKsmsw",
+        "title": "UK News Today: BBC News Aggregates Technology of Business… | UK NOW | 11 December 2026, 07:19 UTC",
+        "published_at": "2026-12-11T07:47:11Z",
+        "age_days": 3.0,
+        "format": "short",
+        "topic": "Other",
+        "grade": "strong",
+        "views_per_day": 4.7,
+        "views": 14,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 13,
+        "comparison_views": 13,
+        "watch_minutes": 1.0,
+        "average_view_duration": 14.0,
+        "average_view_percentage": 13.9,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "4y__W8nqwgM",
+        "title": "UK Research Briefing: Health, Fuel Prices and Fraud | 11 December 2026, 07:07 UTC #Shorts",
+        "published_at": "2026-12-11T07:43:55Z",
+        "age_days": 3.0,
+        "format": "short",
+        "topic": "Health",
+        "grade": "strong",
+        "views_per_day": 2.7,
+        "views": 8,
+        "likes": 1,
+        "comments": 0,
+        "engagement_rate": 0.125,
+        "analytics_views": 5,
+        "comparison_views": 5,
+        "watch_minutes": 0.0,
+        "average_view_duration": 11.0,
+        "average_view_percentage": 21.5,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      }
+    ]
   },
   "insights": {
     "top_topics": [
       {
         "topic": "Other",
-        "videos": 20,
-        "views": 158
+        "videos": 23,
+        "views": 154
       },
       {
         "topic": "Sport",
         "videos": 6,
-        "views": 143
+        "views": 151
       },
       {
         "topic": "Health",
@@ -220,6 +833,11 @@
     "Sport is your strongest reach lever: keep one football, cricket, rugby, F1, boxing or darts story in every edition. Best recent sport video: “British Heavyweight Boxing Era Ends as Fury and Joshua Depart  #Shorts”.",
     "Use Shorts as the discovery engine: lead with a 2-second true stake, then an open loop and a 45-55 second payoff. Do not make the Short a trailer for the long video.",
     "The fastest YPP path is currently watch hours. Tighten the landscape bulletin to 7-9 minutes, put the strongest sport story first and cut slow intros.",
+    "Recent 14-day cohort: 37 videos average 9 views.",
+    "Recent topic winner: Sport averages 25 views across 6 videos. Give it a regular slot.",
+    "Recent format winner: short averages 13 views. Use it as the discovery format.",
+    "Recent title pattern: number averages 7 views across 28 videos.",
+    "Recent median retention is 14.1%. If long-video retention is below 35%, cut the intro and tighten the first story.",
     "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the team, player, competition or stakes word, not the channel name.",
     "Title rule: front-load the team/person and the consequence in the first 40 characters; use a question only when the video answers it."
   ],
@@ -231,6 +849,20 @@
       "Politics",
       "Economy"
     ],
+    "search_terms": [
+      "UK news",
+      "UK news today",
+      "UK headlines",
+      "British news",
+      "UK news explained",
+      "UK politics",
+      "UK economy",
+      "UK sport",
+      "Premier League",
+      "football news"
+    ],
+    "recent_trend": "flat",
+    "recent_top_topic": "Sport",
     "sports_angle": "Lead with the biggest current football, cricket, rugby, F1, boxing or darts story. Name the team, player or competition in the first two seconds.",
     "hook_formula": "4-8 word true stake, then an open loop. Example shape: 'Arsenal just made the title race uncomfortable.' No greeting, no 'today', no fake shock.",
     "thumbnail_formula": "2-4 words, one yellow keyword, one red badge, high contrast. Put the team, player, competition or consequence in the last word.",
@@ -242,5 +874,60 @@
       "Invented quotes, conflict or statistics",
       "Slow channel idents before the hook"
     ]
+  },
+  "upload_policy": {
+    "privacy_status": "public",
+    "notify_subscribers": true,
+    "location": "United Kingdom",
+    "category_id": "25",
+    "default_language": "en-GB",
+    "default_audio_language": "en-GB",
+    "made_for_kids": false,
+    "embeddable": true,
+    "license": "youtube",
+    "public_stats": true,
+    "playlist_privacy": "public",
+    "upload_formats": [
+      "landscape",
+      "vertical"
+    ]
+  },
+  "discovery": {
+    "search_terms": [
+      "UK news",
+      "UK news today",
+      "UK headlines",
+      "British news",
+      "UK news explained",
+      "UK politics",
+      "UK economy",
+      "UK sport",
+      "Premier League",
+      "football news",
+      "cricket news",
+      "rugby news",
+      "F1 news",
+      "NHS news",
+      "UK health",
+      "Westminster",
+      "UK government",
+      "cost of living"
+    ],
+    "hashtags": [
+      "#UKNews",
+      "#UKNOW",
+      "#BritishNews",
+      "#Sport",
+      "#Health"
+    ],
+    "description_line": "UK NOW covers UK news, UK news today, UK headlines, British news and the stories behind them, with clear context and original narration.",
+    "title_guidance": "Put the strongest rankable search term in the first 40 characters of the landscape and Short titles, then add the consequence. Never keyword-stuff."
+  },
+  "promotion": {
+    "channel_cta": "Subscribe to UK NOW for a UK news briefing every day.",
+    "description_intro": "UK NOW explains the UK stories that matter, with clear context and original narration.",
+    "pinned_comment": "Which story should UK NOW follow next? Subscribe for the next UK news briefing.",
+    "playlist_cta": "Watch every UK NOW edition in the daily playlist.",
+    "channel_url": ""
   }
 }
