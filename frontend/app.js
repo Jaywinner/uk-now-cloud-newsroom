@@ -310,7 +310,7 @@ function renderGrowth() {
     <div class="growth-metric"><span>Watch hours</span><strong>${esc(compactNumber(monetisation.watch_hours_12m))}</strong><small>target 4K / 12 months</small></div>
     <div class="growth-metric"><span>Shorts views</span><strong>${esc(compactNumber(monetisation.shorts_views_90d))}</strong><small>target 10M / 90 days</small></div>
     <div class="growth-metric"><span>Best path</span><strong>${progress}%</strong><small>${esc(bestPath)}</small></div>
-    <div class="growth-metric"><span>Recent 14-day</span><strong>${esc(compactNumber(cohort.average_views))}</strong><small>${esc(cohort.trend || "flat")} trend · ${esc(compactNumber(cohort.videos))} videos</small></div>
+    <div class="growth-metric"><span>Recent 14-day</span><strong>${esc(compactNumber(cohort.average_views))}</strong><small>${esc(cohort.trend || "flat")} trend · ${esc(cohort.confidence || "low")} confidence · ${esc(compactNumber(cohort.videos))} videos</small></div>
     <div class="growth-metric growth-progress"><span>Monetisation progress</span><strong>${progress}%</strong><div class="growth-progress-track"><span style="width:${Math.min(100, Math.max(0, progress))}%"></span></div></div>
   `;
   const recommendations = Array.isArray(growth.recommendations) ? growth.recommendations : [];

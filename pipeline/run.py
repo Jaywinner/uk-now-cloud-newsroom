@@ -1078,8 +1078,11 @@ def gemini_script(
         growth_block = (
             "\nGrowth-agent brief from recent YouTube performance:\n"
             f"- Priority topics: {priorities or 'sport and high-stakes UK news'}.\n"
-            f"- Recent 14-day trend: {brief.get('recent_trend', 'flat')}; "
+            f"- Recent 14-day trend: {brief.get('recent_trend', 'flat')} "
+            f"({brief.get('recent_confidence', 'low')} confidence); "
             f"top recent topic: {brief.get('recent_top_topic') or 'not enough data'}.\n"
+            "- If recent confidence is low, do not change the core format; keep "
+            "sport-first and test one variable at a time.\n"
             f"- Hook formula: {brief.get('hook_formula', '')}\n"
             f"- Thumbnail formula: {brief.get('thumbnail_formula', '')}\n"
             f"- Comment prompt style: {brief.get('comment_question', '')}\n"

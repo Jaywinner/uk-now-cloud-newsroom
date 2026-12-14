@@ -199,9 +199,9 @@ class BriefTests(unittest.TestCase):
             for index in range(3)
         ] + [
             {
-                "id": "health-1",
+                "id": f"health-{index}",
                 "title": "NHS waiting lists rise",
-                "views": 100,
+                "views": 100 - index * 10,
                 "likes": 2,
                 "comments": 0,
                 "published_at": "2026-12-12T12:00:00Z",
@@ -209,6 +209,7 @@ class BriefTests(unittest.TestCase):
                 "format": "landscape",
                 "topic": "Health",
             }
+            for index in range(2)
         ]
         brief = growth.build_growth_brief(
             {"subscribers": 500, "views": 10000, "videos": 20},
@@ -228,8 +229,9 @@ class BriefTests(unittest.TestCase):
         )
         self.assertEqual(brief["editorial_brief"]["priority_topics"][0], "Sport")
         self.assertEqual(brief["editorial_brief"]["recent_top_topic"], "Sport")
-        self.assertEqual(brief["performance"]["recent_cohort"]["videos"], 4)
+        self.assertEqual(brief["performance"]["recent_cohort"]["videos"], 5)
         self.assertEqual(brief["performance"]["recent_cohort"]["basis"], "mixed")
+        self.assertEqual(brief["performance"]["recent_cohort"]["confidence"], "medium")
         self.assertTrue(
             any("Recent topic winner: Sport" in item for item in brief["recommendations"])
         )
@@ -237,6 +239,48 @@ class BriefTests(unittest.TestCase):
         sport_row = next(row for row in scorecard if row["id"] == "sport-0")
         self.assertEqual(sport_row["average_view_percentage"], 62.0)
         self.assertEqual(sport_row["subscribers_gained"], 5)
+
+    def test_small_cohort_keeps_default_priority(self):
+        now = datetime(2026, 12, 14, tzinfo=timezone.utc)
+        videos = [
+            {
+                "id": "old-economy",
+                "title": "Bank of England holds interest rates",
+                "views": 5000,
+                "likes": 200,
+                "comments": 40,
+                "published_at": "2026-11-01T12:00:00Z",
+                "duration_seconds": 420,
+                "format": "landscape",
+                "topic": "Economy",
+            }
+        ] + [
+            {
+                "id": f"health-{index}",
+                "title": "NHS waiting lists rise",
+                "views": 10,
+                "likes": 0,
+                "comments": 0,
+                "published_at": "2026-12-13T12:00:00Z",
+                "duration_seconds": 420,
+                "format": "landscape",
+                "topic": "Health",
+            }
+            for index in range(3)
+        ]
+        brief = growth.build_growth_brief(
+            {"subscribers": 10, "views": 100, "videos": 4},
+            videos,
+            {"available": True, "watch_hours_12m": 1, "shorts_views_90d": 10},
+            now=now,
+        )
+        cohort = brief["performance"]["recent_cohort"]
+        self.assertFalse(cohort["sample_sufficient"])
+        self.assertEqual(cohort["confidence"], "low")
+        self.assertEqual(brief["editorial_brief"]["priority_topics"][:2], ["Sport", "Economy"])
+        self.assertTrue(
+            any("Recent sample is too small" in item for item in brief["recommendations"])
+        )
 
     def test_missing_analytics_recommends_reauthorisation(self):
         brief = growth.build_growth_brief(

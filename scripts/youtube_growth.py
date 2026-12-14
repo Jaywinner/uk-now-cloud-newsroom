@@ -26,6 +26,11 @@ MONETISATION = {
     "shorts_views_90d": 10_000_000,
 }
 
+MIN_COHORT_VIDEOS = 5
+MIN_COHORT_AVERAGE_VIEWS = 100
+MIN_TOPIC_VIDEOS = 3
+MIN_TOPIC_AVERAGE_VIEWS = 100
+
 TOPIC_RULES = {
     "Sport": re.compile(
         r"\b(football|premier league|arsenal|chelsea|liverpool|man utd|manchester united|"
@@ -408,10 +413,22 @@ def build_cohort_summary(videos, now=None, days=14):
         basis = "mixed"
     else:
         basis = "lifetime"
+    sample_sufficient = (
+        len(recent) >= MIN_COHORT_VIDEOS
+        and recent_average >= MIN_COHORT_AVERAGE_VIEWS
+    )
+    if sample_sufficient and len(recent) >= 10 and recent_average >= 500:
+        confidence = "high"
+    elif sample_sufficient:
+        confidence = "medium"
+    else:
+        confidence = "low"
     return {
         "window_days": days,
         "videos": len(recent),
         "basis": basis,
+        "sample_sufficient": sample_sufficient,
+        "confidence": confidence,
         "average_views": recent_average,
         "median_views": round(median(recent_views), 1),
         "previous_videos": len(previous),
@@ -631,55 +648,76 @@ def build_recommendations(progress, videos, top, analytics_available=True, cohor
             if cohort.get("basis") == "first_7_days"
             else "views"
         )
-        recent = (
-            f"Recent {cohort['window_days']}-day cohort: {cohort['videos']} videos average "
-            f"{cohort['average_views']:.0f} {basis}"
-        )
-        if cohort.get("previous_average_views"):
-            recent += (
-                f" vs {cohort['previous_average_views']:.0f} in the previous window "
-                f"({cohort['trend']})."
+        if not cohort.get("sample_sufficient", False):
+            recommendations.append(
+                f"Recent sample is too small to change strategy: {cohort['videos']} videos "
+                f"average {cohort['average_views']:.0f} {basis}. Keep the sport-first default "
+                f"and test one variable at a time until the 14-day cohort averages at least "
+                f"{MIN_COHORT_AVERAGE_VIEWS} views across {MIN_COHORT_VIDEOS} videos."
             )
         else:
-            recent += "."
-        recommendations.append(recent)
-        topics = [
-            row for row in cohort.get("top_topics") or [] if row.get("name") != "Other"
-        ]
-        if topics and topics[0].get("videos", 0) >= 2:
-            recommendations.append(
-                f"Recent topic winner: {topics[0]['name']} averages "
-                f"{topics[0]['average_views']:.0f} views across {topics[0]['videos']} videos. "
-                "Give it a regular slot."
+            recent = (
+                f"Recent {cohort['window_days']}-day cohort: {cohort['videos']} videos average "
+                f"{cohort['average_views']:.0f} {basis}"
             )
-        weak = [
-            row
-            for row in topics
-            if row.get("videos", 0) >= 2
-            and row.get("average_views", 0) < cohort.get("average_views", 0) * 0.6
-        ]
-        if weak:
-            recommendations.append(
-                f"Recent weak topic: {weak[-1]['name']} averages "
-                f"{weak[-1]['average_views']:.0f} views. Change the angle or deprioritise it."
-            )
-        formats = cohort.get("formats") or []
-        if len(formats) >= 2:
-            recommendations.append(
-                f"Recent format winner: {formats[0]['name']} averages "
-                f"{formats[0]['average_views']:.0f} views. Use it as the discovery format."
-            )
-        patterns = cohort.get("title_patterns") or []
-        if patterns:
-            recommendations.append(
-                f"Recent title pattern: {patterns[0]['pattern']} averages "
-                f"{patterns[0]['average_views']:.0f} views across {patterns[0]['videos']} videos."
-            )
-        if cohort.get("average_retention"):
-            recommendations.append(
-                f"Recent median retention is {cohort['average_retention']:.1f}%. "
-                "If long-video retention is below 35%, cut the intro and tighten the first story."
-            )
+            if cohort.get("previous_average_views"):
+                recent += (
+                    f" vs {cohort['previous_average_views']:.0f} in the previous window "
+                    f"({cohort['trend']})."
+                )
+            else:
+                recent += "."
+            recommendations.append(recent)
+            topics = [
+                row for row in cohort.get("top_topics") or [] if row.get("name") != "Other"
+            ]
+            if (
+                topics
+                and topics[0].get("videos", 0) >= MIN_TOPIC_VIDEOS
+                and topics[0].get("average_views", 0) >= MIN_TOPIC_AVERAGE_VIEWS
+            ):
+                recommendations.append(
+                    f"Recent topic winner: {topics[0]['name']} averages "
+                    f"{topics[0]['average_views']:.0f} views across "
+                    f"{topics[0]['videos']} videos. Give it a regular slot."
+                )
+            weak = [
+                row
+                for row in topics
+                if row.get("videos", 0) >= MIN_TOPIC_VIDEOS
+                and row.get("average_views", 0) < cohort.get("average_views", 0) * 0.6
+            ]
+            if weak:
+                recommendations.append(
+                    f"Recent weak topic: {weak[-1]['name']} averages "
+                    f"{weak[-1]['average_views']:.0f} views. Change the angle or deprioritise it."
+                )
+            formats = cohort.get("formats") or []
+            if (
+                len(formats) >= 2
+                and formats[0].get("videos", 0) >= MIN_TOPIC_VIDEOS
+                and formats[0].get("average_views", 0) >= MIN_TOPIC_AVERAGE_VIEWS
+            ):
+                recommendations.append(
+                    f"Recent format winner: {formats[0]['name']} averages "
+                    f"{formats[0]['average_views']:.0f} views. Use it as the discovery format."
+                )
+            patterns = cohort.get("title_patterns") or []
+            if (
+                patterns
+                and patterns[0].get("videos", 0) >= MIN_TOPIC_VIDEOS
+                and patterns[0].get("average_views", 0) >= MIN_TOPIC_AVERAGE_VIEWS
+            ):
+                recommendations.append(
+                    f"Recent title pattern: {patterns[0]['pattern']} averages "
+                    f"{patterns[0]['average_views']:.0f} views across "
+                    f"{patterns[0]['videos']} videos."
+                )
+            if cohort.get("average_retention"):
+                recommendations.append(
+                    f"Recent median retention is {cohort['average_retention']:.1f}%. "
+                    "If long-video retention is below 35%, cut the intro and tighten the first story."
+                )
     if not analytics_available:
         recommendations.append(
             "Re-authorise YouTube with the yt-analytics.readonly scope so the agent can read "
@@ -714,7 +752,7 @@ def build_growth_brief(
     ranked = sorted(videos, key=video_score, reverse=True)
     cohort = build_cohort_summary(videos, now)
     recent = recent_videos(videos, now, days=cohort["window_days"])
-    recent_topics = top_topics(recent) if len(recent) >= 3 else topics
+    recent_topics = top_topics(recent) if cohort["sample_sufficient"] else topics
     ranked_recent = sorted(recent, key=video_score, reverse=True)
     recommendations = build_recommendations(
         progress,
@@ -735,6 +773,8 @@ def build_growth_brief(
         "priority_topics": priority[:5],
         "search_terms": discovery["search_terms"][:10],
         "recent_trend": cohort.get("trend", "flat"),
+        "recent_confidence": cohort.get("confidence", "low"),
+        "recent_sample_sufficient": cohort.get("sample_sufficient", False),
         "recent_top_topic": top_recent[0]["name"] if top_recent else "",
         "sports_angle": (
             "Lead with the biggest current football, cricket, rugby, F1, boxing or darts "

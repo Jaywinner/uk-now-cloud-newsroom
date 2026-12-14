@@ -175,7 +175,10 @@ python scripts/generate_narration.py
   topic, format and title-pattern scorecards. Best-effort first-seven-day
   Analytics metrics are attached to up to 30 recent videos; when both windows
   have them, the trend compares like-for-like. The next prompt gets the recent
-  trend and top recent topic. The YPP thresholds are 1,000
+  trend and top recent topic. Do not let recent data change strategy on a low
+  sample: require at least 5 recent videos and 100 average views before applying
+  recent-topic, format or title-pattern advice; otherwise keep sport-first and
+  test one variable. The YPP thresholds are 1,000
   subscribers plus 4,000 public watch hours in 12 months, or 1,000 subscribers
   plus 10M qualified Shorts views in 90 days. The analytics scope is
   `https://www.googleapis.com/auth/yt-analytics.readonly`; the Data API alone
