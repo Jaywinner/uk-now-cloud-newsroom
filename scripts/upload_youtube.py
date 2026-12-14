@@ -73,9 +73,15 @@ def env(name, default=""):
     return (os.environ.get(name) or default).strip()
 
 
+def bool_value(value, default=True):
+    text = str(value or "").strip().lower()
+    if not text:
+        return default
+    return text not in {"0", "false", "no", "off"}
+
+
 def env_bool(name, default=True):
-    value = env(name, "true" if default else "false").lower()
-    return value not in {"0", "false", "no", "off"}
+    return bool_value(os.environ.get(name), default)
 
 
 def load_growth_brief():
@@ -116,6 +122,50 @@ def should_upload(now, interval_hours):
     if interval_hours <= 1:
         return True
     return now.hour % interval_hours == 0
+
+
+DEFAULT_LANDSCAPE_HOURS = "6,18"
+DEFAULT_SHORTS_HOURS = "6,12,18"
+
+
+def parse_hours(value):
+    raw = str(value or "").strip()
+    if raw == "*":
+        return None
+    return {int(item) for item in raw.split(",") if item.strip().isdigit()}
+
+
+def format_upload_hours(fmt):
+    if fmt == "vertical":
+        return env("YOUTUBE_SHORTS_UPLOAD_HOURS", DEFAULT_SHORTS_HOURS)
+    return env(
+        "YOUTUBE_LANDSCAPE_UPLOAD_HOURS",
+        env("YOUTUBE_UPLOAD_HOURS", DEFAULT_LANDSCAPE_HOURS),
+    )
+
+
+def format_due(fmt, now, manual=False):
+    if manual:
+        return True
+    hours = parse_hours(format_upload_hours(fmt))
+    if hours:
+        return now.hour in hours
+    try:
+        interval = int(env("YOUTUBE_UPLOAD_EVERY_HOURS", "2") or "2")
+    except ValueError:
+        interval = 2
+    return should_upload(now, interval)
+
+
+def format_enabled(name, fmt, default):
+    suffix = "SHORTS" if fmt == "vertical" else "LANDSCAPE"
+    specific = os.environ.get(f"YOUTUBE_{suffix}_{name}")
+    if specific is not None:
+        return bool_value(specific, default)
+    global_name = f"YOUTUBE_{name}"
+    if global_name in os.environ:
+        return bool_value(os.environ.get(global_name), default)
+    return default
 
 
 def date_label(now):
@@ -823,23 +873,6 @@ def main():
 
     now = datetime.now(timezone.utc)
     manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-    hours_raw = env("YOUTUBE_UPLOAD_HOURS", "6,18")
-    if hours_raw == "*":
-        hours = set()
-    else:
-        hours = {int(item) for item in hours_raw.split(",") if item.strip().isdigit()}
-    if hours:
-        if not manual and now.hour not in hours:
-            print(f"YouTube upload skipped: UTC hour {now.hour} is not in {sorted(hours)}")
-            return
-    else:
-        try:
-            interval = int(env("YOUTUBE_UPLOAD_EVERY_HOURS", "2") or "2")
-        except ValueError:
-            interval = 2
-        if not manual and not should_upload(now, interval):
-            print(f"YouTube upload skipped: UTC hour {now.hour} is not divisible by {interval}")
-            return
 
     growth_brief = load_growth_brief()
     upload_policy = growth_brief.get("upload_policy") or {}
@@ -855,10 +888,6 @@ def main():
     ).lower()
     if playlist_privacy not in {"private", "unlisted", "public"}:
         playlist_privacy = "public"
-    thumbnail_enabled = env_bool("YOUTUBE_THUMBNAIL_ENABLED", True)
-    captions_enabled = env_bool("YOUTUBE_CAPTIONS_ENABLED", True)
-    comment_enabled = env_bool("YOUTUBE_COMMENT_ENABLED", True)
-    series_playlist_enabled = env_bool("YOUTUBE_SERIES_PLAYLIST_ENABLED", True)
     shorts_playlist_enabled = env_bool("YOUTUBE_SHORTS_PLAYLIST_ENABLED", True)
     trends_enabled = env_bool("YOUTUBE_TRENDS_ENABLED", True)
     notify_subscribers = env_bool(
@@ -871,7 +900,6 @@ def main():
     public_stats = env_bool(
         "YOUTUBE_PUBLIC_STATS", bool(upload_policy.get("public_stats", True))
     )
-    update_description = env_bool("YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST", True)
     location = resolve_location(env("YOUTUBE_LOCATION"), upload_policy)
     license_type = env("YOUTUBE_LICENSE") or str(upload_policy.get("license") or "youtube")
     category_id = str(upload_policy.get("category_id") or CATEGORY_ID)
@@ -907,6 +935,32 @@ def main():
     if not formats:
         print("YouTube upload skipped: no valid formats")
         return
+    formats = [fmt for fmt in formats if format_due(fmt, now, manual)]
+    if not formats:
+        print(f"YouTube upload skipped: no format is due at UTC hour {now.hour}")
+        return
+
+    thumbnail_enabled = {
+        fmt: format_enabled("THUMBNAIL_ENABLED", fmt, True) for fmt in formats
+    }
+    captions_enabled = {
+        fmt: format_enabled("CAPTIONS_ENABLED", fmt, fmt != "vertical")
+        for fmt in formats
+    }
+    comment_enabled = {
+        fmt: format_enabled("COMMENT_ENABLED", fmt, fmt != "vertical")
+        for fmt in formats
+    }
+    series_playlist_enabled = {
+        fmt: format_enabled("SERIES_PLAYLIST_ENABLED", fmt, fmt != "vertical")
+        for fmt in formats
+    }
+    update_description = {
+        fmt: format_enabled(
+            "UPDATE_DESCRIPTION_WITH_PLAYLIST", fmt, fmt != "vertical"
+        )
+        for fmt in formats
+    }
 
     sidecar = {}
     if video_url:
@@ -1026,7 +1080,7 @@ def main():
             "privacy": privacy,
             "title": metadata["snippet"]["title"],
         }
-        if thumbnail_enabled:
+        if thumbnail_enabled[fmt]:
             try:
                 thumbnail_url, thumbnail_error = set_thumbnail(youtube, video["id"], fmt)
                 if thumbnail_url:
@@ -1048,7 +1102,7 @@ def main():
                             f"::warning::YouTube landscape thumbnail fallback failed: "
                             f"{fallback_ex}"
                         )
-        if captions_enabled:
+        if captions_enabled[fmt]:
             try:
                 uploaded, caption_error = upload_captions(
                     youtube, video["id"], fmt, script, timings
@@ -1059,7 +1113,7 @@ def main():
             except Exception as ex:
                 result["captions_error"] = str(ex)
                 print(f"::warning::YouTube captions failed for {fmt}: {ex}")
-        if comment_enabled:
+        if comment_enabled[fmt]:
             try:
                 add_first_comment(youtube, video["id"], script, fmt, video_promotion)
                 result["first_comment"] = True
@@ -1087,7 +1141,7 @@ def main():
                     f"::warning::YouTube daily playlist unavailable for {fmt}: {ex}. "
                     "Re-authorise with the .../auth/youtube scope to enable playlists."
                 )
-        if series_playlist_enabled:
+        if series_playlist_enabled[fmt]:
             try:
                 if series_playlist_id is None:
                     series_playlist_id = ensure_playlist(
@@ -1129,7 +1183,7 @@ def main():
             except Exception as ex:
                 result["shorts_playlist_error"] = str(ex)
                 print(f"::warning::YouTube Shorts playlist unavailable for {fmt}: {ex}")
-        if update_description and result.get("playlist_url"):
+        if update_description[fmt] and result.get("playlist_url"):
             try:
                 description = metadata["snippet"]["description"].rstrip()
                 playlist_url = result["playlist_url"]

@@ -131,8 +131,8 @@ jobs:
         working-directory: remotion
         run: |
           mkdir -p out
-          npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
-          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
+          npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
+          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=12 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
       - name: Render YouTube thumbnails
         if: ${{ !inputs.upload_video_url }}
         working-directory: remotion
@@ -143,8 +143,12 @@ jobs:
         if: ${{ !inputs.upload_video_url }}
         run: |
           python - <<'PY'
-          import glob, subprocess, sys
-          files = sorted(glob.glob("remotion/out/*.mp4"))
+          import glob, json, subprocess, sys
+          expected = {
+              "uk-now-landscape.mp4": (1920, 1080),
+              "uk-now-vertical.mp4": (1080, 1920),
+          }
+          files = sorted(glob.glob("remotion/out/uk-now-*.mp4"))
           if not files:
               sys.exit("No videos were rendered")
           for path in files:
@@ -158,7 +162,23 @@ jobs:
                    "-of", "default=nw=1:nk=1", path],
                   capture_output=True, text=True,
               ).stdout.strip()
-              print(f"{path}: duration={duration}s audio={'yes' if audio else 'no'}")
+              probe = subprocess.run(
+                  ["ffprobe", "-v", "error", "-select_streams", "v:0",
+                   "-show_entries", "stream=width,height,bit_rate",
+                   "-of", "json", path],
+                  capture_output=True, text=True,
+              )
+              stream = (json.loads(probe.stdout or "{}").get("streams") or [{}])[0]
+              width = int(stream.get("width") or 0)
+              height = int(stream.get("height") or 0)
+              bitrate = int(stream.get("bit_rate") or 0)
+              name = path.rsplit("/", 1)[-1]
+              print(
+                  f"{path}: {width}x{height} {bitrate / 1_000_000:.1f} Mbps "
+                  f"duration={duration}s audio={'yes' if audio else 'no'}"
+              )
+              if name in expected and (width, height) != expected[name]:
+                  sys.exit(f"{path} is {width}x{height}, expected {expected[name]}")
               if not audio:
                   sys.exit(f"{path} has no audio track; refusing to publish a silent video")
               if float(duration or 0) < 1:
@@ -254,17 +274,22 @@ jobs:
           YOUTUBE_PRIVACY_STATUS: ${{ inputs.upload_privacy || vars.YOUTUBE_PRIVACY_STATUS }}
           YOUTUBE_UPLOAD_FORMATS: ${{ vars.YOUTUBE_UPLOAD_FORMATS }}
           YOUTUBE_UPLOAD_HOURS: ${{ vars.YOUTUBE_UPLOAD_HOURS }}
+          YOUTUBE_LANDSCAPE_UPLOAD_HOURS: ${{ vars.YOUTUBE_LANDSCAPE_UPLOAD_HOURS || vars.YOUTUBE_UPLOAD_HOURS || '6,18' }}
+          YOUTUBE_SHORTS_UPLOAD_HOURS: ${{ vars.YOUTUBE_SHORTS_UPLOAD_HOURS || '6,12,18' }}
           YOUTUBE_UPLOAD_EVERY_HOURS: ${{ vars.YOUTUBE_UPLOAD_EVERY_HOURS }}
           YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA }}
           YOUTUBE_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_PLAYLIST_ENABLED }}
           YOUTUBE_PLAYLIST_PRIVACY: ${{ vars.YOUTUBE_PLAYLIST_PRIVACY }}
           YOUTUBE_SERIES_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_SERIES_PLAYLIST_ENABLED }}
+          YOUTUBE_SHORTS_SERIES_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_SHORTS_SERIES_PLAYLIST_ENABLED || 'false' }}
           YOUTUBE_SERIES_PLAYLIST_TITLE: ${{ vars.YOUTUBE_SERIES_PLAYLIST_TITLE }}
           YOUTUBE_SHORTS_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_SHORTS_PLAYLIST_ENABLED }}
           YOUTUBE_SHORTS_PLAYLIST_TITLE: ${{ vars.YOUTUBE_SHORTS_PLAYLIST_TITLE }}
           YOUTUBE_THUMBNAIL_ENABLED: ${{ vars.YOUTUBE_THUMBNAIL_ENABLED }}
           YOUTUBE_CAPTIONS_ENABLED: ${{ vars.YOUTUBE_CAPTIONS_ENABLED }}
+          YOUTUBE_SHORTS_CAPTIONS_ENABLED: ${{ vars.YOUTUBE_SHORTS_CAPTIONS_ENABLED || 'false' }}
           YOUTUBE_COMMENT_ENABLED: ${{ vars.YOUTUBE_COMMENT_ENABLED }}
+          YOUTUBE_SHORTS_COMMENT_ENABLED: ${{ vars.YOUTUBE_SHORTS_COMMENT_ENABLED || 'false' }}
           YOUTUBE_TRENDS_ENABLED: ${{ vars.YOUTUBE_TRENDS_ENABLED }}
           YOUTUBE_TRENDS_REGION: ${{ vars.YOUTUBE_TRENDS_REGION }}
           YOUTUBE_NOTIFY_SUBSCRIBERS: ${{ vars.YOUTUBE_NOTIFY_SUBSCRIBERS }}
@@ -276,6 +301,7 @@ jobs:
           YOUTUBE_PUBLISH_AT: ${{ vars.YOUTUBE_PUBLISH_AT }}
           YOUTUBE_CHANNEL_URL: ${{ vars.YOUTUBE_CHANNEL_URL }}
           YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST: ${{ vars.YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST }}
+          YOUTUBE_SHORTS_UPDATE_DESCRIPTION_WITH_PLAYLIST: ${{ vars.YOUTUBE_SHORTS_UPDATE_DESCRIPTION_WITH_PLAYLIST || 'false' }}
         run: python scripts/upload_youtube.py
       - name: Update dashboard data
         if: ${{ !inputs.upload_video_url }}

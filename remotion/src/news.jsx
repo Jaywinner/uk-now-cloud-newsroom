@@ -4,6 +4,8 @@ import {
   Audio,
   Img,
   Sequence,
+  continueRender,
+  delayRender,
   interpolate,
   spring,
   staticFile,
@@ -16,6 +18,33 @@ const navy = "#050b2e";
 const red = "#e11d2e";
 const redLight = "#ff4d5e";
 const muted = "#8fa2ba";
+const fontStyle = {
+  fontFamily: "'Inter', 'Arial', sans-serif",
+  fontSynthesis: "none",
+  textRendering: "geometricPrecision",
+  WebkitFontSmoothing: "antialiased",
+  fontKerning: "normal",
+};
+
+function FontLoader() {
+  const [handle] = React.useState(() => delayRender("Loading Inter"));
+  React.useEffect(() => {
+    const face = `@font-face{font-family:'Inter';src:url(${staticFile(
+      "fonts/InterVariable.woff2",
+    )}) format('woff2');font-weight:100 900;font-style:normal;font-display:block;}`;
+    const style = document.createElement("style");
+    style.textContent = face;
+    document.head.appendChild(style);
+    Promise.all([
+      document.fonts.load("400 16px Inter"),
+      document.fonts.load("900 16px Inter"),
+    ])
+      .then(() => continueRender(handle))
+      .catch(() => continueRender(handle));
+    return () => style.remove();
+  }, [handle]);
+  return null;
+}
 const TODAY = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "long",
@@ -23,6 +52,13 @@ const TODAY = new Intl.DateTimeFormat("en-GB", {
 }).format(new Date());
 
 const clamp01 = (value) => Math.max(0, Math.min(1, value));
+
+const revealTransform = (progress, distance) =>
+  progress >= 0.999
+    ? "none"
+    : `translateY(${interpolate(progress, [0, 1], [distance, 0], {
+        extrapolateRight: "clamp",
+      })}px)`;
 
 function trimToSentence(value, limit) {
   const text = String(value || "").replace(/\s+/g, " ").trim();
@@ -144,7 +180,7 @@ function Orbs({vertical, frame}) {
   );
 }
 
-function StoryBackdrop({story, vertical, duration, index = 0}) {
+function StoryBackdrop({story, vertical, duration}) {
   const frame = useCurrentFrame();
   const [failed, setFailed] = React.useState(false);
   const image = story?.image_url;
@@ -194,22 +230,6 @@ function StoryBackdrop({story, vertical, duration, index = 0}) {
               background: `radial-gradient(circle at 74% 26%, ${accent}38 0%, transparent 58%)`,
             }}
           />
-          <div
-            style={{
-              position: "absolute",
-              right: vertical ? "-6%" : "0%",
-              top: vertical ? "8%" : "5%",
-              fontSize: vertical ? 230 : 280,
-              fontWeight: 900,
-              letterSpacing: -12,
-              lineHeight: 0.78,
-              color: `${accent}1c`,
-              textTransform: "uppercase",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {category}
-          </div>
           <div
             style={{
               position: "absolute",
@@ -291,21 +311,6 @@ function StoryBackdrop({story, vertical, duration, index = 0}) {
           pointerEvents: "none",
         }}
       />
-      <div
-        style={{
-          position: "absolute",
-          right: vertical ? -30 : 40,
-          bottom: vertical ? 250 : 70,
-          fontSize: vertical ? 380 : 300,
-          fontWeight: 900,
-          lineHeight: 0.72,
-          letterSpacing: -22,
-          color: `${accent}0e`,
-          fontVariantNumeric: "tabular-nums",
-        }}
-      >
-        {String(index + 1).padStart(2, "0")}
-      </div>
       <AbsoluteFill
         style={{
           background: vertical
@@ -465,8 +470,7 @@ function Ticker({headlines, vertical, duration}) {
         overflow: "hidden",
         borderTop: "1px solid rgba(225,29,46,0.3)",
         borderBottom: "1px solid rgba(225,29,46,0.15)",
-        background: "rgba(7,13,23,0.55)",
-        backdropFilter: "blur(10px)",
+        background: "rgba(7,13,23,0.82)",
       }}
     >
       <div
@@ -598,7 +602,7 @@ function VerticalIntro({script}) {
 
   return (
     <AbsoluteFill style={{color: "white", overflow: "hidden"}}>
-      <StoryBackdrop story={top} vertical duration={durationInFrames} index={0} />
+      <StoryBackdrop story={top} vertical duration={durationInFrames} />
       <Orbs vertical frame={frame} />
       <Grid />
       <VerticalTopBar
@@ -628,9 +632,7 @@ function VerticalIntro({script}) {
             alignItems: "center",
             gap: 12,
             opacity: clamp01(kicker),
-            transform: `translateY(${interpolate(kicker, [0, 1], [20, 0], {
-              extrapolateRight: "clamp",
-            })}px)`,
+            transform: revealTransform(kicker, 20),
           }}
         >
           <div style={{width: 48, height: 5, background: red, borderRadius: 3}} />
@@ -646,7 +648,7 @@ function VerticalIntro({script}) {
             lineHeight: 1.02,
             letterSpacing: -2.8,
             overflowWrap: "break-word",
-            textShadow: "0 14px 46px rgba(0,0,0,0.65)",
+            textShadow: "0 4px 14px rgba(0,0,0,0.55)",
           }}
         >
           {words.map((word, index) => {
@@ -662,9 +664,7 @@ function VerticalIntro({script}) {
                   display: "inline-block",
                   marginRight: 16,
                   opacity: clamp01(reveal),
-                  transform: `translateY(${interpolate(reveal, [0, 1], [54, 0], {
-                    extrapolateRight: "clamp",
-                  })}px)`,
+                  transform: revealTransform(reveal, 54),
                 }}
               >
                 {word}
@@ -680,9 +680,7 @@ function VerticalIntro({script}) {
             gap: 14,
             flexWrap: "wrap",
             opacity: clamp01(chip),
-            transform: `translateY(${interpolate(chip, [0, 1], [20, 0], {
-              extrapolateRight: "clamp",
-            })}px)`,
+            transform: revealTransform(chip, 20),
           }}
         >
           <div style={{display: "flex", alignItems: "baseline", gap: 10}}>
@@ -781,9 +779,7 @@ function VerticalIntro({script}) {
                     alignItems: "flex-start",
                     gap: 14,
                     opacity: clamp01(reveal),
-                    transform: `translateY(${interpolate(reveal, [0, 1], [16, 0], {
-                      extrapolateRight: "clamp",
-                    })}px)`,
+                    transform: revealTransform(reveal, 16),
                   }}
                 >
                   <span
@@ -814,21 +810,6 @@ function VerticalIntro({script}) {
           </div>
         ) : null}
       </div>
-      <div
-        style={{
-          position: "absolute",
-          right: -34,
-          bottom: 245,
-          fontSize: 360,
-          fontWeight: 900,
-          lineHeight: 0.72,
-          letterSpacing: -26,
-          color: `${red}0d`,
-          fontVariantNumeric: "tabular-nums",
-        }}
-      >
-        60
-      </div>
     </AbsoluteFill>
   );
 }
@@ -849,7 +830,7 @@ function VerticalStory({story, index, total, duration, nextHeadline}) {
 
   return (
     <AbsoluteFill style={{color: "white", overflow: "hidden"}}>
-      <StoryBackdrop story={story} vertical duration={duration} index={index} />
+      <StoryBackdrop story={story} vertical duration={duration} />
       <Orbs vertical frame={frame} />
       <Grid />
       <VerticalTopBar index={index} total={total} />
@@ -878,13 +859,13 @@ function VerticalStory({story, index, total, duration, nextHeadline}) {
             border: "1px solid rgba(255,255,255,0.16)",
             borderLeft: `6px solid ${accent}`,
             boxShadow: "0 28px 80px rgba(0,0,0,0.48)",
-            backdropFilter: "blur(18px)",
             opacity: clamp01(enter),
-            transform: `translateY(${interpolate(enter, [0, 1], [42, 0], {
-              extrapolateRight: "clamp",
-            })}px) scale(${interpolate(enter, [0, 1], [0.97, 1], {
-              extrapolateRight: "clamp",
-            })})`,
+            transform:
+              enter >= 0.999
+                ? "none"
+                : `translateY(${interpolate(enter, [0, 1], [42, 0], {
+                    extrapolateRight: "clamp",
+                  })}px)`,
           }}
         >
           <div
@@ -938,7 +919,7 @@ function VerticalStory({story, index, total, duration, nextHeadline}) {
               lineHeight: 1.06,
               letterSpacing: -1.6,
               overflowWrap: "break-word",
-              textShadow: "0 12px 34px rgba(0,0,0,0.45)",
+              textShadow: "0 2px 8px rgba(0,0,0,0.35)",
             }}
           >
             {words.map((word, wordIndex) => {
@@ -954,9 +935,7 @@ function VerticalStory({story, index, total, duration, nextHeadline}) {
                     display: "inline-block",
                     marginRight: 12,
                     opacity: clamp01(reveal),
-                    transform: `translateY(${interpolate(reveal, [0, 1], [36, 0], {
-                      extrapolateRight: "clamp",
-                    })}px)`,
+                    transform: revealTransform(reveal, 36),
                   }}
                 >
                   {word}
@@ -1266,9 +1245,7 @@ function Intro({script, vertical}) {
                   display: "inline-block",
                   marginRight: vertical ? 18 : 22,
                   opacity: clamp01(reveal),
-                  transform: `translateY(${interpolate(reveal, [0, 1], [60, 0], {
-                    extrapolateRight: "clamp",
-                  })}px)`,
+                  transform: revealTransform(reveal, 60),
                 }}
               >
                 {word}
@@ -1416,7 +1393,7 @@ function Story({story, index, total, format, duration, headlines}) {
             fontWeight: 900,
             lineHeight: 1.06,
             letterSpacing: -1.5,
-            textShadow: "0 12px 40px rgba(0,0,0,0.55)",
+            textShadow: "0 4px 16px rgba(0,0,0,0.5)",
           }}
         >
           {words.map((word, wordIndex) => {
@@ -1432,9 +1409,7 @@ function Story({story, index, total, format, duration, headlines}) {
                   display: "inline-block",
                   marginRight: vertical ? 14 : 16,
                   opacity: clamp01(reveal),
-                  transform: `translateY(${interpolate(reveal, [0, 1], [50, 0], {
-                    extrapolateRight: "clamp",
-                  })}px)`,
+                  transform: revealTransform(reveal, 50),
                 }}
               >
                 {word}
@@ -1451,9 +1426,7 @@ function Story({story, index, total, format, duration, headlines}) {
               flexDirection: "column",
               gap: vertical ? 10 : 12,
               opacity: clamp01(enter),
-              transform: `translateY(${interpolate(enter, [0, 1], [24, 0], {
-                extrapolateRight: "clamp",
-              })}px)`,
+              transform: revealTransform(enter, 24),
             }}
           >
             {points.map((point, pointIndex) => (
@@ -1490,9 +1463,7 @@ function Story({story, index, total, format, duration, headlines}) {
               alignItems: vertical ? "flex-start" : "baseline",
               gap: 12,
               opacity: clamp01(enter),
-              transform: `translateY(${interpolate(enter, [0, 1], [24, 0], {
-                extrapolateRight: "clamp",
-              })}px)`,
+              transform: revealTransform(enter, 24),
             }}
           >
             <span
@@ -1520,9 +1491,7 @@ function Story({story, index, total, format, duration, headlines}) {
               alignItems: "baseline",
               gap: 14,
               opacity: clamp01(enter),
-              transform: `translateY(${interpolate(enter, [0, 1], [24, 0], {
-                extrapolateRight: "clamp",
-              })}px)`,
+              transform: revealTransform(enter, 24),
             }}
           >
             <span
@@ -1774,7 +1743,8 @@ export function Thumbnail({script, format}) {
         : 132;
 
   return (
-    <AbsoluteFill style={{background: navy, color: "white", overflow: "hidden"}}>
+    <AbsoluteFill style={{...fontStyle, background: navy, color: "white", overflow: "hidden"}}>
+      <FontLoader />
       {image && !failed ? (
         <Img
           src={image}
@@ -1894,7 +1864,7 @@ export function Thumbnail({script, format}) {
             lineHeight: 0.92,
             letterSpacing: -3,
             textTransform: "uppercase",
-            textShadow: "0 10px 36px rgba(0,0,0,0.75)",
+            textShadow: "0 6px 20px rgba(0,0,0,0.65)",
             WebkitTextStroke: "2px rgba(0,0,0,0.18)",
           }}
         >
@@ -1976,7 +1946,8 @@ export function UKNews({script, format, audioAvailable, audioDurationInSeconds, 
   const outroFrom = from;
 
   return (
-    <AbsoluteFill style={{background: navy}}>
+    <AbsoluteFill style={{...fontStyle, background: navy}}>
+      <FontLoader />
       <ProgressBar />
       {audioAvailable !== false ? (
         <Audio src={staticFile(`narration-${format}.mp3`)} volume={0.98} />

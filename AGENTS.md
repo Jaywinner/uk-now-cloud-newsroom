@@ -35,8 +35,8 @@ netlify dev
 # Remotion
 cd remotion && npm install
 npm run studio
-npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
-npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=18 --x264-preset=slow --audio-bitrate=256k --jpeg-quality=95 --pixel-format=yuv420p
+npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
+npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=12 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
 npx remotion still src/index.jsx UKNowThumbnailLandscape out/uk-now-thumbnail-landscape.jpg --props=../output/landscape-props.json --image-format=jpeg --jpeg-quality=92
 npx remotion still src/index.jsx UKNowThumbnailVertical out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
 
@@ -98,9 +98,12 @@ python scripts/generate_narration.py
 - `scripts/upload_youtube.py` is optional. It uses `YOUTUBE_CLIENT_ID`,
   `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
   they are missing. Defaults: `landscape,vertical`, `public` from the growth
-  brief, two editions per day at 06:00 and 18:00 UTC (four uploads: a full
-  landscape video and a vertical Short). Set `YOUTUBE_PRIVACY_STATUS=private` to
-  restore the human review gate. Set `YOUTUBE_UPLOAD_HOURS=*` to upload every scheduled run (then
+  brief, long-form at 06:00 and 18:00 UTC and Shorts at 06:00, 12:00 and 18:00
+  UTC (five uploads: two long-form and three Shorts). Set
+  `YOUTUBE_PRIVACY_STATUS=private` to restore the human review gate. Use
+  `YOUTUBE_LANDSCAPE_UPLOAD_HOURS` and `YOUTUBE_SHORTS_UPLOAD_HOURS` to change
+  the separate schedules; `YOUTUBE_UPLOAD_HOURS` remains the landscape fallback.
+  Set a schedule to `*` to upload every scheduled run (then
   `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence). A manual
   dashboard upload sets `YOUTUBE_VIDEO_URL`, `YOUTUBE_FORMAT`, `YOUTUBE_TITLE`,
   `YOUTUBE_PRIVACY_STATUS` and optionally `YOUTUBE_METADATA_URL`; the script
@@ -120,8 +123,11 @@ python scripts/generate_narration.py
   `.../auth/yt-analytics.readonly`. An upload-only refresh token still uploads
   but logs a playlist or analytics warning. Re-run `scripts/youtube_auth.py`
   to replace the token; it now requests both scopes by default. The YouTube
-  Data API quota is 1,600 units per upload plus small
-  playlist costs, so the default project allows about six uploads/day. The
+  Data API quota is 1,600 units per upload plus caption, thumbnail, comment and
+  playlist costs, so the default project allows about six uploads/day. Shorts
+  skip captions, the evergreen series playlist, the first comment and the
+  post-upload description update by default to keep the five daily uploads
+  inside 10,000 units. Raise those flags only after a quota increase. The
   helper `scripts/youtube_auth.py` obtains the refresh token. A manual run
   bypasses the cadence. The upload step is `continue-on-error`; a YouTube
   failure must not block the dashboard. The README also documents the Google
@@ -251,9 +257,12 @@ python scripts/generate_narration.py
   comment question. The fallback uses 10 headlines plus RSS summaries, keeps a
   sport-led mix and compacts them for the Short; the Gemini path is the
   long-form path.
-- The production workflow uses CRF 18, the slow x264 preset and 256 kbps audio.
-  The `latest` release keeps the current two MP4s; the `archive` release keeps
-  every edition up to 500 assets.
+- The production workflow renders landscape at CRF 14 and vertical at CRF 12
+  with the slow x264 preset, 320 kbps audio, quality-100 intermediate frames and
+  BT.709 colour metadata. The bundled Inter variable font is loaded with
+  `delayRender` so text is not rasterised with a fallback face. The `latest`
+  release keeps the current two MP4s; the `archive` release keeps every edition
+  up to 500 assets.
 - Without `GEMINI_API_KEY`, the script can use `fallback_script` in
   `pipeline/run.py`, but narration requires Gemini TTS. The 8-10 minute
   long-form needs Gemini.

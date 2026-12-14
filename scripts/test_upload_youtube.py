@@ -1,3 +1,4 @@
+import os
 import sys
 import tempfile
 import unittest
@@ -226,6 +227,62 @@ class YouTubeMetadataTests(unittest.TestCase):
         self.assertFalse(yt.should_upload(at_five, 4))
         self.assertTrue(yt.should_upload(at_five, 1))
         self.assertTrue(yt.should_upload(at_five, 0))
+
+    def test_shorts_use_their_own_upload_schedule(self):
+        noon = datetime(2026, 12, 8, 12, 5, tzinfo=timezone.utc)
+        evening = datetime(2026, 12, 8, 18, 5, tzinfo=timezone.utc)
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(yt.format_upload_hours("vertical"), "6,12,18")
+            self.assertEqual(yt.format_upload_hours("landscape"), "6,18")
+            self.assertTrue(yt.format_due("vertical", noon))
+            self.assertFalse(yt.format_due("landscape", noon))
+            self.assertTrue(yt.format_due("vertical", evening))
+            self.assertTrue(yt.format_due("landscape", evening))
+
+    def test_format_schedule_can_be_overridden(self):
+        midnight = datetime(2026, 12, 8, 0, 5, tzinfo=timezone.utc)
+        with mock.patch.dict(
+            os.environ,
+            {
+                "YOUTUBE_SHORTS_UPLOAD_HOURS": "0,4,8,12,16,20",
+                "YOUTUBE_LANDSCAPE_UPLOAD_HOURS": "6,18",
+            },
+            clear=True,
+        ):
+            self.assertTrue(yt.format_due("vertical", midnight))
+            self.assertFalse(yt.format_due("landscape", midnight))
+            self.assertTrue(yt.format_due("landscape", midnight, manual=True))
+
+    def test_shorts_can_disable_captions_and_series_playlist(self):
+        with mock.patch.dict(
+            os.environ,
+            {
+                "YOUTUBE_CAPTIONS_ENABLED": "true",
+                "YOUTUBE_SHORTS_CAPTIONS_ENABLED": "false",
+            },
+            clear=True,
+        ):
+            self.assertFalse(yt.format_enabled("CAPTIONS_ENABLED", "vertical", True))
+            self.assertTrue(yt.format_enabled("CAPTIONS_ENABLED", "landscape", True))
+            self.assertFalse(yt.format_enabled("COMMENT_ENABLED", "vertical", False))
+            self.assertTrue(yt.format_enabled("COMMENT_ENABLED", "landscape", True))
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertFalse(
+                yt.format_enabled("SERIES_PLAYLIST_ENABLED", "vertical", False)
+            )
+            self.assertTrue(
+                yt.format_enabled("SERIES_PLAYLIST_ENABLED", "landscape", True)
+            )
+            self.assertFalse(
+                yt.format_enabled(
+                    "UPDATE_DESCRIPTION_WITH_PLAYLIST", "vertical", False
+                )
+            )
+            self.assertTrue(
+                yt.format_enabled(
+                    "UPDATE_DESCRIPTION_WITH_PLAYLIST", "landscape", True
+                )
+            )
 
     def test_attention_title_uses_generated_youtube_title(self):
         script = {
