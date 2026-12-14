@@ -775,7 +775,9 @@ def build_growth_brief(
         "recent_trend": cohort.get("trend", "flat"),
         "recent_confidence": cohort.get("confidence", "low"),
         "recent_sample_sufficient": cohort.get("sample_sufficient", False),
-        "recent_top_topic": top_recent[0]["name"] if top_recent else "",
+        "recent_top_topic": (
+            top_recent[0]["name"] if cohort["sample_sufficient"] and top_recent else ""
+        ),
         "sports_angle": (
             "Lead with the biggest current football, cricket, rugby, F1, boxing or darts "
             "story. Name the team, player or competition in the first two seconds."

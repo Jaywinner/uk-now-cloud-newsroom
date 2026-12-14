@@ -277,6 +277,7 @@ class BriefTests(unittest.TestCase):
         cohort = brief["performance"]["recent_cohort"]
         self.assertFalse(cohort["sample_sufficient"])
         self.assertEqual(cohort["confidence"], "low")
+        self.assertEqual(brief["editorial_brief"]["recent_top_topic"], "")
         self.assertEqual(brief["editorial_brief"]["priority_topics"][:2], ["Sport", "Economy"])
         self.assertTrue(
             any("Recent sample is too small" in item for item in brief["recommendations"])
