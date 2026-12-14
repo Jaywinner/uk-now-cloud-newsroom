@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="Privacy policy for the UK NOW newsroom dashboard">
+  <title>Privacy policy — UK NOW</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="uk-now-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="uk-now-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header legal-header">
+      <a class="brand" href="index.html" aria-label="UK NOW newsroom home">
+        <img class="brand-logo" src="uk-now-logo.png" alt="">
+        <span class="brand-copy"><span class="brand-name">UK <b>NOW</b></span><small>NEWSROOM</small></span>
+      </a>
+      <a class="text-link" href="index.html">Back to newsroom</a>
+    </header>
+
+    <main class="page">
+      <article class="legal-page">
+        <div class="legal-card">
+          <header class="legal-head">
+            <p class="eyebrow">LEGAL / PRIVACY</p>
+            <h1>Privacy policy</h1>
+            <p class="legal-meta">Last updated: <time datetime="2026-12-08">8 December 2026</time>. This policy covers the UK NOW newsroom dashboard, its API and the production workflow behind it.</p>
+          </header>
+
+          <div class="legal-body">
+            <h2>1. Scope</h2>
+            <p>UK NOW is a private editorial tool for collecting UK news, checking publication dates, drafting scripts with AI, rendering video, reviewing cuts and publishing to YouTube. This policy explains how personal data is handled when you use the dashboard, the API or the production workflow.</p>
+            <p>It does not cover YouTube, Google, GitHub, Netlify, Render, Bing, your email provider or any publisher website. Those services have their own privacy policies. The dashboard shell, published JSON files and rendered videos may be publicly reachable depending on how this deployment is configured.</p>
+
+            <h2>2. Who is responsible</h2>
+            <p>The person or organisation that deploys and administers this newsroom is the data controller for personal data processed through it. UK NOW is the name of the newsroom product, not a separate company. The operator decides why and how the data is used and is responsible for answering data requests.</p>
+
+            <h2>3. What we collect</h2>
+            <ul>
+              <li><strong>Access token and session.</strong> The admin token you enter is kept in your browser's <code>sessionStorage</code> and sent to the API as a bearer token. It is removed when you sign out or close the browser session. UK NOW does not set the token as a cookie.</li>
+              <li><strong>Editorial decisions.</strong> When you approve or reject an edition, the API stores the video ID, the decision, the decision time and any optional rejection note. On Netlify this is kept in Netlify Blobs. On Render it is kept in a local JSON file at the configured data directory.</li>
+              <li><strong>Production requests and job records.</strong> The dashboard may store the editorial focus, research query, article URL, date range, selected story metadata, request time, status and GitHub run URL. Netlify stores job records in Blobs; the Render server may keep only the approval file.</li>
+              <li><strong>Research and publishing content.</strong> Search terms, article URLs, titles, summaries, publisher dates, scripts, narration, video files and YouTube metadata are processed to produce and publish an edition. Research queries and article URLs are sent to Bing News, Google News and the relevant publisher. Selected titles and summaries are sent to Google's Gemini API when AI ranking, scripting or narration is enabled. Production files and metadata are sent to GitHub and, when enabled, YouTube.</li>
+              <li><strong>Technical data.</strong> Hosting providers may log IP address, browser or device information, request time, requested URL, response status and error details for security, diagnostics and abuse prevention. Loading Google Fonts also makes a request to Google.</li>
+              <li><strong>Optional email alerts.</strong> If the operator configures approval emails, email addresses and message metadata are processed by the configured SMTP provider.</li>
+            </ul>
+            <p class="legal-note">Do not put confidential information, special category data, source identities or personal data about other people into search queries, article URLs, rejection notes, story metadata, scripts or video content. Much of that material is designed to be published.</p>
+
+            <h2>4. Why we use it and our lawful bases</h2>
+            <ul>
+              <li><strong>To authenticate you and run the dashboard.</strong> We use the admin token to protect the private editorial controls. This is necessary to provide the service and is in the operator's legitimate interests in keeping the newsroom secure.</li>
+              <li><strong>To research, script, render and publish editions.</strong> This is in the operator's legitimate interests in producing newsroom content and meeting the expectations of authorised users.</li>
+              <li><strong>To keep approval and job records.</strong> This supports editorial review, feedback, troubleshooting and an audit trail. It is in the operator's legitimate interests.</li>
+              <li><strong>To secure, maintain and improve the service.</strong> We use technical logs and error information to prevent abuse, diagnose failures and keep the service available. This is in the operator's legitimate interests.</li>
+              <li><strong>To comply with law and platform rules.</strong> We may process data where necessary to meet legal obligations or enforceable platform requirements, including YouTube and GitHub terms.</li>
+              <li><strong>Optional communications.</strong> Where the operator sends approval emails, it relies on consent or legitimate interests as appropriate. You can ask to stop receiving them.</li>
+            </ul>
+            <p>Where we rely on legitimate interests, we balance those interests against your rights and freedoms. You can object to that processing at any time.</p>
+
+            <h2>5. Who we share it with</h2>
+            <p>We do not sell personal data. We share only what is needed with:</p>
+            <ul>
+              <li><strong>Hosting and storage providers.</strong> Netlify for the dashboard, serverless API and Blobs, or Render for the Node server and local data file, depending on the deployment.</li>
+              <li><strong>GitHub.</strong> For source control, Actions runs, release assets, issues and approval links. Repository content and release assets may be public.</li>
+              <li><strong>Google.</strong> Gemini API for story ranking, script drafting and text-to-speech; Google News RSS for research; Google Fonts for typography; YouTube Data API for uploads and channel analytics when enabled.</li>
+              <li><strong>Bing News and publishers.</strong> Research queries are sent to Bing News RSS. Article pages are fetched directly from publishers so their own publication dates can be checked.</li>
+              <li><strong>Email provider.</strong> If approval emails are configured, the SMTP provider processes recipient addresses and message content.</li>
+              <li><strong>Professional advisers, authorities and successors.</strong> Where required by law, to protect legal rights, or as part of a reorganisation or transfer of the service.</li>
+            </ul>
+            <p>Some providers process data outside the UK or European Economic Area. Where required, the operator relies on appropriate safeguards such as the UK International Data Transfer Addendum or standard contractual clauses. Check each provider's own documentation for its current transfer mechanism and retention period.</p>
+
+            <h2>6. How long we keep it</h2>
+            <p>The admin token lasts for your browser session. Approval decisions and job records are kept until the operator deletes or replaces them. Production content, scripts and metadata may remain in Git history, GitHub releases, YouTube or backups after an edition is removed from the dashboard. Hosting and provider logs are kept for the periods set by those providers.</p>
+            <p>We keep data only for as long as needed to operate the newsroom, keep appropriate editorial records, resolve disputes, maintain security and meet legal obligations. Retention periods may be longer where a legal claim, investigation or platform review is ongoing.</p>
+
+            <h2>7. Security</h2>
+            <p>The service is served over HTTPS. The API compares the admin token in constant time, and the token is not placed in the public dashboard files. No system is completely secure. You are responsible for keeping the token confidential and for signing out on shared devices. If you believe the token has been exposed, change it in the deployment settings immediately.</p>
+
+            <h2>8. Your rights</h2>
+            <p>If UK data protection law applies, you may have the right to access your personal data, correct it, erase it, restrict its use, object to processing, receive it in a portable format, or withdraw consent where consent is the basis. These rights are not absolute and may be limited by legal obligations or the rights of others.</p>
+            <p>To make a request, contact the operator of this deployment. They may need to verify your identity before acting. You also have the right to complain to the UK Information Commissioner's Office at <a href="https://ico.org.uk/" target="_blank" rel="noopener noreferrer">ico.org.uk</a>.</p>
+
+            <h2>9. Cookies and local storage</h2>
+            <p>UK NOW does not use advertising or analytics cookies. It uses <code>sessionStorage</code> only to keep you signed in for the current browser session. Hosting providers may use essential security or load-balancing cookies. Google Fonts may receive your IP address and browser information when the page loads. If analytics or non-essential cookies are added later, this policy and any required consent control will be updated first.</p>
+
+            <h2>10. Children</h2>
+            <p>UK NOW is an editorial tool for authorised newsroom users. It is not directed at children, and we do not knowingly collect personal data from children. Do not submit a child's personal data through the dashboard or production workflow.</p>
+
+            <h2>11. Changes to this policy</h2>
+            <p>This policy may change when the service, providers or legal requirements change. The date at the top shows the latest version. Material changes should be communicated to authorised users before they take effect.</p>
+
+            <h2>12. Contact</h2>
+            <p>For privacy questions or data requests, email <a href="mailto:hopeamodu6@gmail.com">hopeamodu6@gmail.com</a>. You can also open an issue at <a href="https://github.com/Jaywinner/uk-now-cloud-newsroom/issues" target="_blank" rel="noopener noreferrer">github.com/Jaywinner/uk-now-cloud-newsroom/issues</a> and ask the operator to contact you privately. Do not post identity documents or sensitive personal data in a public issue.</p>
+          </div>
+        </div>
+
+        <footer class="site-footer legal-footer">
+          <span>UK NOW · Britain, informed.</span>
+          <nav class="footer-links" aria-label="Legal">
+            <a href="index.html">Newsroom</a>
+            <a href="privacy.html" aria-current="page">Privacy policy</a>
+            <a href="terms.html">Terms of service</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

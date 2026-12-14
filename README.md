@@ -36,7 +36,7 @@ flowchart LR
 
 ```text
 .
-├── frontend/            # static dashboard, PWA and data JSON
+├── frontend/            # static dashboard, PWA, legal pages and data JSON
 ├── netlify/functions/   # serverless API (auth, approvals, job records)
 ├── server/              # Render dashboard/API server + local decision store
 ├── shared/              # research RSS/article helpers used by Netlify + Render

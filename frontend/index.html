@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body class="auth-mode">
   <div class="site-shell">
@@ -57,7 +57,13 @@
             <button id="loginBtn" class="btn btn-primary btn-full" type="submit">Enter newsroom</button>
           </form>
           <p id="loginError" class="form-error" role="alert"></p>
-          <p class="auth-foot">Private workspace · UK NOW editorial systems</p>
+          <div class="auth-foot">
+            <span>Private workspace · UK NOW editorial systems</span>
+            <nav class="auth-legal" aria-label="Legal">
+              <a href="privacy.html">Privacy policy</a>
+              <a href="terms.html">Terms of service</a>
+            </nav>
+          </div>
         </div>
       </section>
 
