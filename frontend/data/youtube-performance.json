@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T07:00:02.369617+00:00",
+  "generated_at": "2026-12-14T07:01:47.288393+00:00",
   "status": "ok",
   "error": "",
   "channel": {
@@ -93,7 +93,7 @@
         "topic": "Other",
         "url": "https://youtu.be/18ImIZ7VFgM",
         "analytics_7d": {
-          "window_days": 3.0,
+          "window_days": 3.1,
           "views": 9,
           "estimatedMinutesWatched": 2.0,
           "averageViewDuration": 39.0,
@@ -596,7 +596,7 @@
         "format": "short",
         "topic": "Sport",
         "grade": "strong",
-        "views_per_day": 93.3,
+        "views_per_day": 93.2,
         "views": 131,
         "likes": 0,
         "comments": 0,
@@ -862,7 +862,7 @@
     "recent_trend": "flat",
     "recent_confidence": "low",
     "recent_sample_sufficient": false,
-    "recent_top_topic": "Sport",
+    "recent_top_topic": "",
     "sports_angle": "Lead with the biggest current football, cricket, rugby, F1, boxing or darts story. Name the team, player or competition in the first two seconds.",
     "hook_formula": "4-8 word true stake, then an open loop. Example shape: 'Arsenal just made the title race uncomfortable.' No greeting, no 'today', no fake shock.",
     "thumbnail_formula": "2-4 words, one yellow keyword, one red badge, high contrast. Put the team, player, competition or consequence in the last word.",
