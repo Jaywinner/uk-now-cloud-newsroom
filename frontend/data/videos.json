@@ -1,10 +1,10 @@
 [
   {
-    "id": "uk-now-landscape-49237565136",
-    "title": "UK news explained: BP exits North Sea after 60 years in major $3.6bn deal · Landscape · 14 December 2026, 08:10 UTC",
+    "id": "uk-now-landscape-49463148357",
+    "title": "UK NOW Daily News · Landscape · 15 December 2026, 04:42 UTC",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-14T08:10:44+00:00",
+    "created_at": "2026-12-15T04:42:49+00:00",
     "youtube_url": "",
     "youtube_id": "",
     "youtube_title": "",
@@ -15,16 +15,16 @@
     "youtube_series_playlist_url": "",
     "youtube_shorts_playlist_url": "",
     "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49237565136.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49463148357.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=49237565136"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=49463148357"
   },
   {
-    "id": "uk-now-vertical-49237565136",
-    "title": "BP exits North Sea in $3.6bn energy exit · Short · 14 December 2026, 08:10 UTC",
+    "id": "uk-now-vertical-49463148357",
+    "title": "UK military chief warns of weakness as NATO ordered to prepare for war · Short · 15 December 2026, 04:42 UTC",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-14T08:10:44+00:00",
+    "created_at": "2026-12-15T04:42:49+00:00",
     "youtube_url": "",
     "youtube_id": "",
     "youtube_title": "",
@@ -35,8 +35,8 @@
     "youtube_series_playlist_url": "",
     "youtube_shorts_playlist_url": "",
     "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49237565136.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49463148357.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=49237565136"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=49463148357"
   }
 ]
