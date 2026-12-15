@@ -8,6 +8,14 @@
     "category": "UK News"
   },
   {
+    "id": "f76ae2ba89f7f0db3b45400e",
+    "title": "Nationwide reveals how much cash to stockpile",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/how-much-emergency-cash-uk-nationwide-b3102762.html",
+    "published_at": "Tue, 15 Dec 2026 05:16:01 GMT",
+    "category": "Politics"
+  },
+  {
     "id": "caa219a0c53066257298c453",
     "title": "'Enough to make your blood boil': Social care failings revealed",
     "source": "Sky News",
@@ -113,7 +121,7 @@
   },
   {
     "id": "3c48a50806e0d1bf6ab3dc17",
-    "title": "Social care failings enough to make blood boil, says government review",
+    "title": "Social care failings in England enough to make blood boil, says government review",
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/cqe87xknz10wo?at_medium=RSS&at_campaign=rss",
     "published_at": "Tue, 15 Dec 2026 00:41:44 GMT",
@@ -221,6 +229,14 @@
     "source": "BBC Sport",
     "url": "https://www.bbc.co.uk/sport/football/articles/cw5y1merldkvo?at_medium=RSS&at_campaign=rss",
     "published_at": "Mon, 14 Dec 2026 23:25:21 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "f71704067d0675a6bf3f0198",
+    "title": "December 15th - Open door fifteen of the Sky Sports Advent Calendar",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/watch/video/13622274/ssn-advent-calendar-day-15-digi",
+    "published_at": "Tue, 15 Dec 2026 05:00:00 GMT",
     "category": "Sport"
   },
   {
@@ -350,14 +366,6 @@
     "url": "https://www.skysports.com/football/news/12040/13623943/roberto-de-zerbi-says-tottenham-gave-hull-a-big-gift-for-christmas-after-errors-from-antonin-kinsky-and-mohammed-kudus",
     "published_at": "Mon, 14 Dec 2026 22:31:00 GMT",
     "category": "Sport"
-  },
-  {
-    "id": "26738e88964fb6c81dccc6a3",
-    "title": "Russell Brand ‘blocked from seeing wife and children over Christmas’",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/russell-brand-family-barred-prison-laura-gallacher-b3102544.html",
-    "published_at": "Mon, 14 Dec 2026 19:30:18 GMT",
-    "category": "UK News"
   },
   {
     "id": "f51d490d9b69bcbd4685e6da",
@@ -496,6 +504,14 @@
     "category": "Local"
   },
   {
+    "id": "b80c35d479fa0a442ed3a8ff",
+    "title": "Two men guilty over killing of teenage girl who died in love triangle stabbing",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/two-men-guilty-over-killing-of-teenage-girl-who-died-in-love-triangle-stabbing-13622163",
+    "published_at": "Thu, 10 Dec 2026 05:56:00 +0000",
+    "category": "UK News"
+  },
+  {
     "id": "ec4821b6aaf06738192278c0",
     "title": "Papers: PSG join race for Arsenal target Nusa",
     "source": "Sky Sports",
@@ -509,14 +525,6 @@
     "source": "Sky News",
     "url": "https://news.sky.com/story/tommy-robinson-denies-failing-to-provide-phone-pin-code-to-police-13623686",
     "published_at": "Mon, 14 Dec 2026 10:39:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "b80c35d479fa0a442ed3a8ff",
-    "title": "Two men guilty over killing of teenage girl who died in love triangle stabbing",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/two-men-guilty-over-killing-of-teenage-girl-who-died-in-love-triangle-stabbing-13622163",
-    "published_at": "Thu, 10 Dec 2026 05:56:00 +0000",
     "category": "UK News"
   },
   {
@@ -592,19 +600,19 @@
     "category": "Technology"
   },
   {
+    "id": "6ce2b6ed4ffff9ff6ed09764",
+    "title": "Temperatures could touch 17C in unseasonably mild spell",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/weather/articles/c95y145ee7lvo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Mon, 14 Dec 2026 01:31:57 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "283296b66b069d0c22c10daf",
     "title": "The English coaches set to battle the Lionesses in Brazil",
     "source": "BBC Sport",
     "url": "https://www.bbc.co.uk/sport/football/articles/cjlydqrwvqdko?at_medium=RSS&at_campaign=rss",
     "published_at": "Mon, 14 Dec 2026 08:00:26 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "6421557d025460b9f91d37df",
-    "title": "Martin on Leicester's young stars",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/news/12040/13622408/russell-martin-interview-the-two-years-that-aged-the-leicester-manager-and-the-young-stars-guiding-the-promotion-push",
-    "published_at": "Mon, 14 Dec 2026 14:00:00 GMT",
     "category": "Sport"
   },
   {
@@ -614,14 +622,6 @@
     "url": "https://www.bbc.co.uk/news/articles/c63egqxd358no?at_medium=RSS&at_campaign=rss",
     "published_at": "Mon, 14 Dec 2026 16:49:10 GMT",
     "category": "Local"
-  },
-  {
-    "id": "6ce2b6ed4ffff9ff6ed09764",
-    "title": "Temperatures could touch 17C in unseasonably mild spell",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/weather/articles/c95y145ee7lvo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 14 Dec 2026 01:31:57 GMT",
-    "category": "UK News"
   },
   {
     "id": "0a79a989609c2288ac9f7d78",
@@ -638,14 +638,6 @@
     "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
     "published_at": "2026-12-14T18:11:24+00:00",
     "category": "Technology"
-  },
-  {
-    "id": "b74d4948cc2604d6ca2d9462",
-    "title": "We urge Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations: UK statement at the UN Security Council",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/speeches/we-urge-russia-to-demonstrate-genuine-commitment-to-peace-by-accepting-a-full-ceasefire-and-engaging-meaningfully-in-negotiations-uk-statement-at-the-",
-    "published_at": "2026-12-14T16:33:57+00:00",
-    "category": "Local"
   },
   {
     "id": "be59622eebee6a3ed94af83a",
@@ -718,6 +710,14 @@
     "url": "https://www.ons.gov.uk/releases/lifeexpectancyforlocalareasoftheukbetween2001to2003and2023to2025",
     "published_at": "Thu, 10 Dec 2026 09:30:00 +0000",
     "category": "UK News"
+  },
+  {
+    "id": "b74d4948cc2604d6ca2d9462",
+    "title": "We urge Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations: UK statement at the UN Security Council",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/speeches/we-urge-russia-to-demonstrate-genuine-commitment-to-peace-by-accepting-a-full-ceasefire-and-engaging-meaningfully-in-negotiations-uk-statement-at-the-",
+    "published_at": "2026-12-14T16:33:57+00:00",
+    "category": "Local"
   },
   {
     "id": "59a6a726348e0127959c83ce",
