@@ -239,6 +239,28 @@ class YouTubeMetadataTests(unittest.TestCase):
             self.assertTrue(yt.format_due("vertical", evening))
             self.assertTrue(yt.format_due("landscape", evening))
 
+    def test_delayed_run_stays_inside_its_upload_window(self):
+        after_morning = datetime(2026, 12, 8, 7, 5, tzinfo=timezone.utc)
+        after_noon = datetime(2026, 12, 8, 13, 5, tzinfo=timezone.utc)
+        after_evening = datetime(2026, 12, 8, 19, 5, tzinfo=timezone.utc)
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertTrue(yt.format_due("landscape", after_morning))
+            self.assertTrue(yt.format_due("vertical", after_morning))
+            self.assertFalse(yt.format_due("landscape", after_noon))
+            self.assertTrue(yt.format_due("vertical", after_noon))
+            self.assertTrue(yt.format_due("landscape", after_evening))
+            self.assertTrue(yt.format_due("vertical", after_evening))
+
+    def test_edition_hour_overrides_a_delayed_wall_clock(self):
+        delayed_morning = datetime(2026, 12, 8, 9, 5, tzinfo=timezone.utc)
+        delayed_noon = datetime(2026, 12, 8, 14, 5, tzinfo=timezone.utc)
+        with mock.patch.dict(os.environ, {"UKNOW_EDITION_HOUR": "6"}, clear=True):
+            self.assertTrue(yt.format_due("landscape", delayed_morning))
+            self.assertTrue(yt.format_due("vertical", delayed_morning))
+        with mock.patch.dict(os.environ, {"UKNOW_EDITION_HOUR": "12"}, clear=True):
+            self.assertFalse(yt.format_due("landscape", delayed_noon))
+            self.assertTrue(yt.format_due("vertical", delayed_noon))
+
     def test_format_schedule_can_be_overridden(self):
         midnight = datetime(2026, 12, 8, 0, 5, tzinfo=timezone.utc)
         with mock.patch.dict(

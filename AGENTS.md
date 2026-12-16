@@ -1,8 +1,9 @@
 # AGENTS.md
 
-UK NOW is an approval-gated UK news video pipeline. GitHub Actions collects RSS
-news and renders two editions with Remotion. Netlify hosts the dashboard and a
-serverless API (Functions + Blobs) for login, approvals and job records; the
+UK NOW is an auto-publishing UK news video pipeline with a post-publish review
+queue. GitHub Actions collects RSS news and renders two editions with Remotion.
+Netlify hosts the dashboard and a serverless API (Functions + Blobs) for login,
+review decisions and job records; the
 `server/` Node app provides the same dashboard/API on Render. Videos
 live as assets on the `latest` GitHub Release; dashboard JSON lives on `main`.
 
@@ -99,12 +100,17 @@ python scripts/generate_narration.py
   `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
   they are missing. Defaults: `landscape,vertical`, `public` from the growth
   brief, long-form at 06:00 and 18:00 UTC and Shorts at 06:00, 12:00 and 18:00
-  UTC (five uploads: two long-form and three Shorts). Set
+  UTC (five uploads: two long-form and three Shorts). The production workflow
+  runs at those three times and uploads every rendered video immediately; the
+  12:00 run renders the Short only so nothing is created without publishing.
+  The workflow passes the intended slot as `UKNOW_EDITION_HOUR`; the uploader also
+  keeps a one-hour grace window for delayed runs. Set
   `YOUTUBE_PRIVACY_STATUS=private` to restore the human review gate. Use
   `YOUTUBE_LANDSCAPE_UPLOAD_HOURS` and `YOUTUBE_SHORTS_UPLOAD_HOURS` to change
   the separate schedules; `YOUTUBE_UPLOAD_HOURS` remains the landscape fallback.
   Set a schedule to `*` to upload every scheduled run (then
-  `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence). A manual
+  `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence); keep the
+  production schedule at three runs/day unless the YouTube quota is raised. A manual
   dashboard upload sets `YOUTUBE_VIDEO_URL`, `YOUTUBE_FORMAT`, `YOUTUBE_TITLE`,
   `YOUTUBE_PRIVACY_STATUS` and optionally `YOUTUBE_METADATA_URL`; the script
   downloads the archived file and uploads that format. Archive uploads pass a
@@ -198,14 +204,14 @@ python scripts/generate_narration.py
   `narration-timings-*.json` so caption SRT files can be built for both formats,
   including vertical Shorts whose stories differ from the landscape script.
 - `scripts/notify_approval.py` runs after the dashboard commit and emails the
-  new run's pending videos with preview, metadata, dashboard and run links.
+  new run's videos with preview, metadata, dashboard and run links.
   Configure `APPROVAL_EMAIL_TO`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`,
   `SMTP_PASSWORD` and `SMTP_FROM` as repository secrets; set
-  `UKNOW_DASHBOARD_URL` (or `NETLIFY_SITE_URL`) so the approval button points
-  at the dashboard. `APPROVAL_EMAIL_HOURS` defaults to `6,18` because the
-  workflow runs every two hours; use `*` for every run. Missing SMTP settings
-  are a clean skip. Keep the step `continue-on-error` so email cannot block
-  production. `APPROVAL_EMAIL_DRY_RUN=1` prints the message without sending.
+  `UKNOW_DASHBOARD_URL` (or `NETLIFY_SITE_URL`) so the review button points
+  at the dashboard. `APPROVAL_EMAIL_HOURS` defaults to `6,18`; use `*` for every
+  run. Missing SMTP settings are a clean skip. Keep the step `continue-on-error`
+  so email cannot block production. `APPROVAL_EMAIL_DRY_RUN=1` prints the
+  message without sending.
 - `USE_RSS_IMAGES` defaults to false. The pipeline leaves `image_url` empty and
   the Remotion composition uses original category gradients, rings and
   typography. Set it to true only when the publisher images are licensed.

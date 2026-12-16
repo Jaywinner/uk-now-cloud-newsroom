@@ -55,7 +55,9 @@ detail.
   `en-GB`, and the description carries the AI disclosure and sources.
 - YouTube uploads default to **public** through the growth brief, with **two long-form
   editions** (06:00 and 18:00 UTC) and **three Shorts** (06:00, 12:00 and 18:00 UTC).
-  Set `YOUTUBE_PRIVACY_STATUS=private` when you need a human publishing gate.
+  Each rendered video uploads immediately. The workflow runs at those three times; the
+  12:00 run renders the Short only. Set `YOUTUBE_PRIVACY_STATUS=private` when you need a
+  human publishing gate.
 
 ## Channel setup
 
@@ -115,9 +117,11 @@ Each video should contain:
 The vertical is the **Shorts and traffic format**. The landscape is the long-form
 8-10 minute bulletin with 8 stories, key points and a why-it-matters line. That is the
 format that can build watch time. The default schedule is two long-form editions and
-three Shorts per day. Each Short must use a different story and the same human review as
-the long-form. If the channel is new, reduce to one long-form and one Short until there
-is an audience.
+three Shorts per day, produced at 06:00, 12:00 and 18:00 UTC. The 12:00 run is
+Short-only; the other two runs render both formats, so every rendered video is uploaded
+immediately. Each Short must use a different story and the same human review as the
+long-form. If the channel is new, reduce to one long-form and one Short until there is
+an audience.
 
 Avoid:
 
@@ -223,8 +227,8 @@ YouTube's inauthentic-content policy targets mass-produced and repetitive materi
 channel that uploads the same template many times a day is a monetisation risk even when
 each video is technically allowed. Five uploads a day is the ceiling for this MVP: keep
 the stories varied, add original analysis, and keep human review in the loop. Do not
-raise `YOUTUBE_SHORTS_UPLOAD_HOURS` without a quota increase and a review of the
-inauthentic-content risk.
+raise `YOUTUBE_SHORTS_UPLOAD_HOURS` or add production runs without a quota increase and
+a review of the inauthentic-content risk.
 
 The daily growth agent reports both full-YPP paths and the smaller gap. It compares the
 last 14 days with the previous 14 days, scores recent topics, formats and title patterns,
@@ -345,7 +349,7 @@ the same repository variable, and replace `YOUTUBE_REFRESH_TOKEN`. Set
 - [ ] Sources listed in the description.
 - [ ] Chapters start at 00:00 and match the video.
 - [ ] Both formats are in the correct daily playlist.
-- [ ] Human review before publishing.
+- [ ] Human review after auto-publish, or `YOUTUBE_PRIVACY_STATUS=private` for pre-publish review.
 - [ ] Two or three original long-form editions per day or week.
 - [ ] Shorts used for traffic, not as the whole strategy.
 - [ ] UK analytics reviewed monthly.

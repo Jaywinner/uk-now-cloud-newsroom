@@ -55,7 +55,7 @@ class NotifyApprovalTests(unittest.TestCase):
             dashboard_url="https://newsroom.test/#videos",
             run_url="https://github.test/actions/runs/123",
         )
-        self.assertIn("ready for approval", subject_for(videos))
+        self.assertIn("published", subject_for(videos))
         plain = message.get_body(preferencelist=("plain",)).get_content()
         self.assertIn("https://newsroom.test/#videos", plain)
         self.assertIn("https://github.test/actions/runs/123", plain)

@@ -147,9 +147,14 @@ def format_upload_hours(fmt):
 def format_due(fmt, now, manual=False):
     if manual:
         return True
+    edition_hour = env("UKNOW_EDITION_HOUR")
+    if edition_hour.isdigit():
+        now = now.replace(hour=int(edition_hour) % 24)
     hours = parse_hours(format_upload_hours(fmt))
     if hours:
-        return now.hour in hours
+        # A run that starts on time can finish after the hour boundary; keep it
+        # inside the same upload window instead of silently skipping the video.
+        return now.hour in hours or (now.hour - 1) in hours
     try:
         interval = int(env("YOUTUBE_UPLOAD_EVERY_HOURS", "2") or "2")
     except ValueError:

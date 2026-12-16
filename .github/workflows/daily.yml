@@ -1,7 +1,7 @@
 name: UK NOW Daily Newsroom
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "0 6,12,18 * * *"
   workflow_dispatch:
     inputs:
       focus:
@@ -78,6 +78,38 @@ jobs:
           node-version: "20"
           cache: "npm"
           cache-dependency-path: remotion/package-lock.json
+      - name: Select edition formats
+        id: formats
+        if: ${{ !inputs.upload_video_url }}
+        shell: bash
+        run: |
+          hour=$((10#$(date -u +%H)))
+          minute=$((10#$(date -u +%M)))
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "$hour" -eq 5 ] && [ "$minute" -ge 45 ]; then
+              edition_hour=6
+            elif [ "$hour" -eq 11 ] && [ "$minute" -ge 45 ]; then
+              edition_hour=12
+            elif [ "$hour" -eq 17 ] && [ "$minute" -ge 45 ]; then
+              edition_hour=18
+            elif [ "$hour" -lt 12 ]; then
+              edition_hour=6
+            elif [ "$hour" -lt 18 ]; then
+              edition_hour=12
+            else
+              edition_hour=18
+            fi
+          else
+            edition_hour=$hour
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$edition_hour" = "12" ]; then
+            landscape=false
+          else
+            landscape=true
+          fi
+          echo "hour=$edition_hour" >> "$GITHUB_OUTPUT"
+          echo "landscape=$landscape" >> "$GITHUB_OUTPUT"
+          echo "vertical=true" >> "$GITHUB_OUTPUT"
       - name: Install pipeline dependencies
         if: ${{ !inputs.upload_video_url }}
         run: pip install -r pipeline/requirements.txt
@@ -126,18 +158,27 @@ jobs:
         if: ${{ !inputs.upload_video_url }}
         working-directory: remotion
         run: npm ci
-      - name: Render landscape and vertical editions
-        if: ${{ !inputs.upload_video_url }}
+      - name: Render landscape edition
+        if: ${{ !inputs.upload_video_url && steps.formats.outputs.landscape == 'true' }}
         working-directory: remotion
         run: |
           mkdir -p out
           npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
+      - name: Render vertical edition
+        if: ${{ !inputs.upload_video_url && steps.formats.outputs.vertical == 'true' }}
+        working-directory: remotion
+        run: |
+          mkdir -p out
           npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=12 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
-      - name: Render YouTube thumbnails
-        if: ${{ !inputs.upload_video_url }}
+      - name: Render landscape thumbnail
+        if: ${{ !inputs.upload_video_url && steps.formats.outputs.landscape == 'true' }}
         working-directory: remotion
         run: |
           npx remotion still src/index.jsx UKNowThumbnailLandscape out/uk-now-thumbnail-landscape.jpg --props=../output/landscape-props.json --image-format=jpeg --jpeg-quality=92
+      - name: Render vertical thumbnail
+        if: ${{ !inputs.upload_video_url && steps.formats.outputs.vertical == 'true' }}
+        working-directory: remotion
+        run: |
           npx remotion still src/index.jsx UKNowThumbnailVertical out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
       - name: Validate rendered videos with FFmpeg
         if: ${{ !inputs.upload_video_url }}
@@ -195,12 +236,17 @@ jobs:
               --notes "Latest UK NOW landscape and vertical editions, rendered by GitHub Actions." \
               --latest
           fi
-          gh release upload latest \
-            remotion/out/uk-now-landscape.mp4 \
-            remotion/out/uk-now-vertical.mp4 \
-            remotion/out/uk-now-thumbnail-landscape.jpg \
-            remotion/out/uk-now-thumbnail-vertical.jpg \
-            --clobber
+          files=(
+            remotion/out/uk-now-vertical.mp4
+            remotion/out/uk-now-thumbnail-vertical.jpg
+          )
+          if [ "${{ steps.formats.outputs.landscape }}" = "true" ]; then
+            files+=(
+              remotion/out/uk-now-landscape.mp4
+              remotion/out/uk-now-thumbnail-landscape.jpg
+            )
+          fi
+          gh release upload latest "${files[@]}" --clobber
       - name: Archive edition videos
         if: ${{ !inputs.upload_video_url }}
         env:
@@ -212,10 +258,20 @@ jobs:
               --notes "Every generated UK NOW edition. The dashboard history links here." \
               --latest=false
           fi
-          cp remotion/out/uk-now-landscape.mp4 "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4"
           cp remotion/out/uk-now-vertical.mp4 "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4"
-          cp remotion/out/uk-now-thumbnail-landscape.jpg "remotion/out/uk-now-thumbnail-landscape-${GITHUB_RUN_ID}.jpg"
           cp remotion/out/uk-now-thumbnail-vertical.jpg "remotion/out/uk-now-thumbnail-vertical-${GITHUB_RUN_ID}.jpg"
+          archive_files=(
+            "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4"
+            "remotion/out/uk-now-thumbnail-vertical-${GITHUB_RUN_ID}.jpg"
+          )
+          if [ "${{ steps.formats.outputs.landscape }}" = "true" ]; then
+            cp remotion/out/uk-now-landscape.mp4 "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4"
+            cp remotion/out/uk-now-thumbnail-landscape.jpg "remotion/out/uk-now-thumbnail-landscape-${GITHUB_RUN_ID}.jpg"
+            archive_files+=(
+              "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4"
+              "remotion/out/uk-now-thumbnail-landscape-${GITHUB_RUN_ID}.jpg"
+            )
+          fi
           python - <<'PY'
           import json
           import os
@@ -234,6 +290,7 @@ jobs:
               "thumbnails": {
                   fmt: f"{archive}/uk-now-thumbnail-{fmt}-{run_id}.jpg"
                   for fmt in ("landscape", "vertical")
+                  if (root / "remotion/out" / f"uk-now-thumbnail-{fmt}-{run_id}.jpg").exists()
               },
           }
           for fmt in ("landscape", "vertical"):
@@ -244,13 +301,8 @@ jobs:
               json.dumps(metadata, indent=2) + "\n"
           )
           PY
-          gh release upload archive \
-            "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4" \
-            "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4" \
-            "remotion/out/uk-now-thumbnail-landscape-${GITHUB_RUN_ID}.jpg" \
-            "remotion/out/uk-now-thumbnail-vertical-${GITHUB_RUN_ID}.jpg" \
-            "remotion/out/uk-now-metadata-${GITHUB_RUN_ID}.json" \
-            --clobber
+          archive_files+=("remotion/out/uk-now-metadata-${GITHUB_RUN_ID}.json")
+          gh release upload archive "${archive_files[@]}" --clobber
           count=$(gh release view archive --json assets --jq '.assets | length')
           if [ "$count" -gt 500 ]; then
             gh release view archive --json assets --jq '.assets | sort_by(.createdAt) | .[0:(length-500)] | .[].name' | while read -r name; do
@@ -277,6 +329,7 @@ jobs:
           YOUTUBE_LANDSCAPE_UPLOAD_HOURS: ${{ vars.YOUTUBE_LANDSCAPE_UPLOAD_HOURS || vars.YOUTUBE_UPLOAD_HOURS || '6,18' }}
           YOUTUBE_SHORTS_UPLOAD_HOURS: ${{ vars.YOUTUBE_SHORTS_UPLOAD_HOURS || '6,12,18' }}
           YOUTUBE_UPLOAD_EVERY_HOURS: ${{ vars.YOUTUBE_UPLOAD_EVERY_HOURS }}
+          UKNOW_EDITION_HOUR: ${{ steps.formats.outputs.hour }}
           YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA }}
           YOUTUBE_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_PLAYLIST_ENABLED }}
           YOUTUBE_PLAYLIST_PRIVACY: ${{ vars.YOUTUBE_PLAYLIST_PRIVACY }}

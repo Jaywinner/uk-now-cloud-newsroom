@@ -43,7 +43,7 @@
           <p class="auth-lead">A calmer way to shape the daily briefing, review every cut and get the story out with confidence.</p>
           <div class="auth-points">
             <span>Original reporting workflow</span>
-            <span>Human review before publish</span>
+            <span>Auto-publish after render</span>
             <span>Built for UK newsrooms</span>
           </div>
         </div>
@@ -72,7 +72,7 @@
           <div class="hero-copy">
             <p class="eyebrow">UK NOW / NEWSROOM</p>
             <h1>Make the next edition <em>matter.</em></h1>
-            <p class="hero-sub">One calm place to shape the bulletin, review the cut and get it published — without the busywork.</p>
+            <p class="hero-sub">One calm place to shape the bulletin, review the cut and track it after it publishes — without the busywork.</p>
             <div class="hero-actions">
               <a id="heroCreate" class="btn btn-primary" href="#createPanel">Start a broadcast</a>
               <button id="refreshBtn" class="btn btn-quiet" type="button">Refresh desk</button>
@@ -192,7 +192,7 @@
                   <button class="segmented-btn" data-filter="rejected" type="button">Rejected</button>
                 </div>
               </div>
-              <p id="approvalHint" class="inline-hint" hidden>Approving or rejecting opens a prefilled GitHub issue. Submit it to record the decision, then refresh.</p>
+              <p id="approvalHint" class="inline-hint" hidden>Approving or rejecting records a post-publish decision in a prefilled GitHub issue. Submit it, then refresh.</p>
               <div id="videos" class="stack" aria-live="polite">
                 <div class="skeleton-card"></div>
                 <div class="skeleton-card"></div>
@@ -210,7 +210,7 @@
                   <a id="archiveLink" class="text-link" href="#" target="_blank" rel="noopener noreferrer">GitHub archive <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
-              <p class="card-intro">Every generated edition is kept in the archive release. Watch any edition here, then upload it to YouTube when you are ready.</p>
+              <p class="card-intro">Every generated edition is kept in the archive release. New editions upload to YouTube automatically. Use the buttons below only to re-upload the latest cut or recover a failed upload.</p>
               <div id="history" class="history-list" aria-live="polite">
                 <div class="skeleton-row"></div>
                 <div class="skeleton-row"></div>
@@ -269,7 +269,7 @@
 
         <footer class="site-footer">
           <span>UK NOW · Britain, informed.</span>
-          <span>Verify before publishing · Synthetic media must be disclosed</span>
+          <span>Review after publish · Synthetic media disclosed</span>
           <nav id="githubLinks" class="footer-links" hidden>
             <a id="repoLink" href="#" target="_blank" rel="noopener noreferrer">Repository</a>
             <a id="issuesLink" href="#" target="_blank" rel="noopener noreferrer">Issues</a>

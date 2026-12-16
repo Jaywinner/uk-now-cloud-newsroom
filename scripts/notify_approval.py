@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Email the approval queue when a new UK NOW edition is published."""
+"""Email the review queue when a new UK NOW edition is published."""
 
 import html
 import json
@@ -72,12 +72,12 @@ def email_due(now=None, manual=False, dry_run=False, hours=None):
 def subject_for(videos):
     count = len(videos)
     label = "video" if count == 1 else "videos"
-    return f"[UK NOW] New {label} ready for approval - {edition_date(videos)}"
+    return f"[UK NOW] New {label} published - {edition_date(videos)}"
 
 
 def text_body(videos, dashboard_url, run_url):
     lines = [
-        "A new UK NOW edition is ready for review.",
+        "A new UK NOW edition has been published to YouTube.",
         "",
     ]
     for index, video in enumerate(videos, 1):
@@ -94,13 +94,13 @@ def text_body(videos, dashboard_url, run_url):
             lines.append(f"   Metadata: {video['metadata_url']}")
         lines.append("")
     if dashboard_url:
-        lines.extend([f"Approve and upload: {dashboard_url}", ""])
+        lines.extend([f"Review or correct: {dashboard_url}", ""])
     if run_url:
         lines.extend([f"Production run: {run_url}", ""])
     lines.extend(
         [
-            "Sign in with ADMIN_TOKEN, review the landscape and Short versions, then approve or reject.",
-            "Use the YouTube upload button after approval.",
+            "Sign in with ADMIN_TOKEN, review the published edition and record a post-publish decision.",
+            "Use the dashboard to re-upload if a correction is needed.",
             "",
             "This message was sent automatically by the UK NOW production workflow.",
         ]
@@ -153,7 +153,7 @@ def html_body(videos, dashboard_url, run_url):
           <tr>
             <td style="border-radius:8px;background:#b42318">
               <a href="{html.escape(dashboard_url, quote=True)}" style="display:inline-block;padding:14px 22px;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none">
-                Open approval queue
+                Open review queue
               </a>
             </td>
           </tr>
@@ -175,9 +175,9 @@ def html_body(videos, dashboard_url, run_url):
             <tr>
               <td style="padding:0 0 18px">
                 <div style="font-size:13px;letter-spacing:2px;color:#b42318;font-weight:700">UK NOW</div>
-                <h1 style="margin:8px 0 6px;font-size:28px;line-height:1.2;color:#0c1734">New edition ready for approval</h1>
+                <h1 style="margin:8px 0 6px;font-size:28px;line-height:1.2;color:#0c1734">New edition published</h1>
                 <p style="margin:0;font-size:15px;line-height:1.6;color:#475467">
-                  Review the new landscape bulletin and Short before uploading.
+                  The new edition has been published to YouTube. Review it in Studio or the dashboard.
                 </p>
               </td>
             </tr>
@@ -185,8 +185,8 @@ def html_body(videos, dashboard_url, run_url):
             <tr><td>{action}{run}</td></tr>
             <tr>
               <td style="padding:8px 0 0;font-size:13px;line-height:1.6;color:#667085">
-                Sign in with <strong>ADMIN_TOKEN</strong>, review both versions, then approve or reject.
-                Use the YouTube upload button after approval.
+                Sign in with <strong>ADMIN_TOKEN</strong>, review the published edition and record a post-publish decision.
+                Use the dashboard to re-upload if a correction is needed.
               </td>
             </tr>
             <tr>

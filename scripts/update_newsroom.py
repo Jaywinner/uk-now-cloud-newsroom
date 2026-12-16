@@ -26,6 +26,18 @@ def edition_title(title, fmt, created, short_title=""):
     return f"{headline} · {label} · {stamp}"
 
 
+def available_formats(root):
+    formats = (
+        ("landscape", "uk-now-landscape.mp4"),
+        ("vertical", "uk-now-vertical.mp4"),
+    )
+    return [
+        (fmt, filename)
+        for fmt, filename in formats
+        if (root / "remotion" / "out" / filename).exists()
+    ]
+
+
 def main():
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip("/")
     run_id = os.environ.get("GITHUB_RUN_ID", "local")
@@ -40,10 +52,9 @@ def main():
     created = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     base = f"https://github.com/{repo}/releases/download/latest"
     archive_base = f"https://github.com/{repo}/releases/download/archive"
-    formats = (
-        ("landscape", "uk-now-landscape.mp4"),
-        ("vertical", "uk-now-vertical.mp4"),
-    )
+    formats = available_formats(ROOT)
+    if not formats:
+        raise SystemExit("No rendered videos found")
 
     videos = []
     entries = []
@@ -77,6 +88,16 @@ def main():
         )
 
     DATA.mkdir(parents=True, exist_ok=True)
+    produced = {fmt for fmt, _ in formats}
+    current_path = DATA / "videos.json"
+    current = read_json(current_path, [])
+    if isinstance(current, list):
+        current_ids = {video["id"] for video in videos}
+        videos.extend(
+            video
+            for video in current
+            if video.get("format") not in produced and video.get("id") not in current_ids
+        )
     history_path = DATA / "video-history.json"
     history = read_json(history_path, [])
     if not isinstance(history, list):
