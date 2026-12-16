@@ -1,10 +1,10 @@
 [
   {
-    "id": "uk-now-landscape-49804091464",
-    "title": "UK News Explainer: Licence Fee Cut, Rental Property Seizures and Evri Fraud Investigation · Landscape · 16 December 2026, 13:43 UTC",
+    "id": "uk-now-landscape-49915769909",
+    "title": "UK NOW Bulletin: NHS Waiting List Strain, Terror Plot Sentence and BBC Fee Plan · Landscape · 16 December 2026, 22:33 UTC",
     "format": "landscape",
     "status": "pending",
-    "created_at": "2026-12-16T13:43:50+00:00",
+    "created_at": "2026-12-16T22:33:02+00:00",
     "youtube_url": "",
     "youtube_id": "",
     "youtube_title": "",
@@ -15,16 +15,16 @@
     "youtube_series_playlist_url": "",
     "youtube_shorts_playlist_url": "",
     "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49804091464.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49915769909.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=49804091464"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=49915769909"
   },
   {
-    "id": "uk-now-vertical-49804091464",
-    "title": "TV Licence Fee Cut Announced for UK Households · Short · 16 December 2026, 13:43 UTC",
+    "id": "uk-now-vertical-49915769909",
+    "title": "NHS waiting list leaves millions stranded · Short · 16 December 2026, 22:33 UTC",
     "format": "vertical",
     "status": "pending",
-    "created_at": "2026-12-16T13:43:50+00:00",
+    "created_at": "2026-12-16T22:33:02+00:00",
     "youtube_url": "",
     "youtube_id": "",
     "youtube_title": "",
@@ -35,8 +35,8 @@
     "youtube_series_playlist_url": "",
     "youtube_shorts_playlist_url": "",
     "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49804091464.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-49915769909.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=49804091464"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=49915769909"
   }
 ]
