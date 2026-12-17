@@ -26,6 +26,17 @@ class HeuristicTests(unittest.TestCase):
         self.assertEqual(result["intent"], "misinformation")
         self.assertTrue(result["needs_human"])
 
+    def test_anti_uk_propaganda_is_criticism(self):
+        result = comments.heuristic_analysis("Anti UK propaganda.")
+        self.assertEqual(result["intent"], "criticism")
+        self.assertTrue(result["needs_human"])
+        self.assertNotEqual(result["reply"], "")
+
+    def test_negative_question_is_not_auto_replied(self):
+        result = comments.heuristic_analysis("Why is this biased?")
+        self.assertEqual(result["intent"], "criticism")
+        self.assertTrue(result["needs_human"])
+
     def test_negative_reply_is_normalised_to_human(self):
         fallback = comments.heuristic_analysis("Nice video")
         result = comments.normalise_analysis(
@@ -87,6 +98,27 @@ class ThreadTests(unittest.TestCase):
         self.assertTrue(result[0]["ready_to_reply"])
         self.assertTrue(result[0]["reply_text"])
         self.assertFalse(result[0]["replied"])
+
+    def test_stale_analysis_is_refreshed(self):
+        previous = {
+            "comments": [
+                {
+                    "comment_id": "c1",
+                    "analysis_version": 1,
+                    "needs_human": False,
+                    "ready_to_reply": True,
+                    "reply_text": "Old reply",
+                    "text": "Anti UK propaganda.",
+                }
+            ]
+        }
+        fresh = comments.thread_rows([self.thread("viewer")], "channel", {})
+        analyses = {"c1": comments.heuristic_analysis("Anti UK propaganda.")}
+        result = comments.merge_comments(previous, fresh, analyses, 5)
+        self.assertEqual(result[0]["intent"], "criticism")
+        self.assertTrue(result[0]["needs_human"])
+        self.assertFalse(result[0].get("ready_to_reply"))
+        self.assertEqual(result[0]["analysis_version"], 2)
 
     def test_channel_reply_resolves_previous_queue(self):
         previous = {

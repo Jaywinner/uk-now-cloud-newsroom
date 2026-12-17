@@ -20,6 +20,7 @@ TOKEN_URI = "https://oauth2.googleapis.com/token"
 SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
 DEFAULT_REPLY_LIMIT = 5
 MAX_STORED_COMMENTS = 100
+ANALYSIS_VERSION = 2
 
 POSITIVE = {
     "agree",
@@ -40,22 +41,49 @@ POSITIVE = {
     "wow",
 }
 NEGATIVE = {
+    "agenda",
     "awful",
     "bad",
     "bias",
     "biased",
     "boring",
+    "brainwash",
+    "brainwashing",
     "clickbait",
+    "corrupt",
+    "cringe",
     "disagree",
+    "disgrace",
+    "divisive",
     "fake",
+    "garbage",
     "hate",
     "lie",
     "misleading",
     "nonsense",
+    "pathetic",
+    "propaganda",
+    "propagandist",
     "rubbish",
+    "shill",
+    "slanted",
     "terrible",
+    "trash",
+    "unfair",
     "wrong",
 }
+CRITICISM_PHRASES = (
+    "anti uk",
+    "anti-uk",
+    "anti britain",
+    "anti-britain",
+    "anti british",
+    "anti-british",
+    "bbc bias",
+    "fake news",
+    "mainstream media",
+    "state media",
+)
 ABUSE = {
     "idiot",
     "moron",
@@ -148,6 +176,18 @@ def heuristic_analysis(text, video_title=""):
             "needs_human": True,
             "human_reason": "Accuracy dispute needs a sourced human reply.",
         }
+    if words & NEGATIVE or any(phrase in lower for phrase in CRITICISM_PHRASES):
+        return {
+            "sentiment": "negative",
+            "intent": "criticism",
+            "why": "They disagree with the framing, tone or accuracy.",
+            "reply": (
+                "Thanks for the feedback. Which part felt off? "
+                "We will take another look at it."
+            ),
+            "needs_human": True,
+            "human_reason": "Negative feedback should be reviewed before replying.",
+        }
     if QUESTION_START.search(lower) or "?" in lower:
         return {
             "sentiment": "neutral",
@@ -159,18 +199,6 @@ def heuristic_analysis(text, video_title=""):
             ),
             "needs_human": False,
             "human_reason": "",
-        }
-    if words & NEGATIVE:
-        return {
-            "sentiment": "negative",
-            "intent": "criticism",
-            "why": "They disagree with the framing, tone or accuracy.",
-            "reply": (
-                "Thanks for the feedback. Which part felt off? "
-                "We will take another look at it."
-            ),
-            "needs_human": True,
-            "human_reason": "Negative feedback should be reviewed before replying.",
         }
     if words & POSITIVE:
         return {
@@ -390,6 +418,12 @@ def merge_comments(previous, fresh, analyses, reply_limit):
                 result.append(existing)
             continue
         if existing:
+            analysis = analyses.get(key)
+            if analysis:
+                existing.update(analysis)
+                existing["analysis_version"] = ANALYSIS_VERSION
+                existing["reply_text"] = analysis.get("reply", "")
+            existing["ready_to_reply"] = False
             if (
                 existing.get("reply_text")
                 and not existing.get("needs_human")
@@ -403,6 +437,7 @@ def merge_comments(previous, fresh, analyses, reply_limit):
         item = {
             **row,
             **analysis,
+            "analysis_version": ANALYSIS_VERSION,
             "replied": False,
             "reply_text": analysis.get("reply", ""),
             "reply_id": "",
@@ -427,6 +462,7 @@ def summary(comments, reply_error=""):
     ]
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "analysis_version": ANALYSIS_VERSION,
         "status": "ok" if not reply_error else "partial",
         "reply_error": reply_error,
         "comments_checked": len(comments),
@@ -481,6 +517,7 @@ def main():
         str(item.get("comment_id"))
         for item in (previous.get("comments") or [])
         if isinstance(item, dict)
+        and item.get("analysis_version") == ANALYSIS_VERSION
     }
     analyses = {
         row["comment_id"]: analyse_comment(row["text"], row["video_title"])
