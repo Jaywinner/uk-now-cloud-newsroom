@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-50017720196",
+    "title": "Poundland Saved: 10,000 UK Jobs Rescued · Short · 17 December 2026, 09:20 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2026-12-17T09:20:38+00:00",
+    "youtube_url": "https://youtu.be/LLzV_1cDm9c",
+    "youtube_id": "LLzV_1cDm9c",
+    "youtube_title": "UK news: Poundland 10,000 jobs saved in last-minute rescue… | 17 December 2026, 09:20 UTC #Shorts",
+    "youtube_privacy": "public",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLFbH822ZVmW0",
+    "youtube_playlist_title": "UK NOW Daily | 17 December 2026",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-50017720196.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=50017720196"
+  },
+  {
     "id": "uk-now-landscape-50012328004",
     "title": "UK Weather and Policy Briefing: Record Temperatures, Visa Shifts, and Smart Tech · Landscape · 17 December 2026, 09:05 UTC",
     "format": "landscape",
@@ -18,25 +39,5 @@
     "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-50012328004.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
     "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=50012328004"
-  },
-  {
-    "id": "uk-now-vertical-50012328004",
-    "title": "UK Records Hottest Year Ever as Insurance Claims Surge · Short · 17 December 2026, 09:05 UTC",
-    "format": "vertical",
-    "status": "pending",
-    "created_at": "2026-12-17T09:05:09+00:00",
-    "youtube_url": "https://youtu.be/1mggl8Brzsg",
-    "youtube_id": "1mggl8Brzsg",
-    "youtube_title": "UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC #Shorts",
-    "youtube_privacy": "public",
-    "youtube_thumbnail_url": "",
-    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLFbH822ZVmW0",
-    "youtube_playlist_title": "UK NOW Daily | 17 December 2026",
-    "youtube_series_playlist_url": "",
-    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
-    "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-50012328004.json",
-    "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=50012328004"
   }
 ]
