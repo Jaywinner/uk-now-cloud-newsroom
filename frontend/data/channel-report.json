@@ -1,0 +1,346 @@
+{
+  "generated_at": "2026-12-17T14:06:00.967605+00:00",
+  "status": "ok",
+  "channel": {
+    "title": "UK NOW",
+    "subscribers": 5,
+    "views": 854,
+    "videos": 36
+  },
+  "monetisation": {
+    "subscribers": 5,
+    "watch_hours_12m": 2.3,
+    "shorts_views_90d": 663,
+    "thresholds": {
+      "subscribers": 1000,
+      "watch_hours_12m": 4000,
+      "shorts_views_90d": 10000000
+    },
+    "paths": {
+      "watch_hours": {
+        "label": "1,000 subscribers + 4,000 public watch hours (12 months)",
+        "progress": 0.0006,
+        "gap": {
+          "subscribers": 995,
+          "watch_hours": 3997.7
+        }
+      },
+      "shorts_views": {
+        "label": "1,000 subscribers + 10M qualified Shorts views (90 days)",
+        "progress": 0.0001,
+        "gap": {
+          "subscribers": 995,
+          "shorts_views": 9999337
+        }
+      }
+    },
+    "best_path": "watch_hours",
+    "progress": 0.0006,
+    "eligible": false
+  },
+  "performance": {
+    "best_videos": [
+      {
+        "id": "1mggl8Brzsg",
+        "title": "UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC #Shorts",
+        "url": "https://youtu.be/1mggl8Brzsg",
+        "format": "short",
+        "topic": "Weather",
+        "views": 693,
+        "retention": 0.0,
+        "engagement_rate": 0.0014,
+        "why": [
+          "views reached 693, well above the 9 median"
+        ],
+        "try": [
+          "tighten the Short to 40-55 seconds"
+        ]
+      },
+      {
+        "id": "7k6zbSWxZoY",
+        "title": "Arsenal transfer news: Who is on their eight-player January… | 14 December 2026, 05:39 UTC #Shorts",
+        "url": "https://youtu.be/7k6zbSWxZoY",
+        "format": "short",
+        "topic": "Sport",
+        "views": 283,
+        "retention": 62.9,
+        "engagement_rate": 0.0068,
+        "why": [
+          "retention held at 63% against a 20% median",
+          "views reached 283, well above the 9 median"
+        ],
+        "try": []
+      },
+      {
+        "id": "gW9qUbyddAw",
+        "title": "UK news today: TV licence fee cut for millions explained | 16 December 2026, 13:43 UTC #Shorts",
+        "url": "https://youtu.be/gW9qUbyddAw",
+        "format": "short",
+        "topic": "Other",
+        "views": 224,
+        "retention": 0.0,
+        "engagement_rate": 0.0045,
+        "why": [
+          "views reached 224, well above the 9 median"
+        ],
+        "try": []
+      },
+      {
+        "id": "W2ADl8QA2jU",
+        "title": "British Heavyweight Boxing Era Ends as Fury and Joshua Depart  #Shorts",
+        "url": "https://youtu.be/W2ADl8QA2jU",
+        "format": "short",
+        "topic": "Sport",
+        "views": 131,
+        "retention": 33.3,
+        "engagement_rate": 0.0,
+        "why": [
+          "retention held at 33% against a 20% median",
+          "views reached 131, well above the 9 median"
+        ],
+        "try": []
+      }
+    ],
+    "weakest_videos": [
+      {
+        "id": "tMm-jdjsCSw",
+        "title": "November 17, 2025",
+        "url": "https://youtu.be/tMm-jdjsCSw",
+        "format": "landscape",
+        "topic": "Other",
+        "views": 1,
+        "retention": 29.1,
+        "engagement_rate": 0.0,
+        "why": [
+          "retention held at 29% against a 20% median",
+          "views reached 1, below the 9 median"
+        ],
+        "try": []
+      },
+      {
+        "id": "dTt99e4N9Tc",
+        "title": "UK News Today: Government considers new household levy to… | UK NOW | 9 December 2026, 14:55 UTC",
+        "url": "https://youtu.be/dTt99e4N9Tc",
+        "format": "landscape",
+        "topic": "Politics",
+        "views": 1,
+        "retention": 12.6,
+        "engagement_rate": 0.0,
+        "why": [
+          "retention fell to 13% against a 20% median",
+          "views reached 1, below the 9 median"
+        ],
+        "try": [
+          "cut the slow setup and pay off the opening promise sooner"
+        ]
+      },
+      {
+        "id": "m8lUfHIrWfc",
+        "title": "UK News Brief: Tate Charges, Met Office & Maternity Care | 10 December 2026, 09:37 UTC #Shorts",
+        "url": "https://youtu.be/m8lUfHIrWfc",
+        "format": "short",
+        "topic": "Health",
+        "views": 1,
+        "retention": 61.8,
+        "engagement_rate": 0.0,
+        "why": [
+          "retention held at 62% against a 20% median",
+          "views reached 1, below the 9 median"
+        ],
+        "try": []
+      }
+    ],
+    "lessons": [
+      "“UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC ” worked because views reached 693, well above the 9 median.",
+      "“Arsenal transfer news: Who is on their eight-player January… | 14 December 2026, 05:39 UTC” worked because retention held at 63% against a 20% median.",
+      "“November 17, 2025” underperformed because retention held at 29% against a 20% median.",
+      "“UK News Today: Government considers new household levy to… | UK NOW | 9 December 2026, 14:” underperformed because retention fell to 13% against a 20% median."
+    ],
+    "traffic_sources": [
+      {
+        "source": "SHORTS",
+        "views": 396,
+        "watch_minutes": 36.0
+      },
+      {
+        "source": "YT_SEARCH",
+        "views": 311,
+        "watch_minutes": 44.0
+      },
+      {
+        "source": "EXT_URL",
+        "views": 47,
+        "watch_minutes": 29.0
+      },
+      {
+        "source": "YT_CHANNEL",
+        "views": 32,
+        "watch_minutes": 10.0
+      },
+      {
+        "source": "SUBSCRIBER",
+        "views": 17,
+        "watch_minutes": 0.0
+      },
+      {
+        "source": "RELATED_VIDEO",
+        "views": 6,
+        "watch_minutes": 4.0
+      },
+      {
+        "source": "YT_OTHER_PAGE",
+        "views": 5,
+        "watch_minutes": 1.0
+      },
+      {
+        "source": "NO_LINK_OTHER",
+        "views": 4,
+        "watch_minutes": 3.0
+      },
+      {
+        "source": "NOTIFICATION",
+        "views": 2,
+        "watch_minutes": 0.0
+      },
+      {
+        "source": "PLAYLIST",
+        "views": 1,
+        "watch_minutes": 6.0
+      }
+    ],
+    "recent_cohort": {
+      "window_days": 14,
+      "videos": 42,
+      "basis": "mixed",
+      "sample_sufficient": false,
+      "confidence": "low",
+      "average_views": 40.1,
+      "median_views": 8.0,
+      "previous_videos": 0,
+      "previous_average_views": 0,
+      "trend": "flat",
+      "average_retention": 21.4,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "top_topics": [
+        {
+          "name": "Weather",
+          "videos": 1,
+          "views": 693,
+          "engagement": 0.0014,
+          "retention": 0.0,
+          "average_views": 693.0,
+          "average_engagement": 0.0014,
+          "average_retention": 0.0
+        },
+        {
+          "name": "Sport",
+          "videos": 6,
+          "views": 396,
+          "engagement": 0.0068,
+          "retention": 300.6,
+          "average_views": 66.0,
+          "average_engagement": 0.0011,
+          "average_retention": 50.1
+        },
+        {
+          "name": "Health",
+          "videos": 4,
+          "views": 107,
+          "engagement": 0.2778,
+          "retention": 117.3,
+          "average_views": 26.8,
+          "average_engagement": 0.0694,
+          "average_retention": 29.3
+        },
+        {
+          "name": "Other",
+          "videos": 25,
+          "views": 440,
+          "engagement": 0.15789999999999998,
+          "retention": 287.8,
+          "average_views": 17.6,
+          "average_engagement": 0.0063,
+          "average_retention": 11.5
+        },
+        {
+          "name": "Politics",
+          "videos": 3,
+          "views": 30,
+          "engagement": 0.05,
+          "retention": 79.8,
+          "average_views": 10.0,
+          "average_engagement": 0.0167,
+          "average_retention": 26.6
+        },
+        {
+          "name": "Economy",
+          "videos": 2,
+          "views": 18,
+          "engagement": 0.0,
+          "retention": 15.6,
+          "average_views": 9.0,
+          "average_engagement": 0.0,
+          "average_retention": 7.8
+        },
+        {
+          "name": "Technology",
+          "videos": 1,
+          "views": 2,
+          "engagement": 0.0,
+          "retention": 0.0,
+          "average_views": 2.0,
+          "average_engagement": 0.0,
+          "average_retention": 0.0
+        }
+      ],
+      "formats": [
+        {
+          "name": "short",
+          "videos": 24,
+          "views": 1570,
+          "engagement": 0.3272,
+          "retention": 688.1999999999999,
+          "average_views": 65.4,
+          "average_engagement": 0.0136,
+          "average_retention": 28.7
+        },
+        {
+          "name": "landscape",
+          "videos": 18,
+          "views": 116,
+          "engagement": 0.1667,
+          "retention": 112.89999999999999,
+          "average_views": 6.4,
+          "average_engagement": 0.0093,
+          "average_retention": 6.3
+        }
+      ],
+      "title_patterns": [
+        {
+          "pattern": "number",
+          "videos": 36,
+          "average_views": 42.3
+        },
+        {
+          "pattern": "colon",
+          "videos": 39,
+          "average_views": 39.5
+        },
+        {
+          "pattern": "short_title",
+          "videos": 5,
+          "average_views": 4.8
+        }
+      ]
+    }
+  },
+  "comments": {
+    "checked": 1,
+    "posted": 0,
+    "pending": 0,
+    "needs_human": []
+  },
+  "human_intervention": [],
+  "email": "sent"
+}

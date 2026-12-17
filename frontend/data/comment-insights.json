@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-17T14:06:00.871456+00:00",
+  "status": "ok",
+  "reply_error": "",
+  "comments_checked": 1,
+  "replies_posted": 0,
+  "replies_pending": 0,
+  "needs_human": [],
+  "comments": [
+    {
+      "channel_replied": false,
+      "comment_id": "UgynQ8oQOapxO_5tKP54AaABAg",
+      "video_id": "gW9qUbyddAw",
+      "video_title": "",
+      "author": "@sphinxtheeminx",
+      "text": "Anti UK propaganda.",
+      "published_at": "2026-12-17T10:30:44Z",
+      "like_count": 0,
+      "url": "https://www.youtube.com/watch?v=gW9qUbyddAw&lc=UgynQ8oQOapxO_5tKP54AaABAg",
+      "sentiment": "neutral",
+      "intent": "neutral",
+      "why": "They are reacting to the story without a clear question or claim.",
+      "reply": "Thanks for watching. What should UK NOW cover next?",
+      "needs_human": false,
+      "human_reason": "",
+      "replied": false,
+      "reply_text": "Thanks for watching. What should UK NOW cover next?",
+      "reply_id": ""
+    }
+  ],
+  "channel": {
+    "id": "UCus55O2Fh6OaOPJyFk3HavA",
+    "title": "UK NOW"
+  },
+  "auto_reply": false,
+  "reply_limit": 5
+}
