@@ -81,6 +81,10 @@ class NotifyApprovalTests(unittest.TestCase):
         self.assertFalse(email_due(afternoon, hours="6,18"))
         self.assertTrue(email_due(afternoon, hours="*"))
         self.assertTrue(email_due(afternoon, manual=True, hours="6,18"))
+        with patch.dict(os.environ, {"UKNOW_SCHEDULED_DISPATCH": "1", "UKNOW_EDITION_HOUR": "12"}, clear=False):
+            self.assertFalse(email_due(afternoon, manual=True, hours="6,18"))
+        with patch.dict(os.environ, {"UKNOW_SCHEDULED_DISPATCH": "1", "UKNOW_EDITION_HOUR": "18"}, clear=False):
+            self.assertTrue(email_due(afternoon, manual=True, hours="6,18"))
 
     def test_smtp_settings_use_implicit_tls_on_port_465(self):
         env = {

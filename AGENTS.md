@@ -100,9 +100,11 @@ python scripts/generate_narration.py
   `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
   they are missing. Defaults: `landscape,vertical`, `public` from the growth
   brief, long-form at 06:00 and 18:00 UTC and Shorts at 06:00, 12:00 and 18:00
-  UTC (five uploads: two long-form and three Shorts). The production workflow
-  runs at those three times and uploads every rendered video immediately; the
-  12:00 run renders the Short only so nothing is created without publishing.
+  UTC (five uploads: two long-form and three Shorts). A Netlify scheduled function (`netlify/functions/scheduled-production.mjs`)
+  dispatches the workflow at 05:00, 11:00 and 17:00 UTC. The workflow targets the
+  06:00, 12:00 and 18:00 upload slots and uploads every rendered video
+  immediately; the 11:00 dispatch renders the Short only so nothing is created
+  without publishing.
   The workflow passes the intended slot as `UKNOW_EDITION_HOUR`; the uploader also
   keeps a one-hour grace window for delayed runs. Set
   `YOUTUBE_PRIVACY_STATUS=private` to restore the human review gate. Use
@@ -110,7 +112,9 @@ python scripts/generate_narration.py
   the separate schedules; `YOUTUBE_UPLOAD_HOURS` remains the landscape fallback.
   Set a schedule to `*` to upload every scheduled run (then
   `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence); keep the
-  production schedule at three runs/day unless the YouTube quota is raised. A manual
+  Netlify scheduler at three runs/day unless the YouTube quota is raised. The
+  scheduler lives in `netlify/functions/scheduled-production.mjs` and needs the
+  Netlify site deployed with the same `GITHUB_TOKEN` as the dashboard. A manual
   dashboard upload sets `YOUTUBE_VIDEO_URL`, `YOUTUBE_FORMAT`, `YOUTUBE_TITLE`,
   `YOUTUBE_PRIVACY_STATUS` and optionally `YOUTUBE_METADATA_URL`; the script
   downloads the archived file and uploads that format. Archive uploads pass a

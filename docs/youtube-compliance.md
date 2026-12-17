@@ -55,8 +55,8 @@ detail.
   `en-GB`, and the description carries the AI disclosure and sources.
 - YouTube uploads default to **public** through the growth brief, with **two long-form
   editions** (06:00 and 18:00 UTC) and **three Shorts** (06:00, 12:00 and 18:00 UTC).
-  Each rendered video uploads immediately. The workflow runs at those three times; the
-  12:00 run renders the Short only. Set `YOUTUBE_PRIVACY_STATUS=private` when you need a
+  Each rendered video uploads immediately. A Netlify scheduled function dispatches the
+  workflow at 05:00, 11:00 and 17:00 UTC; the 11:00 dispatch renders the Short only. Set `YOUTUBE_PRIVACY_STATUS=private` when you need a
   human publishing gate.
 
 ## Channel setup
@@ -117,9 +117,9 @@ Each video should contain:
 The vertical is the **Shorts and traffic format**. The landscape is the long-form
 8-10 minute bulletin with 8 stories, key points and a why-it-matters line. That is the
 format that can build watch time. The default schedule is two long-form editions and
-three Shorts per day, produced at 06:00, 12:00 and 18:00 UTC. The 12:00 run is
-Short-only; the other two runs render both formats, so every rendered video is uploaded
-immediately. Each Short must use a different story and the same human review as the
+three Shorts per day, dispatched at 05:00, 11:00 and 17:00 UTC for the 06:00, 12:00
+and 18:00 slots. The 11:00 dispatch is Short-only; the other two render both formats,
+so every rendered video is uploaded immediately. Each Short must use a different story and the same human review as the
 long-form. If the channel is new, reduce to one long-form and one Short until there is
 an audience.
 

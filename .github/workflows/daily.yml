@@ -1,9 +1,11 @@
 name: UK NOW Daily Newsroom
 on:
-  schedule:
-    - cron: "0 6,12,18 * * *"
   workflow_dispatch:
     inputs:
+      scheduled_slot:
+        description: "Internal: production slot used by the Netlify scheduler (6, 12 or 18)"
+        required: false
+        default: ""
       focus:
         description: "Optional editorial focus"
         required: false
@@ -84,17 +86,13 @@ jobs:
         shell: bash
         run: |
           hour=$((10#$(date -u +%H)))
-          minute=$((10#$(date -u +%M)))
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "$hour" -eq 5 ] && [ "$minute" -ge 45 ]; then
+          slot="${{ inputs.scheduled_slot }}"
+          if [ -n "$slot" ]; then
+            edition_hour=$slot
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "$hour" -lt 9 ]; then
               edition_hour=6
-            elif [ "$hour" -eq 11 ] && [ "$minute" -ge 45 ]; then
-              edition_hour=12
-            elif [ "$hour" -eq 17 ] && [ "$minute" -ge 45 ]; then
-              edition_hour=18
-            elif [ "$hour" -lt 12 ]; then
-              edition_hour=6
-            elif [ "$hour" -lt 18 ]; then
+            elif [ "$hour" -lt 15 ]; then
               edition_hour=12
             else
               edition_hour=18
@@ -102,8 +100,12 @@ jobs:
           else
             edition_hour=$hour
           fi
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$edition_hour" = "12" ]; then
-            landscape=false
+          if [ -n "$slot" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "$edition_hour" = "12" ]; then
+              landscape=false
+            else
+              landscape=true
+            fi
           else
             landscape=true
           fi
@@ -388,6 +390,8 @@ jobs:
           SMTP_SECURITY: ${{ vars.SMTP_SECURITY }}
           SMTP_TIMEOUT: ${{ vars.SMTP_TIMEOUT }}
           APPROVAL_EMAIL_HOURS: ${{ vars.APPROVAL_EMAIL_HOURS }}
+          UKNOW_SCHEDULED_DISPATCH: ${{ inputs.scheduled_slot != '' && '1' || '' }}
+          UKNOW_EDITION_HOUR: ${{ steps.formats.outputs.hour }}
           UKNOW_DASHBOARD_URL: ${{ vars.UKNOW_DASHBOARD_URL || vars.NETLIFY_SITE_URL || secrets.NETLIFY_SITE_URL }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}

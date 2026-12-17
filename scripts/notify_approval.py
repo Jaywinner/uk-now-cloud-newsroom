@@ -59,14 +59,17 @@ def format_label(video):
 
 
 def email_due(now=None, manual=False, dry_run=False, hours=None):
-    if manual or dry_run:
+    scheduled = env("UKNOW_SCHEDULED_DISPATCH") == "1"
+    if dry_run or (manual and not scheduled):
         return True
     now = now or datetime.now(timezone.utc)
     raw = hours if hours is not None else (env("APPROVAL_EMAIL_HOURS") or "6,18")
     if raw.strip() == "*":
         return True
     allowed = {int(item) for item in raw.split(",") if item.strip().isdigit()}
-    return not allowed or now.hour in allowed
+    edition_hour = env("UKNOW_EDITION_HOUR")
+    target_hour = int(edition_hour) if scheduled and edition_hour.isdigit() else now.hour
+    return not allowed or target_hour in allowed
 
 
 def subject_for(videos):

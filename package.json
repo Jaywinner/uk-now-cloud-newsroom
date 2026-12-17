@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@netlify/blobs": "^11.1.12"
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^7.0.0"
   },
   "scripts": {
     "start": "node server/index.mjs",
