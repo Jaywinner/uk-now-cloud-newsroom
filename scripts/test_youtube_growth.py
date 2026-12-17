@@ -354,6 +354,56 @@ class BriefTests(unittest.TestCase):
             any("Recent data is not reliable" in item for item in brief["recommendations"])
         )
 
+    def test_performance_lessons_and_diagnosis_feed_the_brief(self):
+        now = datetime(2026, 12, 14, tzinfo=timezone.utc)
+        videos = [
+            {
+                "id": "strong",
+                "title": "NHS waiting lists fall",
+                "views": 1000,
+                "likes": 50,
+                "comments": 10,
+                "published_at": "2026-12-13T12:00:00Z",
+                "duration_seconds": 45,
+                "format": "short",
+                "topic": "Health",
+                "analytics_28d": {
+                    "views": 1000,
+                    "averageViewPercentage": 60,
+                    "averageViewDuration": 30,
+                    "estimatedMinutesWatched": 500,
+                },
+            },
+            {
+                "id": "weak",
+                "title": "Council budget explained",
+                "views": 10,
+                "likes": 0,
+                "comments": 0,
+                "published_at": "2026-12-12T12:00:00Z",
+                "duration_seconds": 700,
+                "format": "landscape",
+                "topic": "Politics",
+                "analytics_28d": {
+                    "views": 10,
+                    "averageViewPercentage": 20,
+                    "averageViewDuration": 30,
+                    "estimatedMinutesWatched": 5,
+                },
+            },
+        ]
+        brief = growth.build_growth_brief(
+            {"subscribers": 100, "views": 2000, "videos": 2},
+            videos,
+            {"available": True, "watch_hours_12m": 10, "shorts_views_90d": 500},
+            now=now,
+        )
+        lessons = brief["performance"]["performance_lessons"]
+        self.assertTrue(lessons)
+        self.assertEqual(brief["editorial_brief"]["performance_lessons"], lessons)
+        self.assertTrue(brief["performance"]["best_videos"][0]["diagnosis"]["why"])
+        self.assertTrue(brief["performance"]["weakest_videos"][0]["diagnosis"]["why"])
+
     def test_missing_analytics_recommends_reauthorisation(self):
         brief = growth.build_growth_brief(
             {"subscribers": 0, "views": 0, "videos": 0},
