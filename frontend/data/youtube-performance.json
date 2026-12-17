@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-17T14:09:28.739209+00:00",
+  "generated_at": "2026-12-17T23:45:55.551668+00:00",
   "status": "ok",
   "error": "",
   "channel": {
     "id": "UCus55O2Fh6OaOPJyFk3HavA",
     "title": "UK NOW",
     "subscribers": 5,
-    "views": 854,
-    "videos": 36,
+    "views": 862,
+    "videos": 38,
     "uploads_playlist": "UUus55O2Fh6OaOPJyFk3HavA"
   },
   "monetisation": {
     "subscribers": 5,
-    "watch_hours_12m": 2.3,
-    "shorts_views_90d": 663,
+    "watch_hours_12m": 2.4,
+    "shorts_views_90d": 692,
     "thresholds": {
       "subscribers": 1000,
       "watch_hours_12m": 4000,
@@ -25,7 +25,7 @@
         "progress": 0.0006,
         "gap": {
           "subscribers": 995,
-          "watch_hours": 3997.7
+          "watch_hours": 3997.6
         }
       },
       "shorts_views": {
@@ -33,7 +33,7 @@
         "progress": 0.0001,
         "gap": {
           "subscribers": 995,
-          "shorts_views": 9999337
+          "shorts_views": 9999308
         }
       }
     },
@@ -42,13 +42,13 @@
     "eligible": false
   },
   "performance": {
-    "videos_checked": 43,
+    "videos_checked": 45,
     "best_videos": [
       {
         "id": "1mggl8Brzsg",
         "title": "UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC #Shorts",
         "published_at": "2026-12-17T09:05:38Z",
-        "views": 693,
+        "views": 881,
         "likes": 1,
         "comments": 0,
         "duration_seconds": 61,
@@ -59,15 +59,15 @@
         "analytics_28d": {},
         "diagnosis": {
           "why": [
-            "views reached 693, well above the 9 median"
+            "views reached 881, well above the 10 median"
           ],
           "try": [
             "tighten the Short to 40-55 seconds"
           ],
           "metrics": {
-            "views": 693,
+            "views": 881,
             "retention": 0.0,
-            "engagement_rate": 0.0014,
+            "engagement_rate": 0.0011,
             "average_view_duration": 0.0,
             "watch_minutes": 0.0,
             "subscribers_gained": 0
@@ -86,11 +86,11 @@
         "topic": "Sport",
         "url": "https://youtu.be/7k6zbSWxZoY",
         "analytics_7d": {
-          "window_days": 3.3,
-          "views": 231,
-          "estimatedMinutesWatched": 22.0,
+          "window_days": 3.7,
+          "views": 242,
+          "estimatedMinutesWatched": 23.0,
           "averageViewDuration": 16.0,
-          "averageViewPercentage": 61.41,
+          "averageViewPercentage": 61.45,
           "subscribersGained": 0,
           "subscribersLost": 0,
           "likes": 2,
@@ -99,10 +99,10 @@
         },
         "analytics_28d": {
           "window_days": 28,
-          "views": 283,
-          "estimatedMinutesWatched": 28.0,
+          "views": 294,
+          "estimatedMinutesWatched": 29.0,
           "averageViewDuration": 16.0,
-          "averageViewPercentage": 62.94,
+          "averageViewPercentage": 62.92,
           "likes": 2,
           "comments": 0,
           "shares": 0,
@@ -112,15 +112,15 @@
         "diagnosis": {
           "why": [
             "retention held at 63% against a 20% median",
-            "views reached 283, well above the 9 median"
+            "views reached 294, well above the 10 median"
           ],
           "try": [],
           "metrics": {
-            "views": 283,
+            "views": 294,
             "retention": 62.9,
             "engagement_rate": 0.0068,
             "average_view_duration": 16.0,
-            "watch_minutes": 28.0,
+            "watch_minutes": 29.0,
             "subscribers_gained": 0
           }
         }
@@ -129,7 +129,7 @@
         "id": "gW9qUbyddAw",
         "title": "UK news today: TV licence fee cut for millions explained | 16 December 2026, 13:43 UTC #Shorts",
         "published_at": "2026-12-17T09:06:30Z",
-        "views": 227,
+        "views": 236,
         "likes": 0,
         "comments": 1,
         "duration_seconds": 54,
@@ -140,13 +140,13 @@
         "analytics_28d": {},
         "diagnosis": {
           "why": [
-            "views reached 227, well above the 9 median"
+            "views reached 236, well above the 10 median"
           ],
           "try": [],
           "metrics": {
-            "views": 227,
+            "views": 236,
             "retention": 0.0,
-            "engagement_rate": 0.0044,
+            "engagement_rate": 0.0042,
             "average_view_duration": 0.0,
             "watch_minutes": 0.0,
             "subscribers_gained": 0
@@ -165,7 +165,7 @@
         "topic": "Sport",
         "url": "https://youtu.be/W2ADl8QA2jU",
         "analytics_7d": {
-          "window_days": 4.7,
+          "window_days": 5.1,
           "views": 131,
           "estimatedMinutesWatched": 5.0,
           "averageViewDuration": 9.0,
@@ -191,7 +191,7 @@
         "diagnosis": {
           "why": [
             "retention held at 33% against a 20% median",
-            "views reached 131, well above the 9 median"
+            "views reached 131, well above the 10 median"
           ],
           "try": [],
           "metrics": {
@@ -217,10 +217,10 @@
         "url": "https://youtu.be/jsHJLvalLOk",
         "analytics_7d": {
           "window_days": 7,
-          "views": 94,
-          "estimatedMinutesWatched": 15.0,
+          "views": 97,
+          "estimatedMinutesWatched": 16.0,
           "averageViewDuration": 23.0,
-          "averageViewPercentage": 20.77,
+          "averageViewPercentage": 20.71,
           "subscribersGained": 0,
           "subscribersLost": 0,
           "likes": 0,
@@ -229,10 +229,10 @@
         },
         "analytics_28d": {
           "window_days": 28,
-          "views": 100,
+          "views": 103,
           "estimatedMinutesWatched": 16.0,
           "averageViewDuration": 21.0,
-          "averageViewPercentage": 19.64,
+          "averageViewPercentage": 19.61,
           "likes": 0,
           "comments": 0,
           "shares": 0,
@@ -241,13 +241,13 @@
         },
         "diagnosis": {
           "why": [
-            "views reached 100, well above the 9 median"
+            "views reached 103, well above the 10 median"
           ],
           "try": [
             "tighten the Short to 40-55 seconds"
           ],
           "metrics": {
-            "views": 100,
+            "views": 103,
             "retention": 19.6,
             "engagement_rate": 0.0,
             "average_view_duration": 21.0,
@@ -285,7 +285,7 @@
         "diagnosis": {
           "why": [
             "retention held at 29% against a 20% median",
-            "views reached 1, below the 9 median"
+            "views reached 1, below the 10 median"
           ],
           "try": [],
           "metrics": {
@@ -309,18 +309,7 @@
         "format": "landscape",
         "topic": "Politics",
         "url": "https://youtu.be/dTt99e4N9Tc",
-        "analytics_7d": {
-          "window_days": 7,
-          "views": 1,
-          "estimatedMinutesWatched": 1.0,
-          "averageViewDuration": 63.0,
-          "averageViewPercentage": 12.55,
-          "subscribersGained": 0,
-          "subscribersLost": 0,
-          "likes": 0,
-          "comments": 0,
-          "shares": 0
-        },
+        "analytics_7d": {},
         "analytics_28d": {
           "window_days": 28,
           "views": 1,
@@ -336,7 +325,7 @@
         "diagnosis": {
           "why": [
             "retention fell to 13% against a 20% median",
-            "views reached 1, below the 9 median"
+            "views reached 1, below the 10 median"
           ],
           "try": [
             "cut the slow setup and pay off the opening promise sooner"
@@ -389,7 +378,7 @@
         "diagnosis": {
           "why": [
             "retention held at 62% against a 20% median",
-            "views reached 1, below the 9 median"
+            "views reached 1, below the 10 median"
           ],
           "try": [],
           "metrics": {
@@ -404,7 +393,7 @@
       }
     ],
     "performance_lessons": [
-      "“UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC ” worked because views reached 693, well above the 9 median.",
+      "“UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC ” worked because views reached 881, well above the 10 median.",
       "“Arsenal transfer news: Who is on their eight-player January… | 14 December 2026, 05:39 UTC” worked because retention held at 63% against a 20% median.",
       "“November 17, 2025” underperformed because retention held at 29% against a 20% median.",
       "“UK News Today: Government considers new household levy to… | UK NOW | 9 December 2026, 14:” underperformed because retention fell to 13% against a 20% median."
@@ -412,18 +401,18 @@
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 396,
-        "watch_minutes": 36.0
+        "views": 408,
+        "watch_minutes": 37.0
       },
       {
         "source": "YT_SEARCH",
-        "views": 311,
-        "watch_minutes": 44.0
+        "views": 333,
+        "watch_minutes": 46.0
       },
       {
         "source": "EXT_URL",
-        "views": 47,
-        "watch_minutes": 29.0
+        "views": 49,
+        "watch_minutes": 30.0
       },
       {
         "source": "YT_CHANNEL",
@@ -432,7 +421,7 @@
       },
       {
         "source": "SUBSCRIBER",
-        "views": 17,
+        "views": 18,
         "watch_minutes": 0.0
       },
       {
@@ -452,8 +441,8 @@
       },
       {
         "source": "NOTIFICATION",
-        "views": 2,
-        "watch_minutes": 0.0
+        "views": 3,
+        "watch_minutes": 1.0
       },
       {
         "source": "PLAYLIST",
@@ -462,84 +451,84 @@
       }
     ],
     "format_mix": {
-      "short": 24,
-      "landscape": 19
+      "short": 25,
+      "landscape": 20
     },
-    "average_views": 42.1,
+    "average_views": 45.1,
     "recent_cohort": {
       "window_days": 14,
-      "videos": 42,
+      "videos": 44,
       "basis": "mixed",
       "sample_sufficient": false,
       "confidence": "low",
-      "average_views": 40.3,
-      "median_views": 8.0,
+      "average_views": 43.6,
+      "median_views": 10.0,
       "previous_videos": 0,
       "previous_average_views": 0,
       "trend": "flat",
-      "average_retention": 21.4,
+      "average_retention": 30.4,
       "subscribers_gained": 0,
       "subscribers_lost": 0,
       "top_topics": [
         {
           "name": "Weather",
           "videos": 1,
-          "views": 693,
-          "engagement": 0.0014,
+          "views": 881,
+          "engagement": 0.0011,
           "retention": 0.0,
-          "average_views": 693.0,
-          "average_engagement": 0.0014,
+          "average_views": 881.0,
+          "average_engagement": 0.0011,
           "average_retention": 0.0
         },
         {
           "name": "Sport",
           "videos": 6,
-          "views": 396,
+          "views": 410,
           "engagement": 0.0068,
-          "retention": 300.6,
-          "average_views": 66.0,
+          "retention": 288.0,
+          "average_views": 68.3,
           "average_engagement": 0.0011,
-          "average_retention": 50.1
+          "average_retention": 48.0
         },
         {
           "name": "Health",
           "videos": 4,
-          "views": 107,
+          "views": 111,
           "engagement": 0.2778,
-          "retention": 117.3,
-          "average_views": 26.8,
+          "retention": 114.1,
+          "average_views": 27.8,
           "average_engagement": 0.0694,
-          "average_retention": 29.3
+          "average_retention": 28.5
         },
         {
           "name": "Other",
-          "videos": 25,
-          "views": 445,
-          "engagement": 0.1578,
-          "retention": 287.8,
-          "average_views": 17.8,
-          "average_engagement": 0.0063,
-          "average_retention": 11.5
+          "videos": 27,
+          "views": 465,
+          "engagement": 0.1576,
+          "retention": 290.5,
+          "average_views": 17.2,
+          "average_engagement": 0.0058,
+          "average_retention": 10.8
+        },
+        {
+          "name": "Economy",
+          "videos": 2,
+          "views": 21,
+          "engagement": 0.0,
+          "retention": 15.6,
+          "average_views": 10.5,
+          "average_engagement": 0.0,
+          "average_retention": 7.8
         },
         {
           "name": "Politics",
           "videos": 3,
           "views": 30,
           "engagement": 0.05,
-          "retention": 79.8,
+          "retention": 67.2,
           "average_views": 10.0,
           "average_engagement": 0.0167,
-          "average_retention": 26.6
-        },
-        {
-          "name": "Economy",
-          "videos": 2,
-          "views": 18,
-          "engagement": 0.0,
-          "retention": 15.6,
-          "average_views": 9.0,
-          "average_engagement": 0.0,
-          "average_retention": 7.8
+          "average_retention": 22.4
         },
         {
           "name": "Technology",
@@ -555,35 +544,35 @@
       "formats": [
         {
           "name": "short",
-          "videos": 24,
-          "views": 1573,
-          "engagement": 0.3271,
-          "retention": 688.1999999999999,
-          "average_views": 65.5,
-          "average_engagement": 0.0136,
-          "average_retention": 28.7
+          "videos": 25,
+          "views": 1788,
+          "engagement": 0.3266,
+          "retention": 676.0,
+          "average_views": 71.5,
+          "average_engagement": 0.0131,
+          "average_retention": 27.0
         },
         {
           "name": "landscape",
-          "videos": 18,
-          "views": 118,
+          "videos": 19,
+          "views": 132,
           "engagement": 0.1667,
-          "retention": 112.89999999999999,
-          "average_views": 6.6,
-          "average_engagement": 0.0093,
-          "average_retention": 6.3
+          "retention": 99.4,
+          "average_views": 6.9,
+          "average_engagement": 0.0088,
+          "average_retention": 5.2
         }
       ],
       "title_patterns": [
         {
           "pattern": "number",
-          "videos": 36,
-          "average_views": 42.4
+          "videos": 38,
+          "average_views": 46.2
         },
         {
           "pattern": "colon",
-          "videos": 39,
-          "average_views": 39.7
+          "videos": 41,
+          "average_views": 43.3
         },
         {
           "pattern": "short_title",
@@ -594,12 +583,33 @@
     },
     "video_scorecard": [
       {
-        "id": "LLzV_1cDm9c",
-        "title": "UK news: Poundland 10,000 jobs saved in last-minute rescue… | 17 December 2026, 09:20 UTC #Shorts",
-        "published_at": "2026-12-17T09:20:48Z",
-        "age_days": 0.2,
+        "id": "5oiBoAXxwhA",
+        "title": "UK news explained: Iranian spies jailed as BBC plans £150… | UK NOW | 17 December 2026, 20:11 UTC",
+        "published_at": "2026-12-17T20:11:47Z",
+        "age_days": 0.1,
+        "format": "landscape",
+        "topic": "Other",
+        "grade": "weak",
+        "views_per_day": 4.0,
+        "views": 4,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 4,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "ZIt-XpFuWto",
+        "title": "UK news: Two Iranian spies jailed after targeting UK… | 17 December 2026, 20:11 UTC #Shorts",
+        "published_at": "2026-12-17T20:11:35Z",
+        "age_days": 0.1,
         "format": "short",
-        "topic": "Economy",
+        "topic": "Other",
         "grade": "steady",
         "views_per_day": 8.0,
         "views": 8,
@@ -608,6 +618,27 @@
         "engagement_rate": 0.0,
         "analytics_views": 0,
         "comparison_views": 8,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0
+      },
+      {
+        "id": "LLzV_1cDm9c",
+        "title": "UK news: Poundland 10,000 jobs saved in last-minute rescue… | 17 December 2026, 09:20 UTC #Shorts",
+        "published_at": "2026-12-17T09:20:48Z",
+        "age_days": 0.6,
+        "format": "short",
+        "topic": "Economy",
+        "grade": "steady",
+        "views_per_day": 11.0,
+        "views": 11,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 11,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -618,17 +649,17 @@
         "id": "U7nIJVUfCbI",
         "title": "UK news today: TV licence fee cut, landlord house seizures… | UK NOW | 16 December 2026, 13:43 UTC",
         "published_at": "2026-12-17T09:09:11Z",
-        "age_days": 0.2,
+        "age_days": 0.6,
         "format": "landscape",
         "topic": "Other",
         "grade": "steady",
-        "views_per_day": 8.0,
-        "views": 8,
+        "views_per_day": 12.0,
+        "views": 12,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 8,
+        "comparison_views": 12,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -639,17 +670,17 @@
         "id": "gW9qUbyddAw",
         "title": "UK news today: TV licence fee cut for millions explained | 16 December 2026, 13:43 UTC #Shorts",
         "published_at": "2026-12-17T09:06:30Z",
-        "age_days": 0.2,
+        "age_days": 0.6,
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 227.0,
-        "views": 227,
+        "views_per_day": 236.0,
+        "views": 236,
         "likes": 0,
         "comments": 1,
-        "engagement_rate": 0.0044,
+        "engagement_rate": 0.0042,
         "analytics_views": 0,
-        "comparison_views": 227,
+        "comparison_views": 236,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -660,17 +691,17 @@
         "id": "1mggl8Brzsg",
         "title": "UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC #Shorts",
         "published_at": "2026-12-17T09:05:38Z",
-        "age_days": 0.2,
+        "age_days": 0.6,
         "format": "short",
         "topic": "Weather",
         "grade": "strong",
-        "views_per_day": 693.0,
-        "views": 693,
+        "views_per_day": 881.0,
+        "views": 881,
         "likes": 1,
         "comments": 0,
-        "engagement_rate": 0.0014,
+        "engagement_rate": 0.0011,
         "analytics_views": 0,
-        "comparison_views": 693,
+        "comparison_views": 881,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -681,7 +712,7 @@
         "id": "eperk_qJ7F8",
         "title": "UK news: 2026 named hottest year ever as immigration rules… | UK NOW | 17 December 2026, 09:04 UTC",
         "published_at": "2026-12-17T09:05:25Z",
-        "age_days": 0.2,
+        "age_days": 0.6,
         "format": "landscape",
         "topic": "Other",
         "grade": "weak",
@@ -702,17 +733,17 @@
         "id": "vFPMLSQTtXM",
         "title": "UK military weakness: Why the top chief warns of a 2027 gap… | UK NOW | 15 December 2026, 06:02 UTC",
         "published_at": "2026-12-15T06:02:55Z",
-        "age_days": 2.3,
+        "age_days": 2.7,
         "format": "landscape",
         "topic": "Other",
         "grade": "weak",
-        "views_per_day": 0.9,
+        "views_per_day": 0.7,
         "views": 2,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 0,
-        "comparison_views": 2,
+        "analytics_views": 3,
+        "comparison_views": 3,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -723,7 +754,7 @@
         "id": "v9elpUXsoUU",
         "title": "UK military chief warns of weakness as NATO ordered to… | 15 December 2026, 04:42 UTC #Shorts",
         "published_at": "2026-12-15T06:02:52Z",
-        "age_days": 2.3,
+        "age_days": 2.7,
         "format": "short",
         "topic": "Other",
         "grade": "weak",
@@ -733,7 +764,7 @@
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 1,
+        "comparison_views": 0,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -744,20 +775,20 @@
         "id": "e7y3AyWEQyM",
         "title": "UK military weakness: Top chief warns of 2027 gap as NATO… | 15 December 2026, 06:02 UTC #Shorts",
         "published_at": "2026-12-15T06:02:48Z",
-        "age_days": 2.3,
+        "age_days": 2.7,
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 9.8,
-        "views": 23,
+        "views_per_day": 8.8,
+        "views": 24,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 0,
-        "comparison_views": 23,
-        "watch_minutes": 0.0,
-        "average_view_duration": 0.0,
-        "average_view_percentage": 0.0,
+        "analytics_views": 11,
+        "comparison_views": 11,
+        "watch_minutes": 1.0,
+        "average_view_duration": 20.0,
+        "average_view_percentage": 37.0,
         "subscribers_gained": 0,
         "subscribers_lost": 0
       },
@@ -765,7 +796,7 @@
         "id": "kAAItGq6BpY",
         "title": "Arsenal Premier League Lead Reaches Six Points After… | UK NOW | 14 December 2026, 05:53 UTC",
         "published_at": "2026-12-14T09:45:42Z",
-        "age_days": 3.2,
+        "age_days": 3.6,
         "format": "short",
         "topic": "Sport",
         "grade": "weak",
@@ -786,17 +817,17 @@
         "id": "R35j3KVffFU",
         "title": "Arsenal Premier League Lead Reaches Six Points After… | 14 December 2026, 05:53 UTC #Shorts",
         "published_at": "2026-12-14T09:45:40Z",
-        "age_days": 3.2,
+        "age_days": 3.6,
         "format": "short",
         "topic": "Sport",
         "grade": "strong",
-        "views_per_day": 5.3,
+        "views_per_day": 4.7,
         "views": 17,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 14,
-        "comparison_views": 14,
+        "analytics_views": 15,
+        "comparison_views": 15,
         "watch_minutes": 0.0,
         "average_view_duration": 8.0,
         "average_view_percentage": 30.4,
@@ -807,11 +838,11 @@
         "id": "5WxkvaMHwBo",
         "title": "UK Energy Shift: BP Sells North Sea Assets After 60 Years | UK NOW | 14 December 2026, 06:31 UTC",
         "published_at": "2026-12-14T07:12:01Z",
-        "age_days": 3.3,
+        "age_days": 3.7,
         "format": "landscape",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 2.7,
+        "views_per_day": 2.4,
         "views": 9,
         "likes": 0,
         "comments": 0,
@@ -828,20 +859,20 @@
         "id": "Q2duSqvOJXc",
         "title": "UK Energy Shift: BP Sells North Sea Assets After 60 Years | 14 December 2026, 06:31 UTC #Shorts",
         "published_at": "2026-12-14T07:09:34Z",
-        "age_days": 3.3,
+        "age_days": 3.7,
         "format": "short",
         "topic": "Other",
-        "grade": "strong",
-        "views_per_day": 3.3,
+        "grade": "steady",
+        "views_per_day": 3.0,
         "views": 11,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 7,
-        "comparison_views": 7,
+        "analytics_views": 8,
+        "comparison_views": 8,
         "watch_minutes": 0.0,
-        "average_view_duration": 30.0,
-        "average_view_percentage": 53.9,
+        "average_view_duration": 17.0,
+        "average_view_percentage": 31.7,
         "subscribers_gained": 0,
         "subscribers_lost": 0
       },
@@ -849,20 +880,20 @@
         "id": "7k6zbSWxZoY",
         "title": "Arsenal transfer news: Who is on their eight-player January… | 14 December 2026, 05:39 UTC #Shorts",
         "published_at": "2026-12-14T06:26:17Z",
-        "age_days": 3.3,
+        "age_days": 3.7,
         "format": "short",
         "topic": "Sport",
         "grade": "strong",
-        "views_per_day": 88.8,
+        "views_per_day": 79.3,
         "views": 295,
         "likes": 2,
         "comments": 0,
         "engagement_rate": 0.0068,
-        "analytics_views": 231,
-        "comparison_views": 231,
-        "watch_minutes": 22.0,
+        "analytics_views": 242,
+        "comparison_views": 242,
+        "watch_minutes": 23.0,
         "average_view_duration": 16.0,
-        "average_view_percentage": 61.4,
+        "average_view_percentage": 61.5,
         "subscribers_gained": 0,
         "subscribers_lost": 0
       },
@@ -870,20 +901,20 @@
         "id": "EVv_uB9FnZI",
         "title": "Arsenal transfer news: Who is on their eight-player January… | UK NOW | 14 December 2026, 05:39 UTC",
         "published_at": "2026-12-14T06:26:08Z",
-        "age_days": 3.3,
+        "age_days": 3.7,
         "format": "short",
         "topic": "Sport",
         "grade": "strong",
-        "views_per_day": 3.0,
-        "views": 10,
+        "views_per_day": 3.2,
+        "views": 12,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 8,
-        "comparison_views": 8,
-        "watch_minutes": 6.0,
-        "average_view_duration": 103.0,
-        "average_view_percentage": 99.2,
+        "analytics_views": 10,
+        "comparison_views": 10,
+        "watch_minutes": 8.0,
+        "average_view_duration": 89.0,
+        "average_view_percentage": 86.5,
         "subscribers_gained": 0,
         "subscribers_lost": 0
       },
@@ -891,20 +922,20 @@
         "id": "_llq0pCxw5w",
         "title": "UK bread laws change and the future of the BBC licence fee… | UK NOW | 13 December 2026, 16:08 UTC",
         "published_at": "2026-12-13T20:21:15Z",
-        "age_days": 3.7,
+        "age_days": 4.1,
         "format": "landscape",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 6.1,
+        "views_per_day": 5.6,
         "views": 23,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 20,
-        "comparison_views": 20,
-        "watch_minutes": 1.0,
-        "average_view_duration": 13.0,
-        "average_view_percentage": 2.9,
+        "analytics_views": 22,
+        "comparison_views": 22,
+        "watch_minutes": 2.0,
+        "average_view_duration": 23.0,
+        "average_view_percentage": 5.0,
         "subscribers_gained": 0,
         "subscribers_lost": 0
       },
@@ -912,11 +943,11 @@
         "id": "4QaRgVeXDNM",
         "title": "UK bread laws change and the future of the BBC licence fee… | 13 December 2026, 16:08 UTC #Shorts",
         "published_at": "2026-12-13T20:20:43Z",
-        "age_days": 3.7,
+        "age_days": 4.1,
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 8.3,
+        "views_per_day": 7.5,
         "views": 31,
         "likes": 0,
         "comments": 0,
@@ -933,11 +964,11 @@
         "id": "W2ADl8QA2jU",
         "title": "British Heavyweight Boxing Era Ends as Fury and Joshua Depart  #Shorts",
         "published_at": "2026-12-12T21:17:16Z",
-        "age_days": 4.7,
+        "age_days": 5.1,
         "format": "short",
         "topic": "Sport",
         "grade": "strong",
-        "views_per_day": 27.9,
+        "views_per_day": 25.7,
         "views": 131,
         "likes": 0,
         "comments": 0,
@@ -954,11 +985,11 @@
         "id": "sZ9eW7zsLoU",
         "title": "British Heavyweight Boxing Era Ends as Fury and Joshua… | UK NOW | ",
         "published_at": "2026-12-12T21:16:34Z",
-        "age_days": 4.7,
+        "age_days": 5.1,
         "format": "short",
         "topic": "Sport",
         "grade": "strong",
-        "views_per_day": 2.3,
+        "views_per_day": 2.2,
         "views": 11,
         "likes": 0,
         "comments": 0,
@@ -970,48 +1001,6 @@
         "average_view_percentage": 60.2,
         "subscribers_gained": 0,
         "subscribers_lost": 0
-      },
-      {
-        "id": "JPHGgHXd1p4",
-        "title": "NHS Surgery Water Rules Scrapped in Major UK Policy Shift | UK NOW | 12 December 2026, 09:45 UTC",
-        "published_at": "2026-12-12T09:58:58Z",
-        "age_days": 5.2,
-        "format": "landscape",
-        "topic": "Politics",
-        "grade": "steady",
-        "views_per_day": 1.7,
-        "views": 9,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 8,
-        "comparison_views": 8,
-        "watch_minutes": 0.0,
-        "average_view_duration": 10.0,
-        "average_view_percentage": 2.3,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0
-      },
-      {
-        "id": "36QfFqsrcis",
-        "title": "NHS Surgery Water Rules Scrapped in Major UK Policy Shift | 12 December 2026, 09:45 UTC #Shorts",
-        "published_at": "2026-12-12T09:58:07Z",
-        "age_days": 5.2,
-        "format": "short",
-        "topic": "Politics",
-        "grade": "strong",
-        "views_per_day": 3.9,
-        "views": 20,
-        "likes": 1,
-        "comments": 0,
-        "engagement_rate": 0.05,
-        "analytics_views": 21,
-        "comparison_views": 21,
-        "watch_minutes": 4.0,
-        "average_view_duration": 34.0,
-        "average_view_percentage": 64.9,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0
       }
     ]
   },
@@ -1020,17 +1009,17 @@
       {
         "topic": "Weather",
         "videos": 1,
-        "views": 693
+        "views": 881
       },
       {
         "topic": "Other",
-        "videos": 26,
-        "views": 482
+        "videos": 28,
+        "views": 508
       },
       {
         "topic": "Sport",
         "videos": 6,
-        "views": 465
+        "views": 467
       },
       {
         "topic": "Health",
@@ -1047,11 +1036,11 @@
     "analytics_error": ""
   },
   "recommendations": [
-    "Most-viewed recent topic: Weather (693 views). Keep a broad UK news mix and lead with the strongest story, whatever the topic.",
+    "Most-viewed recent topic: Weather (881 views). Keep a broad UK news mix and lead with the strongest story, whatever the topic.",
     "Use Shorts as the discovery engine: lead with a 2-second true stake, then an open loop and a 45-55 second payoff. Do not make the Short a trailer for the long video.",
     "Comments are under-used. End every Short with one binary prediction question and pin the same question in the first comment.",
     "The fastest YPP path is currently watch hours. Tighten the landscape bulletin to 7-9 minutes, put the strongest UK news story first and cut slow intros.",
-    "Recent data is not reliable enough to change strategy: 42 videos average 40 views. Keep the UK-news-first default and test one variable at a time until the 14-day cohort has at least 5 videos, 100 average views and first-7-day analytics for both windows.",
+    "Recent data is not reliable enough to change strategy: 44 videos average 44 views. Keep the UK-news-first default and test one variable at a time until the 14-day cohort has at least 5 videos, 100 average views and first-7-day analytics for both windows.",
     "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the person, place, team or stakes word, not the channel name.",
     "Title rule: front-load the person/place/team and the consequence in the first 40 characters; use a question only when the video answers it."
   ],
@@ -1093,7 +1082,7 @@
       "Sport-only framing of unrelated news"
     ],
     "performance_lessons": [
-      "“UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC ” worked because views reached 693, well above the 9 median.",
+      "“UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC ” worked because views reached 881, well above the 10 median.",
       "“Arsenal transfer news: Who is on their eight-player January… | 14 December 2026, 05:39 UTC” worked because retention held at 63% against a 20% median.",
       "“November 17, 2025” underperformed because retention held at 29% against a 20% median.",
       "“UK News Today: Government considers new household levy to… | UK NOW | 9 December 2026, 14:” underperformed because retention fell to 13% against a 20% median."

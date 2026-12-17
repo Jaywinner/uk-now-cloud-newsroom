@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:09:30.255831+00:00",
+  "generated_at": "2026-12-17T23:45:56.141644+00:00",
   "analysis_version": 2,
   "status": "ok",
   "reply_error": "",
@@ -58,6 +58,6 @@
     "id": "UCus55O2Fh6OaOPJyFk3HavA",
     "title": "UK NOW"
   },
-  "auto_reply": false,
+  "auto_reply": true,
   "reply_limit": 5
 }
