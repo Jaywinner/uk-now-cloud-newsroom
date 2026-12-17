@@ -16,9 +16,9 @@ jobs:
       - name: Worker route tests
         working-directory: worker
         run: npm test
-      - name: Render server, research and scheduler syntax check
+      - name: Render server, research and dispatch syntax check
         run: node --check server/index.mjs && node --check server/store.mjs && node --check shared/research.mjs && node --check scripts/render_dispatch.mjs
-      - name: Research helper and scheduler tests
+      - name: Research helper and dispatch tests
         run: node --test server/*.test.mjs
       - uses: actions/setup-python@v5
         with:

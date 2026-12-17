@@ -9,7 +9,7 @@ Release; dashboard JSON lives on `main`.
 ## Commands
 
 ```bash
-# Render server, research and scheduler syntax/tests
+# Render server, research and dispatch syntax/tests
 node --check server/index.mjs
 node --check server/store.mjs
 node --check shared/research.mjs
@@ -96,11 +96,10 @@ python scripts/generate_narration.py
   `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
   they are missing. Defaults: `landscape,vertical`, `public` from the growth
   brief, long-form at 06:00 and 18:00 UTC and Shorts at 06:00, 12:00 and 18:00
-  UTC (five uploads: two long-form and three Shorts). A Render cron job
-  (`scripts/render_dispatch.mjs`, defined in `render.yaml`) dispatches at 05:00,
-  11:00 and 17:00 UTC. The workflow is also scheduled four times per slot
-  (03:00–05:00, 09:00–11:00 and 15:00–17:00 UTC) to absorb GitHub scheduler
-  delays. The `prepare` job
+  UTC (five uploads: two long-form and three Shorts). The workflow is scheduled
+  four times per slot (03:00–05:00, 09:00–11:00 and 15:00–17:00 UTC) to absorb
+  GitHub scheduler delays. `scripts/render_dispatch.mjs` is an optional manual
+  dispatch helper; Render no longer runs a cron job. The `prepare` job
   checks `frontend/data/videos.json` and `video-history.json` for a video with
   the same slot and today’s date and skips later attempts. The workflow targets
   the 06:00, 12:00 and 18:00 upload slots and uploads every rendered video
@@ -113,7 +112,7 @@ python scripts/generate_narration.py
   the separate schedules; `YOUTUBE_UPLOAD_HOURS` remains the landscape fallback.
   Set a schedule to `*` to upload every scheduled run (then
   `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence); keep the
-  Render cron job and four-attempt GitHub fallback unless the YouTube quota is
+  four-attempt GitHub schedule unless the YouTube quota is
   raised. The `prepare` job is the idempotency guard: it reads
   `frontend/data/videos.json` and `video-history.json` and skips a slot that
   already has a video for today. A manual dashboard upload sets

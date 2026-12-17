@@ -55,9 +55,9 @@ detail.
   `en-GB`, and the description carries the AI disclosure and sources.
 - YouTube uploads default to **public** through the growth brief, with **two long-form
   editions** (06:00 and 18:00 UTC) and **three Shorts** (06:00, 12:00 and 18:00 UTC).
-  Each rendered video uploads immediately. A Render cron job dispatches at 05:00,
-  11:00 and 17:00 UTC; the workflow also retries each slot four times (03:00–05:00,
-  09:00–11:00 and 15:00–17:00 UTC). The midday slot renders the Short only. Set
+  Each rendered video uploads immediately. GitHub Actions retries each slot four
+  times (03:00–05:00, 09:00–11:00 and 15:00–17:00 UTC), so no paid Render cron job
+  is needed. The midday slot renders the Short only. Set
   `YOUTUBE_PRIVACY_STATUS=private` when you need a human publishing gate.
 
 ## Comments and community
@@ -138,8 +138,8 @@ Each video should contain:
 The vertical is the **Shorts and traffic format**. The landscape is the long-form
 8-10 minute bulletin with 8 stories, key points and a why-it-matters line. That is the
 format that can build watch time. The default schedule is two long-form editions and
-three Shorts per day, triggered by the Render cron job and four GitHub attempts per
-slot for the 06:00, 12:00 and 18:00 slots. The midday slot is Short-only; the other
+three Shorts per day, triggered by four GitHub attempts per slot for the 06:00,
+12:00 and 18:00 slots. The midday slot is Short-only; the other
 two render both formats, so every rendered video is uploaded immediately. Each Short
 must use a different story and the same human review as the long-form. If the channel is new, reduce to one long-form and one Short until there is
 an audience.

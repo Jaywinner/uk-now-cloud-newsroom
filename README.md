@@ -9,7 +9,7 @@ A mobile-first, auto-publishing UK news production system with a post-publish re
 - The Render service stores approval decisions and job records in a local JSON file at `UKNOW_DATA_DIR`; see the Render section for the free-plan caveat.
 - The Research desk can search a UK publication date range, verify each publisher's own date, choose a specific story, or let Gemini rank the best stories for reach and engagement. It dispatches a focused research video with a matching Short.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
-- YouTube upload is optional. With OAuth credentials, the workflow publishes each rendered video to your channel immediately; without them, it skips the upload and keeps the dashboard and release working. Production has two triggers: a Render cron job at 05:00, 11:00 and 17:00 UTC, and a four-attempt GitHub schedule for each slot (03:00, 03:40, 04:20 and 05:00 UTC for the morning; 09:00, 09:40, 10:20 and 11:00 for midday; 15:00, 15:40, 16:20 and 17:00 for evening). The first successful trigger publishes; later attempts detect the slot and skip. The midday slot is Short-only. That is two long-form editions plus three Shorts per day, public by default and marked as synthetic media.
+- YouTube upload is optional. With OAuth credentials, the workflow publishes each rendered video to your channel immediately; without them, it skips the upload and keeps the dashboard and release working. Production is triggered entirely by GitHub Actions: four attempts per slot (03:00, 03:40, 04:20 and 05:00 UTC for the morning; 09:00, 09:40, 10:20 and 11:00 for midday; 15:00, 15:40, 16:20 and 17:00 for evening). The first successful trigger publishes; later attempts detect the slot and skip. The midday slot is Short-only. That is two long-form editions plus three Shorts per day, public by default and marked as synthetic media.
 - The vertical Short is built for retention: a two-second hook, an open loop, up to three 10-14 second chapters, a next-story tease, and a Shorts-safe text card that stays above YouTube's bottom controls and left of the right-hand action rail. The daily Short targets 40-55 seconds and uses its own short title, thumbnail text, intro, comment question and outro instead of the long bulletin copy. It renders at 1080x1920 with a bundled Inter typeface and CRF 12 so on-screen text stays sharp after YouTube re-encodes it.
 - The daily edition is UK-news-first: current BBC News, Sky News, politics, economy, health, local, technology, weather and sport stories are ranked together, with sport capped at two stories per edition so it informs the mix without taking over. BBC Sport and Sky Sports are still collected, and Google Trends search demand is used to sharpen hooks and tags. The growth agent closes the loop from YouTube performance back into story selection and metadata.
 - RSS images are off by default. The videos use original animated category visuals, and the public stories JSON contains headlines, sources and links only. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images.
@@ -41,22 +41,22 @@ flowchart LR
 ├── remotion/            # landscape + vertical compositions
 ├── scripts/             # data updates, approval automation and Render dispatch
 ├── worker/              # optional Cloudflare Worker backend
-├── render.yaml          # Render Blueprint: web service + cron scheduler
+├── render.yaml          # Render Blueprint: free dashboard/API web service
 └── .github/workflows/   # daily production, growth agent, approvals, CI
 ```
 
 ## Deploy on Render
 
-`render.yaml` defines a Node web service for the dashboard, API and research desk, plus a Render cron job that dispatches production at 05:00, 11:00 and 17:00 UTC. Video rendering and YouTube uploads still run in GitHub Actions.
+`render.yaml` defines only the free Node web service for the dashboard, API and research desk. Production scheduling, video rendering and YouTube uploads run in GitHub Actions, so no paid Render cron job is needed.
 
 1. Push this repository to GitHub.
 2. In Render, choose **New → Blueprint**, connect the repository, and apply `render.yaml`.
-3. Set `GITHUB_TOKEN` on **both** the `uk-now-newsroom` web service and the `uk-now-scheduler` cron job. Use a fine-grained token with **Actions: write** and **Contents: read** for this repository. Add `GEMINI_API_KEY` to the web service if you want Gemini to rank research picks; without it the dashboard uses the deterministic growth score. Render generates `ADMIN_TOKEN` for the web service; copy its value from the environment settings.
+3. Set `GITHUB_TOKEN` on the `uk-now-newsroom` web service. Use a fine-grained token with **Actions: write** and **Contents: read** for this repository. Add `GEMINI_API_KEY` to the web service if you want Gemini to rank research picks; without it the dashboard uses the deterministic growth score. Render generates `ADMIN_TOKEN` for the web service; copy its value from the environment settings.
 4. Deploy and open the Render URL. Sign in with `ADMIN_TOKEN`.
 
-The cron job runs `node scripts/render_dispatch.mjs`. It derives the 06:00, 12:00 or 18:00 slot from the UTC hour and dispatches `daily.yml` with `scheduled_slot`. The workflow's `prepare` job checks `frontend/data/videos.json` and `video-history.json` for a video with the same slot and today’s date; later triggers skip when the slot is already published. GitHub also retries each slot four times as a free fallback, so a delayed GitHub run cannot create a duplicate.
+GitHub Actions runs `daily.yml` four times per slot. The workflow's `prepare` job checks `frontend/data/videos.json` and `video-history.json` for a video with the same slot and today’s date; later attempts skip when the slot is already published. The optional `scripts/render_dispatch.mjs` helper can dispatch a slot manually with `GITHUB_TOKEN`, but Render no longer runs it.
 
-Render cron jobs have a minimum monthly charge of about $1. The web service can stay on the free plan.
+The web service can stay on Render's free plan. There is no Render cron job and no Render scheduler charge.
 
 Render injects a `render`-mode `config.js`; the dashboard reads JSON from `main` on GitHub, so daily data commits do not need a Render deploy. It also serves `/data/*` for local use and exposes `/api/health`, `/api/decisions`, `/api/approve`, `/api/run`, `/api/research`, `/api/research/pick`, `/api/research/run` and `/api/youtube`. The browser never sees `GITHUB_TOKEN` or `GEMINI_API_KEY`.
 
@@ -151,7 +151,7 @@ The JSON fetch is cache-busted with a query string. The `latest` release only ke
 
 ## Free-plan notes
 
-- **Render Free:** the dashboard/API web service can run on the free plan, but it spins down after inactivity. The scheduler cron job has a minimum monthly charge of about $1. The videos are served by GitHub, not Render, which keeps bandwidth low. Check Render's current pricing before relying on the free plan.
+- **Render Free:** the dashboard/API web service can run on the free plan, but it spins down after inactivity. Scheduling, video rendering and YouTube uploads run in GitHub Actions, so no Render cron job or scheduler charge is needed. The videos are served by GitHub, not Render, which keeps bandwidth low. Check Render's current pricing before relying on the free plan.
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
 - **GitHub Releases:** the latest two MP4s are public release assets. No extra account or storage charge. GitHub's fair-use and release limits still apply.
 - **Gemini:** preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas; if Gemini TTS is rate-limited, the calm Edge neural fallback keeps the edition running.
@@ -171,8 +171,8 @@ Free tiers change. Verify current terms before a production launch.
 - The vertical is the Shorts format. The landscape is the long-form 8-10 minute bulletin, which is the format that can build 4,000 watch hours. Keep the human review after publish; the long-form script is AI-assisted and must be checked. Set `YOUTUBE_PRIVACY_STATUS=private` for pre-publish review. The three-run schedule matches the five daily uploads, so no rendered video waits for a later upload window. See `docs/youtube-compliance.md`.
 - YouTube does not let an ordinary channel restrict viewing to the UK. Set your country of residence truthfully; target UK viewers with British English, UK topics, GBP and UK times, then measure the UK share in YouTube Analytics. See `docs/youtube-compliance.md`.
 - AI-assisted production is disclosed on screen, in the YouTube description and through the API `containsSyntheticMedia` flag. Keep the disclosure; do not describe the videos as human-written or human-presented.
-- The `Start news production` button dispatches `daily.yml` through the Render server and records a job. It needs `GITHUB_TOKEN` with **Actions: write**. Production is triggered by the Render cron job at 05:00, 11:00 and 17:00 UTC, with four GitHub attempts per slot as a fallback; the Actions tab and the dashboard button remain the fallback for an immediate edition.
-- GitHub Actions scheduled jobs can be delayed or dropped, so production also has a Render cron job and four GitHub attempts per slot. The first successful trigger wins; later attempts skip when `videos.json` or `video-history.json` already has a video for that slot today. The workflow targets the 06:00, 12:00 and 18:00 upload slots, and the uploader keeps a one-hour grace window as a second line of defence. YouTube uploads default to long-form at 06:00 and 18:00 UTC and Shorts at 06:00, 12:00 and 18:00 UTC.
+- The `Start news production` button dispatches `daily.yml` through the Render server and records a job. It needs `GITHUB_TOKEN` with **Actions: write**. Production is triggered by four GitHub Actions attempts per slot; the Actions tab and the dashboard button remain available for an immediate edition.
+- GitHub Actions scheduled jobs can be delayed or dropped, so production has four attempts per slot. The first successful trigger wins; later attempts skip when `videos.json` or `video-history.json` already has a video for that slot today. The workflow targets the 06:00, 12:00 and 18:00 upload slots, and the uploader keeps a one-hour grace window as a second line of defence. YouTube uploads default to long-form at 06:00 and 18:00 UTC and Shorts at 06:00, 12:00 and 18:00 UTC.
 - The dashboard shows the latest edition. The `latest` release assets are replaced on every run.
 
 ## Optional modes
@@ -300,7 +300,7 @@ YouTube deprecated and now clears `recordingDetails.locationDescription` and `re
    - `YOUTUBE_LANDSCAPE_UPLOAD_HOURS`: `6,18` (default; two long-form editions per day) or a comma list of UTC hours. `YOUTUBE_UPLOAD_HOURS` is still read as a fallback.
    - `YOUTUBE_SHORTS_UPLOAD_HOURS`: `6,12,18` (default; three Shorts per day) or a comma list of UTC hours. Set `*` to upload a Short on every scheduled run.
    - `YOUTUBE_UPLOAD_HOURS`: legacy fallback for the landscape schedule; set `*` to upload landscape on every scheduled run.
-   - `YOUTUBE_UPLOAD_EVERY_HOURS`: only used when the selected format's hours are `*`; default `2`. Use `4` to reduce. Keep the Render cron job and the four-attempt GitHub fallback unless you raise the YouTube quota; the workflow targets the 06:00, 12:00 and 18:00 upload slots and keeps a one-hour grace window for delayed runs.
+   - `YOUTUBE_UPLOAD_EVERY_HOURS`: only used when the selected format's hours are `*`; default `2`. Use `4` to reduce. Keep the four-attempt GitHub schedule unless you raise the YouTube quota; the workflow targets the 06:00, 12:00 and 18:00 upload slots and keeps a one-hour grace window for delayed runs.
    - `YOUTUBE_SYNTHETIC_MEDIA`: `true` (default). Keep it true so the upload sets YouTube's synthetic-media disclosure.
    - `YOUTUBE_PLAYLIST_ENABLED`: `true` (default). Set `false` to stop creating daily playlists.
    - `YOUTUBE_PLAYLIST_PRIVACY`: `public` (default), `unlisted` or `private`.
@@ -406,7 +406,7 @@ Approval script tests:
 python -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-Worker tests and Render scheduler syntax:
+Worker tests and optional dispatch helper syntax:
 
 ```bash
 cd worker && npm test

@@ -1,3 +1,4 @@
+// Optional manual dispatch helper. GitHub Actions owns the production schedule.
 const DEFAULT_REPO = "Jaywinner/uk-now-cloud-newsroom";
 const DEFAULT_WORKFLOW = "daily.yml";
 const DEFAULT_BRANCH = "main";
@@ -42,7 +43,7 @@ export async function main({ now = new Date(), argv = process.argv, env = proces
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   main().catch((error) => {
-    console.error(`UK NOW Render dispatch failed: ${error.message}`);
+    console.error(`UK NOW production dispatch failed: ${error.message}`);
     process.exitCode = 1;
   });
 }

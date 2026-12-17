@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { dispatchProduction, slotForHour } from "../scripts/render_dispatch.mjs";
 
-test("slotForHour maps the Render cron times", () => {
+test("slotForHour maps the production slot times", () => {
   assert.equal(slotForHour(5), "6");
   assert.equal(slotForHour(11), "12");
   assert.equal(slotForHour(17), "18");

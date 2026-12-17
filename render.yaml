@@ -30,21 +30,3 @@ services:
         sync: false
       - key: UKNOW_DATA_DIR
         value: /tmp/uknow-data
-  - type: cron
-    name: uk-now-scheduler
-    runtime: node
-    region: frankfurt
-    schedule: "0 5,11,17 * * *"
-    buildCommand: npm install --omit=dev
-    startCommand: node scripts/render_dispatch.mjs
-    envVars:
-      - key: NODE_VERSION
-        value: "20.11.1"
-      - key: GITHUB_REPO
-        value: Jaywinner/uk-now-cloud-newsroom
-      - key: GITHUB_BRANCH
-        value: main
-      - key: GITHUB_WORKFLOW
-        value: daily.yml
-      - key: GITHUB_TOKEN
-        sync: false
