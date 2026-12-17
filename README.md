@@ -1,20 +1,20 @@
 # UK NOW — Cloud Newsroom MVP
 
-A mobile-first, auto-publishing UK news production system with a post-publish review queue, running on free GitHub, Netlify or Render services.
+A mobile-first, auto-publishing UK news production system with a post-publish review queue, running on free GitHub and Render services.
 
 ## What this does
 
 - GitHub Actions collects UK news, drafts a script, renders a long-form landscape briefing and a vertical short, and publishes them.
-- Netlify hosts the responsive newsroom dashboard and a serverless API for login, approvals, one-click production dispatch and YouTube requests. A small Node server (`server/index.mjs`) provides the same dashboard, API and research desk on Render.
-- Netlify Blobs stores approval decisions and job records on Netlify. The Render service uses a local JSON file at `UKNOW_DATA_DIR`; see the Render section for the free-plan caveat.
+- Render hosts the responsive newsroom dashboard and the Node API (`server/index.mjs`) for login, approvals, one-click production dispatch and YouTube requests.
+- The Render service stores approval decisions and job records in a local JSON file at `UKNOW_DATA_DIR`; see the Render section for the free-plan caveat.
 - The Research desk can search a UK publication date range, verify each publisher's own date, choose a specific story, or let Gemini rank the best stories for reach and engagement. It dispatches a focused research video with a matching Short.
 - A `latest` GitHub Release holds the latest two MP4s as assets. GitHub serves them inline, with range requests.
-- YouTube upload is optional. With OAuth credentials, the workflow publishes each rendered video to your channel immediately; without them, it skips the upload and keeps the dashboard and release working. Production has two triggers: a Netlify scheduled function at 05:00, 11:00 and 17:00 UTC when the site is deployed with `GITHUB_TOKEN`, and a four-attempt GitHub schedule for each slot (03:00, 03:40, 04:20 and 05:00 UTC for the morning; 09:00, 09:40, 10:20 and 11:00 for midday; 15:00, 15:40, 16:20 and 17:00 for evening). The first successful trigger publishes; later attempts detect the slot and skip. The midday slot is Short-only. That is two long-form editions plus three Shorts per day, public by default and marked as synthetic media.
+- YouTube upload is optional. With OAuth credentials, the workflow publishes each rendered video to your channel immediately; without them, it skips the upload and keeps the dashboard and release working. Production has two triggers: a Render cron job at 05:00, 11:00 and 17:00 UTC, and a four-attempt GitHub schedule for each slot (03:00, 03:40, 04:20 and 05:00 UTC for the morning; 09:00, 09:40, 10:20 and 11:00 for midday; 15:00, 15:40, 16:20 and 17:00 for evening). The first successful trigger publishes; later attempts detect the slot and skip. The midday slot is Short-only. That is two long-form editions plus three Shorts per day, public by default and marked as synthetic media.
 - The vertical Short is built for retention: a two-second hook, an open loop, up to three 10-14 second chapters, a next-story tease, and a Shorts-safe text card that stays above YouTube's bottom controls and left of the right-hand action rail. The daily Short targets 40-55 seconds and uses its own short title, thumbnail text, intro, comment question and outro instead of the long bulletin copy. It renders at 1080x1920 with a bundled Inter typeface and CRF 12 so on-screen text stays sharp after YouTube re-encodes it.
 - The daily edition is UK-news-first: current BBC News, Sky News, politics, economy, health, local, technology, weather and sport stories are ranked together, with sport capped at two stories per edition so it informs the mix without taking over. BBC Sport and Sky Sports are still collected, and Google Trends search demand is used to sharpen hooks and tags. The growth agent closes the loop from YouTube performance back into story selection and metadata.
 - RSS images are off by default. The videos use original animated category visuals, and the public stories JSON contains headlines, sources and links only. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images.
-- The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Netlify deploys.
-- The only required Netlify setting is `ADMIN_TOKEN`, a password you choose.
+- The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Render deploys.
+- The only required Render setting is `ADMIN_TOKEN`, a password you choose.
 - Gemini is preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS; if Gemini TTS is rate-limited, the pipeline falls back to the calm Edge neural voice.
 
 ## Architecture
@@ -25,58 +25,42 @@ flowchart LR
   B --> C[Remotion<br/>landscape + vertical]
   C --> D[latest release<br/>MP4 assets]
   B --> E[main branch<br/>frontend/data JSON]
-  E --> F[Netlify dashboard]
+  E --> F[Render dashboard]
   D --> F
-  F --> G[Netlify Function<br/>login + approvals]
-  G --> H[(Netlify Blobs)]
+  F --> G[Render Node API<br/>login + approvals]
   E --> G
-  E --> H2[Render<br/>Node server]
-  H2 --> H3[(local JSON)]
+  G --> H[(local JSON)]
 ```
 
 ```text
 .
 ├── frontend/            # static dashboard, PWA, legal pages and data JSON
-├── netlify/functions/   # serverless API (auth, approvals, job records)
 ├── server/              # Render dashboard/API server + local decision store
-├── shared/              # research RSS/article helpers used by Netlify + Render
+├── shared/              # research RSS/article helpers
 ├── pipeline/            # RSS collection + optional Gemini script
 ├── remotion/            # landscape + vertical compositions
-├── scripts/             # data updates + approval automation
+├── scripts/             # data updates, approval automation and Render dispatch
 ├── worker/              # optional Cloudflare Worker backend
-├── render.yaml          # Render Blueprint for the dashboard/API service
+├── render.yaml          # Render Blueprint: web service + cron scheduler
 └── .github/workflows/   # daily production, growth agent, approvals, CI
 ```
 
-## Deploy in four steps
-
-No database, storage bucket, Worker, or resource ID.
-
-1. **Create a Netlify site.** Sign in with GitHub, choose **Add new site → Import an existing project**, and select this repository. Netlify reads `netlify.toml` automatically: it publishes `frontend` and deploys the function from `netlify/functions`. There is no build command.
-2. **Set the admin password.** In Netlify, open **Site configuration → Environment variables** and add `ADMIN_TOKEN`. A long random value is safest; for a private MVP, `admin` works but is weak. Add `GEMINI_API_KEY` there too if you want Gemini to rank the AI picks on the Research desk.
-3. **Deploy.** Netlify installs `@netlify/blobs` and deploys the site. Open the Netlify URL on your phone and sign in with `ADMIN_TOKEN`.
-4. **Run production.** Two triggers keep the edition on time: a Netlify scheduled function at 05:00, 11:00 and 17:00 UTC when the Netlify site is deployed with `GITHUB_TOKEN`, and a four-attempt GitHub schedule for each slot. The first successful trigger publishes; later attempts skip. The midday slot is Short-only; the other two produce the landscape bulletin and the Short. To make an immediate edition, open **Actions → UK NOW Daily Newsroom → Run workflow**. Add the repository secret `GEMINI_API_KEY` first for the Gemini script and voice; without it, the headline fallback is used but narration will not run.
-
-   The Netlify function is `netlify/functions/scheduled-production.mjs`; it uses the same `GITHUB_TOKEN` as the dashboard’s dispatch button, so keep the Netlify site deployed. The GitHub retry schedule is in `.github/workflows/daily.yml`; its `prepare` job checks `frontend/data/videos.json` and `video-history.json` for a video with the same slot and today’s date and skips when the slot is already published. GitHub can delay scheduled jobs, which is why each slot has four attempts. The Actions tab remains the manual fallback.
-
-After the first run, the dashboard shows the edition. On Android Chrome use **Add to Home screen**; on iPhone Safari use **Share → Add to Home Screen**.
-
-The first production run creates the `latest` GitHub Release automatically. Do not delete it.
-
-If you rename the repository or fork it, update `REPO` in `frontend/config.js` to the new `owner/repo`.
-
 ## Deploy on Render
 
-`render.yaml` defines a free Node web service for the dashboard, API and research desk. Production still runs in GitHub Actions, so the video rendering and YouTube uploads keep the same free pipeline.
+`render.yaml` defines a Node web service for the dashboard, API and research desk, plus a Render cron job that dispatches production at 05:00, 11:00 and 17:00 UTC. Video rendering and YouTube uploads still run in GitHub Actions.
 
 1. Push this repository to GitHub.
 2. In Render, choose **New → Blueprint**, connect the repository, and apply `render.yaml`.
-3. Set `GITHUB_TOKEN` as a secret environment variable. Use a fine-grained token with **Actions: write** and **Contents: read** for this repository. Add `GEMINI_API_KEY` if you want Gemini to rank research picks; without it the dashboard uses the deterministic growth score. Render generates `ADMIN_TOKEN`; copy its value from the environment settings.
+3. Set `GITHUB_TOKEN` on **both** the `uk-now-newsroom` web service and the `uk-now-scheduler` cron job. Use a fine-grained token with **Actions: write** and **Contents: read** for this repository. Add `GEMINI_API_KEY` to the web service if you want Gemini to rank research picks; without it the dashboard uses the deterministic growth score. Render generates `ADMIN_TOKEN` for the web service; copy its value from the environment settings.
 4. Deploy and open the Render URL. Sign in with `ADMIN_TOKEN`.
+
+The cron job runs `node scripts/render_dispatch.mjs`. It derives the 06:00, 12:00 or 18:00 slot from the UTC hour and dispatches `daily.yml` with `scheduled_slot`. The workflow's `prepare` job checks `frontend/data/videos.json` and `video-history.json` for a video with the same slot and today’s date; later triggers skip when the slot is already published. GitHub also retries each slot four times as a free fallback, so a delayed GitHub run cannot create a duplicate.
+
+Render cron jobs have a minimum monthly charge of about $1. The web service can stay on the free plan.
 
 Render injects a `render`-mode `config.js`; the dashboard reads JSON from `main` on GitHub, so daily data commits do not need a Render deploy. It also serves `/data/*` for local use and exposes `/api/health`, `/api/decisions`, `/api/approve`, `/api/run`, `/api/research`, `/api/research/pick`, `/api/research/run` and `/api/youtube`. The browser never sees `GITHUB_TOKEN` or `GEMINI_API_KEY`.
 
-The Blueprint ignores `frontend/data/**` in its build filter, so daily data commits do not restart the service; code changes still deploy automatically. `UKNOW_DATA_DIR` defaults to `/tmp/uknow-data` on the free plan. That directory is ephemeral: approval decisions reset when the service restarts or redeploys. For durable decisions, attach a Render disk and set `UKNOW_DATA_DIR` to the mount path, or keep using Netlify Blobs. The free service also spins down after inactivity, so the first request can be slow.
+The Blueprint ignores `frontend/data/**` in its build filter, so daily data commits do not restart the service; code changes still deploy automatically. `UKNOW_DATA_DIR` defaults to `/tmp/uknow-data` on the free plan. That directory is ephemeral: approval decisions reset when the service restarts or redeploys. For durable decisions, attach a Render disk and set `UKNOW_DATA_DIR` to the mount path. The free service also spins down after inactivity, so the first request can be slow.
 
 The optional overrides are `GITHUB_REPO` (default `Jaywinner/uk-now-cloud-newsroom`), `GITHUB_BRANCH` (default `main`) and `GITHUB_WORKFLOW` (default `daily.yml`).
 
@@ -95,13 +79,13 @@ A specific article URL produces a focused 2-4 minute landscape explainer and a f
 
 The same controls are available as manual workflow inputs: `research_query`, `research_url`, `research_title`, `research_summary`, `research_from`, `research_to` and `research_stories` (a JSON array of `{title, url, source, summary, published_date}` objects). They set `UKNOW_RESEARCH_QUERY`, `UKNOW_RESEARCH_URL`, `UKNOW_RESEARCH_TITLE`, `UKNOW_RESEARCH_SUMMARY`, `UKNOW_RESEARCH_FROM`, `UKNOW_RESEARCH_TO` and `UKNOW_RESEARCH_STORIES` for `pipeline/run.py`. Leave them empty for the normal daily bulletin. Date verification needs no extra API key; AI ranking uses `GEMINI_API_KEY` when it is available.
 
-The Node and Netlify APIs authenticate the research endpoints with `ADMIN_TOKEN`. `GET /api/research` accepts `q`, `url`, `from` and `to`; `POST /api/research/pick` accepts `{results, query}` and returns ranked picks; `POST /api/research/run` accepts `research_stories`, `research_from` and `research_to` as well as the single-story fields. Article fetching rejects non-HTTP targets, localhost and private IP ranges; it still fetches public publisher pages, so review the selected source before publishing.
+The Render API authenticates the research endpoints with `ADMIN_TOKEN`. `GET /api/research` accepts `q`, `url`, `from` and `to`; `POST /api/research/pick` accepts `{results, query}` and returns ranked picks; `POST /api/research/run` accepts `research_stories`, `research_from` and `research_to` as well as the single-story fields. Article fetching rejects non-HTTP targets, localhost and private IP ranges; it still fetches public publisher pages, so review the selected source before publishing.
 
 ## Approving a video
 
 1. Sign in to the dashboard with `ADMIN_TOKEN`.
 2. Tap **Approve** or **Reject** under a video.
-3. The Netlify Function records the decision in Netlify Blobs.
+3. The Render server records the decision in its local JSON store.
 4. Tap **Refresh**. The status and pending count update.
 
 The API uses a timing-safe comparison and rejects requests without the token. The static page and the JSON files are public; the videos are public too. Do not use sensitive or embargoed footage in this mode.
@@ -121,7 +105,7 @@ Add these repository secrets under **Settings → Secrets and variables → Acti
 
 Optional repository variables:
 
-- `UKNOW_DASHBOARD_URL` — the dashboard URL used in the email. It falls back to `NETLIFY_SITE_URL` (variable or secret); set one of them to include the approval button.
+- `UKNOW_DASHBOARD_URL` — the Render dashboard URL used in the email and feedback sync; set it to include the approval button.
 - `APPROVAL_EMAIL_HOURS` — comma-separated UTC hours; defaults to `6,18`. Set `*` to email on every scheduled run.
 - `SMTP_SECURITY` — `starttls`, `ssl` or `none`. It defaults to `ssl` on port 465 and `starttls` otherwise.
 - `SMTP_TIMEOUT` — connection timeout in seconds; defaults to `30`.
@@ -163,11 +147,11 @@ The dashboard fetches:
 
 The JSON fetch is cache-busted with a query string. The `latest` release only keeps the latest edition, so the repository does not accumulate old video files. Earlier JSON versions remain in the `main` history.
 
-`netlify.toml` sets an `ignore` command that skips Netlify builds when only `frontend/data` changes. Scheduled production therefore does not spend Netlify deploy credits.
+`render.yaml` sets `buildFilter.ignoredPaths` for `frontend/data/**`, so daily data commits do not restart the service or trigger a Render deploy.
 
 ## Free-plan notes
 
-- **Netlify Free:** as of late 2026, new accounts receive 300 credits per month. Production deploys cost 15 credits each, bandwidth costs 20 credits/GB, and function compute costs 10 credits/GB-hour. Data-only commits are skipped by the `ignore` command, so a scheduled pipeline does not consume deploy credits. The initial deploy and code changes do. The videos are served by GitHub, not Netlify, which keeps bandwidth low. Check Netlify's current pricing before relying on the free plan.
+- **Render Free:** the dashboard/API web service can run on the free plan, but it spins down after inactivity. The scheduler cron job has a minimum monthly charge of about $1. The videos are served by GitHub, not Render, which keeps bandwidth low. Check Render's current pricing before relying on the free plan.
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
 - **GitHub Releases:** the latest two MP4s are public release assets. No extra account or storage charge. GitHub's fair-use and release limits still apply.
 - **Gemini:** preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas; if Gemini TTS is rate-limited, the calm Edge neural fallback keeps the edition running.
@@ -178,7 +162,7 @@ Free tiers change. Verify current terms before a production launch.
 
 ## Honest MVP limitations
 
-- The dashboard and videos are public in the default Netlify mode. Use the optional Worker backend or a private deployment for embargoed material.
+- The dashboard and videos are public in the default Render mode. Use the optional Worker backend or a private deployment for embargoed material.
 - Without `GEMINI_API_KEY`, the script uses the headline fallback and narration uses the Edge neural voice. The Gemini path gives the richer 8-10 minute long-form.
 - The Remotion composition uses the UK NOW logo, the logo palette (navy, red, blue and white), original animated category visuals, kinetic headlines, a headline ticker and a waveform. Stories show key points and a why-it-matters line instead of repeating the narration, and the intro and outro use visual cards rather than full paragraphs. It is not a photorealistic avatar or lip-sync.
 - RSS images are off by default. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images; otherwise the videos use original gradients, rings and category graphics.
@@ -187,15 +171,15 @@ Free tiers change. Verify current terms before a production launch.
 - The vertical is the Shorts format. The landscape is the long-form 8-10 minute bulletin, which is the format that can build 4,000 watch hours. Keep the human review after publish; the long-form script is AI-assisted and must be checked. Set `YOUTUBE_PRIVACY_STATUS=private` for pre-publish review. The three-run schedule matches the five daily uploads, so no rendered video waits for a later upload window. See `docs/youtube-compliance.md`.
 - YouTube does not let an ordinary channel restrict viewing to the UK. Set your country of residence truthfully; target UK viewers with British English, UK topics, GBP and UK times, then measure the UK share in YouTube Analytics. See `docs/youtube-compliance.md`.
 - AI-assisted production is disclosed on screen, in the YouTube description and through the API `containsSyntheticMedia` flag. Keep the disclosure; do not describe the videos as human-written or human-presented.
-- The `Start news production` button dispatches `daily.yml` through the Netlify function or Render server and records a job. It needs `GITHUB_TOKEN` with **Actions: write**. Production is triggered by the Netlify scheduler at 05:00, 11:00 and 17:00 UTC when the site is deployed, with four GitHub attempts per slot as a fallback; the Actions tab and the dashboard button remain the fallback for an immediate edition.
-- GitHub Actions scheduled jobs can be delayed or dropped, so production also has a Netlify scheduled function and four GitHub attempts per slot. The first successful trigger wins; later attempts skip when `videos.json` or `video-history.json` already has a video for that slot today. The workflow targets the 06:00, 12:00 and 18:00 upload slots, and the uploader keeps a one-hour grace window as a second line of defence. YouTube uploads default to long-form at 06:00 and 18:00 UTC and Shorts at 06:00, 12:00 and 18:00 UTC.
+- The `Start news production` button dispatches `daily.yml` through the Render server and records a job. It needs `GITHUB_TOKEN` with **Actions: write**. Production is triggered by the Render cron job at 05:00, 11:00 and 17:00 UTC, with four GitHub attempts per slot as a fallback; the Actions tab and the dashboard button remain the fallback for an immediate edition.
+- GitHub Actions scheduled jobs can be delayed or dropped, so production also has a Render cron job and four GitHub attempts per slot. The first successful trigger wins; later attempts skip when `videos.json` or `video-history.json` already has a video for that slot today. The workflow targets the 06:00, 12:00 and 18:00 upload slots, and the uploader keeps a one-hour grace window as a second line of defence. YouTube uploads default to long-form at 06:00 and 18:00 UTC and Shorts at 06:00, 12:00 and 18:00 UTC.
 - The dashboard shows the latest edition. The `latest` release assets are replaced on every run.
 
 ## Optional modes
 
 ### GitHub-only fallback
 
-Set `MODE: "github"` in `frontend/config.js`, enable **Settings → Pages → Deploy from a branch → `main` / `frontend`**, and use GitHub Issues for approvals. In this mode the Approve/Reject buttons open a prefilled issue; `.github/workflows/approval.yml` records the decision and closes it. Only the repository owner's issues are accepted. This mode needs no Netlify account, but it has no login and stores approvals in the JSON file.
+Set `MODE: "github"` in `frontend/config.js`, enable **Settings → Pages → Deploy from a branch → `main` / `frontend`**, and use GitHub Issues for approvals. In this mode the Approve/Reject buttons open a prefilled issue; `.github/workflows/approval.yml` records the decision and closes it. Only the repository owner's issues are accepted. This mode needs no Render account, but it has no login and stores approvals in the JSON file.
 
 ### Cloudflare Worker backend
 
@@ -218,14 +202,7 @@ Frontend:
 python3 -m http.server 12000 --directory frontend
 ```
 
-The default Netlify mode reads data from GitHub raw and calls `/api/decisions` on the same origin. For a full local test, use the Netlify CLI:
-
-```bash
-npm install -g netlify-cli
-netlify dev
-```
-
-`netlify dev` serves the static site and the function. Netlify Blobs may require a linked site for local writes; the deployed site is the simplest end-to-end test.
+The default Render mode reads data from GitHub raw and calls `/api/decisions` on the same origin. The `ADMIN_TOKEN=dev PORT=10000 node server/index.mjs` command above serves the dashboard and API together; open `http://localhost:10000`.
 
 Pipeline (no Worker or API needed):
 
@@ -306,7 +283,7 @@ YouTube deprecated and now clears `recordingDetails.locationDescription` and `re
    - `YOUTUBE_LANDSCAPE_UPLOAD_HOURS`: `6,18` (default; two long-form editions per day) or a comma list of UTC hours. `YOUTUBE_UPLOAD_HOURS` is still read as a fallback.
    - `YOUTUBE_SHORTS_UPLOAD_HOURS`: `6,12,18` (default; three Shorts per day) or a comma list of UTC hours. Set `*` to upload a Short on every scheduled run.
    - `YOUTUBE_UPLOAD_HOURS`: legacy fallback for the landscape schedule; set `*` to upload landscape on every scheduled run.
-   - `YOUTUBE_UPLOAD_EVERY_HOURS`: only used when the selected format's hours are `*`; default `2`. Use `4` to reduce. Keep the Netlify schedule and the four-attempt GitHub fallback unless you raise the YouTube quota; the workflow targets the 06:00, 12:00 and 18:00 upload slots and keeps a one-hour grace window for delayed runs.
+   - `YOUTUBE_UPLOAD_EVERY_HOURS`: only used when the selected format's hours are `*`; default `2`. Use `4` to reduce. Keep the Render cron job and the four-attempt GitHub fallback unless you raise the YouTube quota; the workflow targets the 06:00, 12:00 and 18:00 upload slots and keeps a one-hour grace window for delayed runs.
    - `YOUTUBE_SYNTHETIC_MEDIA`: `true` (default). Keep it true so the upload sets YouTube's synthetic-media disclosure.
    - `YOUTUBE_PLAYLIST_ENABLED`: `true` (default). Set `false` to stop creating daily playlists.
    - `YOUTUBE_PLAYLIST_PRIVACY`: `public` (default), `unlisted` or `private`.
@@ -342,7 +319,7 @@ The dashboard has a **Publish to YouTube** panel. Choose **Private**, **Unlisted
 - **Upload latest Short** to upload the current vertical Short.
 - **Upload to YouTube** on any archived edition to upload that specific file.
 
-The dashboard sends the request to the Netlify function, which dispatches the GitHub workflow with the video URL, format, title, privacy and the archive metadata sidecar URL. The sidecar carries the original script, narration timings and thumbnail URLs, so manual archive uploads get the same SEO title, description, chapters, tags, custom thumbnail and daily playlist as automatic uploads. Add `GITHUB_TOKEN` in Netlify (a fine-grained token with **Actions: write** and **Contents: read**) so the function can dispatch the workflow and start productions. `GITHUB_REPO` and `GITHUB_WORKFLOW` are optional overrides.
+The dashboard sends the request to the Render server, which dispatches the GitHub workflow with the video URL, format, title, privacy and the archive metadata sidecar URL. The sidecar carries the original script, narration timings and thumbnail URLs, so manual archive uploads get the same SEO title, description, chapters, tags, custom thumbnail and daily playlist as automatic uploads. Set `GITHUB_TOKEN` in Render (a fine-grained token with **Actions: write** and **Contents: read**) so the server can dispatch the workflow and start productions. `GITHUB_REPO` and `GITHUB_WORKFLOW` are optional overrides.
 
 Archived editions also have a **Watch** button that opens the video in a player, and **Open video** remains for a direct download.
 When a daily playlist was created, the card also shows a **Daily playlist** link.
@@ -351,7 +328,7 @@ When a daily playlist was created, the card also shows a **Daily playlist** link
 
 When you reject a video with a reason, the reason is stored. The workflow syncs recent rejection notes before writing the next script and includes them in the Gemini prompt under **Recent editorial rejection feedback**, so the same mistake is not repeated.
 
-- In Netlify mode, the reason is stored with the decision. Add the Netlify site URL as the repository variable `NETLIFY_SITE_URL` and the admin token as the secret `NETLIFY_ADMIN_TOKEN` so `scripts/sync_feedback.py` can read it.
+- In Render mode, the reason is stored with the decision in the server's local JSON file. Add the Render URL as the repository variable `UKNOW_DASHBOARD_URL` and the admin token as the secret `UKNOW_ADMIN_TOKEN` so `scripts/sync_feedback.py` can read it. Without those values the feedback sync skips and rejection notes stay local.
 - In GitHub mode, the rejection issue body is parsed. The workflow uses its own `GITHUB_TOKEN`; no extra secret is needed.
 - The dashboard **Rejection notes** panel shows the saved reasons.
 
@@ -406,11 +383,11 @@ Approval script tests:
 python -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-Worker tests and Netlify syntax:
+Worker tests and Render scheduler syntax:
 
 ```bash
 cd worker && npm test
-node --check netlify/functions/api.mjs
+node --check scripts/render_dispatch.mjs
 ```
 
 Remotion:
@@ -453,7 +430,7 @@ neural fallback and writes `remotion/public/narration-timings-*.json`.
 
 - Keep `ADMIN_TOKEN` and `GEMINI_API_KEY` private. Never commit `.env`, `.dev.vars` or credentials.
 - Use a long random admin token and rotate it if it is exposed.
-- The Netlify function compares tokens in constant time and rejects unauthenticated requests.
+- The Render server compares tokens in constant time and rejects unauthenticated requests.
 - The default dashboard is public. Do not put sensitive footage in a public repository.
 - The GitHub-only mode accepts approval issues only from the repository owner.
 - The release assets are public by design. Treat the `latest` release as public content.

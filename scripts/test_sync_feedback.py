@@ -5,7 +5,7 @@ import sync_feedback as sf
 
 
 class SyncFeedbackTests(unittest.TestCase):
-    def test_netlify_rejection_reason(self):
+    def test_render_rejection_reason(self):
         payload = {
             "decisions": {
                 "v1": {
@@ -16,12 +16,12 @@ class SyncFeedbackTests(unittest.TestCase):
                 "v2": {"status": "approved"},
             }
         }
-        values = {"NETLIFY_SITE_URL": "https://example.test", "NETLIFY_ADMIN_TOKEN": "token"}
+        values = {"UKNOW_DASHBOARD_URL": "https://example.test", "UKNOW_ADMIN_TOKEN": "token"}
         with (
             mock.patch.object(sf, "env", side_effect=lambda name: values.get(name, "")),
             mock.patch.object(sf, "fetch_json", return_value=payload),
         ):
-            items = sf.netlify_feedback()
+            items = sf.render_feedback()
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["reason"], "Too long")
         self.assertEqual(items[0]["video_id"], "v1")

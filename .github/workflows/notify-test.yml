@@ -25,7 +25,7 @@ jobs:
           SMTP_SECURITY: ${{ vars.SMTP_SECURITY }}
           SMTP_TIMEOUT: ${{ vars.SMTP_TIMEOUT }}
           APPROVAL_EMAIL_HOURS: ${{ vars.APPROVAL_EMAIL_HOURS }}
-          UKNOW_DASHBOARD_URL: ${{ vars.UKNOW_DASHBOARD_URL || vars.NETLIFY_SITE_URL || secrets.NETLIFY_SITE_URL }}
+          UKNOW_DASHBOARD_URL: ${{ vars.UKNOW_DASHBOARD_URL }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_SERVER_URL: ${{ github.server_url }}

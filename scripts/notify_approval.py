@@ -214,7 +214,7 @@ def build_message(videos, dashboard_url="", run_url=""):
 
 
 def dashboard_link():
-    base = env("UKNOW_DASHBOARD_URL") or env("NETLIFY_SITE_URL") or env("RENDER_EXTERNAL_URL")
+    base = env("UKNOW_DASHBOARD_URL") or env("RENDER_EXTERNAL_URL")
     return base.rstrip("/") + "/#videos" if base else ""
 
 

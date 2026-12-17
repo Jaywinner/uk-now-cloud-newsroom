@@ -9,7 +9,7 @@ const WORKFLOW = CONFIG.WORKFLOW || "daily.yml";
 const DATA_BASE =
   QUERY.get("data") ||
   String(CONFIG.DATA_BASE || "").replace(/\/$/, "") ||
-  (MODE === "netlify" ? `https://raw.githubusercontent.com/${REPO}/${BRANCH}/frontend/data` : "");
+  (MODE === "render" ? `https://raw.githubusercontent.com/${REPO}/${BRANCH}/frontend/data` : "");
 let token = sessionStorage.getItem("uknow_token") || "";
 
 const state = {
@@ -61,7 +61,7 @@ function safeUrl(value) {
 }
 
 function dataUrl(path) {
-  if (MODE === "netlify" || MODE === "render") {
+  if (MODE === "render") {
     return `${DATA_BASE}/${path}?v=${Date.now()}`;
   }
   return new URL(path, location.href).href;
@@ -82,8 +82,8 @@ async function fetchOptionalJson(path) {
 }
 
 async function request(path, opts = {}) {
-  const base = MODE === "netlify" || MODE === "render" ? "" : API;
-  if (!base && MODE !== "netlify" && MODE !== "render") {
+  const base = MODE === "render" ? "" : API;
+  if (!base && MODE !== "render") {
     throw new Error("Set API_BASE in frontend/config.js");
   }
   const response = await fetch(base + path, {
@@ -329,7 +329,7 @@ function renderGrowth() {
 
 async function loadGrowth() {
   const path =
-    MODE === "netlify" || MODE === "render"
+    MODE === "render"
       ? "youtube-performance.json"
       : "data/youtube-performance.json";
   state.growth = await fetchOptionalJson(path);
@@ -351,7 +351,7 @@ async function loadGithub() {
   );
 }
 
-async function loadNetlify() {
+async function loadApi() {
   const [stories, videos, history, feedback] = await Promise.all([
     fetchJson("stories.json"),
     fetchJson("videos.json"),
@@ -409,7 +409,7 @@ async function loadData({silent = false} = {}) {
   try {
     if (MODE === "github") await loadGithub();
     else if (MODE === "worker") await loadWorker();
-    else await loadNetlify();
+    else await loadApi();
     await loadGrowth();
     setConnection(MODE === "github" ? "GitHub Pages" : "Live", "live");
     return true;
@@ -923,8 +923,8 @@ async function findResearch() {
   const button = $("researchFindBtn");
   const pickButton = $("researchPickBtn");
   const message = $("researchMessage");
-  if (MODE !== "netlify" && MODE !== "render") {
-    if (message) message.textContent = "The research desk needs the Netlify or Render backend.";
+  if (MODE !== "render") {
+    if (message) message.textContent = "The research desk needs the Render backend.";
     return;
   }
   const query = $("researchQuery")?.value.trim() || "";
@@ -1043,8 +1043,8 @@ function selectResearch(index) {
 async function startResearchRun() {
   const button = $("researchRunBtn");
   const message = $("researchMessage");
-  if (MODE !== "netlify" && MODE !== "render") {
-    if (message) message.textContent = "The research desk needs the Netlify or Render backend.";
+  if (MODE !== "render") {
+    if (message) message.textContent = "The research desk needs the Render backend.";
     return;
   }
   const query = $("researchQuery")?.value.trim() || "";
@@ -1104,8 +1104,8 @@ async function startResearchPicksRun() {
     if (message) message.textContent = "Ask the AI editor to pick stories first.";
     return;
   }
-  if (MODE !== "netlify" && MODE !== "render") {
-    if (message) message.textContent = "The research desk needs the Netlify or Render backend.";
+  if (MODE !== "render") {
+    if (message) message.textContent = "The research desk needs the Render backend.";
     return;
   }
   const runButton = document.querySelector("[data-picks-run]");

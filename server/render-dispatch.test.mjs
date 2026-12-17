@@ -1,12 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { config, dispatchProduction, slotForHour } from "../netlify/functions/scheduled-production.mjs";
+import { dispatchProduction, slotForHour } from "../scripts/render_dispatch.mjs";
 
-test("Netlify registers the scheduler at 05:00, 11:00 and 17:00 UTC", () => {
-  assert.equal(config.schedule, "0 5,11,17 * * *");
-});
-
-test("slotForHour maps the three scheduler times", () => {
+test("slotForHour maps the Render cron times", () => {
   assert.equal(slotForHour(5), "6");
   assert.equal(slotForHour(11), "12");
   assert.equal(slotForHour(17), "18");
@@ -29,6 +25,7 @@ test("dispatchProduction sends the slot to the GitHub workflow", async () => {
     env: {
       GITHUB_TOKEN: "token",
       GITHUB_REPO: "owner/repo",
+      GITHUB_BRANCH: "main",
       GITHUB_WORKFLOW: "daily.yml",
     },
   });
@@ -36,6 +33,7 @@ test("dispatchProduction sends the slot to the GitHub workflow", async () => {
     captured.url,
     "https://api.github.com/repos/owner/repo/actions/workflows/daily.yml/dispatches",
   );
+  assert.equal(JSON.parse(captured.options.body).ref, "main");
   assert.equal(JSON.parse(captured.options.body).inputs.scheduled_slot, "12");
   assert.equal(captured.options.headers.Authorization, "Bearer token");
   assert.equal(url, "https://github.com/owner/repo/actions/workflows/daily.yml");

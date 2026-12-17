@@ -165,8 +165,8 @@ jobs:
         if: ${{ !inputs.upload_video_url }}
         continue-on-error: true
         env:
-          NETLIFY_SITE_URL: ${{ vars.NETLIFY_SITE_URL }}
-          NETLIFY_ADMIN_TOKEN: ${{ secrets.NETLIFY_ADMIN_TOKEN }}
+          UKNOW_DASHBOARD_URL: ${{ vars.UKNOW_DASHBOARD_URL || vars.RENDER_EXTERNAL_URL }}
+          UKNOW_ADMIN_TOKEN: ${{ secrets.UKNOW_ADMIN_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python scripts/sync_feedback.py
@@ -434,7 +434,7 @@ jobs:
           APPROVAL_EMAIL_HOURS: ${{ vars.APPROVAL_EMAIL_HOURS }}
           UKNOW_SCHEDULED_DISPATCH: ${{ (github.event_name == 'schedule' || inputs.scheduled_slot != '') && '1' || '' }}
           UKNOW_EDITION_HOUR: ${{ needs.prepare.outputs.hour }}
-          UKNOW_DASHBOARD_URL: ${{ vars.UKNOW_DASHBOARD_URL || vars.NETLIFY_SITE_URL || secrets.NETLIFY_SITE_URL }}
+          UKNOW_DASHBOARD_URL: ${{ vars.UKNOW_DASHBOARD_URL }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_SERVER_URL: ${{ github.server_url }}

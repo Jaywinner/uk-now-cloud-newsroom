@@ -36,7 +36,7 @@
           <div class="legal-body">
             <h2>1. Scope</h2>
             <p>UK NOW is a private editorial tool for collecting UK news, checking publication dates, drafting scripts with AI, rendering video, reviewing cuts and publishing to YouTube. This policy explains how personal data is handled when you use the dashboard, the API or the production workflow.</p>
-            <p>It does not cover YouTube, Google, GitHub, Netlify, Render, Bing, your email provider or any publisher website. Those services have their own privacy policies. The dashboard shell, published JSON files and rendered videos may be publicly reachable depending on how this deployment is configured.</p>
+            <p>It does not cover YouTube, Google, GitHub, Render, Bing, your email provider or any publisher website. Those services have their own privacy policies. The dashboard shell, published JSON files and rendered videos may be publicly reachable depending on how this deployment is configured.</p>
 
             <h2>2. Who is responsible</h2>
             <p>The person or organisation that deploys and administers this newsroom is the data controller for personal data processed through it. UK NOW is the name of the newsroom product, not a separate company. The operator decides why and how the data is used and is responsible for answering data requests.</p>
@@ -44,8 +44,8 @@
             <h2>3. What we collect</h2>
             <ul>
               <li><strong>Access token and session.</strong> The admin token you enter is kept in your browser's <code>sessionStorage</code> and sent to the API as a bearer token. It is removed when you sign out or close the browser session. UK NOW does not set the token as a cookie.</li>
-              <li><strong>Editorial decisions.</strong> When you approve or reject an edition, the API stores the video ID, the decision, the decision time and any optional rejection note. On Netlify this is kept in Netlify Blobs. On Render it is kept in a local JSON file at the configured data directory.</li>
-              <li><strong>Production requests and job records.</strong> The dashboard may store the editorial focus, research query, article URL, date range, selected story metadata, request time, status and GitHub run URL. Netlify stores job records in Blobs; the Render server may keep only the approval file.</li>
+              <li><strong>Editorial decisions.</strong> When you approve or reject an edition, the API stores the video ID, the decision, the decision time and any optional rejection note. It is kept in a local JSON file at the configured data directory on the Render server.</li>
+              <li><strong>Production requests and job records.</strong> The dashboard may store the editorial focus, research query, article URL, date range, selected story metadata, request time, status and GitHub run URL. The Render server stores job records and approvals in its local data file.</li>
               <li><strong>Research and publishing content.</strong> Search terms, article URLs, titles, summaries, publisher dates, scripts, narration, video files and YouTube metadata are processed to produce and publish an edition. Research queries and article URLs are sent to Bing News, Google News and the relevant publisher. Selected titles and summaries are sent to Google's Gemini API when AI ranking, scripting or narration is enabled. Production files and metadata are sent to GitHub and, when enabled, YouTube.</li>
               <li><strong>Technical data.</strong> Hosting providers may log IP address, browser or device information, request time, requested URL, response status and error details for security, diagnostics and abuse prevention. Loading Google Fonts also makes a request to Google.</li>
               <li><strong>Optional email alerts.</strong> If the operator configures approval emails, email addresses and message metadata are processed by the configured SMTP provider.</li>
@@ -66,7 +66,7 @@
             <h2>5. Who we share it with</h2>
             <p>We do not sell personal data. We share only what is needed with:</p>
             <ul>
-              <li><strong>Hosting and storage providers.</strong> Netlify for the dashboard, serverless API and Blobs, or Render for the Node server and local data file, depending on the deployment.</li>
+              <li><strong>Hosting and storage providers.</strong> Render for the dashboard, Node API and local data file.</li>
               <li><strong>GitHub.</strong> For source control, Actions runs, release assets, issues and approval links. Repository content and release assets may be public.</li>
               <li><strong>Google.</strong> Gemini API for story ranking, script drafting and text-to-speech; Google News RSS for research; Google Fonts for typography; YouTube Data API for uploads and channel analytics when enabled.</li>
               <li><strong>Bing News and publishers.</strong> Research queries are sent to Bing News RSS. Article pages are fetched directly from publishers so their own publication dates can be checked.</li>

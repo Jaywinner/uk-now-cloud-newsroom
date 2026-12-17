@@ -23,15 +23,15 @@ def fetch_json(url, token=""):
         return json.loads(response.read().decode("utf-8"))
 
 
-def netlify_feedback():
-    base = env("NETLIFY_SITE_URL").rstrip("/")
-    token = env("NETLIFY_ADMIN_TOKEN")
+def render_feedback():
+    base = (env("UKNOW_DASHBOARD_URL") or env("RENDER_EXTERNAL_URL")).rstrip("/")
+    token = env("UKNOW_ADMIN_TOKEN") or env("ADMIN_TOKEN")
     if not base or not token:
         return []
     try:
         payload = fetch_json(f"{base}/api/decisions", token)
     except (urllib.error.URLError, TimeoutError, ValueError) as ex:
-        print(f"Netlify feedback unavailable: {ex}")
+        print(f"Render feedback unavailable: {ex}")
         return []
     items = []
     for video_id, decision in (payload.get("decisions") or {}).items():
@@ -44,7 +44,7 @@ def netlify_feedback():
                     "video_id": video_id,
                     "reason": reason[:1000],
                     "decided_at": decision.get("decided_at", ""),
-                    "source": "netlify",
+                    "source": "render",
                 }
             )
     return items
@@ -85,7 +85,7 @@ def github_feedback():
 
 
 def main():
-    combined = netlify_feedback() + github_feedback()
+    combined = render_feedback() + github_feedback()
     seen = set()
     unique = []
     for item in sorted(combined, key=lambda row: row.get("decided_at", ""), reverse=True):

@@ -2,21 +2,18 @@
 
 UK NOW is an auto-publishing UK news video pipeline with a post-publish review
 queue. GitHub Actions collects RSS news and renders two editions with Remotion.
-Netlify hosts the dashboard and a serverless API (Functions + Blobs) for login,
-review decisions and job records; the
-`server/` Node app provides the same dashboard/API on Render. Videos
-live as assets on the `latest` GitHub Release; dashboard JSON lives on `main`.
+Render hosts the dashboard and the `server/` Node API for login, review
+decisions and job records. Videos live as assets on the `latest` GitHub
+Release; dashboard JSON lives on `main`.
 
 ## Commands
 
 ```bash
-# Netlify function syntax
-node --check netlify/functions/api.mjs
-
-# Render server and shared research syntax/tests
+# Render server, research and scheduler syntax/tests
 node --check server/index.mjs
 node --check server/store.mjs
 node --check shared/research.mjs
+node --check scripts/render_dispatch.mjs
 node --test server/*.test.mjs
 
 # Approval script tests
@@ -28,10 +25,11 @@ python -m py_compile pipeline/run.py scripts/*.py
 # Worker route tests (optional backend)
 cd worker && npm test
 
-# Frontend locally
+# Full dashboard/API locally
+ADMIN_TOKEN=dev PORT=10000 node server/index.mjs
+
+# Frontend only
 python3 -m http.server 12000 --directory frontend
-# or full functions/Blobs locally
-netlify dev
 
 # Remotion
 cd remotion && npm install
@@ -59,27 +57,25 @@ python scripts/generate_narration.py
 - The dashboard is a vanilla-JS single page with a split login screen, a
   two-column workspace, a searchable archive, an immediate optimistic queue
   and a one-minute silent refresh. Actions must never require a page reload.
-  The Netlify run control dispatches the workflow; it is not a client-only
+  The dashboard run control dispatches the workflow; it is not a client-only
   placeholder. Archive rows show the edition date, time and workflow run, and
   uploaded editions carry a YouTube badge with the upload button removed so
   the same video is not sent twice.
 - `frontend/config.js` selects the mode:
-  - `netlify` (default): static JSON from GitHub raw + `/api/*` Netlify Function.
-  - `github`: static JSON + GitHub Issues approvals, no backend.
-  - `worker`: optional Cloudflare Worker API; set `API_BASE`.
-  - `render`: the Node server injects `MODE: "render"` at `/config.js`, serves
-    `frontend/` and `/data/*`, and exposes the same `/api/*` routes as Netlify.
-    Its `DATA_BASE` points at `raw.githubusercontent.com/.../frontend/data`, so
+  - `render` (default): the Node server injects `MODE: "render"` at `/config.js`,
+    serves `frontend/` and `/data/*`, and exposes the `/api/*` routes. Its
+    `DATA_BASE` points at `raw.githubusercontent.com/.../frontend/data`, so
     daily data commits do not need a Render deploy. `render.yaml` ignores
     `frontend/data/**` in its build filter for the same reason. The server's
     decision store is a JSON file in `UKNOW_DATA_DIR` (default `.data/`; `/tmp`
-    on the Render free plan), so free-plan approvals reset on restart. Netlify
-    Blobs remains the durable default.
+    on the Render free plan), so free-plan approvals reset on restart.
+  - `github`: static JSON + GitHub Issues approvals, no backend.
+  - `worker`: optional Cloudflare Worker API; set `API_BASE`.
 - `frontend/data/*.json` is the dashboard data written by the production workflow.
-  The Netlify and Render dashboards read it from `raw.githubusercontent.com` on
-  `main`; the Render server also exposes `/data/*` for local use.
+  The Render dashboard reads it from `raw.githubusercontent.com` on `main`; the
+  Render server also exposes `/data/*` for local use.
 - `shared/research.mjs` is the dependency-free Bing News RSS + article-metadata
-  helper shared by the Netlify function and the Render server. It decodes Bing
+  helper used by the Render server and the pipeline. It decodes Bing
   `apiclick.aspx` links to publisher URLs, falls back to Google News RSS, strips
   HTML/CDATA and blocks localhost/private-IP targets. Topic searches keep only
   items published today in `Europe/London`; undated items are discarded. Keep
@@ -91,8 +87,8 @@ python scripts/generate_narration.py
   one Short clip; a query uses up to three current-day stories. Never fall back
   to older articles when a query has no current-day results.
   Do not add an API key requirement for research lookup.
-- `netlify.toml` skips builds when only `frontend/data` changes. Keep that
-  behavior so scheduled production does not spend Netlify deploy credits.
+- `render.yaml` ignores `frontend/data/**` in its build filter. Keep that
+  behavior so daily data commits do not restart the Render web service.
 - The production workflow uploads the latest two MP4s to the `latest` GitHub
   Release and every edition to the `archive` Release. Do not store videos in
   `main`. The archive keeps 500 assets; the workflow prunes the oldest.
@@ -100,11 +96,11 @@ python scripts/generate_narration.py
   `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
   they are missing. Defaults: `landscape,vertical`, `public` from the growth
   brief, long-form at 06:00 and 18:00 UTC and Shorts at 06:00, 12:00 and 18:00
-  UTC (five uploads: two long-form and three Shorts). A Netlify scheduled
-  function (`netlify/functions/scheduled-production.mjs`) dispatches at 05:00,
-  11:00 and 17:00 UTC when the Netlify site is deployed with `GITHUB_TOKEN`.
-  The workflow is also scheduled four times per slot (03:00–05:00, 09:00–11:00
-  and 15:00–17:00 UTC) to absorb GitHub scheduler delays. The `prepare` job
+  UTC (five uploads: two long-form and three Shorts). A Render cron job
+  (`scripts/render_dispatch.mjs`, defined in `render.yaml`) dispatches at 05:00,
+  11:00 and 17:00 UTC. The workflow is also scheduled four times per slot
+  (03:00–05:00, 09:00–11:00 and 15:00–17:00 UTC) to absorb GitHub scheduler
+  delays. The `prepare` job
   checks `frontend/data/videos.json` and `video-history.json` for a video with
   the same slot and today’s date and skips later attempts. The workflow targets
   the 06:00, 12:00 and 18:00 upload slots and uploads every rendered video
@@ -117,7 +113,7 @@ python scripts/generate_narration.py
   the separate schedules; `YOUTUBE_UPLOAD_HOURS` remains the landscape fallback.
   Set a schedule to `*` to upload every scheduled run (then
   `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence); keep the
-  Netlify schedule and four-attempt GitHub fallback unless the YouTube quota is
+  Render cron job and four-attempt GitHub fallback unless the YouTube quota is
   raised. The `prepare` job is the idempotency guard: it reads
   `frontend/data/videos.json` and `video-history.json` and skips a slot that
   already has a video for today. A manual dashboard upload sets
@@ -156,8 +152,8 @@ python scripts/generate_narration.py
   growth brief makes uploads public by default. Set `YOUTUBE_PRIVACY_STATUS=private`
   to restore the review gate; a private upload is linked to YouTube Studio in the
   dashboard because a private watch link asks the viewer to sign in.
-- `scripts/sync_feedback.py` merges rejection reasons from the Netlify
-  decisions (`NETLIFY_SITE_URL` + `NETLIFY_ADMIN_TOKEN`) and GitHub rejection
+- `scripts/sync_feedback.py` merges rejection reasons from the Render
+  decisions (`UKNOW_DASHBOARD_URL` + `UKNOW_ADMIN_TOKEN`) and GitHub rejection
   issues (`GITHUB_TOKEN` + `GITHUB_REPOSITORY`) into
   `frontend/data/feedback.json`. `pipeline/run.py` reads that file and adds the
   reasons to the Gemini prompt as recent editorial rejection feedback. Keep the
@@ -217,7 +213,7 @@ python scripts/generate_narration.py
   new run's videos with preview, metadata, dashboard and run links.
   Configure `APPROVAL_EMAIL_TO`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`,
   `SMTP_PASSWORD` and `SMTP_FROM` as repository secrets; set
-  `UKNOW_DASHBOARD_URL` (or `NETLIFY_SITE_URL`) so the review button points
+  `UKNOW_DASHBOARD_URL` so the review button points
   at the dashboard. `APPROVAL_EMAIL_HOURS` defaults to `6,18`; use `*` for every
   run. Missing SMTP settings are a clean skip. Keep the step `continue-on-error`
   so email cannot block production. `APPROVAL_EMAIL_DRY_RUN=1` prints the
@@ -233,7 +229,7 @@ python scripts/generate_narration.py
   fallback.
 - `docs/youtube-compliance.md` documents the channel, copyright, AI disclosure,
   monetisation and UK-audience rules. Keep it aligned with the code defaults.
-- The Netlify Function stores approval decisions in the `uknow` Blobs store.
+- The Render server stores approval decisions in the local JSON store.
   Keep the API contract: `GET /api/decisions`, `POST /api/approve`,
   `POST /api/youtube` (dispatch the workflow with `upload_video_url`,
   `upload_format`, `upload_title` and `upload_privacy`),
