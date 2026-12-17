@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "30 20 * * *"
   workflow_dispatch:
+    inputs:
+      auto_reply:
+        description: "Post safe comment replies; leave off for a read-only check"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -43,7 +48,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          YOUTUBE_COMMENT_AUTO_REPLY: ${{ vars.YOUTUBE_COMMENT_AUTO_REPLY }}
+          YOUTUBE_COMMENT_AUTO_REPLY: ${{ github.event_name == 'schedule' && (vars.YOUTUBE_COMMENT_AUTO_REPLY || 'true') || inputs.auto_reply }}
           YOUTUBE_COMMENT_REPLY_LIMIT: ${{ vars.YOUTUBE_COMMENT_REPLY_LIMIT }}
           YOUTUBE_COMMENT_MAX_THREADS: ${{ vars.YOUTUBE_COMMENT_MAX_THREADS }}
         run: python scripts/youtube_comments.py
