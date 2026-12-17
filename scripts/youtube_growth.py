@@ -178,6 +178,14 @@ def video_score(video):
     return round(reach * (1.0 + min(rate, 0.25) * 6.0), 2)
 
 
+def performance_score(video):
+    metrics = video_metrics(video, "analytics_28d")
+    reach = max(0.0, float(metrics["comparison_views"])) ** 0.55
+    return round(
+        reach * (1.0 + min(metrics["engagement_rate"], 0.25) * 6.0), 2
+    )
+
+
 def infer_topic(title):
     text = str(title or "")
     for topic, pattern in TOPIC_RULES.items():
@@ -251,8 +259,20 @@ def recent_videos(videos, now=None, days=14):
     return rows
 
 
-def video_metrics(video):
-    analytics = video.get("analytics_7d") or {}
+EXCLUDED_TITLE_PATTERNS = ("upload check",)
+
+
+def is_test_video(video):
+    title = str(video.get("title") or "").lower()
+    return any(pattern in title for pattern in EXCLUDED_TITLE_PATTERNS)
+
+
+def analysable_videos(videos):
+    return [video for video in videos if not is_test_video(video)]
+
+
+def video_metrics(video, analytics_key="analytics_7d"):
+    analytics = video.get(analytics_key) or {}
     views = max(0, int(video.get("views") or 0))
     likes = max(0, int(video.get("likes") or 0))
     comments = max(0, int(video.get("comments") or 0))
@@ -276,8 +296,94 @@ def video_metrics(video):
     }
 
 
+def performance_baseline(videos):
+    rows = [video_metrics(video, "analytics_28d") for video in videos]
+    return {
+        "views": median([row["comparison_views"] for row in rows]),
+        "retention": median(
+            [row["average_view_percentage"] for row in rows if row["average_view_percentage"]]
+        ),
+        "engagement": median([row["engagement_rate"] for row in rows]),
+    }
+
+
+def video_diagnosis(video, baseline):
+    metrics = video_metrics(video, "analytics_28d")
+    views = metrics["comparison_views"]
+    retention = metrics["average_view_percentage"]
+    engagement = metrics["engagement_rate"]
+    fmt = video.get("format") or classify_format(video.get("duration_seconds", 0))
+    duration = int(video.get("duration_seconds") or 0)
+    why = []
+    try_next = []
+    if retention and baseline["retention"]:
+        if retention >= baseline["retention"] * 1.15:
+            why.append(
+                f"retention held at {retention:.0f}% against a {baseline['retention']:.0f}% median"
+            )
+        elif retention <= baseline["retention"] * 0.85:
+            why.append(
+                f"retention fell to {retention:.0f}% against a {baseline['retention']:.0f}% median"
+            )
+            try_next.append("cut the slow setup and pay off the opening promise sooner")
+    if engagement and baseline["engagement"]:
+        if engagement >= baseline["engagement"] * 1.25:
+            why.append(
+                f"engagement was {engagement * 100:.1f}% against a {baseline['engagement'] * 100:.1f}% median"
+            )
+        elif engagement <= baseline["engagement"] * 0.65:
+            why.append("viewers watched but did not like, comment or share")
+            try_next.append("end with one specific, easy-to-answer question")
+    if views and baseline["views"]:
+        if views >= baseline["views"] * 1.5:
+            why.append(f"views reached {views:.0f}, well above the {baseline['views']:.0f} median")
+        elif views <= baseline["views"] * 0.5:
+            why.append(f"views reached {views:.0f}, below the {baseline['views']:.0f} median")
+    if not views:
+        why.append("no meaningful views were recorded in the analytics window")
+        try_next.append("check the title, thumbnail and first two seconds before changing the format")
+    if fmt == "short" and duration > 60:
+        try_next.append("tighten the Short to 40-55 seconds")
+    if fmt == "landscape" and duration > 540:
+        try_next.append("cut the landscape bulletin below nine minutes")
+    if not why:
+        why.append("performance was close to the channel median")
+    return {
+        "why": why[:3],
+        "try": list(dict.fromkeys(try_next))[:3],
+        "metrics": {
+            "views": views,
+            "retention": retention,
+            "engagement_rate": engagement,
+            "average_view_duration": metrics["average_view_duration"],
+            "watch_minutes": metrics["watch_minutes"],
+            "subscribers_gained": metrics["subscribers_gained"],
+        },
+    }
+
+
+def build_performance_lessons(best, weak):
+    lessons = []
+    for row in best[:2]:
+        diagnosis = row.get("diagnosis") or {}
+        if diagnosis.get("why"):
+            lessons.append(
+                f"“{str(row.get('title') or 'A video')[:90]}” worked because "
+                f"{diagnosis['why'][0]}."
+            )
+    for row in weak[:2]:
+        diagnosis = row.get("diagnosis") or {}
+        if diagnosis.get("why"):
+            lessons.append(
+                f"“{str(row.get('title') or 'A video')[:90]}” underperformed because "
+                f"{diagnosis['why'][0]}."
+            )
+    return list(dict.fromkeys(lessons))[:4]
+
+
 def build_video_scorecard(videos, now=None, days=28, limit=20):
     now = now or datetime.now(timezone.utc)
+    videos = analysable_videos(videos)
     cohort = recent_videos(videos, now, days=days)
     if not cohort:
         cohort = videos[:limit]
@@ -326,6 +432,7 @@ def build_video_scorecard(videos, now=None, days=28, limit=20):
 
 def build_cohort_summary(videos, now=None, days=14):
     now = now or datetime.now(timezone.utc)
+    videos = analysable_videos(videos)
     recent = recent_videos(videos, now, days=days)
     previous = [
         video
@@ -737,13 +844,25 @@ def build_recommendations(progress, videos, top, analytics_available=True, cohor
 
 
 def build_growth_brief(
-    channel, videos, analytics, now=None, status="ok", error="", video_analytics=None
+    channel,
+    videos,
+    analytics,
+    now=None,
+    status="ok",
+    error="",
+    video_analytics=None,
+    video_performance=None,
+    traffic_sources=None,
 ):
     now = now or datetime.now(timezone.utc)
     analytics = analytics or {}
+    videos = analysable_videos(videos)
     if video_analytics:
         for video in videos:
             video["analytics_7d"] = video_analytics.get(video.get("id"), {})
+    if video_performance:
+        for video in videos:
+            video["analytics_28d"] = video_performance.get(video.get("id"), {})
     subscribers = int(channel.get("subscribers") or 0)
     progress = monetisation_progress(
         subscribers,
@@ -751,7 +870,24 @@ def build_growth_brief(
         analytics.get("shorts_views_90d"),
     )
     topics = top_topics(videos)
-    ranked = sorted(videos, key=video_score, reverse=True)
+    ranked = sorted(videos, key=performance_score, reverse=True)
+    baseline = performance_baseline(recent_videos(videos, now, days=28) or videos)
+    best_videos = []
+    weakest_videos = []
+    best_count = max(1, min(5, len(ranked) - 1)) if ranked else 0
+    for video in ranked[:best_count]:
+        row = dict(video)
+        row["diagnosis"] = video_diagnosis(row, baseline)
+        best_videos.append(row)
+    best_ids = {row.get("id") for row in best_videos if row.get("id")}
+    weak_pool = [video for video in ranked if video.get("id") not in best_ids]
+    if not weak_pool and ranked:
+        weak_pool = ranked[-1:]
+    for video in list(reversed(weak_pool[-3:])):
+        row = dict(video)
+        row["diagnosis"] = video_diagnosis(row, baseline)
+        weakest_videos.append(row)
+    performance_lessons = build_performance_lessons(best_videos, weakest_videos)
     cohort = build_cohort_summary(videos, now)
     recent = recent_videos(videos, now, days=cohort["window_days"])
     recent_topics = top_topics(recent) if cohort["confidence"] != "low" else topics
@@ -817,6 +953,7 @@ def build_growth_brief(
             "Slow channel idents before the hook",
             "Sport-only framing of unrelated news",
         ],
+        "performance_lessons": performance_lessons,
     }
     return {
         "generated_at": now.isoformat(),
@@ -826,8 +963,10 @@ def build_growth_brief(
         "monetisation": progress,
         "performance": {
             "videos_checked": len(videos),
-            "best_videos": ranked[:8],
-            "weakest_videos": list(reversed(ranked[-3:])) if ranked else [],
+            "best_videos": best_videos,
+            "weakest_videos": weakest_videos,
+            "performance_lessons": performance_lessons,
+            "traffic_sources": traffic_sources or [],
             "format_mix": format_mix(videos),
             "average_views": round(
                 sum(int(video.get("views") or 0) for video in videos) / len(videos), 1
@@ -1062,6 +1201,72 @@ def fetch_video_analytics(analytics, videos, now=None, limit=30, window_days=7):
     return result
 
 
+def fetch_video_performance(analytics, days=28, limit=50):
+    """Lifetime-to-window analytics for the most-viewed videos."""
+    today = datetime.now(timezone.utc).date()
+    start = (today - timedelta(days=days)).isoformat()
+    try:
+        rows = analytics_rows(
+            analytics,
+            startDate=start,
+            endDate=today.isoformat(),
+            metrics=(
+                "views,estimatedMinutesWatched,averageViewDuration,"
+                "averageViewPercentage,likes,comments,shares,"
+                "subscribersGained,subscribersLost"
+            ),
+            dimensions="video",
+            sort="-views",
+            maxResults=limit,
+        )
+    except Exception as ex:
+        print(f"::warning::Video performance analytics unavailable: {ex}")
+        return {}
+    result = {}
+    for row in rows:
+        video_id = str(row.get("video") or "")
+        if not video_id:
+            continue
+        result[video_id] = {
+            "window_days": days,
+            "views": int(row.get("views") or 0),
+            "estimatedMinutesWatched": float(row.get("estimatedMinutesWatched") or 0),
+            "averageViewDuration": float(row.get("averageViewDuration") or 0),
+            "averageViewPercentage": float(row.get("averageViewPercentage") or 0),
+            "likes": int(row.get("likes") or 0),
+            "comments": int(row.get("comments") or 0),
+            "shares": int(row.get("shares") or 0),
+            "subscribersGained": int(row.get("subscribersGained") or 0),
+            "subscribersLost": int(row.get("subscribersLost") or 0),
+        }
+    return result
+
+
+def fetch_traffic_sources(analytics, days=28):
+    today = datetime.now(timezone.utc).date()
+    start = (today - timedelta(days=days)).isoformat()
+    try:
+        rows = analytics_rows(
+            analytics,
+            startDate=start,
+            endDate=today.isoformat(),
+            metrics="views,estimatedMinutesWatched",
+            dimensions="insightTrafficSourceType",
+            sort="-views",
+        )
+    except Exception as ex:
+        print(f"::warning::Traffic-source analytics unavailable: {ex}")
+        return []
+    return [
+        {
+            "source": str(row.get("insightTrafficSourceType") or "UNKNOWN"),
+            "views": int(row.get("views") or 0),
+            "watch_minutes": round(float(row.get("estimatedMinutesWatched") or 0), 1),
+        }
+        for row in rows
+    ]
+
+
 def baseline_brief(status, error=""):
     return build_growth_brief(
         {"subscribers": 0, "views": 0, "videos": 0},
@@ -1106,13 +1311,30 @@ def main():
         print(f"::warning::YouTube Analytics unavailable: {ex}")
 
     video_analytics = {}
+    video_performance = {}
+    traffic_sources = []
     if analytics_service:
         try:
             video_analytics = fetch_video_analytics(analytics_service, videos)
         except Exception as ex:
             print(f"::warning::Per-video analytics unavailable: {ex}")
+        try:
+            video_performance = fetch_video_performance(analytics_service)
+        except Exception as ex:
+            print(f"::warning::Video performance analytics unavailable: {ex}")
+        try:
+            traffic_sources = fetch_traffic_sources(analytics_service)
+        except Exception as ex:
+            print(f"::warning::Traffic-source analytics unavailable: {ex}")
 
-    brief = build_growth_brief(channel, videos, analytics, video_analytics=video_analytics)
+    brief = build_growth_brief(
+        channel,
+        videos,
+        analytics,
+        video_analytics=video_analytics,
+        video_performance=video_performance,
+        traffic_sources=traffic_sources,
+    )
     write_json(DATA / "youtube-performance.json", brief)
     write_json(DATA / "growth-brief.json", brief)
     OUT.mkdir(exist_ok=True)

@@ -22,6 +22,7 @@ const state = {
   historyLimit: 12,
   decisions: {},
   growth: null,
+  report: null,
   research: {
     results: [],
     selected: null,
@@ -286,12 +287,59 @@ function compactNumber(value) {
   return String(number);
 }
 
+function renderChannelReport() {
+  const panel = $("channelReport");
+  if (!panel) return;
+  const report = state.report;
+  if (!report || typeof report !== "object") {
+    panel.hidden = true;
+    panel.innerHTML = "";
+    return;
+  }
+  panel.hidden = false;
+  const performance = report.performance || {};
+  const comments = report.comments || {};
+  const best = (performance.best_videos || []).slice(0, 2);
+  const weak = (performance.weakest_videos || []).slice(0, 2);
+  const intervention = report.human_intervention || [];
+  const needs = comments.needs_human || [];
+  const videoCards = (rows, label) => {
+    if (!rows.length) return `<p class="growth-empty">No ${label} data yet.</p>`;
+    return rows
+      .map(
+        (row) => `
+        <div class="growth-report-row">
+          <a href="${esc(row.url || "#")}" target="_blank" rel="noopener">${esc(row.title || "UK NOW video")}</a>
+          <span>${esc(compactNumber(row.views))} views · ${esc(String(row.retention || 0))}% retention</span>
+          <ul>${(row.why || []).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+          ${(row.try || []).length ? `<p>Try: ${esc((row.try || []).join("; "))}</p>` : ""}
+        </div>
+      `,
+      )
+      .join("");
+  };
+  panel.innerHTML = `
+    <div class="growth-report-block ${intervention.length ? "is-action" : ""}">
+      <h3>${intervention.length ? "Action needed" : "Channel report"}</h3>
+      ${intervention.length ? `<ul>${intervention.slice(0, 5).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : `<p>No human intervention needed.</p>`}
+    </div>
+    <div class="growth-report-block"><h3>Why it worked</h3>${videoCards(best, "best-video")}</div>
+    <div class="growth-report-block"><h3>Why it underperformed</h3>${videoCards(weak, "weak-video")}</div>
+    <div class="growth-report-block">
+      <h3>Comments</h3>
+      <p>${esc(String(comments.checked || 0))} checked · ${esc(String(comments.posted || 0))} replies posted · ${esc(String(comments.pending || 0))} waiting · ${esc(String(needs.length))} need a human</p>
+      ${needs.length ? `<ul>${needs.slice(0, 3).map((row) => `<li><a href="${esc(row.url || "#")}" target="_blank" rel="noopener">${esc(row.author || "A viewer")}</a> · ${esc(row.intent || "")}: ${esc(row.human_reason || "")}</li>`).join("")}</ul>` : ""}
+    </div>
+  `;
+}
+
 function renderGrowth() {
   const metrics = $("growthMetrics");
   const list = $("growthRecommendations");
   const status = $("growthStatus");
   const next = $("growthNext");
   if (!metrics || !list || !status || !next) return;
+  renderChannelReport();
   const growth = state.growth;
   if (!growth || typeof growth !== "object") {
     status.textContent = "No data";
@@ -332,7 +380,16 @@ async function loadGrowth() {
     MODE === "render"
       ? "youtube-performance.json"
       : "data/youtube-performance.json";
-  state.growth = await fetchOptionalJson(path);
+  const reportPath =
+    MODE === "render"
+      ? "channel-report.json"
+      : "data/channel-report.json";
+  const [growth, report] = await Promise.all([
+    fetchOptionalJson(path),
+    fetchOptionalJson(reportPath),
+  ]);
+  state.growth = growth;
+  state.report = report;
   renderGrowth();
 }
 

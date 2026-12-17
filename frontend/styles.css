@@ -222,6 +222,19 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .growth-list li::before { content: "↗"; position: absolute; left: 0; top: 8px; color: var(--green); font-weight: 800; }
 .growth-list li:first-child::before { top: 0; }
 .growth-empty { padding: 16px; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.growth-report { display: grid; gap: 10px; margin-top: 16px; }
+.growth-report-block { padding: 13px 14px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255, 253, 249, .78); }
+.growth-report-block.is-action { border-color: rgba(217, 45, 58, .35); background: #fff6f4; }
+.growth-report-block h3 { margin: 0 0 8px; color: var(--ink); font-size: 12px; letter-spacing: -.01em; }
+.growth-report-block p, .growth-report-block li { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.growth-report-block ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.growth-report-block li::before { content: "·"; margin-right: 5px; color: var(--red); font-weight: 800; }
+.growth-report-row { padding: 9px 0; border-top: 1px solid var(--line); }
+.growth-report-row:first-of-type { padding-top: 0; border-top: 0; }
+.growth-report-row a { display: block; color: var(--ink); font-size: 11px; font-weight: 750; line-height: 1.35; text-decoration: none; }
+.growth-report-row span { display: block; margin-top: 2px; color: var(--faint); font-size: 9px; }
+.growth-report-row ul { margin-top: 5px; }
+.growth-report-row p { margin-top: 5px; color: var(--red); }
 .research-card { background: linear-gradient(160deg, #fffdf9 0%, #f7f3ea 100%); }
 .research-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
 .research-chip { padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 9px; font-weight: 750; letter-spacing: .04em; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }

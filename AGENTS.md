@@ -159,6 +159,25 @@ python scripts/generate_narration.py
   reasons to the Gemini prompt as recent editorial rejection feedback. Keep the
   file committed so the next run sees the notes. The workflow step is
   `continue-on-error`.
+- `scripts/youtube_growth.py` owns the channel analytics brief. It reads 28-day
+  video analytics, traffic sources and first-seven-day analytics, excludes
+  test uploads, adds a diagnosis to the best and weakest videos, and writes
+  `performance_lessons` into `editorial_brief`. `pipeline/run.py` includes
+  those lessons in the next Gemini prompt. Keep the diagnosis grounded in
+  measured retention, engagement, views and format; never invent a reason.
+- `scripts/youtube_comments.py` analyses recent comments with Gemini when
+  `GEMINI_API_KEY` is set and falls back to deterministic rules otherwise. It
+  auto-replies only to questions, praise and neutral comments, at most
+  `YOUTUBE_COMMENT_REPLY_LIMIT` per run. Never auto-reply to abuse, spam,
+  misinformation, personal, medical or legal comments; flag them in
+  `comment-insights.json` with a suggested reply. Replies must be specific,
+  British English and free of links, emojis, hashtags or new facts. Comment
+  writes need `youtube.force-ssl`; report a scope error instead of retrying.
+- `scripts/channel_report.py` combines `youtube-performance.json` and
+  `comment-insights.json` into `frontend/data/channel-report.json` and emails
+  it. Mark the subject `[ACTION NEEDED]` when analytics, comment access or a
+  human review is blocking. Use `REPORT_EMAIL_MODE=intervention` to email only
+  when action is needed. The dashboard `growthPanel` renders the same report.
 - `scripts/update_newsroom.py` adds the production `slot`, `youtube_url`,
   YouTube title, thumbnail, daily/series/Shorts playlist fields, caption status
   and a `metadata_url` sidecar link to `videos.json` from `output/youtube.json`

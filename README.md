@@ -254,11 +254,28 @@ Each day's landscape and Short are added to a daily playlist such as `UK NOW Dai
 - `frontend/data/youtube-performance.json` for the dashboard panel.
 - `frontend/data/growth-brief.json` for the next production run.
 
+The same workflow then writes `frontend/data/comment-insights.json` and
+`frontend/data/channel-report.json`.
+
 The brief names priority topics, a UK-news-first angle, hook and thumbnail formulas, a comment-question style, rankable search terms and the main monetisation gap. It also owns the `upload_policy` (public by default, notify subscribers, United Kingdom location, category and language), `discovery` terms and channel `promotion` copy. `pipeline/run.py` reads it before Gemini writes the next edition, so the agent's recommendations change story selection and metadata automatically. `scripts/upload_youtube.py` reads the same brief, so the next upload follows the growth policy without a separate setting. The dashboard shows subscribers, watch hours, Shorts views, the recent 14-day average, trend and confidence, monetisation progress and the current recommendations.
 
 The agent also builds a **14-day recent cohort** and compares it with the previous 14 days, so old hits do not dominate the recommendations. It publishes a per-video scorecard, topic and format scorecards, title-pattern performance, and best-effort first-seven-day analytics for up to 30 recent videos: views, watch minutes, average view duration and percentage, subscribers gained/lost, likes, comments and shares. When those first-seven-day figures are available for both windows, the trend compares like-for-like instead of lifetime totals. The next prompt receives the recent trend and top recent topic, so the next video follows what is working now rather than only lifetime channel averages. It will not change strategy on a low sample: recent-topic, format and title-pattern advice needs at least 5 recent videos, 100 average views and first-seven-day analytics for both windows. Below that, the brief says to keep the UK-news-first default and test one variable at a time.
 
 The YPP targets encoded in the agent are the current official ones: 1,000 subscribers plus 4,000 qualified public watch hours in 12 months, or 1,000 subscribers plus 10 million qualified Shorts views in 90 days. The agent reports both paths and the smaller gap. The Data API alone cannot prove watch hours, so re-run `scripts/youtube_auth.py` after adding the analytics scope; the helper now requests both `.../auth/youtube` and `.../auth/yt-analytics.readonly` by default. The workflow skips cleanly if the YouTube secrets are missing and does not block production.
+
+### Channel report and comment agent
+
+The same **YouTube growth agent** workflow now runs three steps at 20:30 UTC:
+
+1. `scripts/youtube_growth.py` reads 28-day video analytics and traffic sources, adds a diagnosis to the best and weakest videos, and writes the performance lessons into `growth-brief.json`. The next script prompt receives those lessons, so the production improves from measured results rather than guesswork.
+2. `scripts/youtube_comments.py` reads recent comments, works out why the person commented, and posts a short engaging reply for safe conversational comments. It replies only to questions, praise and neutral comments, at most `YOUTUBE_COMMENT_REPLY_LIMIT` times per run (default 5). Criticism, misinformation, abuse, spam, personal stories, medical/legal issues and anything uncertain are left for a human, with a suggested reply in the report.
+3. `scripts/channel_report.py` combines the performance and comment analysis, writes `frontend/data/channel-report.json`, and emails the report. The subject starts with `[UK NOW] Channel report`; if a human is needed it starts with `[UK NOW] Channel report` and includes `[ACTION NEEDED]`, with the reason at the top.
+
+The report shows the latest channel totals, what worked, what underperformed, the lessons for the next video and the comments that need attention. The dashboard's YouTube performance panel also shows the same report. Comments are public data; the report stores the comment text, author display name, intent and suggested reply so you can act on it.
+
+Comment replies need the `.../auth/youtube.force-ssl` scope. Re-run `scripts/youtube_auth.py` with `YOUTUBE_OAUTH_SCOPE="https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly"` and replace `YOUTUBE_REFRESH_TOKEN`. Without that scope the analytics report still runs, but the comment step reports a scope error and asks for a human. Keep the auto-reply limit low and review the report; automated replies must be genuine and specific, not repetitive promotion.
+
+The email uses the existing `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM`, `SMTP_SECURITY` and `APPROVAL_EMAIL_TO` settings. Set `REPORT_EMAIL_TO` to send the report somewhere else. `REPORT_EMAIL_MODE` is `always` by default; use `intervention` to email only when a human is needed, or `never` to disable the report email. `REPORT_EMAIL_DRY_RUN=true` prints the email without sending it.
 
 YouTube deprecated and now clears `recordingDetails.locationDescription` and `recordingDetails.location` on insert and update. The workflow therefore writes `Location: United Kingdom` into the description and sets `recordingDetails.recordingDate`; if you need the Studio location field populated, set it manually in YouTube Studio. This is a YouTube API limitation, not a workflow setting.
 
@@ -309,6 +326,12 @@ YouTube deprecated and now clears `recordingDetails.locationDescription` and `re
    - `YOUTUBE_CHANNEL_URL`: optional subscribe/channel link added to the description.
    - `YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST`: `true` (default for landscape). Appends the daily playlist link after upload.
    - `YOUTUBE_SHORTS_UPDATE_DESCRIPTION_WITH_PLAYLIST`: `false` (default). Set `true` to append the playlist link to Shorts; this adds 50 quota units per Short.
+   - `YOUTUBE_COMMENT_AUTO_REPLY`: `true` (default). Set `false` to draft replies without posting them.
+   - `YOUTUBE_COMMENT_REPLY_LIMIT`: `5` (default). Maximum automatic replies per growth run.
+   - `YOUTUBE_COMMENT_MAX_THREADS`: `100` (default). Maximum recent comment threads to inspect.
+   - `REPORT_EMAIL_TO`: optional separate recipient list for the channel report. Defaults to `APPROVAL_EMAIL_TO`.
+   - `REPORT_EMAIL_MODE`: `always` (default), `intervention` or `never`.
+   - `REPORT_EMAIL_DRY_RUN`: `false` (default). Set `true` to print the report email without sending it.
 7. Run the workflow manually once to test. A manual run uploads regardless of the cadence; scheduled runs upload every rendered video. The growth brief makes the upload public by default; set `YOUTUBE_PRIVACY_STATUS=private` or choose **Private** on a manual run if you want to review first.
 
 ### Dashboard YouTube controls

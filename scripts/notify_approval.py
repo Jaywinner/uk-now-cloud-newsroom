@@ -227,9 +227,9 @@ def run_link():
     return f"{server}/{repo}/actions/runs/{run_id}"
 
 
-def smtp_settings():
+def smtp_settings(recipients_env="APPROVAL_EMAIL_TO"):
     host = env("SMTP_HOST")
-    recipients = parse_recipients(env("APPROVAL_EMAIL_TO"))
+    recipients = parse_recipients(env(recipients_env))
     if not host or not recipients:
         return None
     try:

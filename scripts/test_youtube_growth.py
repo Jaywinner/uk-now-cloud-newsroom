@@ -81,6 +81,64 @@ class VideoTests(unittest.TestCase):
         )
         self.assertGreater(growth.video_score(chatty), growth.video_score(quiet))
 
+    def test_diagnosis_explains_strong_and_weak_videos(self):
+        baseline = {"views": 100, "retention": 40, "engagement": 0.02}
+        strong = {
+            "title": "Strong",
+            "views": 500,
+            "likes": 25,
+            "comments": 5,
+            "format": "short",
+            "duration_seconds": 45,
+            "analytics_28d": {
+                "views": 500,
+                "averageViewPercentage": 60,
+                "averageViewDuration": 30,
+                "estimatedMinutesWatched": 250,
+            },
+        }
+        weak = {
+            "title": "Weak",
+            "views": 20,
+            "likes": 0,
+            "comments": 0,
+            "format": "landscape",
+            "duration_seconds": 600,
+            "analytics_28d": {
+                "views": 20,
+                "averageViewPercentage": 20,
+                "averageViewDuration": 30,
+                "estimatedMinutesWatched": 10,
+            },
+        }
+        self.assertIn("retention held", growth.video_diagnosis(strong, baseline)["why"][0])
+        self.assertIn("retention fell", growth.video_diagnosis(weak, baseline)["why"][0])
+        self.assertTrue(growth.video_diagnosis(weak, baseline)["try"])
+
+    def test_test_upload_is_excluded_from_the_brief(self):
+        videos = [
+            {"title": "UK NOW upload check", "views": 0, "duration_seconds": 3},
+            {
+                "title": "NHS waiting lists rise",
+                "views": 100,
+                "likes": 2,
+                "comments": 1,
+                "duration_seconds": 400,
+                "format": "landscape",
+            },
+        ]
+        brief = growth.build_growth_brief(
+            {"subscribers": 1, "views": 100, "videos": 2},
+            videos,
+            {"available": True, "watch_hours_12m": 1, "shorts_views_90d": 0},
+            now=datetime(2026, 12, 14, tzinfo=timezone.utc),
+        )
+        self.assertEqual(brief["performance"]["videos_checked"], 1)
+        self.assertNotIn(
+            "upload check",
+            " ".join(row["title"] for row in brief["performance"]["weakest_videos"]),
+        )
+
     def test_topic_inference_and_top_topics(self):
         videos = [
             {"title": "Arsenal beat Chelsea in title race", "views": 1000},

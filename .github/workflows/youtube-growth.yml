@@ -32,16 +32,48 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_CHANNEL_URL: ${{ vars.YOUTUBE_CHANNEL_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python scripts/youtube_growth.py
-      - name: Commit growth brief
+      - name: Analyse comments and reply
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          YOUTUBE_COMMENT_AUTO_REPLY: ${{ vars.YOUTUBE_COMMENT_AUTO_REPLY }}
+          YOUTUBE_COMMENT_REPLY_LIMIT: ${{ vars.YOUTUBE_COMMENT_REPLY_LIMIT }}
+          YOUTUBE_COMMENT_MAX_THREADS: ${{ vars.YOUTUBE_COMMENT_MAX_THREADS }}
+        run: python scripts/youtube_comments.py
+      - name: Build and email channel report
+        continue-on-error: true
+        env:
+          APPROVAL_EMAIL_TO: ${{ secrets.APPROVAL_EMAIL_TO }}
+          REPORT_EMAIL_TO: ${{ secrets.REPORT_EMAIL_TO }}
+          REPORT_EMAIL_MODE: ${{ vars.REPORT_EMAIL_MODE }}
+          REPORT_EMAIL_DRY_RUN: ${{ vars.REPORT_EMAIL_DRY_RUN }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          SMTP_SECURITY: ${{ vars.SMTP_SECURITY }}
+          SMTP_TIMEOUT: ${{ vars.SMTP_TIMEOUT }}
+          UKNOW_DASHBOARD_URL: ${{ vars.UKNOW_DASHBOARD_URL }}
+        run: python scripts/channel_report.py
+      - name: Commit growth brief, comments and channel report
         run: |
           git config user.name "UK NOW growth agent"
           git config user.email "actions@users.noreply.github.com"
           git add frontend/data/youtube-performance.json frontend/data/growth-brief.json
+          git add frontend/data/comment-insights.json 2>/dev/null || true
+          git add frontend/data/channel-report.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No growth changes to commit"
             exit 0
           fi
-          git commit -m "Update YouTube growth brief"
+          git commit -m "Update YouTube growth, comments and channel report"
           git pull --rebase origin main
           git push origin main

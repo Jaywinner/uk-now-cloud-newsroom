@@ -1069,6 +1069,18 @@ def gemini_script(
             for term in (brief.get("search_terms") or [])
             if str(term).strip()
         ]
+        lessons = [
+            str(item).strip()
+            for item in (brief.get("performance_lessons") or [])
+            if str(item).strip()
+        ]
+        lesson_block = ""
+        if lessons:
+            lesson_block = (
+                "\nRecent video performance lessons:\n"
+                + "\n".join(f"- {lesson}" for lesson in lessons[:4])
+                + "\n"
+            )
         growth_block = (
             "\nGrowth-agent brief from recent YouTube performance:\n"
             f"- Priority topics: {priorities or 'UK news, politics, economy, health, local and sport when relevant'}.\n"
@@ -1088,6 +1100,7 @@ def gemini_script(
             "- Put the strongest relevant search term in the first 40 characters of "
             "youtube_title and short_youtube_title. Use it naturally; never keyword-stuff.\n"
             "- Do not sacrifice accuracy for a hook. Never invent stakes, conflict or quotes.\n"
+            + lesson_block
         )
     clip_count = 1 if specific else min(3, len(selected))
     if research:

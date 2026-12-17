@@ -60,6 +60,26 @@ detail.
   09:00–11:00 and 15:00–17:00 UTC). The midday slot renders the Short only. Set
   `YOUTUBE_PRIVACY_STATUS=private` when you need a human publishing gate.
 
+## Comments and community
+
+The comment agent reads recent comments, identifies the likely reason the person
+commented and drafts a short reply. It posts automatically only for questions,
+praise and neutral comments, up to a small daily limit. It never auto-replies to
+abuse, threats, hate, spam, promotional links, misinformation, personal stories,
+medical, legal or financial claims, or anything it cannot classify confidently.
+Those are flagged for a human with a suggested reply.
+
+Keep replies specific to the video and the comment, in British English, with at
+most one follow-up question. Do not post links, emojis, hashtags, repetitive
+promotion or claims that are not supported by the video. Automated replies that
+look like spam can breach YouTube's spam and deceptive practices policies and
+damage trust. Review the channel report and lower `YOUTUBE_COMMENT_REPLY_LIMIT`
+or set `YOUTUBE_COMMENT_AUTO_REPLY=false` if the replies stop feeling genuine.
+
+Reading comments and posting replies needs the `.../auth/youtube.force-ssl`
+scope. Without it, the analytics report still runs, but the comment step reports
+a scope error and asks for a human.
+
 ## Channel setup
 
 Create a dedicated Google account, enable two-step verification, then create the channel.
