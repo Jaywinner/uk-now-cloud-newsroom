@@ -100,11 +100,13 @@ python scripts/generate_narration.py
   `YOUTUBE_CLIENT_SECRET` and `YOUTUBE_REFRESH_TOKEN`, and skips cleanly when
   they are missing. Defaults: `landscape,vertical`, `public` from the growth
   brief, long-form at 06:00 and 18:00 UTC and Shorts at 06:00, 12:00 and 18:00
-  UTC (five uploads: two long-form and three Shorts). A Netlify scheduled function (`netlify/functions/scheduled-production.mjs`)
-  dispatches the workflow at 05:00, 11:00 and 17:00 UTC. The workflow targets the
-  06:00, 12:00 and 18:00 upload slots and uploads every rendered video
-  immediately; the 11:00 dispatch renders the Short only so nothing is created
-  without publishing.
+  UTC (five uploads: two long-form and three Shorts). The workflow is scheduled
+  four times per slot (03:00–05:00, 09:00–11:00 and 15:00–17:00 UTC) to absorb
+  GitHub scheduler delays. The `prepare` job checks `frontend/data/videos.json`
+  and `video-history.json` for a video with the same slot and today’s date and
+  skips later attempts. The workflow targets the 06:00, 12:00 and 18:00 upload
+  slots and uploads every rendered video immediately; the midday slot renders the
+  Short only so nothing is created without publishing.
   The workflow passes the intended slot as `UKNOW_EDITION_HOUR`; the uploader also
   keeps a one-hour grace window for delayed runs. Set
   `YOUTUBE_PRIVACY_STATUS=private` to restore the human review gate. Use
@@ -112,9 +114,10 @@ python scripts/generate_narration.py
   the separate schedules; `YOUTUBE_UPLOAD_HOURS` remains the landscape fallback.
   Set a schedule to `*` to upload every scheduled run (then
   `YOUTUBE_UPLOAD_EVERY_HOURS`, default 2, controls the cadence); keep the
-  Netlify scheduler at three runs/day unless the YouTube quota is raised. The
-  scheduler lives in `netlify/functions/scheduled-production.mjs` and needs the
-  Netlify site deployed with the same `GITHUB_TOKEN` as the dashboard. A manual
+  four-attempt schedule per slot unless the YouTube quota is raised. The
+  `prepare` job is the idempotency guard: it reads `frontend/data/videos.json`
+  and `video-history.json` and skips a slot that already has a video for today. A
+  manual
   dashboard upload sets `YOUTUBE_VIDEO_URL`, `YOUTUBE_FORMAT`, `YOUTUBE_TITLE`,
   `YOUTUBE_PRIVACY_STATUS` and optionally `YOUTUBE_METADATA_URL`; the script
   downloads the archived file and uploads that format. Archive uploads pass a
@@ -157,10 +160,10 @@ python scripts/generate_narration.py
   reasons to the Gemini prompt as recent editorial rejection feedback. Keep the
   file committed so the next run sees the notes. The workflow step is
   `continue-on-error`.
-- `scripts/update_newsroom.py` adds `youtube_url`, YouTube title, thumbnail,
-  daily/series/Shorts playlist fields, caption status and a `metadata_url`
-  sidecar link to `videos.json` from `output/youtube.json` when an upload
-  succeeded, appends both formats to `frontend/data/video-history.json` with the
+- `scripts/update_newsroom.py` adds the production `slot`, `youtube_url`,
+  YouTube title, thumbnail, daily/series/Shorts playlist fields, caption status
+  and a `metadata_url` sidecar link to `videos.json` from `output/youtube.json`
+  when an upload succeeded, appends both formats to `frontend/data/video-history.json` with the
   `archive` release URL and sidecar link, and publishes only headline, source,
   URL, date and category in `frontend/data/stories.json`. Do not republish
   publisher summaries or RSS images in the public dashboard.

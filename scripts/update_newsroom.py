@@ -64,6 +64,7 @@ def main():
             "id": f"uk-now-{fmt}-{run_id}",
             "title": edition_title(title, fmt, created, short_title=short_title),
             "format": fmt,
+            "slot": os.environ.get("UKNOW_EDITION_HOUR", ""),
             "status": "pending",
             "created_at": created,
             "youtube_url": yt.get("url", ""),

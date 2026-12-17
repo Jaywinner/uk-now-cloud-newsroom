@@ -1,9 +1,22 @@
 name: UK NOW Daily Newsroom
 on:
+  schedule:
+    - cron: "0 3 * * *"
+    - cron: "40 3 * * *"
+    - cron: "20 4 * * *"
+    - cron: "0 5 * * *"
+    - cron: "0 9 * * *"
+    - cron: "40 9 * * *"
+    - cron: "20 10 * * *"
+    - cron: "0 11 * * *"
+    - cron: "0 15 * * *"
+    - cron: "40 15 * * *"
+    - cron: "20 16 * * *"
+    - cron: "0 17 * * *"
   workflow_dispatch:
     inputs:
       scheduled_slot:
-        description: "Internal: production slot used by the Netlify scheduler (6, 12 or 18)"
+        description: "Internal: explicit production slot (6, 12 or 18)"
         required: false
         default: ""
       focus:
@@ -64,22 +77,18 @@ concurrency:
   group: uk-now-main-write
   cancel-in-progress: false
 jobs:
-  produce:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    outputs:
+      hour: ${{ steps.formats.outputs.hour }}
+      landscape: ${{ steps.formats.outputs.landscape }}
+      vertical: ${{ steps.formats.outputs.vertical }}
+      skip: ${{ steps.slot.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-          cache-dependency-path: remotion/package-lock.json
       - name: Select edition formats
         id: formats
         if: ${{ !inputs.upload_video_url }}
@@ -90,13 +99,20 @@ jobs:
           if [ -n "$slot" ]; then
             edition_hour=$slot
           elif [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "$hour" -lt 9 ]; then
-              edition_hour=6
-            elif [ "$hour" -lt 15 ]; then
-              edition_hour=12
-            else
-              edition_hour=18
-            fi
+            case "${{ github.event.schedule }}" in
+              "0 3 * * *"|"40 3 * * *"|"20 4 * * *"|"0 5 * * *") edition_hour=6 ;;
+              "0 9 * * *"|"40 9 * * *"|"20 10 * * *"|"0 11 * * *") edition_hour=12 ;;
+              "0 15 * * *"|"40 15 * * *"|"20 16 * * *"|"0 17 * * *") edition_hour=18 ;;
+              *)
+                if [ "$hour" -lt 9 ]; then
+                  edition_hour=6
+                elif [ "$hour" -lt 15 ]; then
+                  edition_hour=12
+                else
+                  edition_hour=18
+                fi
+                ;;
+            esac
           else
             edition_hour=$hour
           fi
@@ -112,6 +128,31 @@ jobs:
           echo "hour=$edition_hour" >> "$GITHUB_OUTPUT"
           echo "landscape=$landscape" >> "$GITHUB_OUTPUT"
           echo "vertical=true" >> "$GITHUB_OUTPUT"
+      - name: Skip an already published slot
+        id: slot
+        if: ${{ !inputs.upload_video_url && (github.event_name == 'schedule' || inputs.scheduled_slot != '') }}
+        continue-on-error: true
+        env:
+          TARGET_SLOT: ${{ steps.formats.outputs.hour }}
+        run: python3 scripts/check_slot.py >> "$GITHUB_OUTPUT"
+  produce:
+    needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: remotion/package-lock.json
       - name: Install pipeline dependencies
         if: ${{ !inputs.upload_video_url }}
         run: pip install -r pipeline/requirements.txt
@@ -161,24 +202,24 @@ jobs:
         working-directory: remotion
         run: npm ci
       - name: Render landscape edition
-        if: ${{ !inputs.upload_video_url && steps.formats.outputs.landscape == 'true' }}
+        if: ${{ !inputs.upload_video_url && needs.prepare.outputs.landscape == 'true' }}
         working-directory: remotion
         run: |
           mkdir -p out
           npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
       - name: Render vertical edition
-        if: ${{ !inputs.upload_video_url && steps.formats.outputs.vertical == 'true' }}
+        if: ${{ !inputs.upload_video_url && needs.prepare.outputs.vertical == 'true' }}
         working-directory: remotion
         run: |
           mkdir -p out
           npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=12 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
       - name: Render landscape thumbnail
-        if: ${{ !inputs.upload_video_url && steps.formats.outputs.landscape == 'true' }}
+        if: ${{ !inputs.upload_video_url && needs.prepare.outputs.landscape == 'true' }}
         working-directory: remotion
         run: |
           npx remotion still src/index.jsx UKNowThumbnailLandscape out/uk-now-thumbnail-landscape.jpg --props=../output/landscape-props.json --image-format=jpeg --jpeg-quality=92
       - name: Render vertical thumbnail
-        if: ${{ !inputs.upload_video_url && steps.formats.outputs.vertical == 'true' }}
+        if: ${{ !inputs.upload_video_url && needs.prepare.outputs.vertical == 'true' }}
         working-directory: remotion
         run: |
           npx remotion still src/index.jsx UKNowThumbnailVertical out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
@@ -242,7 +283,7 @@ jobs:
             remotion/out/uk-now-vertical.mp4
             remotion/out/uk-now-thumbnail-vertical.jpg
           )
-          if [ "${{ steps.formats.outputs.landscape }}" = "true" ]; then
+          if [ "${{ needs.prepare.outputs.landscape }}" = "true" ]; then
             files+=(
               remotion/out/uk-now-landscape.mp4
               remotion/out/uk-now-thumbnail-landscape.jpg
@@ -266,7 +307,7 @@ jobs:
             "remotion/out/uk-now-vertical-${GITHUB_RUN_ID}.mp4"
             "remotion/out/uk-now-thumbnail-vertical-${GITHUB_RUN_ID}.jpg"
           )
-          if [ "${{ steps.formats.outputs.landscape }}" = "true" ]; then
+          if [ "${{ needs.prepare.outputs.landscape }}" = "true" ]; then
             cp remotion/out/uk-now-landscape.mp4 "remotion/out/uk-now-landscape-${GITHUB_RUN_ID}.mp4"
             cp remotion/out/uk-now-thumbnail-landscape.jpg "remotion/out/uk-now-thumbnail-landscape-${GITHUB_RUN_ID}.jpg"
             archive_files+=(
@@ -331,7 +372,7 @@ jobs:
           YOUTUBE_LANDSCAPE_UPLOAD_HOURS: ${{ vars.YOUTUBE_LANDSCAPE_UPLOAD_HOURS || vars.YOUTUBE_UPLOAD_HOURS || '6,18' }}
           YOUTUBE_SHORTS_UPLOAD_HOURS: ${{ vars.YOUTUBE_SHORTS_UPLOAD_HOURS || '6,12,18' }}
           YOUTUBE_UPLOAD_EVERY_HOURS: ${{ vars.YOUTUBE_UPLOAD_EVERY_HOURS }}
-          UKNOW_EDITION_HOUR: ${{ steps.formats.outputs.hour }}
+          UKNOW_EDITION_HOUR: ${{ needs.prepare.outputs.hour }}
           YOUTUBE_SYNTHETIC_MEDIA: ${{ vars.YOUTUBE_SYNTHETIC_MEDIA }}
           YOUTUBE_PLAYLIST_ENABLED: ${{ vars.YOUTUBE_PLAYLIST_ENABLED }}
           YOUTUBE_PLAYLIST_PRIVACY: ${{ vars.YOUTUBE_PLAYLIST_PRIVACY }}
@@ -363,6 +404,7 @@ jobs:
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
+          UKNOW_EDITION_HOUR: ${{ needs.prepare.outputs.hour }}
         run: python scripts/update_newsroom.py
       - name: Commit dashboard data
         if: ${{ !inputs.upload_video_url }}
@@ -390,8 +432,8 @@ jobs:
           SMTP_SECURITY: ${{ vars.SMTP_SECURITY }}
           SMTP_TIMEOUT: ${{ vars.SMTP_TIMEOUT }}
           APPROVAL_EMAIL_HOURS: ${{ vars.APPROVAL_EMAIL_HOURS }}
-          UKNOW_SCHEDULED_DISPATCH: ${{ inputs.scheduled_slot != '' && '1' || '' }}
-          UKNOW_EDITION_HOUR: ${{ steps.formats.outputs.hour }}
+          UKNOW_SCHEDULED_DISPATCH: ${{ (github.event_name == 'schedule' || inputs.scheduled_slot != '') && '1' || '' }}
+          UKNOW_EDITION_HOUR: ${{ needs.prepare.outputs.hour }}
           UKNOW_DASHBOARD_URL: ${{ vars.UKNOW_DASHBOARD_URL || vars.NETLIFY_SITE_URL || secrets.NETLIFY_SITE_URL }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}

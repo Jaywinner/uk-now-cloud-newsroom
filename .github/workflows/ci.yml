@@ -17,10 +17,10 @@ jobs:
         working-directory: worker
         run: npm test
       - name: Netlify function syntax check
-        run: node --check netlify/functions/api.mjs && node --check netlify/functions/scheduled-production.mjs
+        run: node --check netlify/functions/api.mjs
       - name: Render server and research syntax check
         run: node --check server/index.mjs && node --check server/store.mjs && node --check shared/research.mjs
-      - name: Research helper and scheduler tests
+      - name: Research helper tests
         run: node --test server/*.test.mjs
       - uses: actions/setup-python@v5
         with:
