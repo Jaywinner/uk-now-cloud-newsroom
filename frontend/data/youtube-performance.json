@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:04:59.934450+00:00",
+  "generated_at": "2026-12-17T14:09:28.739209+00:00",
   "status": "ok",
   "error": "",
   "channel": {
@@ -129,7 +129,7 @@
         "id": "gW9qUbyddAw",
         "title": "UK news today: TV licence fee cut for millions explained | 16 December 2026, 13:43 UTC #Shorts",
         "published_at": "2026-12-17T09:06:30Z",
-        "views": 224,
+        "views": 227,
         "likes": 0,
         "comments": 1,
         "duration_seconds": 54,
@@ -140,13 +140,13 @@
         "analytics_28d": {},
         "diagnosis": {
           "why": [
-            "views reached 224, well above the 9 median"
+            "views reached 227, well above the 9 median"
           ],
           "try": [],
           "metrics": {
-            "views": 224,
+            "views": 227,
             "retention": 0.0,
-            "engagement_rate": 0.0045,
+            "engagement_rate": 0.0044,
             "average_view_duration": 0.0,
             "watch_minutes": 0.0,
             "subscribers_gained": 0
@@ -465,14 +465,14 @@
       "short": 24,
       "landscape": 19
     },
-    "average_views": 42.0,
+    "average_views": 42.1,
     "recent_cohort": {
       "window_days": 14,
       "videos": 42,
       "basis": "mixed",
       "sample_sufficient": false,
       "confidence": "low",
-      "average_views": 40.1,
+      "average_views": 40.3,
       "median_views": 8.0,
       "previous_videos": 0,
       "previous_average_views": 0,
@@ -514,10 +514,10 @@
         {
           "name": "Other",
           "videos": 25,
-          "views": 440,
-          "engagement": 0.15789999999999998,
+          "views": 445,
+          "engagement": 0.1578,
           "retention": 287.8,
-          "average_views": 17.6,
+          "average_views": 17.8,
           "average_engagement": 0.0063,
           "average_retention": 11.5
         },
@@ -556,20 +556,20 @@
         {
           "name": "short",
           "videos": 24,
-          "views": 1570,
-          "engagement": 0.3272,
+          "views": 1573,
+          "engagement": 0.3271,
           "retention": 688.1999999999999,
-          "average_views": 65.4,
+          "average_views": 65.5,
           "average_engagement": 0.0136,
           "average_retention": 28.7
         },
         {
           "name": "landscape",
           "videos": 18,
-          "views": 116,
+          "views": 118,
           "engagement": 0.1667,
           "retention": 112.89999999999999,
-          "average_views": 6.4,
+          "average_views": 6.6,
           "average_engagement": 0.0093,
           "average_retention": 6.3
         }
@@ -578,12 +578,12 @@
         {
           "pattern": "number",
           "videos": 36,
-          "average_views": 42.3
+          "average_views": 42.4
         },
         {
           "pattern": "colon",
           "videos": 39,
-          "average_views": 39.5
+          "average_views": 39.7
         },
         {
           "pattern": "short_title",
@@ -622,13 +622,13 @@
         "format": "landscape",
         "topic": "Other",
         "grade": "steady",
-        "views_per_day": 6.0,
-        "views": 6,
+        "views_per_day": 8.0,
+        "views": 8,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 6,
+        "comparison_views": 8,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -643,13 +643,13 @@
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 224.0,
-        "views": 224,
+        "views_per_day": 227.0,
+        "views": 227,
         "likes": 0,
         "comments": 1,
-        "engagement_rate": 0.0045,
+        "engagement_rate": 0.0044,
         "analytics_views": 0,
-        "comparison_views": 224,
+        "comparison_views": 227,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -748,7 +748,7 @@
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 9.9,
+        "views_per_day": 9.8,
         "views": 23,
         "likes": 0,
         "comments": 0,
@@ -853,7 +853,7 @@
         "format": "short",
         "topic": "Sport",
         "grade": "strong",
-        "views_per_day": 88.9,
+        "views_per_day": 88.8,
         "views": 295,
         "likes": 2,
         "comments": 0,
@@ -895,7 +895,7 @@
         "format": "landscape",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 6.2,
+        "views_per_day": 6.1,
         "views": 23,
         "likes": 0,
         "comments": 0,
@@ -1025,7 +1025,7 @@
       {
         "topic": "Other",
         "videos": 26,
-        "views": 477
+        "views": 482
       },
       {
         "topic": "Sport",

@@ -1,11 +1,35 @@
 {
-  "generated_at": "2026-12-17T14:06:00.871456+00:00",
+  "generated_at": "2026-12-17T14:09:30.255831+00:00",
+  "analysis_version": 2,
   "status": "ok",
   "reply_error": "",
   "comments_checked": 1,
   "replies_posted": 0,
   "replies_pending": 0,
-  "needs_human": [],
+  "needs_human": [
+    {
+      "channel_replied": false,
+      "comment_id": "UgynQ8oQOapxO_5tKP54AaABAg",
+      "video_id": "gW9qUbyddAw",
+      "video_title": "",
+      "author": "@sphinxtheeminx",
+      "text": "Anti UK propaganda.",
+      "published_at": "2026-12-17T10:30:44Z",
+      "like_count": 0,
+      "url": "https://www.youtube.com/watch?v=gW9qUbyddAw&lc=UgynQ8oQOapxO_5tKP54AaABAg",
+      "sentiment": "negative",
+      "intent": "criticism",
+      "why": "They disagree with the framing, tone or accuracy.",
+      "reply": "Thanks for the feedback. Which part felt off? We will take another look at it.",
+      "needs_human": true,
+      "human_reason": "Negative feedback should be reviewed before replying.",
+      "replied": false,
+      "reply_text": "Thanks for the feedback. Which part felt off? We will take another look at it.",
+      "reply_id": "",
+      "analysis_version": 2,
+      "ready_to_reply": false
+    }
+  ],
   "comments": [
     {
       "channel_replied": false,
@@ -17,15 +41,17 @@
       "published_at": "2026-12-17T10:30:44Z",
       "like_count": 0,
       "url": "https://www.youtube.com/watch?v=gW9qUbyddAw&lc=UgynQ8oQOapxO_5tKP54AaABAg",
-      "sentiment": "neutral",
-      "intent": "neutral",
-      "why": "They are reacting to the story without a clear question or claim.",
-      "reply": "Thanks for watching. What should UK NOW cover next?",
-      "needs_human": false,
-      "human_reason": "",
+      "sentiment": "negative",
+      "intent": "criticism",
+      "why": "They disagree with the framing, tone or accuracy.",
+      "reply": "Thanks for the feedback. Which part felt off? We will take another look at it.",
+      "needs_human": true,
+      "human_reason": "Negative feedback should be reviewed before replying.",
       "replied": false,
-      "reply_text": "Thanks for watching. What should UK NOW cover next?",
-      "reply_id": ""
+      "reply_text": "Thanks for the feedback. Which part felt off? We will take another look at it.",
+      "reply_id": "",
+      "analysis_version": 2,
+      "ready_to_reply": false
     }
   ],
   "channel": {
