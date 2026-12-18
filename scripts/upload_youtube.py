@@ -1039,8 +1039,10 @@ def main():
             if str(term).strip()
         ]
         growth_search_terms = unique_terms(
-            discovery.get("search_terms") or [],
             script.get("search_terms") or [],
+            discovery.get("static_search_terms")
+            or discovery.get("search_terms")
+            or [],
             DEFAULT_SEARCH_TERMS,
             limit=18,
         )
@@ -1062,7 +1064,10 @@ def main():
             publish_at=publish_at if privacy == "private" else "",
             search_terms=growth_search_terms,
             promotion=video_promotion,
-            growth_hashtags=discovery.get("hashtags") or [],
+            growth_hashtags=unique_terms(
+                discovery.get("hashtags") or [],
+                script.get("trend_hashtags") or [],
+            ),
             category_id=category_id,
             default_language=default_language,
             default_audio_language=default_audio_language,

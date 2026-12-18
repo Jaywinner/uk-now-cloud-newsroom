@@ -6,6 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from pipeline.run import (
+    annotate_trend_matches,
     build_vertical,
     category_for,
     editorial_mix,
@@ -176,6 +177,32 @@ class VerticalScriptTests(unittest.TestCase):
         )
         ranked = rank_stories([politics, sport], trend_terms=["arsenal"])
         self.assertEqual(ranked[0]["url"], sport["url"])
+
+    def test_trend_match_boosts_a_story_and_adds_terms(self):
+        story = {
+            "id": "story-1",
+            "url": "https://example.com/licence",
+            "title": "TV licence fee cut for millions explained",
+            "source": "BBC News",
+            "summary": "The government confirmed the licence fee change.",
+            "published_at": "2026-12-14T05:00:00Z",
+        }
+        trends = [
+            {
+                "term": "tv licence fee",
+                "news": [
+                    {
+                        "title": "TV licence fee cut for millions explained",
+                        "url": "https://example.com/licence",
+                        "source": "BBC News",
+                    }
+                ],
+            }
+        ]
+        plain = story_engagement_score(dict(story))
+        annotate_trend_matches([story], trends)
+        self.assertIn("tv licence fee", story["trend_terms"])
+        self.assertGreater(story_engagement_score(story), plain)
 
     def test_editorial_mix_keeps_sport_in_a_broad_mix(self):
         stories = [

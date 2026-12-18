@@ -13,6 +13,11 @@ import pathlib
 import re
 from datetime import datetime, timedelta, timezone
 
+try:
+    from trends import build_trend_brief, fetch_trends
+except ImportError:  # when imported as scripts.youtube_growth
+    from scripts.trends import build_trend_brief, fetch_trends
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "frontend" / "data"
 OUT = ROOT / "output"
@@ -618,8 +623,17 @@ def build_upload_policy():
     }
 
 
-def build_discovery(topics, videos):
-    search_terms = rankable_search_terms(topics, videos)
+def build_discovery(topics, videos, trend_brief=None):
+    trend_brief = trend_brief or {}
+    trend_terms = [
+        str(term).strip()
+        for term in (trend_brief.get("recommended_search_terms") or [])
+        if str(term).strip()
+    ]
+    static_search_terms = rankable_search_terms(topics, videos)
+    search_terms = list(
+        dict.fromkeys([*trend_terms, *static_search_terms])
+    )[:18]
     hashtags = ["#UKNews", "#UKNOW", "#BritishNews"]
     for row in topics[:3]:
         topic = str(row.get("topic") or "").replace(" ", "")
@@ -627,6 +641,8 @@ def build_discovery(topics, videos):
             hashtags.append(f"#{topic}")
     return {
         "search_terms": search_terms,
+        "static_search_terms": static_search_terms,
+        "trend_hashtags": list(trend_brief.get("recommended_hashtags") or [])[:5],
         "hashtags": list(dict.fromkeys(hashtags))[:5],
         "description_line": (
             "UK NOW covers "
@@ -634,8 +650,9 @@ def build_discovery(topics, videos):
             + " and the stories behind them, with clear context and original narration."
         ),
         "title_guidance": (
-            "Put the strongest rankable search term in the first 40 characters of the "
-            "landscape and Short titles, then add the consequence. Never keyword-stuff."
+            "Put the strongest rankable search term or current GB trend in the first 40 "
+            "characters of the landscape and Short titles, then add the consequence. "
+            "Only use a trend when it accurately describes the story. Never keyword-stuff."
         ),
     }
 
@@ -853,7 +870,9 @@ def build_growth_brief(
     video_analytics=None,
     video_performance=None,
     traffic_sources=None,
+    trend_brief=None,
 ):
+    trend_brief = trend_brief or {}
     now = now or datetime.now(timezone.utc)
     analytics = analytics or {}
     videos = analysable_videos(videos)
@@ -912,7 +931,7 @@ def build_growth_brief(
             break
         if topic not in priority:
             priority.append(topic)
-    discovery = build_discovery(recent_topics, ranked_recent or ranked)
+    discovery = build_discovery(recent_topics, ranked_recent or ranked, trend_brief)
     top_recent = [
         row for row in cohort.get("top_topics") or [] if row.get("name") != "Other"
     ]
@@ -920,6 +939,26 @@ def build_growth_brief(
         "focus": "UK-news-first with sport as one part of the mix and a strong comment prompt",
         "priority_topics": priority[:5],
         "search_terms": discovery["search_terms"][:10],
+        "trend_queries": [
+            query.get("term")
+            for query in (
+                trend_brief.get("news_queries")
+                or trend_brief.get("queries")
+                or []
+            )
+            if query.get("term")
+        ][:12],
+        "trend_news": [
+            {
+                "term": query.get("term", ""),
+                "title": (query.get("news") or [{}])[0].get("title", ""),
+                "source": (query.get("news") or [{}])[0].get("source", ""),
+                "url": (query.get("news") or [{}])[0].get("url", ""),
+            }
+            for query in (trend_brief.get("news_queries") or [])[:8]
+        ],
+        "trend_search_terms": list(trend_brief.get("recommended_search_terms") or [])[:12],
+        "trend_guidance": trend_brief.get("guidance", ""),
         "recent_trend": cohort.get("trend", "flat"),
         "recent_confidence": cohort.get("confidence", "low"),
         "recent_sample_sufficient": cohort.get("sample_sufficient", False),
@@ -986,6 +1025,7 @@ def build_growth_brief(
         "upload_policy": build_upload_policy(),
         "discovery": discovery,
         "promotion": build_promotion(),
+        "trend_brief": trend_brief,
     }
 
 
@@ -1267,17 +1307,24 @@ def fetch_traffic_sources(analytics, days=28):
     ]
 
 
-def baseline_brief(status, error=""):
+def baseline_brief(status, error="", trend_brief=None):
     return build_growth_brief(
         {"subscribers": 0, "views": 0, "videos": 0},
         [],
         {"available": False, "error": error},
         status=status,
         error=error,
+        trend_brief=trend_brief,
     )
 
 
 def main():
+    trends = fetch_trends(limit=20)
+    trend_brief = build_trend_brief(trends)
+    print(
+        f"Google Trends: {len(trends)} queries, "
+        f"{len(trend_brief.get('recommended_search_terms') or [])} recommended terms"
+    )
     missing = [
         name
         for name in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN")
@@ -1286,7 +1333,7 @@ def main():
     if missing:
         print(f"::warning::YouTube growth agent skipped: missing {', '.join(missing)}")
         if not (DATA / "youtube-performance.json").exists():
-            brief = baseline_brief("no_credentials")
+            brief = baseline_brief("no_credentials", trend_brief=trend_brief)
             write_json(DATA / "youtube-performance.json", brief)
             write_json(DATA / "growth-brief.json", brief)
         return 0
@@ -1296,7 +1343,7 @@ def main():
         channel, videos = fetch_channel(youtube)
     except Exception as ex:
         print(f"::warning::YouTube growth agent could not read the channel: {ex}")
-        brief = baseline_brief("error", str(ex))
+        brief = baseline_brief("error", str(ex), trend_brief=trend_brief)
         write_json(DATA / "youtube-performance.json", brief)
         write_json(DATA / "growth-brief.json", brief)
         return 0
@@ -1334,6 +1381,7 @@ def main():
         video_analytics=video_analytics,
         video_performance=video_performance,
         traffic_sources=traffic_sources,
+        trend_brief=trend_brief,
     )
     write_json(DATA / "youtube-performance.json", brief)
     write_json(DATA / "growth-brief.json", brief)
@@ -1351,6 +1399,8 @@ def main():
                 "recent_trend": brief["performance"]["recent_cohort"]["trend"],
                 "video_analytics": len(video_analytics),
                 "analytics": brief["insights"]["analytics_available"],
+                "trends": len(trends),
+                "trend_terms": len(trend_brief.get("recommended_search_terms") or []),
             }
         )
     )

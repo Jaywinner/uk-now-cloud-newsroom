@@ -197,17 +197,25 @@ python scripts/generate_narration.py
 - `pipeline/run.py` is UK-news-first by default. It collects BBC Sport and Sky
   Sports alongside UK news, ranks stories by category balance, engagement
   language, recency and current Google Trends demand, and caps sport at two
-  stories in the editorial mix. `fetch_trends()` uses the public Google Trends
-  RSS feed and needs no API key. Keep the ranking conservative: a sport story
-  must still be current and consequential, never invented or forced, and sport is
-  one category rather than the default lead.
+  stories in the editorial mix. `scripts/trends.py` owns the public Google
+  Trends GB RSS reader and needs no API key. It filters foreign and
+  entertainment trends, matches remaining trends to today's stories, and
+  returns only matched terms for titles, descriptions, tags and hashtags. The
+  pipeline fetches trends again at production time, adds today's UK trend-linked
+  news articles, and boosts matching stories. Keep the ranking conservative: a
+  sport story must still be current and consequential, never invented or forced,
+  and sport is one category rather than the default lead. Never keyword-stuff or
+  attach a trend that does not describe the story.
 - `scripts/youtube_growth.py` is the daily growth agent. It reads channel and
   video statistics from the Data API, optionally reads watch time and Shorts
   views from YouTube Analytics, and writes `frontend/data/youtube-performance.json`
   for the dashboard plus `frontend/data/growth-brief.json` for the pipeline.
   The brief drives priority topics, hook/thumbnail/title formulas, the
   comment-question style and rankable search terms in `gemini_script`. It also
-  carries `upload_policy` (public, notify subscribers, United Kingdom location,
+  carries the current `trend_brief` from Google Trends GB, with separate
+  `static_search_terms` and matched `trend_hashtags` so unrelated trends are not
+  copied into every upload. It carries `upload_policy` (public, notify subscribers,
+  United Kingdom location,
   category and language), `discovery` terms and `promotion` copy. The uploader
   reads the same brief, so growth policy controls the next upload. The agent
   computes a 14-day recent cohort against the previous 14 days, plus per-video,

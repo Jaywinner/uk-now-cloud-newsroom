@@ -53,6 +53,12 @@ detail.
 - The video shows an `AI-ASSISTED` label. The YouTube upload sets
   `status.containsSyntheticMedia`, `defaultLanguage` and `defaultAudioLanguage` to
   `en-GB`, and the description carries the AI disclosure and sources.
+- Google Trends GB is used to find current UK news demand, not to stuff
+  unrelated keywords into every video. The pipeline adds today's news attached
+  to relevant trend searches and uses a trend term only when it matches the
+  selected story. Foreign and entertainment trends are excluded from the news
+  brief. This keeps titles, tags and hashtags accurate and avoids misleading
+  metadata.
 - YouTube uploads default to **public** through the growth brief, with **two long-form
   editions** (06:00 and 18:00 UTC) and **three Shorts** (06:00, 12:00 and 18:00 UTC).
   Each rendered video uploads immediately. GitHub Actions retries each slot four

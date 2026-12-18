@@ -1,6 +1,7 @@
 import os
 import json
 import re
+import sys
 import time
 import hashlib
 import pathlib
@@ -21,6 +22,20 @@ OUT = pathlib.Path("output")
 OUT.mkdir(exist_ok=True)
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 USER_AGENT = "UKNOWNewsroomBot/1.0 (+https://github.com/)"
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+from trends import (  # noqa: E402
+    build_trend_brief,
+    fetch_trends,
+    is_news_trend,
+    is_uk_relevant,
+    match_stories,
+    recommended_hashtags,
+)
+
 GOOGLE_NEWS_RSS = "https://news.google.com/rss/search?q={query}&hl=en-GB&gl=GB&ceid=GB:en"
 BING_NEWS_RSS = "https://www.bing.com/news/search?q={query}&format=rss&mkt=en-GB&setlang=en-gb"
 FEEDS = [
@@ -68,7 +83,6 @@ ENGAGEMENT_TERMS = re.compile(
     r"collapse|emergency|scandal|probe|investigation|exclusive|first|last|who|why|how)\b",
     re.I,
 )
-TRENDS_RSS = "https://trends.google.com/trending/rss?geo=GB"
 GROWTH_BRIEF_PATH = pathlib.Path("frontend/data/growth-brief.json")
 UK_TZ = ZoneInfo("Europe/London")
 GOOGLE_BATCHEXECUTE = "https://news.google.com/_/DotsSplashUi/data/batchexecute"
@@ -278,27 +292,55 @@ def collect():
     return rows
 
 
-def fetch_trends(limit=10):
-    """Return current UK Google Trends search terms without requiring an API key."""
-    try:
-        response = requests.get(
-            TRENDS_RSS, timeout=20, headers={"User-Agent": USER_AGENT}
-        )
-        response.raise_for_status()
-        feed = feedparser.parse(response.content)
-    except Exception as ex:
-        print("Trend lookup unavailable:", type(ex).__name__)
-        return []
-    trends = []
-    for entry in feed.entries[:limit]:
-        term = clean(entry.get("title", ""))
-        if not term:
+def collect_trend_stories(trends, limit=8):
+    """Add today's articles attached to UK-relevant Google Trends searches."""
+    rows = []
+    seen = set()
+    for trend in trends:
+        if not is_uk_relevant(trend) or not is_news_trend(trend):
             continue
-        traffic = clean(
-            entry.get("ht_approx_traffic") or entry.get("approx_traffic") or ""
+        for item in (trend.get("news") or [])[:2]:
+            url = str(item.get("url") or "").strip()
+            if not url or url in seen:
+                continue
+            seen.add(url)
+            try:
+                row = collect_article(
+                    url,
+                    title=str(item.get("title") or ""),
+                    supplied_summary=str(item.get("snippet") or ""),
+                )
+            except Exception as ex:
+                print("Trend article skipped:", type(ex).__name__)
+                continue
+            if not is_published_today(row):
+                continue
+            row["source"] = str(item.get("source") or row.get("source") or "Google Trends")
+            row["trend_term"] = str(trend.get("term") or "")
+            row["trend_traffic"] = str(trend.get("traffic") or "")
+            row["trend_score"] = 6
+            row["category"] = category_for(row)
+            rows.append(row)
+            if len(rows) >= limit:
+                return rows
+    return rows
+
+
+def annotate_trend_matches(stories, trends):
+    by_id = {
+        match["story_id"]: match
+        for match in match_stories(stories, trends)
+        if match.get("story_id")
+    }
+    for story in stories:
+        match = by_id.get(str(story.get("id") or ""))
+        if not match:
+            continue
+        story["trend_terms"] = list(match.get("trend_terms") or [])
+        story["trend_score"] = max(
+            float(story.get("trend_score") or 0), float(match.get("score") or 0)
         )
-        trends.append({"term": term, "traffic": traffic})
-    return trends
+    return stories
 
 
 def load_growth_brief():
@@ -321,6 +363,7 @@ def story_engagement_score(story, trend_terms=(), growth_brief=None, now=None):
         score += 2
     lowered_trends = [str(term).lower() for term in trend_terms if str(term).strip()]
     score += 5 * sum(1 for term in lowered_trends if term in text)
+    score += min(6.0, float(story.get("trend_score") or 0))
     published = published_utc(story)
     if published:
         reference = now or datetime.now(timezone.utc)
@@ -391,6 +434,17 @@ def editorial_mix(stories, limit=12):
         if id(story) not in selected_ids:
             selected.append(story)
             selected_ids.add(id(story))
+    if selected and (selected[0].get("category") or category_for(selected[0])) == "Sport":
+        non_sport = [
+            story
+            for story in selected[1:]
+            if (story.get("category") or category_for(story)) != "Sport"
+        ]
+        if non_sport:
+            sport_score = float(selected[0].get("engagement_score") or 0)
+            news_score = float(non_sport[0].get("engagement_score") or 0)
+            if news_score >= sport_score or sport_score < news_score * 1.5:
+                selected.insert(0, selected.pop(selected.index(non_sport[0])))
     return selected
 
 
@@ -1074,6 +1128,31 @@ def gemini_script(
             for item in (brief.get("performance_lessons") or [])
             if str(item).strip()
         ]
+        trend_queries = [
+            str(term).strip()
+            for term in (brief.get("trend_queries") or [])
+            if str(term).strip()
+        ]
+        trend_news = [
+            row
+            for row in (brief.get("trend_news") or [])
+            if isinstance(row, dict) and row.get("title")
+        ]
+        trend_line = ""
+        if trend_queries or trend_news:
+            trend_line = "\nCurrent GB search demand from Google Trends:\n"
+            if trend_queries:
+                trend_line += "- Queries: " + ", ".join(trend_queries[:10]) + ".\n"
+            for row in trend_news[:6]:
+                trend_line += (
+                    f"- {row.get('term', '')}: {row.get('title', '')}"
+                    f" ({row.get('source', '')}).\n"
+                )
+            trend_line += (
+                "- Use a trend term only when it accurately describes the story. "
+                "Put the best matching term naturally in the first 40 characters of "
+                "the title. Never keyword-stuff or attach an unrelated trend.\n"
+            )
         lesson_block = ""
         if lessons:
             lesson_block = (
@@ -1100,6 +1179,7 @@ def gemini_script(
             "- Put the strongest relevant search term in the first 40 characters of "
             "youtube_title and short_youtube_title. Use it naturally; never keyword-stuff.\n"
             "- Do not sacrifice accuracy for a hook. Never invent stakes, conflict or quotes.\n"
+            + trend_line
             + lesson_block
         )
     clip_count = 1 if specific else min(3, len(selected))
@@ -1225,6 +1305,8 @@ def build_vertical(script):
         "thumbnail_badge": script.get("thumbnail_badge") or "",
         "comment_question": script.get("comment_question") or "",
         "trend_terms": script.get("trend_terms") or [],
+        "search_terms": script.get("search_terms") or [],
+        "trend_hashtags": script.get("trend_hashtags") or [],
         "stories": clips,
         "outro": script.get("short_outro") or "Follow UK NOW for tomorrow's briefing.",
     }
@@ -1313,12 +1395,34 @@ def main():
     research = bool(research_url or research_query or selected_research)
     specific = bool(research_url) and not selected_research
 
-    trends = fetch_trends()
+    trends = fetch_trends(limit=20)
     growth_brief = load_growth_brief()
-    trend_terms = [item["term"] for item in trends]
+    cached_trend_brief = growth_brief.get("trend_brief") or {}
+    if not trends:
+        trends = list(cached_trend_brief.get("queries") or [])
+    trend_brief = build_trend_brief(trends)
+    trend_terms = list(
+        dict.fromkeys(
+            [
+                *[
+                    str(term).strip()
+                    for term in (trend_brief.get("recommended_search_terms") or [])
+                    if str(term).strip()
+                ],
+                *[
+                    str(item.get("term") or "").strip()
+                    for item in trends
+                    if str(item.get("term") or "").strip()
+                    and is_uk_relevant(item)
+                    and is_news_trend(item)
+                ],
+            ]
+        )
+    )[:20]
     print(
         "Growth signals:",
-        f"trends={len(trend_terms)}",
+        f"trends={len(trends)}",
+        f"trend_terms={len(trend_terms)}",
         f"brief={'yes' if growth_brief else 'no'}",
     )
 
@@ -1341,12 +1445,27 @@ def main():
                 "stories=", len(stories),
             )
     else:
+        stories = collect()
+        existing_urls = {str(story.get("url") or "") for story in stories}
+        for row in collect_trend_stories(trends):
+            if str(row.get("url") or "") in existing_urls:
+                continue
+            existing_urls.add(str(row.get("url") or ""))
+            stories.append(row)
+        stories = annotate_trend_matches(stories, trends)
         stories = rank_stories(
-            collect(), trend_terms=trend_terms, growth_brief=growth_brief
+            stories, trend_terms=trend_terms, growth_brief=growth_brief
         )
         print(
             "UK news ranking:",
             [(story.get("category"), story.get("engagement_score")) for story in stories[:5]],
+        )
+        print(
+            "Trend matches:",
+            [
+                (story.get("trend_terms"), story.get("trend_term"))
+                for story in stories[:5]
+            ],
         )
 
     if not stories:
@@ -1365,25 +1484,66 @@ def main():
         raise RuntimeError("No stories collected")
     save_stories(stories)
 
+    if specific:
+        lead_stories = stories[:1]
+    elif research:
+        lead_stories = stories[:3]
+    else:
+        lead_stories = editorial_mix(stories, 12)
+    lead = lead_stories[0] if lead_stories else {}
+    prompt_trend_terms = list(lead.get("trend_terms") or [])
+    if lead.get("trend_term"):
+        prompt_trend_terms.append(lead["trend_term"])
+    prompt_trend_terms = list(dict.fromkeys(prompt_trend_terms))
+
     try:
         script = gemini_script(
             stories,
             focus,
             research=research,
             specific=specific,
-            trend_terms=trend_terms,
+            trend_terms=prompt_trend_terms,
             growth_brief=growth_brief,
         )
     except Exception as ex:
         print("Gemini script unavailable; using fallback:", ex)
         script = fallback_script(stories, focus, research=research, specific=specific)
-    script["trend_terms"] = trend_terms[:10]
+    selected_trend_terms = []
+    for story in stories[:12]:
+        selected_trend_terms.extend(story.get("trend_terms") or [])
+    matched_trend_terms = list(
+        dict.fromkeys(
+            str(term).strip()
+            for term in selected_trend_terms
+            if str(term).strip()
+        )
+    )
+    script["trend_terms"] = matched_trend_terms[:10]
     discovery = growth_brief.get("discovery") or {}
-    script["search_terms"] = [
-        str(term).strip()
-        for term in (discovery.get("search_terms") or [])
-        if str(term).strip()
-    ]
+    script["search_terms"] = list(
+        dict.fromkeys(
+            [
+                *matched_trend_terms,
+                *[
+                    str(term).strip()
+                    for term in (
+                        discovery.get("static_search_terms")
+                        or discovery.get("search_terms")
+                        or []
+                    )
+                    if str(term).strip()
+                ],
+            ]
+        )
+    )[:18]
+    script["trend_hashtags"] = recommended_hashtags(matched_trend_terms)
+    script["trend_queries"] = [
+        query.get("term")
+        for query in (
+            trend_brief.get("news_queries") or trend_brief.get("queries") or []
+        )
+        if query.get("term")
+    ][:12]
     script["promotion"] = growth_brief.get("promotion") or {}
     validate_images(script)
     vertical = build_vertical(script)

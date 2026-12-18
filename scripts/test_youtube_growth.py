@@ -186,6 +186,37 @@ class BriefTests(unittest.TestCase):
             any("story in every edition" in item for item in brief["recommendations"])
         )
 
+    def test_current_trends_lead_discovery_terms(self):
+        trend_brief = {
+            "status": "ok",
+            "queries": [{"term": "tv licence fee", "news": []}],
+            "news_queries": [],
+            "recommended_search_terms": ["tv licence fee", "BBC licence fee"],
+            "recommended_hashtags": ["#TvLicenceFee"],
+            "guidance": "Only use a trend when it fits the story.",
+        }
+        brief = growth.build_growth_brief(
+            {"subscribers": 500, "views": 10000, "videos": 20},
+            [
+                {
+                    "title": "TV licence fee cut explained",
+                    "views": 100,
+                    "likes": 2,
+                    "comments": 0,
+                    "duration_seconds": 45,
+                    "format": "short",
+                    "topic": "Politics",
+                }
+            ],
+            {"available": True, "watch_hours_12m": 900, "shorts_views_90d": 200000},
+            now=datetime(2026, 12, 18, tzinfo=timezone.utc),
+            trend_brief=trend_brief,
+        )
+        self.assertEqual(brief["discovery"]["search_terms"][0], "tv licence fee")
+        self.assertIn("#TvLicenceFee", brief["discovery"]["trend_hashtags"])
+        self.assertEqual(brief["editorial_brief"]["trend_queries"], ["tv licence fee"])
+        self.assertEqual(brief["trend_brief"], trend_brief)
+
     def test_growth_brief_owns_public_upload_and_discovery_policy(self):
         brief = growth.build_growth_brief(
             {"subscribers": 500, "views": 10000, "videos": 20},
