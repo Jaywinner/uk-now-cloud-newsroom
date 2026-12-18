@@ -63,6 +63,26 @@ class TrendParsingTests(unittest.TestCase):
             ],
         }
         self.assertFalse(trends.is_news_trend(entertainment))
+        foreign_bbc = {
+            "term": "funeral",
+            "news": [
+                {
+                    "title": "Chinese chef remembered at memorial in New York",
+                    "source": "BBC",
+                }
+            ],
+        }
+        self.assertFalse(trends.is_uk_relevant(foreign_bbc))
+        chart = {
+            "term": "christmas number 1",
+            "news": [
+                {
+                    "title": "Elton John breaks record for UK No 1",
+                    "source": "The Guardian",
+                }
+            ],
+        }
+        self.assertFalse(trends.is_news_trend(chart))
 
 
 class TrendMatchingTests(unittest.TestCase):

@@ -53,7 +53,7 @@ STOPWORDS = {
 UK_MARKERS = re.compile(
     r"\b(uk|u\.k\.|britain|british|england|english|scotland|scottish|wales|welsh|"
     r"northern ireland|westminster|house of commons|house of lords|downing street|"
-    r"nhs|bbc|itv|channel 4|sky news|gb news|met office|ofgem|ofcom|ofwat|"
+    r"nhs|met office|ofgem|ofcom|ofwat|"
     r"premier league|championship|scottish championship|efl|fa cup|carabao cup|"
     r"arsenal|chelsea|liverpool|manchester|tottenham|newcastle|aston villa|everton|"
     r"queen's park|raith rovers|celtic|rangers|cricket|ashes|six nations|wimbledon|"
@@ -96,6 +96,7 @@ ENTERTAINMENT_MARKERS = re.compile(
     r"emmerdale|hollyoaks|love island|masterchef|bake off|gogglebox|"
     r"reality tv|netflix|film review|box office|album|tour|concert|festival|"
     r"grammy|oscar|bafta|singer|actor|actress|movie|music|tv show|series|"
+    r"christmas number 1|number one|chart|"
     r"kardashian|page six|tmz|hollywood)\b",
     re.I,
 )
