@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:17:46.819921+00:00",
+  "generated_at": "2026-12-18T23:48:28.598264+00:00",
   "status": "action_needed",
   "channel": {
     "title": "UK NOW",
@@ -105,23 +105,6 @@
     ],
     "weakest_videos": [
       {
-        "id": "FZrY0nPDu78",
-        "title": "UK News Today: Boy detained for 15 years for school murder… | UK NOW | 18 December 2026, 19:51 UTC",
-        "url": "https://youtu.be/FZrY0nPDu78",
-        "format": "short",
-        "topic": "Other",
-        "views": 0,
-        "retention": 0.0,
-        "engagement_rate": 0.0,
-        "why": [
-          "no meaningful views were recorded in the analytics window"
-        ],
-        "try": [
-          "check the title, thumbnail and first two seconds before changing the format",
-          "tighten the Short to 40-55 seconds"
-        ]
-      },
-      {
         "id": "dTt99e4N9Tc",
         "title": "UK News Today: Government considers new household levy to… | UK NOW | 9 December 2026, 14:55 UTC",
         "url": "https://youtu.be/dTt99e4N9Tc",
@@ -152,13 +135,28 @@
           "views reached 1, below the 10 median"
         ],
         "try": []
+      },
+      {
+        "id": "AgX-khgDc4k",
+        "title": "BBC News Business Technology Updates Section | 11 December 2026, 07:19 UTC #Shorts",
+        "url": "https://youtu.be/AgX-khgDc4k",
+        "format": "short",
+        "topic": "Other",
+        "views": 1,
+        "retention": 36.9,
+        "engagement_rate": 0.0,
+        "why": [
+          "retention held at 37% against a 20% median",
+          "views reached 1, below the 10 median"
+        ],
+        "try": []
       }
     ],
     "lessons": [
       "“UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC ” worked because views reached 878, well above the 10 median.",
       "“Arsenal transfer news: Who is on their eight-player January… | 14 December 2026, 05:39 UTC” worked because retention held at 63% against a 20% median.",
-      "“UK News Today: Boy detained for 15 years for school murder… | UK NOW | 18 December 2026, 1” underperformed because no meaningful views were recorded in the analytics window.",
-      "“UK News Today: Government considers new household levy to… | UK NOW | 9 December 2026, 14:” underperformed because retention fell to 13% against a 20% median."
+      "“UK News Today: Government considers new household levy to… | UK NOW | 9 December 2026, 14:” underperformed because retention fell to 13% against a 20% median.",
+      "“UK News Brief: Tate Charges, Met Office & Maternity Care | 10 December 2026, 09:37 UTC #Sh” underperformed because retention held at 62% against a 20% median."
     ],
     "traffic_sources": [
       {
@@ -218,7 +216,7 @@
       "basis": "mixed",
       "sample_sufficient": false,
       "confidence": "low",
-      "average_views": 41.0,
+      "average_views": 41.6,
       "median_views": 10.0,
       "previous_videos": 0,
       "previous_average_views": 0,
@@ -260,10 +258,10 @@
         {
           "name": "Other",
           "videos": 30,
-          "views": 506,
+          "views": 534,
           "engagement": 0.1576,
           "retention": 297.2,
-          "average_views": 16.9,
+          "average_views": 17.8,
           "average_engagement": 0.0053,
           "average_retention": 9.9
         },
@@ -302,20 +300,20 @@
         {
           "name": "short",
           "videos": 29,
-          "views": 1825,
+          "views": 1849,
           "engagement": 0.3266,
           "retention": 679.3000000000001,
-          "average_views": 62.9,
+          "average_views": 63.8,
           "average_engagement": 0.0113,
           "average_retention": 23.4
         },
         {
           "name": "landscape",
           "videos": 19,
-          "views": 144,
+          "views": 148,
           "engagement": 0.1667,
           "retention": 99.4,
-          "average_views": 7.6,
+          "average_views": 7.8,
           "average_engagement": 0.0088,
           "average_retention": 5.2
         }
@@ -324,12 +322,12 @@
         {
           "pattern": "number",
           "videos": 42,
-          "average_views": 43.0
+          "average_views": 43.6
         },
         {
           "pattern": "colon",
           "videos": 46,
-          "average_views": 39.7
+          "average_views": 40.3
         },
         {
           "pattern": "short_title",
