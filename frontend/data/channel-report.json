@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-17T23:45:56.261226+00:00",
+  "generated_at": "2026-12-18T20:15:44.581012+00:00",
   "status": "action_needed",
   "channel": {
     "title": "UK NOW",
     "subscribers": 5,
-    "views": 862,
-    "videos": 38
+    "views": 2036,
+    "videos": 43
   },
   "monetisation": {
     "subscribers": 5,
-    "watch_hours_12m": 2.4,
-    "shorts_views_90d": 692,
+    "watch_hours_12m": 2.5,
+    "shorts_views_90d": 704,
     "thresholds": {
       "subscribers": 1000,
       "watch_hours_12m": 4000,
@@ -22,7 +22,7 @@
         "progress": 0.0006,
         "gap": {
           "subscribers": 995,
-          "watch_hours": 3997.6
+          "watch_hours": 3997.5
         }
       },
       "shorts_views": {
@@ -30,7 +30,7 @@
         "progress": 0.0001,
         "gap": {
           "subscribers": 995,
-          "shorts_views": 9999308
+          "shorts_views": 9999296
         }
       }
     },
@@ -46,11 +46,11 @@
         "url": "https://youtu.be/1mggl8Brzsg",
         "format": "short",
         "topic": "Weather",
-        "views": 881,
+        "views": 878,
         "retention": 0.0,
         "engagement_rate": 0.0011,
         "why": [
-          "views reached 881, well above the 10 median"
+          "views reached 878, well above the 10 median"
         ],
         "try": [
           "tighten the Short to 40-55 seconds"
@@ -62,26 +62,12 @@
         "url": "https://youtu.be/7k6zbSWxZoY",
         "format": "short",
         "topic": "Sport",
-        "views": 294,
+        "views": 295,
         "retention": 62.9,
         "engagement_rate": 0.0068,
         "why": [
           "retention held at 63% against a 20% median",
-          "views reached 294, well above the 10 median"
-        ],
-        "try": []
-      },
-      {
-        "id": "gW9qUbyddAw",
-        "title": "UK news today: TV licence fee cut for millions explained | 16 December 2026, 13:43 UTC #Shorts",
-        "url": "https://youtu.be/gW9qUbyddAw",
-        "format": "short",
-        "topic": "Other",
-        "views": 236,
-        "retention": 0.0,
-        "engagement_rate": 0.0042,
-        "why": [
-          "views reached 236, well above the 10 median"
+          "views reached 295, well above the 10 median"
         ],
         "try": []
       },
@@ -99,23 +85,41 @@
           "views reached 131, well above the 10 median"
         ],
         "try": []
+      },
+      {
+        "id": "jsHJLvalLOk",
+        "title": "Apprentice star's 'Belief Coding' rejected by health experts | 10 December 2026, 06:42 UTC #Shorts",
+        "url": "https://youtu.be/jsHJLvalLOk",
+        "format": "short",
+        "topic": "Health",
+        "views": 104,
+        "retention": 19.6,
+        "engagement_rate": 0.0,
+        "why": [
+          "views reached 104, well above the 10 median"
+        ],
+        "try": [
+          "tighten the Short to 40-55 seconds"
+        ]
       }
     ],
     "weakest_videos": [
       {
-        "id": "tMm-jdjsCSw",
-        "title": "November 17, 2025",
-        "url": "https://youtu.be/tMm-jdjsCSw",
-        "format": "landscape",
+        "id": "FZrY0nPDu78",
+        "title": "UK News Today: Boy detained for 15 years for school murder… | UK NOW | 18 December 2026, 19:51 UTC",
+        "url": "https://youtu.be/FZrY0nPDu78",
+        "format": "short",
         "topic": "Other",
-        "views": 1,
-        "retention": 29.1,
+        "views": 0,
+        "retention": 0.0,
         "engagement_rate": 0.0,
         "why": [
-          "retention held at 29% against a 20% median",
-          "views reached 1, below the 10 median"
+          "no meaningful views were recorded in the analytics window"
         ],
-        "try": []
+        "try": [
+          "check the title, thumbnail and first two seconds before changing the format",
+          "tighten the Short to 40-55 seconds"
+        ]
       },
       {
         "id": "dTt99e4N9Tc",
@@ -151,26 +155,26 @@
       }
     ],
     "lessons": [
-      "“UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC ” worked because views reached 881, well above the 10 median.",
+      "“UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC ” worked because views reached 878, well above the 10 median.",
       "“Arsenal transfer news: Who is on their eight-player January… | 14 December 2026, 05:39 UTC” worked because retention held at 63% against a 20% median.",
-      "“November 17, 2025” underperformed because retention held at 29% against a 20% median.",
+      "“UK News Today: Boy detained for 15 years for school murder… | UK NOW | 18 December 2026, 1” underperformed because no meaningful views were recorded in the analytics window.",
       "“UK News Today: Government considers new household levy to… | UK NOW | 9 December 2026, 14:” underperformed because retention fell to 13% against a 20% median."
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 408,
+        "views": 412,
         "watch_minutes": 37.0
       },
       {
         "source": "YT_SEARCH",
-        "views": 333,
-        "watch_minutes": 46.0
+        "views": 344,
+        "watch_minutes": 52.0
       },
       {
         "source": "EXT_URL",
-        "views": 49,
-        "watch_minutes": 30.0
+        "views": 52,
+        "watch_minutes": 31.0
       },
       {
         "source": "YT_CHANNEL",
@@ -184,7 +188,7 @@
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 6,
+        "views": 7,
         "watch_minutes": 4.0
       },
       {
@@ -193,14 +197,14 @@
         "watch_minutes": 1.0
       },
       {
-        "source": "NO_LINK_OTHER",
+        "source": "NOTIFICATION",
         "views": 4,
-        "watch_minutes": 3.0
+        "watch_minutes": 2.0
       },
       {
-        "source": "NOTIFICATION",
-        "views": 3,
-        "watch_minutes": 1.0
+        "source": "NO_LINK_OTHER",
+        "views": 2,
+        "watch_minutes": 0.0
       },
       {
         "source": "PLAYLIST",
@@ -210,66 +214,66 @@
     ],
     "recent_cohort": {
       "window_days": 14,
-      "videos": 44,
+      "videos": 48,
       "basis": "mixed",
       "sample_sufficient": false,
       "confidence": "low",
-      "average_views": 43.6,
+      "average_views": 41.0,
       "median_views": 10.0,
       "previous_videos": 0,
       "previous_average_views": 0,
       "trend": "flat",
-      "average_retention": 30.4,
+      "average_retention": 27.8,
       "subscribers_gained": 0,
       "subscribers_lost": 0,
       "top_topics": [
         {
           "name": "Weather",
           "videos": 1,
-          "views": 881,
+          "views": 878,
           "engagement": 0.0011,
           "retention": 0.0,
-          "average_views": 881.0,
+          "average_views": 878.0,
           "average_engagement": 0.0011,
           "average_retention": 0.0
         },
         {
           "name": "Sport",
           "videos": 6,
-          "views": 410,
+          "views": 415,
           "engagement": 0.0068,
-          "retention": 288.0,
-          "average_views": 68.3,
+          "retention": 284.59999999999997,
+          "average_views": 69.2,
           "average_engagement": 0.0011,
-          "average_retention": 48.0
+          "average_retention": 47.4
         },
         {
           "name": "Health",
-          "videos": 4,
-          "views": 111,
+          "videos": 5,
+          "views": 115,
           "engagement": 0.2778,
           "retention": 114.1,
-          "average_views": 27.8,
-          "average_engagement": 0.0694,
-          "average_retention": 28.5
+          "average_views": 23.0,
+          "average_engagement": 0.0556,
+          "average_retention": 22.8
         },
         {
           "name": "Other",
-          "videos": 27,
-          "views": 465,
+          "videos": 30,
+          "views": 507,
           "engagement": 0.1576,
-          "retention": 290.5,
-          "average_views": 17.2,
-          "average_engagement": 0.0058,
-          "average_retention": 10.8
+          "retention": 297.2,
+          "average_views": 16.9,
+          "average_engagement": 0.0053,
+          "average_retention": 9.9
         },
         {
           "name": "Economy",
           "videos": 2,
-          "views": 21,
+          "views": 23,
           "engagement": 0.0,
           "retention": 15.6,
-          "average_views": 10.5,
+          "average_views": 11.5,
           "average_engagement": 0.0,
           "average_retention": 7.8
         },
@@ -297,21 +301,21 @@
       "formats": [
         {
           "name": "short",
-          "videos": 25,
-          "views": 1788,
+          "videos": 29,
+          "views": 1826,
           "engagement": 0.3266,
-          "retention": 676.0,
-          "average_views": 71.5,
-          "average_engagement": 0.0131,
-          "average_retention": 27.0
+          "retention": 679.3000000000001,
+          "average_views": 63.0,
+          "average_engagement": 0.0113,
+          "average_retention": 23.4
         },
         {
           "name": "landscape",
           "videos": 19,
-          "views": 132,
+          "views": 144,
           "engagement": 0.1667,
           "retention": 99.4,
-          "average_views": 6.9,
+          "average_views": 7.6,
           "average_engagement": 0.0088,
           "average_retention": 5.2
         }
@@ -319,18 +323,18 @@
       "title_patterns": [
         {
           "pattern": "number",
-          "videos": 38,
-          "average_views": 46.2
+          "videos": 42,
+          "average_views": 43.0
         },
         {
           "pattern": "colon",
-          "videos": 41,
-          "average_views": 43.3
+          "videos": 46,
+          "average_views": 39.7
         },
         {
           "pattern": "short_title",
-          "videos": 5,
-          "average_views": 4.8
+          "videos": 4,
+          "average_views": 5.5
         }
       ]
     }
