@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-50327373913",
+    "title": "NHS Hidden Waiting List: Millions Waiting Without Care · Short · 18 December 2026, 15:45 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2026-12-18T15:45:31+00:00",
+    "youtube_url": "https://youtu.be/GE-bwROyztA",
+    "youtube_id": "GE-bwROyztA",
+    "youtube_title": "UK news: NHS waiting list crisis exposes millions waiting… | 18 December 2026, 15:45 UTC #Shorts",
+    "youtube_privacy": "public",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLH0sCpn5siFw",
+    "youtube_playlist_title": "UK NOW Daily | 18 December 2026",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-50327373913.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-vertical-50327373913.mp4"
+  },
+  {
     "id": "uk-now-landscape-50263358477",
     "title": "UK NOW Bulletin: Jade's Law Takes Effect and Retail Sales Update · Landscape · 18 December 2026, 09:38 UTC",
     "format": "landscape",
