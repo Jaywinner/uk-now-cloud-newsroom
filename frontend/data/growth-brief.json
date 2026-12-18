@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:15:43.959662+00:00",
+  "generated_at": "2026-12-18T20:17:46.032497+00:00",
   "status": "ok",
   "error": "",
   "channel": {
@@ -180,7 +180,7 @@
         "id": "jsHJLvalLOk",
         "title": "Apprentice star's 'Belief Coding' rejected by health experts | 10 December 2026, 06:42 UTC #Shorts",
         "published_at": "2026-12-10T07:00:46Z",
-        "views": 106,
+        "views": 104,
         "likes": 0,
         "comments": 0,
         "duration_seconds": 112,
@@ -468,7 +468,7 @@
       "short": 29,
       "landscape": 19
     },
-    "average_views": 43.1,
+    "average_views": 43.0,
     "recent_cohort": {
       "window_days": 14,
       "videos": 48,
@@ -517,7 +517,7 @@
         {
           "name": "Other",
           "videos": 30,
-          "views": 507,
+          "views": 506,
           "engagement": 0.1576,
           "retention": 297.2,
           "average_views": 16.9,
@@ -559,10 +559,10 @@
         {
           "name": "short",
           "videos": 29,
-          "views": 1826,
+          "views": 1825,
           "engagement": 0.3266,
           "retention": 679.3000000000001,
-          "average_views": 63.0,
+          "average_views": 62.9,
           "average_engagement": 0.0113,
           "average_retention": 23.4
         },
@@ -730,13 +730,13 @@
         "format": "short",
         "topic": "Other",
         "grade": "steady",
-        "views_per_day": 12.0,
-        "views": 12,
+        "views_per_day": 11.0,
+        "views": 11,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 12,
+        "comparison_views": 11,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -793,7 +793,7 @@
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 162.5,
+        "views_per_day": 162.3,
         "views": 238,
         "likes": 0,
         "comments": 1,
@@ -814,7 +814,7 @@
         "format": "short",
         "topic": "Weather",
         "grade": "strong",
-        "views_per_day": 599.2,
+        "views_per_day": 598.6,
         "views": 878,
         "likes": 1,
         "comments": 0,
@@ -1028,7 +1028,7 @@
       {
         "topic": "Other",
         "videos": 30,
-        "views": 541
+        "views": 539
       },
       {
         "topic": "Sport",
@@ -1038,7 +1038,7 @@
       {
         "topic": "Health",
         "videos": 5,
-        "views": 125
+        "views": 123
       },
       {
         "topic": "Politics",
@@ -1068,8 +1068,6 @@
       "Sport"
     ],
     "search_terms": [
-      "funeral",
-      "christmas number 1",
       "queen's park vs raith rovers",
       "UK news",
       "UK news today",
@@ -1077,26 +1075,14 @@
       "British news",
       "UK news explained",
       "UK politics",
-      "UK economy"
+      "UK economy",
+      "UK sport",
+      "UK weather"
     ],
     "trend_queries": [
-      "funeral",
-      "christmas number 1",
       "queen's park vs raith rovers"
     ],
     "trend_news": [
-      {
-        "term": "funeral",
-        "title": "Chinese chef Liang Jie Cai remembered by family and NYC leaders at memorial",
-        "source": "BBC",
-        "url": "https://www.bbc.co.uk/news/articles/c6greryl1xlvo"
-      },
-      {
-        "term": "christmas number 1",
-        "title": "Elton John breaks Kate Bush’s record for longest path to UK No 1 with Step Into Christmas",
-        "source": "The Guardian",
-        "url": "https://www.theguardian.com/music/2026/dec/18/elton-john-breaks-kate-bushs-record-for-longest-path-to-uk-no-1-with-step-into-christmas"
-      },
       {
         "term": "queen's park vs raith rovers",
         "title": "Watch: Queen's Park v Raith Rovers in Scottish Championship",
@@ -1105,8 +1091,6 @@
       }
     ],
     "trend_search_terms": [
-      "funeral",
-      "christmas number 1",
       "queen's park vs raith rovers"
     ],
     "trend_guidance": "Use a trend term only when it accurately describes the story. Put it naturally in the title, description and tags. Never keyword-stuff or attach unrelated trending terms.",
@@ -1152,8 +1136,6 @@
   },
   "discovery": {
     "search_terms": [
-      "funeral",
-      "christmas number 1",
       "queen's park vs raith rovers",
       "UK news",
       "UK news today",
@@ -1169,7 +1151,9 @@
       "football news",
       "cricket news",
       "rugby news",
-      "F1 news"
+      "F1 news",
+      "NHS news",
+      "UK health"
     ],
     "static_search_terms": [
       "UK news",
@@ -1192,8 +1176,6 @@
       "Westminster"
     ],
     "trend_hashtags": [
-      "#Funeral",
-      "#ChristmasNumber1",
       "#QueenSParkVsRaithRovers"
     ],
     "hashtags": [
@@ -1203,7 +1185,7 @@
       "#Weather",
       "#Sport"
     ],
-    "description_line": "UK NOW covers funeral, christmas number 1, queen's park vs raith rovers, UK news and the stories behind them, with clear context and original narration.",
+    "description_line": "UK NOW covers queen's park vs raith rovers, UK news, UK news today, UK headlines and the stories behind them, with clear context and original narration.",
     "title_guidance": "Put the strongest rankable search term or current GB trend in the first 40 characters of the landscape and Short titles, then add the consequence. Only use a trend when it accurately describes the story. Never keyword-stuff."
   },
   "promotion": {
@@ -1214,7 +1196,7 @@
     "channel_url": ""
   },
   "trend_brief": {
-    "generated_at": "2026-12-18T20:15:36.561607+00:00",
+    "generated_at": "2026-12-18T20:17:41.061088+00:00",
     "region": "GB",
     "source": "Google Trends RSS",
     "status": "ok",
@@ -1470,58 +1452,6 @@
     ],
     "news_queries": [
       {
-        "term": "funeral",
-        "traffic": "1000+",
-        "traffic_value": 1000,
-        "published_at": "Fri, 18 Dec 2026 12:00:00 -0800",
-        "news": [
-          {
-            "title": "Chinese chef Liang Jie Cai remembered by family and NYC leaders at memorial",
-            "url": "https://www.bbc.co.uk/news/articles/c6greryl1xlvo",
-            "source": "BBC",
-            "snippet": ""
-          },
-          {
-            "title": "Hundreds attend funeral of Jacky Jie Cai Liang as family calls for love, not hate",
-            "url": "https://www.theguardian.com/us-news/2026/dec/18/jacky-jie-cai-liang-funeral-new-york-city",
-            "source": "The Guardian",
-            "snippet": ""
-          },
-          {
-            "title": "‘It Just Exploded’: Big Turnout in Liang Jiecai Protests Stuns Activists",
-            "url": "https://www.nytimes.com/2026/12/18/us/liang-jiecai-protests-chinese-americans.html",
-            "source": "The New York Times",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "christmas number 1",
-        "traffic": "5000+",
-        "traffic_value": 5000,
-        "published_at": "Fri, 18 Dec 2026 12:00:00 -0800",
-        "news": [
-          {
-            "title": "Elton John breaks Kate Bush’s record for longest path to UK No 1 with Step Into Christmas",
-            "url": "https://www.theguardian.com/music/2026/dec/18/elton-john-breaks-kate-bushs-record-for-longest-path-to-uk-no-1-with-step-into-christmas",
-            "source": "The Guardian",
-            "snippet": ""
-          },
-          {
-            "title": "Elton John’s Step Into Christmas finally reaches No 1 after 53 years",
-            "url": "https://www.telegraph.co.uk/news/2026/12/18/elton-johns-step-into-christmas-charts/",
-            "source": "The Telegraph",
-            "snippet": ""
-          },
-          {
-            "title": "Elton John breaks unusual record after Step Into Xmas makes No1 for 1st time",
-            "url": "https://www.thesun.co.uk/tvandshowbiz/41439122/elton-john-record-christmas-charts/",
-            "source": "The Sun",
-            "snippet": ""
-          }
-        ]
-      },
-      {
         "term": "queen's park vs raith rovers",
         "traffic": "200+",
         "traffic_value": 200,
@@ -1550,13 +1480,9 @@
     ],
     "matched_stories": [],
     "recommended_search_terms": [
-      "funeral",
-      "christmas number 1",
       "queen's park vs raith rovers"
     ],
     "recommended_hashtags": [
-      "#Funeral",
-      "#ChristmasNumber1",
       "#QueenSParkVsRaithRovers"
     ],
     "guidance": "Use a trend term only when it accurately describes the story. Put it naturally in the title, description and tags. Never keyword-stuff or attach unrelated trending terms."

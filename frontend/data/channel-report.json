@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:15:44.581012+00:00",
+  "generated_at": "2026-12-18T20:17:46.819921+00:00",
   "status": "action_needed",
   "channel": {
     "title": "UK NOW",
@@ -260,7 +260,7 @@
         {
           "name": "Other",
           "videos": 30,
-          "views": 507,
+          "views": 506,
           "engagement": 0.1576,
           "retention": 297.2,
           "average_views": 16.9,
@@ -302,10 +302,10 @@
         {
           "name": "short",
           "videos": 29,
-          "views": 1826,
+          "views": 1825,
           "engagement": 0.3266,
           "retention": 679.3000000000001,
-          "average_views": 63.0,
+          "average_views": 62.9,
           "average_engagement": 0.0113,
           "average_retention": 23.4
         },
