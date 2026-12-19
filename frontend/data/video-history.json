@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-50501106674",
+    "title": "UK news: Rotherham inquiry hears grave details · Short · 19 December 2026, 15:06 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2026-12-19T15:06:31+00:00",
+    "youtube_url": "https://youtu.be/XiAf9ScqQlM",
+    "youtube_id": "XiAf9ScqQlM",
+    "youtube_title": "UK news: Inquiry hears severe Rotherham exploitation details | 19 December 2026, 15:06 UTC #Shorts",
+    "youtube_privacy": "public",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLD7SIkHpl5i0",
+    "youtube_playlist_title": "UK NOW Daily | 19 December 2026",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-50501106674.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-vertical-50501106674.mp4"
+  },
+  {
     "id": "uk-now-landscape-50462258297",
     "title": "Cambridge Chancellor Misconduct Probe and UK News Briefing · Landscape · 19 December 2026, 08:39 UTC",
     "format": "landscape",
