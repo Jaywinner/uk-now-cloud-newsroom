@@ -18,6 +18,10 @@ const navy = "#050b2e";
 const red = "#e11d2e";
 const redLight = "#ff4d5e";
 const muted = "#8fa2ba";
+const verticalTopSafe = 140;
+const verticalProgressTop = 252;
+const verticalContentTop = 300;
+const verticalRightSafe = 140;
 const fontStyle = {
   fontFamily: "'Inter', 'Arial', sans-serif",
   fontSynthesis: "none",
@@ -503,9 +507,9 @@ function VerticalTopBar({index, total, label}) {
     <div
       style={{
         position: "absolute",
-        top: 54,
+        top: verticalTopSafe,
         left: 54,
-        right: 54,
+        right: verticalRightSafe,
         display: "flex",
         alignItems: "flex-start",
         justifyContent: "space-between",
@@ -556,9 +560,9 @@ function VerticalProgress({index, total}) {
     <div
       style={{
         position: "absolute",
-        top: 166,
+        top: verticalProgressTop,
         left: 54,
-        right: 140,
+        right: verticalRightSafe,
         display: "flex",
         gap: 8,
         zIndex: 20,
@@ -619,7 +623,7 @@ function VerticalIntro({script}) {
           position: "absolute",
           left: 54,
           right: 140,
-          top: 260,
+          top: verticalContentTop,
           bottom: 300,
           display: "flex",
           flexDirection: "column",
@@ -840,7 +844,7 @@ function VerticalStory({story, index, total, duration, nextHeadline}) {
           position: "absolute",
           left: 54,
           right: 140,
-          top: 260,
+          top: verticalContentTop,
           bottom: 260,
           display: "flex",
           flexDirection: "column",
@@ -1072,7 +1076,7 @@ function VerticalOutro({script}) {
           position: "absolute",
           left: 54,
           right: 140,
-          top: 260,
+          top: verticalContentTop,
           bottom: 300,
           display: "flex",
           flexDirection: "column",

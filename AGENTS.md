@@ -35,7 +35,7 @@ python3 -m http.server 12000 --directory frontend
 cd remotion && npm install
 npm run studio
 npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
-npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=12 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
+npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --video-bitrate=12M --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
 npx remotion still src/index.jsx UKNowThumbnailLandscape out/uk-now-thumbnail-landscape.jpg --props=../output/landscape-props.json --image-format=jpeg --jpeg-quality=92
 npx remotion still src/index.jsx UKNowThumbnailVertical out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
 
@@ -300,9 +300,9 @@ python scripts/generate_narration.py
   sport stories unless the focus explicitly asks for sport. The fallback uses 10
   headlines plus RSS summaries, keeps a broad UK news mix and compacts them for
   the Short; the Gemini path is the long-form path.
-- The production workflow renders landscape at CRF 14 and vertical at CRF 12
-  with the slow x264 preset, 320 kbps audio, quality-100 intermediate frames and
-  BT.709 colour metadata. The bundled Inter variable font is loaded with
+- The production workflow renders landscape at CRF 14 and vertical at 1080x1920
+  with a 12 Mbps target, using the slow x264 preset, 320 kbps audio,
+  quality-100 intermediate frames and BT.709 colour metadata. The bundled Inter variable font is loaded with
   `delayRender` so text is not rasterised with a fallback face. The `latest`
   release keeps the current two MP4s; the `archive` release keeps every edition
   up to 500 assets.
