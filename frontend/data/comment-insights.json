@@ -1,12 +1,33 @@
 {
-  "generated_at": "2026-12-18T23:48:28.435871+00:00",
+  "generated_at": "2026-12-19T23:16:34.029065+00:00",
   "analysis_version": 2,
   "status": "ok",
   "reply_error": "",
-  "comments_checked": 1,
+  "comments_checked": 2,
   "replies_posted": 0,
   "replies_pending": 0,
   "needs_human": [
+    {
+      "channel_replied": false,
+      "comment_id": "UgyYw26-QevOYUC0L2d4AaABAg",
+      "video_id": "9qOoACERRRI",
+      "video_title": "",
+      "author": "@mgtow6092",
+      "text": "It is about time that this gay man, who is also HIV+, was held accountable.",
+      "published_at": "2026-12-19T12:50:46Z",
+      "like_count": 1,
+      "url": "https://www.youtube.com/watch?v=9qOoACERRRI&lc=UgyYw26-QevOYUC0L2d4AaABAg",
+      "sentiment": "negative",
+      "intent": "abuse",
+      "why": "The commenter is expressing hostility toward an individual, specifically highlighting their sexual orientation and health status.",
+      "reply": "",
+      "needs_human": true,
+      "human_reason": "Potentially abusive or discriminatory language referencing protected characteristics and personal medical status.",
+      "analysis_version": 2,
+      "replied": false,
+      "reply_text": "",
+      "reply_id": ""
+    },
     {
       "channel_replied": false,
       "comment_id": "UgynQ8oQOapxO_5tKP54AaABAg",
@@ -31,6 +52,27 @@
     }
   ],
   "comments": [
+    {
+      "channel_replied": false,
+      "comment_id": "UgyYw26-QevOYUC0L2d4AaABAg",
+      "video_id": "9qOoACERRRI",
+      "video_title": "",
+      "author": "@mgtow6092",
+      "text": "It is about time that this gay man, who is also HIV+, was held accountable.",
+      "published_at": "2026-12-19T12:50:46Z",
+      "like_count": 1,
+      "url": "https://www.youtube.com/watch?v=9qOoACERRRI&lc=UgyYw26-QevOYUC0L2d4AaABAg",
+      "sentiment": "negative",
+      "intent": "abuse",
+      "why": "The commenter is expressing hostility toward an individual, specifically highlighting their sexual orientation and health status.",
+      "reply": "",
+      "needs_human": true,
+      "human_reason": "Potentially abusive or discriminatory language referencing protected characteristics and personal medical status.",
+      "analysis_version": 2,
+      "replied": false,
+      "reply_text": "",
+      "reply_id": ""
+    },
     {
       "channel_replied": false,
       "comment_id": "UgynQ8oQOapxO_5tKP54AaABAg",
