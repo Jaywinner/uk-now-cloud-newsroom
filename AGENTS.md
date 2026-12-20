@@ -288,8 +288,10 @@ python scripts/generate_narration.py
 - The composition in `remotion/src/news.jsx` uses the UK NOW logo
   (`remotion/public/uk-now-logo.png`), the logo palette (navy `#050b2e`, red
   `#e11d2e`, blue `#2f6bff`, white), animated gradients, orbs, a grid, original
-  category visuals, kinetic headlines, a ticker, a waveform, a progress bar and
-  animated visual intro/outro cards. Stories show 2-3 key points or a
+  category visuals, kinetic headlines, a ticker, a waveform, a landscape progress
+  bar and animated visual intro/outro cards. The vertical composition is
+  full-bleed and omits the top header and progress chrome; its content is anchored
+  to the lower safe area above YouTube's Shorts controls. Stories show 2-3 key points or a
   why-it-matters line. RSS images are optional and off by default; the
   `AI-ASSISTED` label stays visible.
 - `gemini_script` asks for an 8-story, 7-9 minute UK-news-first landscape

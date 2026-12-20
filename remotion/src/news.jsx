@@ -18,9 +18,6 @@ const navy = "#050b2e";
 const red = "#e11d2e";
 const redLight = "#ff4d5e";
 const muted = "#8fa2ba";
-const verticalTopSafe = 140;
-const verticalProgressTop = 252;
-const verticalContentTop = 300;
 const verticalRightSafe = 140;
 const fontStyle = {
   fontFamily: "'Inter', 'Arial', sans-serif",
@@ -495,100 +492,6 @@ function Ticker({headlines, vertical, duration}) {
   );
 }
 
-function VerticalTopBar({index, total, label}) {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const slide = spring({frame: frame + 24, fps, config: {damping: 18, mass: 0.7}});
-  const status =
-    index >= 0 && total
-      ? `REPORT ${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`
-      : label || "60-SECOND BRIEFING";
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: verticalTopSafe,
-        left: 54,
-        right: verticalRightSafe,
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "space-between",
-        opacity: clamp01(slide),
-        transform: `translateY(${interpolate(slide, [0, 1], [-20, 0], {
-          extrapolateRight: "clamp",
-        })}px)`,
-        zIndex: 20,
-      }}
-    >
-      <div style={{display: "flex", alignItems: "center", gap: 14}}>
-        <BrandMark size={52} />
-        <div>
-          <div style={{fontSize: 26, fontWeight: 900, letterSpacing: 2.5}}>UK NOW</div>
-          <div
-            style={{
-              marginTop: 3,
-              fontSize: 12,
-              color: red,
-              letterSpacing: 3.4,
-              fontWeight: 800,
-            }}
-          >
-            60-SECOND BRIEFING
-          </div>
-          <div style={{marginTop: 4, fontSize: 12, color: muted, letterSpacing: 1.2}}>
-            {TODAY} · AI-ASSISTED
-          </div>
-          <div
-            style={{
-              marginTop: 6,
-              fontSize: 12,
-              color: "#ffb3ba",
-              letterSpacing: 2,
-              fontWeight: 800,
-            }}
-          >
-            {status}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function VerticalProgress({index, total}) {
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: verticalProgressTop,
-        left: 54,
-        right: verticalRightSafe,
-        display: "flex",
-        gap: 8,
-        zIndex: 20,
-      }}
-    >
-      {Array.from({length: total}).map((_, bar) => (
-        <div
-          key={bar}
-          style={{
-            flex: 1,
-            height: 4,
-            borderRadius: 99,
-            background:
-              bar < index
-                ? red
-                : bar === index
-                  ? "linear-gradient(90deg, #a80f1f, #ff6b78)"
-                  : "rgba(255,255,255,0.18)",
-            boxShadow: bar === index ? "0 0 14px rgba(225,29,46,0.55)" : "none",
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function VerticalIntro({script}) {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
@@ -599,7 +502,6 @@ function VerticalIntro({script}) {
   const words = String(title).split(/\s+/).filter(Boolean);
   const titleSize = words.length > 12 ? 56 : words.length > 9 ? 64 : 78;
   const categories = [...new Set(stories.map((story) => categoryFor(story)))].slice(0, 3);
-  const isResearch = /research/i.test(script.title || "");
   const commentQuestion = String(script.comment_question || "").trim();
   const kicker = spring({frame: frame + 24, fps, config: {damping: 18}});
   const chip = spring({frame: frame + 30, fps, config: {damping: 18}});
@@ -609,21 +511,12 @@ function VerticalIntro({script}) {
       <StoryBackdrop story={top} vertical duration={durationInFrames} />
       <Orbs vertical frame={frame} />
       <Grid />
-      <VerticalTopBar
-        index={-1}
-        total={stories.length}
-        label={
-          isResearch
-            ? "RESEARCH BRIEF"
-            : `${stories.length} ${stories.length === 1 ? "STORY" : "STORIES"}`
-        }
-      />
       <div
         style={{
           position: "absolute",
           left: 54,
-          right: 140,
-          top: verticalContentTop,
+          right: verticalRightSafe,
+          top: 320,
           bottom: 300,
           display: "flex",
           flexDirection: "column",
@@ -837,18 +730,16 @@ function VerticalStory({story, index, total, duration, nextHeadline}) {
       <StoryBackdrop story={story} vertical duration={duration} />
       <Orbs vertical frame={frame} />
       <Grid />
-      <VerticalTopBar index={index} total={total} />
-      <VerticalProgress index={index} total={total} />
       <div
         style={{
           position: "absolute",
           left: 54,
-          right: 140,
-          top: verticalContentTop,
-          bottom: 260,
+          right: verticalRightSafe,
+          top: 0,
+          bottom: 300,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "flex-end",
         }}
       >
         <div
@@ -1070,17 +961,16 @@ function VerticalOutro({script}) {
     <AbsoluteFill style={{background: navy, overflow: "hidden", color: "white"}}>
       <Orbs vertical frame={frame} />
       <Grid />
-      <VerticalTopBar index={-1} total={stories.length} label="WRAP-UP" />
       <div
         style={{
           position: "absolute",
           left: 54,
-          right: 140,
-          top: verticalContentTop,
+          right: verticalRightSafe,
+          top: 0,
           bottom: 300,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "flex-end",
           alignItems: "center",
           textAlign: "center",
         }}
@@ -1952,7 +1842,7 @@ export function UKNews({script, format, audioAvailable, audioDurationInSeconds, 
   return (
     <AbsoluteFill style={{...fontStyle, background: navy}}>
       <FontLoader />
-      <ProgressBar />
+      {!vertical ? <ProgressBar /> : null}
       {audioAvailable !== false ? (
         <Audio src={staticFile(`narration-${format}.mp3`)} volume={0.98} />
       ) : null}
