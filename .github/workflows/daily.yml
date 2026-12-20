@@ -204,7 +204,7 @@ jobs:
         working-directory: remotion
         run: |
           mkdir -p out
-          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --video-bitrate=12M --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
+          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --scale=1.5 --video-bitrate=24M --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
       - name: Render landscape thumbnail
         if: ${{ !inputs.upload_video_url && needs.prepare.outputs.landscape == 'true' }}
         working-directory: remotion
@@ -222,7 +222,7 @@ jobs:
           import glob, json, subprocess, sys
           expected = {
               "uk-now-landscape.mp4": (1920, 1080),
-              "uk-now-vertical.mp4": (1080, 1920),
+              "uk-now-vertical.mp4": (1620, 2880),
           }
           files = sorted(glob.glob("remotion/out/uk-now-*.mp4"))
           if not files:
@@ -255,10 +255,10 @@ jobs:
               )
               if name in expected and (width, height) != expected[name]:
                   sys.exit(f"{path} is {width}x{height}, expected {expected[name]}")
-              if name == "uk-now-vertical.mp4" and bitrate < 8_000_000:
+              if name == "uk-now-vertical.mp4" and bitrate < 16_000_000:
                   sys.exit(
                       f"{path} is only {bitrate / 1_000_000:.1f} Mbps; "
-                      "the Shorts encode must stay at 8 Mbps or higher"
+                      "the Shorts encode must stay at 16 Mbps or higher"
                   )
               if not audio:
                   sys.exit(f"{path} has no audio track; refusing to publish a silent video")
