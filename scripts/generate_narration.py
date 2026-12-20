@@ -14,10 +14,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "output"
 PUBLIC = ROOT / "remotion" / "public"
 API = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULT_MODEL = "gemini-2.5-pro-preview-tts"
+DEFAULT_MODEL = "gemini-2.5-flash-preview-tts"
+FALLBACK_MODEL = "gemini-2.5-pro-preview-tts"
 MODEL = (os.environ.get("GEMINI_TTS_MODEL") or DEFAULT_MODEL).strip()
 TTS_MODELS = []
-for _name in (MODEL, DEFAULT_MODEL, "gemini-2.5-flash-preview-tts"):
+for _name in (MODEL, DEFAULT_MODEL, FALLBACK_MODEL):
     if _name and _name not in TTS_MODELS:
         TTS_MODELS.append(_name)
 VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Sulafat").strip()
@@ -40,9 +41,9 @@ TEMPO_MIN = 0.97
 TEMPO_MAX = 1.03
 SEGMENT_OFFSETS = {"intro": -3, "story": 3, "outro": -4}
 try:
-    GEMINI_TTS_DELAY = max(0.0, float(os.environ.get("GEMINI_TTS_DELAY", "2.0")))
+    GEMINI_TTS_DELAY = max(0.0, float(os.environ.get("GEMINI_TTS_DELAY", "3.0")))
 except ValueError:
-    GEMINI_TTS_DELAY = 2.0
+    GEMINI_TTS_DELAY = 3.0
 _last_gemini_call = 0.0
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STYLE = (
@@ -218,7 +219,7 @@ def gemini_tts(text, target, model=None):
                 delay = float(retry_after)
             except ValueError:
                 delay = 10 * (attempt + 1)
-            time.sleep(min(max(delay, 5), 30))
+            time.sleep(min(max(delay, 5), 60))
             continue
         if response.status_code != 200:
             raise RuntimeError(
@@ -375,7 +376,8 @@ def render_segment(text, target, provider=None, target_wpm=None):
     chunks = split_text(text)
     if len(chunks) == 1:
         engine = synthesize_chunk(text, target, provider)
-        normalize_pace(target, text, target_wpm)
+        if not engine.startswith("edge/"):
+            normalize_pace(target, text, target_wpm)
         return 1, [engine]
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -386,7 +388,8 @@ def render_segment(text, target, provider=None, target_wpm=None):
             engines.append(synthesize_chunk(chunk, part, provider))
             files.append(part)
         concat_audio(files, target)
-    normalize_pace(target, text, target_wpm)
+    if not engines or not engines[0].startswith("edge/"):
+        normalize_pace(target, text, target_wpm)
     return len(chunks), engines
 
 
@@ -441,7 +444,7 @@ def main():
     if not providers:
         raise SystemExit("No narration providers are configured")
     failed_providers = set()
-    for fmt in ("landscape", "vertical"):
+    for fmt in ("vertical", "landscape"):
         text_path = OUT / f"narration-{fmt}.txt"
         target = PUBLIC / f"narration-{fmt}.mp3"
         if not text_path.exists():

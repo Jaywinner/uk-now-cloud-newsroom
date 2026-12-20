@@ -223,15 +223,15 @@ Narration uses Gemini TTS first (Pro, then Flash), with a free Edge neural TTS f
 
 ### Gemini TTS voice
 
-Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step tries `GEMINI_TTS_MODEL` (default `gemini-2.5-pro-preview-tts`), then the other Gemini TTS model, with the warm `Sulafat` voice by default. Override it with repository variables:
+Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step tries `GEMINI_TTS_MODEL` (default `gemini-2.5-flash-preview-tts`), then `gemini-2.5-pro-preview-tts`, with the warm `Sulafat` voice by default. The Short is narrated first so it gets the Gemini voice before any rate limit; the long-form bulletin follows. Override it with repository variables:
 
 - `GEMINI_TTS_VOICE`: `Sulafat` (default, warm), or `Schedar`, `Achird`, `Algieba`, `Achernar`, `Vindemiatrix`, `Charon`, `Orus`, `Kore`, `Puck`, `Aoede`, `Fenrir`, `Leda` or `Zephyr`.
-- `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-pro-preview-tts`.
+- `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-flash-preview-tts`.
 - `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 4,000) and the audio is concatenated. Larger chunks reduce joins and keep the delivery natural. Every segment is resampled to 48 kHz mono and normalised to its words-per-minute target.
-- `GEMINI_TTS_DELAY`: seconds between Gemini TTS requests (default 2.0). Increase it if the free tier returns HTTP 429.
+- `GEMINI_TTS_DELAY`: seconds between Gemini TTS requests (default 3.0). Increase it if the free tier returns HTTP 429.
 - `NARRATION_TARGET_WPM`: the normal newsreader pace target (default 145). Intro and outro run a little slower, stories a little faster, and each segment is gently time-stretched with FFmpeg `atempo` only within 0.97–1.03 so the delivery varies naturally without chipmunk or slow-motion artefacts.
 - `EDGE_TTS_VOICE`: free Edge neural fallback voice (default `en-GB-SoniaNeural`); `en-GB-RyanNeural` and `en-GB-ThomasNeural` are alternates.
-- `EDGE_TTS_RATE`: Edge speaking rate (default `+0%`). The script only applies a small pace correction when needed.
+- `EDGE_TTS_RATE`: Edge speaking rate (default `+0%`). The Edge fallback is not time-stretched, so it keeps its natural delivery.
 - `EDGE_TTS_PITCH`: Edge pitch adjustment (default `+0Hz`) so the fallback is not artificially pitched.
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
