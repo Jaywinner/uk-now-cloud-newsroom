@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T23:16:34.029065+00:00",
+  "generated_at": "2026-12-20T23:45:28.838475+00:00",
   "analysis_version": 2,
   "status": "ok",
   "reply_error": "",
@@ -26,7 +26,8 @@
       "analysis_version": 2,
       "replied": false,
       "reply_text": "",
-      "reply_id": ""
+      "reply_id": "",
+      "ready_to_reply": false
     },
     {
       "channel_replied": false,
@@ -71,7 +72,8 @@
       "analysis_version": 2,
       "replied": false,
       "reply_text": "",
-      "reply_id": ""
+      "reply_id": "",
+      "ready_to_reply": false
     },
     {
       "channel_replied": false,
