@@ -15,7 +15,7 @@ A mobile-first, auto-publishing UK news production system with a post-publish re
 - RSS images are off by default. The videos use original animated category visuals, and the public stories JSON contains headlines, sources and links only. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images.
 - The dashboard reads stories and video metadata from the `main` branch, so daily data updates do not trigger Render deploys.
 - The only required Render setting is `ADMIN_TOKEN`, a password you choose.
-- Gemini is preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS; if Gemini TTS is rate-limited, the pipeline falls back to the calm Edge neural voice.
+- Gemini is preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and narrates it with Gemini TTS. Narration is Gemini-only: if the TTS quota is exhausted, the run fails instead of switching to a different voice.
 
 ## Architecture
 
@@ -132,7 +132,7 @@ The production workflow:
 
 1. Collects RSS stories and writes `output/stories.json`.
 2. Drafts a script with Gemini, or with the headline fallback when no key is set.
-3. Generates narration with Gemini TTS, falling back to the calm Edge neural voice if Gemini is rate-limited or unavailable.
+3. Generates narration with Gemini TTS. If Gemini is rate-limited or unavailable, the run fails rather than switching voices.
 4. Renders `uk-now-landscape.mp4` as an 8-10 minute long-form bulletin with 8 stories, key points and a why-it-matters line, plus `uk-now-vertical.mp4` as the short. Both use the UK NOW logo, the logo palette (navy, red, blue and white), original category visuals, a headline ticker and a waveform. RSS images are off by default. The vertical outputs at 1080x1920 and targets 12 Mbps, and the landscape uses CRF 14, with 320 kbps audio, quality-100 intermediate frames and BT.709 colour metadata.
 5. Uploads `uk-now-landscape.mp4` and `uk-now-vertical.mp4` as assets on the `latest` GitHub Release.
 6. Uploads to YouTube immediately after each edition is rendered when the OAuth secrets are configured. The 06:00 and 18:00 slots publish the landscape bulletin and Short; the 12:00 slot publishes the Short only. That is two long-form editions plus three Shorts per day, public by default and marked as synthetic media. A quota error is logged without failing the edition.
@@ -154,16 +154,16 @@ The JSON fetch is cache-busted with a query string. The `latest` release only ke
 - **Render Free:** the dashboard/API web service can run on the free plan, but it spins down after inactivity. Scheduling, video rendering and YouTube uploads run in GitHub Actions, so no Render cron job or scheduler charge is needed. The videos are served by GitHub, not Render, which keeps bandwidth low. Check Render's current pricing before relying on the free plan.
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
 - **GitHub Releases:** the latest two MP4s are public release assets. No extra account or storage charge. GitHub's fair-use and release limits still apply.
-- **Gemini:** preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas; if Gemini TTS is rate-limited, the calm Edge neural fallback keeps the edition running.
+- **Gemini:** preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas; if Gemini TTS is rate-limited, the run retries and then fails rather than switching to another voice.
 - **YouTube Data API:** free, but the default project quota is 10,000 units per day. Each `videos.insert` upload costs 1,600 units, and captions, thumbnails, comments and playlists add a few hundred more. Production starts on the retry schedule (03:00–05:00, 09:00–11:00 and 15:00–17:00 UTC) and the workflow uploads every rendered video immediately: landscape for the 06:00 and 18:00 slots, plus Shorts for the 06:00, 12:00 and 18:00 slots. That is five uploads per day. Shorts skip captions, the evergreen series playlist, the first comment and the post-upload description update by default so the day stays inside the 10,000-unit quota. Request a quota increase in Google Cloud before increasing `YOUTUBE_SHORTS_UPLOAD_HOURS` or adding production runs.
-- **`espeak-ng`:** no longer used. Narration uses Gemini TTS or the calm Edge neural fallback.
+- **`espeak-ng`:** no longer used. Narration is Gemini TTS only; there is no Edge or espeak fallback.
 
 Free tiers change. Verify current terms before a production launch.
 
 ## Honest MVP limitations
 
 - The dashboard and videos are public in the default Render mode. Use the optional Worker backend or a private deployment for embargoed material.
-- Without `GEMINI_API_KEY`, the script uses the headline fallback and narration uses the Edge neural voice. The Gemini path gives the richer 8-10 minute long-form.
+- Without `GEMINI_API_KEY`, the script uses the headline fallback, but narration cannot run. Set `GEMINI_API_KEY` for the richer 8-10 minute long-form and the Gemini voice.
 - The Remotion composition uses the UK NOW logo, the logo palette (navy, red, blue and white), original animated category visuals, kinetic headlines, a headline ticker and a waveform. Stories show key points and a why-it-matters line instead of repeating the narration, and the intro and outro use visual cards rather than full paragraphs. It is not a photorealistic avatar or lip-sync.
 - RSS images are off by default. Set `USE_RSS_IMAGES=true` only when you have the rights to the publisher images; otherwise the videos use original gradients, rings and category graphics.
 - The pipeline uses RSS headlines and summaries as research notes. The public dashboard republishes only headlines, sources and links, not the publisher summaries or images.
@@ -211,7 +211,7 @@ python -m pip install -r pipeline/requirements.txt
 python pipeline/run.py
 ```
 
-Without `GEMINI_API_KEY`, the pipeline can use the headline fallback for the script. It writes `output/script.json`, `output/stories.json`, the Remotion props and the narration text, and narration falls back to the calm Edge neural voice.
+Without `GEMINI_API_KEY`, the pipeline can use the headline fallback for the script. It writes `output/script.json`, `output/stories.json`, the Remotion props and the narration text. Narration requires `GEMINI_API_KEY`; there is no Edge or espeak fallback.
 
 Generate narration from the text files:
 
@@ -219,7 +219,7 @@ Generate narration from the text files:
 python scripts/generate_narration.py
 ```
 
-Narration uses Gemini TTS first (Pro, then Flash), with a free Edge neural TTS fallback. `GEMINI_API_KEY` and `ffmpeg` are required for Gemini; Edge TTS is used when Gemini fails. There is no espeak or other robotic fallback.
+Narration uses Gemini TTS (Flash, then Pro). `GEMINI_API_KEY` and `ffmpeg` are required. There is no Edge, espeak or other fallback; if both Gemini models fail, the run stops.
 
 ### Gemini TTS voice
 
@@ -230,12 +230,9 @@ Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Acti
 - `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 4,000) and the audio is concatenated. Larger chunks reduce joins and keep the delivery natural. Every segment is resampled to 48 kHz mono and normalised to its words-per-minute target.
 - `GEMINI_TTS_DELAY`: seconds between Gemini TTS requests (default 3.0). Increase it if the free tier returns HTTP 429.
 - `NARRATION_TARGET_WPM`: the normal newsreader pace target (default 145). Intro and outro run a little slower, stories a little faster, and each segment is gently time-stretched with FFmpeg `atempo` only within 0.97–1.03 so the delivery varies naturally without chipmunk or slow-motion artefacts.
-- `EDGE_TTS_VOICE`: free Edge neural fallback voice (default `en-GB-SoniaNeural`); `en-GB-RyanNeural` and `en-GB-ThomasNeural` are alternates.
-- `EDGE_TTS_RATE`: Edge speaking rate (default `+0%`). The Edge fallback is not time-stretched, so it keeps its natural delivery.
-- `EDGE_TTS_PITCH`: Edge pitch adjustment (default `+0Hz`) so the fallback is not artificially pitched.
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
-If a model is unavailable, the pipeline tries the next one. The chosen provider is used for the whole edition, so one bulletin never switches voices halfway through. If Gemini and the Edge fallback both fail, the run stops; it does not publish a robotic fallback.
+If a model is unavailable, the pipeline tries the next Gemini model. The chosen model is used for the whole edition, so one bulletin never switches voices halfway through. If both Gemini models fail, the run stops; it does not publish a fallback voice.
 
 ### YouTube uploads
 
@@ -448,8 +445,8 @@ Each edition has its own narration file:
 
 The pipeline writes `output/narration-landscape.txt`,
 `output/narration-vertical.txt`, and `output/narration-segments-*.json`;
-`scripts/generate_narration.py` turns each into MP3 with Gemini TTS or the Edge
-neural fallback and writes `remotion/public/narration-timings-*.json`.
+`scripts/generate_narration.py` turns each into MP3 with Gemini TTS and writes
+`remotion/public/narration-timings-*.json`.
 
 ## Security
 

@@ -1,4 +1,3 @@
-import asyncio
 import base64
 import json
 import os
@@ -22,13 +21,6 @@ for _name in (MODEL, DEFAULT_MODEL, FALLBACK_MODEL):
     if _name and _name not in TTS_MODELS:
         TTS_MODELS.append(_name)
 VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Sulafat").strip()
-EDGE_VOICE = (os.environ.get("EDGE_TTS_VOICE") or "en-GB-SoniaNeural").strip()
-EDGE_TTS_RATE = (os.environ.get("EDGE_TTS_RATE") or "+0%").strip()
-EDGE_TTS_PITCH = (os.environ.get("EDGE_TTS_PITCH") or "+0Hz").strip()
-EDGE_VOICES = []
-for _name in (EDGE_VOICE, "en-GB-RyanNeural", "en-GB-ThomasNeural"):
-    if _name and _name not in EDGE_VOICES:
-        EDGE_VOICES.append(_name)
 try:
     CHUNK_CHARS = max(400, int(os.environ.get("GEMINI_TTS_CHUNK_CHARS", "4000")))
 except ValueError:
@@ -235,33 +227,6 @@ def gemini_tts(text, target, model=None):
     raise RuntimeError(f"Gemini TTS failed after retries: {last_error}")
 
 
-def edge_tts_chunk(text, target, voice=None):
-    try:
-        import edge_tts
-    except ImportError as ex:
-        raise RuntimeError(
-            "edge-tts is not installed; run pip install -r pipeline/requirements.txt"
-        ) from ex
-
-    raw = target.with_name(f"{target.stem}-edge.mp3")
-
-    async def run():
-        communicate = edge_tts.Communicate(
-            text,
-            voice or EDGE_VOICE,
-            rate=EDGE_TTS_RATE,
-            volume="+0%",
-            pitch=EDGE_TTS_PITCH,
-        )
-        await communicate.save(str(raw))
-
-    try:
-        asyncio.run(run())
-        ffmpeg_mp3(raw, target)
-    finally:
-        raw.unlink(missing_ok=True)
-
-
 def split_text(text, limit=None):
     limit = limit or CHUNK_CHARS
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
@@ -343,18 +308,13 @@ def narration_providers():
     if KEY:
         for model in TTS_MODELS:
             yield ("gemini", model)
-    for voice in EDGE_VOICES:
-        yield ("edge", voice)
 
 
 def synthesize_with_provider(text, target, provider):
     kind, name = provider
-    if kind == "gemini":
-        gemini_tts(text, target, name)
-    elif kind == "edge":
-        edge_tts_chunk(text, target, name)
-    else:
+    if kind != "gemini":
         raise RuntimeError(f"Unknown narration provider: {provider}")
+    gemini_tts(text, target, name)
     return f"{kind}/{name}"
 
 
@@ -376,8 +336,7 @@ def render_segment(text, target, provider=None, target_wpm=None):
     chunks = split_text(text)
     if len(chunks) == 1:
         engine = synthesize_chunk(text, target, provider)
-        if not engine.startswith("edge/"):
-            normalize_pace(target, text, target_wpm)
+        normalize_pace(target, text, target_wpm)
         return 1, [engine]
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -388,8 +347,7 @@ def render_segment(text, target, provider=None, target_wpm=None):
             engines.append(synthesize_chunk(chunk, part, provider))
             files.append(part)
         concat_audio(files, target)
-    if not engines or not engines[0].startswith("edge/"):
-        normalize_pace(target, text, target_wpm)
+    normalize_pace(target, text, target_wpm)
     return len(chunks), engines
 
 
@@ -529,7 +487,6 @@ def main():
             {
                 "voice": VOICE,
                 "models": TTS_MODELS,
-                "edge_voice": EDGE_VOICE,
                 "target_wpm": TARGET_WPM,
                 "results": results,
             }

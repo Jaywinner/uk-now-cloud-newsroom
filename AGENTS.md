@@ -42,7 +42,7 @@ npx remotion still src/index.jsx UKNowThumbnailVertical out/uk-now-thumbnail-ver
 # Pipeline (writes output/, no API required)
 python pipeline/run.py
 
-# Narration (Gemini TTS + Edge neural fallback; no espeak)
+# Narration (Gemini TTS only; no Edge or espeak)
 python scripts/generate_narration.py
 ```
 
@@ -266,21 +266,18 @@ python scripts/generate_narration.py
   `remotion/src/index.jsx` uses the exact per-segment durations from
   `narration-timings-*.json`, falling back to the narration audio duration.
 - `scripts/generate_narration.py` turns the per-edition text into MP3 with Gemini
-  TTS (voice `Sulafat` by default). It tries `GEMINI_TTS_MODEL` (default
-  `gemini-2.5-flash-preview-tts`), then `gemini-2.5-pro-preview-tts`, then the
-  free Edge neural voice `EDGE_TTS_VOICE` (default `en-GB-SoniaNeural`) at
-  `EDGE_TTS_RATE` (default `+0%`) and `EDGE_TTS_PITCH` (default `+0Hz`). Override the Gemini voice with
-  `GEMINI_TTS_VOICE`. Narration is generated per intro,
-  story and outro from `output/narration-segments-*.json`; every Gemini segment is
-  resampled to 48 kHz mono and normalised with FFmpeg `atempo` to
-  `NARRATION_TARGET_WPM` (default 145), with slightly slower intro/outro and
-  slightly faster story segments so the pace varies naturally. The Edge
-  fallback is not time-stretched. The Short is generated first so it gets the
-  Gemini voice before the rate limit. Gemini requests are spaced by
-  `GEMINI_TTS_DELAY` (default 3 seconds). The chosen provider is used for the
-  whole edition, so a bulletin never switches voices halfway through. It writes
-  `remotion/public/narration-timings-*.json` for exact visual timing. If Gemini
-  and Edge both fail, the run stops; there is no robotic fallback.
+  TTS only (voice `Sulafat` by default). It tries `GEMINI_TTS_MODEL` (default
+  `gemini-2.5-flash-preview-tts`), then `gemini-2.5-pro-preview-tts`. Override
+  the voice with `GEMINI_TTS_VOICE`. Narration is generated per intro, story and
+  outro from `output/narration-segments-*.json`; every segment is resampled to
+  48 kHz mono and normalised with FFmpeg `atempo` to `NARRATION_TARGET_WPM`
+  (default 145), with slightly slower intro/outro and slightly faster story
+  segments so the pace varies naturally. The Short is generated first so it
+  gets the Gemini voice before the rate limit. Gemini requests are spaced by
+  `GEMINI_TTS_DELAY` (default 3 seconds). The chosen model is used for the whole
+  edition, so a bulletin never switches voices halfway through. It writes
+  `remotion/public/narration-timings-*.json` for exact visual timing. If both
+  Gemini models fail, the run stops; there is no Edge or espeak fallback.
 - `pipeline/run.py` tries `GEMINI_MODEL`, then `gemini-flash-latest`,
   `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash` for the script.
   If all fail, `main()` catches the error and uses `fallback_script`.

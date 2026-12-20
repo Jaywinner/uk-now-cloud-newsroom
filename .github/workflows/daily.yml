@@ -187,9 +187,6 @@ jobs:
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
           GEMINI_TTS_CHUNK_CHARS: ${{ vars.GEMINI_TTS_CHUNK_CHARS }}
           GEMINI_TTS_DELAY: ${{ vars.GEMINI_TTS_DELAY }}
-          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE }}
-          EDGE_TTS_RATE: ${{ vars.EDGE_TTS_RATE }}
-          EDGE_TTS_PITCH: ${{ vars.EDGE_TTS_PITCH }}
           NARRATION_TARGET_WPM: ${{ vars.NARRATION_TARGET_WPM }}
         run: python scripts/generate_narration.py
       - name: Install Remotion dependencies

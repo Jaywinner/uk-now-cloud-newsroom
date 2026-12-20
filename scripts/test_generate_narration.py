@@ -85,6 +85,12 @@ class GenerateNarrationTest(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     gn.gemini_tts("Hello", pathlib.Path(tmp) / "x.mp3")
 
+    def test_narration_providers_are_gemini_only(self):
+        with mock.patch.object(gn, "KEY", "test-key"):
+            providers = list(gn.narration_providers())
+        self.assertTrue(providers)
+        self.assertTrue(all(kind == "gemini" for kind, _ in providers))
+
     def test_split_text_respects_limit(self):
         text = ("A sentence with several words. " * 100).strip()
         chunks = gn.split_text(text, 200)
@@ -138,15 +144,15 @@ class GenerateNarrationTest(unittest.TestCase):
             target = pathlib.Path(tmp) / "segment.mp3"
             with (
                 mock.patch.object(gn, "gemini_tts") as gemini,
-                mock.patch.object(gn, "edge_tts_chunk") as edge,
                 mock.patch.object(gn, "normalize_pace"),
             ):
                 used = gn.render_segment(
-                    "A short segment.", target, ("edge", "en-GB-RyanNeural")
+                    "A short segment.",
+                    target,
+                    ("gemini", "gemini-2.5-flash-preview-tts"),
                 )
-        self.assertEqual(used, (1, ["edge/en-GB-RyanNeural"]))
-        edge.assert_called_once()
-        gemini.assert_not_called()
+        self.assertEqual(used, (1, ["gemini/gemini-2.5-flash-preview-tts"]))
+        gemini.assert_called_once()
 
     def test_main_requires_a_working_tts(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -162,7 +168,6 @@ class GenerateNarrationTest(unittest.TestCase):
                 mock.patch.object(gn, "OUT", out),
                 mock.patch.object(gn, "PUBLIC", public),
                 mock.patch.object(gn, "KEY", ""),
-                mock.patch.object(gn, "edge_tts_chunk", side_effect=RuntimeError("no edge")),
                 mock.patch("builtins.print"),
             ):
                 with self.assertRaises(SystemExit):
