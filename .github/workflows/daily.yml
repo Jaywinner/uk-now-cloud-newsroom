@@ -99,20 +99,15 @@ jobs:
           if [ -n "$slot" ]; then
             edition_hour=$slot
           elif [ "${{ github.event_name }}" = "schedule" ]; then
-            case "${{ github.event.schedule }}" in
-              "0 3 * * *"|"40 3 * * *"|"20 4 * * *"|"0 5 * * *") edition_hour=6 ;;
-              "0 9 * * *"|"40 9 * * *"|"20 10 * * *"|"0 11 * * *") edition_hour=12 ;;
-              "0 15 * * *"|"40 15 * * *"|"20 16 * * *"|"0 17 * * *") edition_hour=18 ;;
-              *)
-                if [ "$hour" -lt 9 ]; then
-                  edition_hour=6
-                elif [ "$hour" -lt 15 ]; then
-                  edition_hour=12
-                else
-                  edition_hour=18
-                fi
-                ;;
-            esac
+            # GitHub cron is best-effort and can arrive hours late. Use the
+            # current UTC slot so a delayed run still produces the right edition.
+            if [ "$hour" -lt 9 ]; then
+              edition_hour=6
+            elif [ "$hour" -lt 15 ]; then
+              edition_hour=12
+            else
+              edition_hour=18
+            fi
           else
             edition_hour=$hour
           fi
