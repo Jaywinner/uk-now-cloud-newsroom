@@ -22,23 +22,23 @@ for _name in (MODEL, DEFAULT_MODEL, "gemini-2.5-flash-preview-tts"):
         TTS_MODELS.append(_name)
 VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Sulafat").strip()
 EDGE_VOICE = (os.environ.get("EDGE_TTS_VOICE") or "en-GB-SoniaNeural").strip()
-EDGE_TTS_RATE = (os.environ.get("EDGE_TTS_RATE") or "-5%").strip()
-EDGE_TTS_PITCH = (os.environ.get("EDGE_TTS_PITCH") or "-2Hz").strip()
+EDGE_TTS_RATE = (os.environ.get("EDGE_TTS_RATE") or "+0%").strip()
+EDGE_TTS_PITCH = (os.environ.get("EDGE_TTS_PITCH") or "+0Hz").strip()
 EDGE_VOICES = []
 for _name in (EDGE_VOICE, "en-GB-RyanNeural", "en-GB-ThomasNeural"):
     if _name and _name not in EDGE_VOICES:
         EDGE_VOICES.append(_name)
 try:
-    CHUNK_CHARS = max(400, int(os.environ.get("GEMINI_TTS_CHUNK_CHARS", "1600")))
+    CHUNK_CHARS = max(400, int(os.environ.get("GEMINI_TTS_CHUNK_CHARS", "4000")))
 except ValueError:
-    CHUNK_CHARS = 1600
+    CHUNK_CHARS = 4000
 try:
     TARGET_WPM = max(100, min(200, int(os.environ.get("NARRATION_TARGET_WPM", "145"))))
 except ValueError:
     TARGET_WPM = 145
-TEMPO_MIN = 0.88
-TEMPO_MAX = 1.15
-SEGMENT_OFFSETS = {"intro": -7, "story": 5, "outro": -9}
+TEMPO_MIN = 0.97
+TEMPO_MAX = 1.03
+SEGMENT_OFFSETS = {"intro": -3, "story": 3, "outro": -4}
 try:
     GEMINI_TTS_DELAY = max(0.0, float(os.environ.get("GEMINI_TTS_DELAY", "2.0")))
 except ValueError:

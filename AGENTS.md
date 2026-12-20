@@ -269,7 +269,7 @@ python scripts/generate_narration.py
   TTS (voice `Sulafat` by default). It tries `GEMINI_TTS_MODEL` (default
   `gemini-2.5-pro-preview-tts`), then `gemini-2.5-flash-preview-tts`, then the
   free Edge neural voice `EDGE_TTS_VOICE` (default `en-GB-SoniaNeural`) at
-  `EDGE_TTS_RATE` (default `-5%`) and `EDGE_TTS_PITCH` (default `-2Hz`). Override the Gemini voice with
+  `EDGE_TTS_RATE` (default `+0%`) and `EDGE_TTS_PITCH` (default `+0Hz`). Override the Gemini voice with
   `GEMINI_TTS_VOICE`. Narration is generated per intro,
   story and outro from `output/narration-segments-*.json`; every segment is
   resampled to 48 kHz mono and normalised with FFmpeg `atempo` to
