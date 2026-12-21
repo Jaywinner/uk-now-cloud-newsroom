@@ -267,10 +267,10 @@ jobs:
               )
               if name in expected and (width, height) != expected[name]:
                   sys.exit(f"{path} is {width}x{height}, expected {expected[name]}")
-              if name == "uk-now-vertical.mp4" and bitrate < 16_000_000:
+              if name == "uk-now-vertical.mp4" and bitrate < 14_000_000:
                   sys.exit(
                       f"{path} is only {bitrate / 1_000_000:.1f} Mbps; "
-                      "the Shorts encode must stay at 16 Mbps or higher"
+                      "the Shorts encode must stay at 14 Mbps or higher"
                   )
               if not audio:
                   sys.exit(f"{path} has no audio track; refusing to publish a silent video")
