@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-50810703055",
+    "title": "Britain blocks the UN's top job · Short · 21 December 2026, 13:39 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2026-12-21T13:39:39+00:00",
+    "youtube_url": "https://youtu.be/PN7-hpHaEqE",
+    "youtube_id": "PN7-hpHaEqE",
+    "youtube_title": "UK politics: Why Britain is blocking the UN Secretary… | 21 December 2026, 13:39 UTC #Shorts",
+    "youtube_privacy": "private",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLCQubmYwj0oA",
+    "youtube_playlist_title": "UK NOW Daily | 21 December 2026",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-50810703055.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-vertical-50810703055.mp4"
+  },
+  {
     "id": "uk-now-vertical-50799283565",
     "title": "UK Blocks UN Frontrunner as Tensions Mount · Short · 21 December 2026, 12:38 UTC",
     "format": "vertical",
