@@ -308,6 +308,65 @@ class VerticalScriptTests(unittest.TestCase):
             sum(1 for story in selected if story["category"] == "Sport"), 2
         )
 
+    def test_foreign_sport_is_demoted_below_uk_stories(self):
+        from datetime import datetime, timezone
+
+        published = datetime.now(timezone.utc).isoformat()
+        foreign = {
+            "url": "https://cwibc.co.id/nepal-kuwait",
+            "title": "Nepal face Kuwait in Cricket World Cup qualifier",
+            "source": "cwibc.co.id",
+            "summary": "Cricket World Cup qualifier report.",
+            "category": "Sport",
+            "published_at": published,
+        }
+        arsenal = {
+            "url": "https://www.bbc.co.uk/sport/football/arsenal",
+            "title": "Arsenal beat Man Utd to leave rivals bottom at Christmas",
+            "source": "BBC Sport",
+            "summary": "Arsenal won the Premier League match.",
+            "category": "Sport",
+            "published_at": published,
+        }
+        health = {
+            "url": "https://www.bbc.co.uk/news/health",
+            "title": "Folic acid fortification added to UK flour",
+            "source": "BBC News",
+            "summary": "The UK government confirmed the change.",
+            "category": "Health",
+            "published_at": published,
+        }
+        self.assertGreater(story_engagement_score(arsenal), story_engagement_score(foreign))
+        self.assertGreater(story_engagement_score(health), story_engagement_score(foreign))
+        ranked = rank_stories([foreign, health, arsenal])
+        self.assertNotEqual(ranked[0]["url"], foreign["url"])
+        self.assertEqual(ranked[-1]["url"], foreign["url"])
+
+    def test_short_clips_keep_one_sport_and_use_a_uk_news_mix(self):
+        stories = [
+            {"url": "https://example.com/arsenal", "title": "Arsenal beat Man Utd", "source": "BBC Sport", "category": "Sport", "engagement_score": 20},
+            {"url": "https://example.com/brighton", "title": "Brighton dismantle Ipswich", "source": "BBC Sport", "category": "Sport", "engagement_score": 18},
+            {"url": "https://example.com/nhs", "title": "NHS waiting lists hit record high", "source": "BBC News", "category": "Health", "engagement_score": 10},
+        ]
+        script = {
+            "title": "Long title",
+            "stories": [
+                {"headline": "Arsenal beat Man Utd", "narration": "Arsenal narration.", "source_url": "https://example.com/arsenal"},
+                {"headline": "Brighton dismantle Ipswich", "narration": "Brighton narration.", "source_url": "https://example.com/brighton"},
+                {"headline": "NHS waiting lists hit record high", "narration": "NHS narration.", "source_url": "https://example.com/nhs"},
+            ],
+            "short_clips": [
+                {"headline": "Arsenal beat Man Utd", "narration": "Arsenal short.", "source_url": "https://example.com/arsenal"},
+                {"headline": "Brighton dismantle Ipswich", "narration": "Brighton short.", "source_url": "https://example.com/brighton"},
+                {"headline": "NHS waiting lists hit record high", "narration": "NHS short.", "source_url": "https://example.com/nhs"},
+            ],
+        }
+        normalised = normalise_script(script, stories)
+        headlines = [row["headline"] for row in normalised["short_clips"]]
+        self.assertIn("Arsenal beat Man Utd", headlines)
+        self.assertIn("NHS waiting lists hit record high", headlines)
+        self.assertNotIn("Brighton dismantle Ipswich", headlines)
+
     def test_general_news_outranks_sport_without_trend(self):
         sport = {
             "url": "https://example.com/sport",

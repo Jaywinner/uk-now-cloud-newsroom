@@ -43,6 +43,17 @@ def story_key(story):
     )
 
 
+def published_story_rows(script, formats):
+    produced = {fmt for fmt, _ in formats}
+    rows = []
+    if "landscape" in produced:
+        rows.extend(script.get("stories") or [])
+    if "vertical" in produced:
+        clips = script.get("short_clips") or []
+        rows.extend(clips or (script.get("stories") or []))
+    return rows
+
+
 def available_formats(root):
     formats = (
         ("landscape", "uk-now-landscape.mp4"),
@@ -151,7 +162,7 @@ def main():
         covered = []
     existing = {item.get("key") for item in covered if isinstance(item, dict)}
     fresh = []
-    for story in (script.get("stories") or []) + (script.get("short_clips") or []):
+    for story in published_story_rows(script, formats):
         if not isinstance(story, dict):
             continue
         key = story_key(story)

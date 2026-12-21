@@ -77,6 +77,77 @@ SPORT_ENTITIES = (
     "boxing",
     "darts",
 )
+UK_SPORT_ENTITIES = (
+    "arsenal",
+    "aston villa",
+    "bournemouth",
+    "brentford",
+    "brighton",
+    "burnley",
+    "chelsea",
+    "crystal palace",
+    "everton",
+    "fulham",
+    "ipswich",
+    "leeds",
+    "leicester",
+    "liverpool",
+    "man city",
+    "manchester city",
+    "man utd",
+    "manchester united",
+    "newcastle",
+    "nottingham forest",
+    "sheffield",
+    "southampton",
+    "sunderland",
+    "tottenham",
+    "west ham",
+    "wolves",
+    "england",
+    "scotland",
+    "wales",
+    "northern ireland",
+    "premier league",
+    "championship",
+    "fa cup",
+    "carabao cup",
+    "six nations",
+    "ashes",
+    "county championship",
+    "scottish premiership",
+    "welsh rugby",
+)
+FOREIGN_HOST_SUFFIXES = (
+    ".id",
+    ".pk",
+    ".in",
+    ".ng",
+    ".ke",
+    ".za",
+    ".au",
+    ".nz",
+    ".ca",
+    ".us",
+    ".ie",
+    ".fr",
+    ".de",
+    ".es",
+    ".it",
+    ".nl",
+    ".tr",
+    ".ru",
+    ".cn",
+    ".jp",
+    ".kr",
+    ".br",
+    ".mx",
+    ".ar",
+    ".sa",
+    ".ae",
+    ".qa",
+    ".kw",
+)
 ENGAGEMENT_TERMS = re.compile(
     r"\b(relegation|title|record|fury|warning|warns|survival|crisis|ban|fight|wins|beats|"
     r"hat-trick|crash|row|split|quit|resign|inflation|nhs|storm|strike|shortage|surge|"
@@ -468,9 +539,16 @@ def story_engagement_score(story, trend_terms=(), growth_brief=None, now=None):
     category = story.get("category") or category_for(story)
     score = 0.0
     if category == "Sport":
-        score += min(2, sum(1 for entity in SPORT_ENTITIES if entity in text))
+        if any(entity in text for entity in UK_SPORT_ENTITIES):
+            score += 2
+        else:
+            score -= 8
     else:
         score += 3
+    source_url = str(story.get("url") or story.get("source_url") or "").lower()
+    host = urlparse(source_url).netloc
+    if any(host.endswith(suffix) for suffix in FOREIGN_HOST_SUFFIXES):
+        score -= 6
     if ENGAGEMENT_TERMS.search(text):
         score += 2
     lowered_trends = [str(term).lower() for term in trend_terms if str(term).strip()]
@@ -894,6 +972,17 @@ def fallback_narration(story, short=False):
     return "The original report has more detail."
 
 
+def clamp_words(value, limit):
+    text = " ".join(str(value or "").split())
+    cut = text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0].rstrip(" ,.;:-")
+    words = cut.split()
+    while len(words) > 3 and words[-1].lower() in {
+        "a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "the", "to", "with",
+    }:
+        words.pop()
+    return " ".join(words) or text[:limit]
+
+
 def short_intro_line(first, count, research=False, specific=False):
     hook = (first.get("headline") or "UK NOW Daily News").rstrip(".!?")
     number = {1: "One", 2: "Two", 3: "Three"}.get(count, str(count))
@@ -1048,9 +1137,14 @@ def normalise_script(script, stories, research=False, specific=False):
             stories, key=lambda item: float(item.get("engagement_score") or 0), reverse=True
         )
         selected_clips = []
+        sport_clips = 0
         for candidate in ranked_candidates:
             if len(selected_clips) >= 3:
                 break
+            candidate_category = candidate.get("category") or category_for(candidate)
+            if candidate_category == "Sport":
+                if sport_clips >= 1:
+                    continue
             match = next(
                 (row for row in clip_rows if same_story(candidate, row)), None
             ) or next(
@@ -1068,11 +1162,17 @@ def normalise_script(script, stories, research=False, specific=False):
             if any(same_story(match, existing) for existing in selected_clips):
                 continue
             selected_clips.append(match)
+            if candidate_category == "Sport":
+                sport_clips += 1
         for row in clip_rows:
             if len(selected_clips) >= 3:
                 break
+            if (row.get("category") or category_for(row)) == "Sport" and sport_clips >= 1:
+                continue
             if not any(same_story(row, existing) for existing in selected_clips):
                 selected_clips.append(row)
+                if (row.get("category") or category_for(row)) == "Sport":
+                    sport_clips += 1
         clip_rows = selected_clips[:3]
 
     first = story_rows[0] if story_rows else {"headline": "UK NOW Daily News"}
@@ -1089,20 +1189,20 @@ def normalise_script(script, stories, research=False, specific=False):
         top_clip, len(clip_rows), research=research, specific=specific
     )
     short_title = as_text(script.get("short_title")) or top_headline
-    short_youtube_title = as_text(script.get("short_youtube_title"))[:90]
+    short_youtube_title = clamp_words(script.get("short_youtube_title"), 90)
     short_thumbnail_text = as_text(script.get("short_thumbnail_text")) or thumbnail_text_for(
         {"thumbnail_text": short_title}, clip_rows
     )
     if not specific and len(clip_rows) > 1:
-        short_hook = top_headline
+        short_hook = clamp_words(top_headline, 80)
         if not mentions(short_intro, top_headline):
             short_intro = short_intro_line(
                 top_clip, len(clip_rows), research=research, specific=specific
             )
         if not mentions(short_title, top_headline):
-            short_title = top_headline[:55]
+            short_title = clamp_words(top_headline, 55)
         if not mentions(short_youtube_title, top_headline):
-            short_youtube_title = top_headline[:85]
+            short_youtube_title = clamp_words(top_headline, 85)
         if not mentions(short_thumbnail_text, top_headline):
             short_thumbnail_text = thumbnail_text_for(
                 {"thumbnail_text": short_title}, clip_rows
@@ -1117,7 +1217,7 @@ def normalise_script(script, stories, research=False, specific=False):
         or (f"Research briefing: {first['headline']}" if research else "UK NOW Daily News"),
         "intro": intro,
         "hook": hook,
-        "youtube_title": as_text(script.get("youtube_title"))[:90],
+        "youtube_title": clamp_words(script.get("youtube_title"), 90),
         "thumbnail_text": thumbnail_text_for(script, story_rows),
         "thumbnail_badge": as_text(script.get("thumbnail_badge"))
         or (first.get("category") or "UK NOW")[:18],

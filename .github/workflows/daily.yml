@@ -71,6 +71,10 @@ on:
         description: "Optional archive metadata sidecar for a manual YouTube upload"
         required: false
         default: ""
+      delete_video_id:
+        description: "Optional YouTube video ID to delete after a successful replacement upload"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -396,6 +400,21 @@ jobs:
           YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST: ${{ vars.YOUTUBE_UPDATE_DESCRIPTION_WITH_PLAYLIST }}
           YOUTUBE_SHORTS_UPDATE_DESCRIPTION_WITH_PLAYLIST: ${{ vars.YOUTUBE_SHORTS_UPDATE_DESCRIPTION_WITH_PLAYLIST || 'false' }}
         run: python scripts/upload_youtube.py
+      - name: Delete replaced YouTube video
+        if: ${{ inputs.delete_video_id != '' }}
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_OAUTH_SCOPE: ${{ vars.YOUTUBE_OAUTH_SCOPE }}
+          REPLACE_VIDEO_ID: ${{ inputs.delete_video_id }}
+        run: |
+          if [ -f output/youtube.json ]; then
+            python scripts/youtube_delete.py "$REPLACE_VIDEO_ID"
+          else
+            echo "No successful replacement upload; keeping the existing video"
+          fi
       - name: Update dashboard data
         if: ${{ !inputs.upload_video_url }}
         env:
