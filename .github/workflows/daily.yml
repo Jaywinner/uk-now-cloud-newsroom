@@ -185,7 +185,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
-          GEMINI_TTS_CHUNK_CHARS: ${{ vars.GEMINI_TTS_CHUNK_CHARS }}
+          GEMINI_TTS_GROUP_SEGMENTS: ${{ vars.GEMINI_TTS_GROUP_SEGMENTS || '6' }}
           GEMINI_TTS_DELAY: ${{ vars.GEMINI_TTS_DELAY || '7.5' }}
           NARRATION_TARGET_WPM: ${{ vars.NARRATION_TARGET_WPM }}
         run: python scripts/generate_narration.py

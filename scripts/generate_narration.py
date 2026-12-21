@@ -13,11 +13,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "output"
 PUBLIC = ROOT / "remotion" / "public"
 API = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULT_MODEL = "gemini-2.5-flash-preview-tts"
-FALLBACK_MODEL = "gemini-2.5-pro-preview-tts"
+DEFAULT_MODEL = "gemini-3.8-flash-tts"
+FALLBACK_MODEL = "gemini-3.8-flash-lite-tts"
+LEGACY_MODEL = "gemini-2.5-pro-preview-tts"
 MODEL = (os.environ.get("GEMINI_TTS_MODEL") or DEFAULT_MODEL).strip()
 TTS_MODELS = []
-for _name in (MODEL, DEFAULT_MODEL, FALLBACK_MODEL):
+for _name in (MODEL, DEFAULT_MODEL, FALLBACK_MODEL, LEGACY_MODEL):
     if _name and _name not in TTS_MODELS:
         TTS_MODELS.append(_name)
 VOICE = (os.environ.get("GEMINI_TTS_VOICE") or "Sulafat").strip()
@@ -37,6 +38,10 @@ try:
     GEMINI_TTS_DELAY = max(7.5, float(os.environ.get("GEMINI_TTS_DELAY", "7.5")))
 except ValueError:
     GEMINI_TTS_DELAY = 7.5
+try:
+    TTS_GROUP_SEGMENTS = max(1, int(os.environ.get("GEMINI_TTS_GROUP_SEGMENTS", "6")))
+except ValueError:
+    TTS_GROUP_SEGMENTS = 6
 _last_gemini_call = 0.0
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STYLE = (
@@ -49,6 +54,11 @@ STYLE = (
     "of sentences. Avoid sharp consonants, dramatic emphasis and robotic over-enunciation. Sound "
     "like an experienced human newsreader talking to one person. Read the script exactly as "
     "written without adding or omitting words."
+)
+STYLE_METADATA = (
+    f"Calm, reassuring British news anchor. Warm, natural British English at about {TARGET_WPM} "
+    "words per minute. Steady volume, natural variation, short sentence pauses, slightly longer "
+    "paragraph pauses. Never rushed, dramatic, sing-song or robotic."
 )
 
 
@@ -186,8 +196,12 @@ def gemini_tts(text, target, model=None):
     if not KEY:
         raise RuntimeError("GEMINI_API_KEY is not set")
     url = f"{API}/{model}:generateContent?key={KEY}"
+    if model.startswith("gemini-3."):
+        part = {"text": text, "speechMetadata": {"style": STYLE_METADATA}}
+    else:
+        part = {"text": f"{STYLE}\n\n{text}"}
     payload = {
-        "contents": [{"parts": [{"text": f"{STYLE}\n\n{text}"}]}],
+        "contents": [{"parts": [part]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}},
@@ -206,7 +220,8 @@ def gemini_tts(text, target, model=None):
             time.sleep(2**attempt)
             continue
         if response.status_code in (429, 500, 502, 503, 504):
-            last_error = f"{model}: HTTP {response.status_code}"
+            detail = " ".join((getattr(response, "text", "") or "").split())[:400]
+            last_error = f"{model}: HTTP {response.status_code}" + (f": {detail}" if detail else "")
             retry_after = response.headers.get("retry-after", "")
             try:
                 delay = float(retry_after)
@@ -235,6 +250,80 @@ def gemini_tts(text, target, model=None):
         write_audio(inline, target)
         return
     raise RuntimeError(f"Gemini TTS failed after retries: {last_error}")
+
+
+def group_segments(segments, size=None):
+    size = size or TTS_GROUP_SEGMENTS
+    for index in range(0, len(segments), size):
+        yield segments[index : index + size]
+
+
+def silence_intervals(path):
+    result = subprocess.run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-i",
+            str(path),
+            "-af",
+            "silencedetect=noise=-35dB:d=0.25",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    intervals = []
+    start = None
+    for line in result.stderr.splitlines():
+        match = re.search(r"silence_start:\s*([0-9.]+)", line)
+        if match:
+            start = float(match.group(1))
+            continue
+        match = re.search(r"silence_end:\s*([0-9.]+)\s*\|\s*silence_duration:\s*([0-9.]+)", line)
+        if match and start is not None:
+            end = float(match.group(1))
+            intervals.append((start, end, float(match.group(2))))
+            start = None
+    return intervals
+
+
+def segment_durations(path, group, total):
+    words = [max(1, word_count(segment["text"])) for segment in group]
+    if len(group) == 1:
+        return [total]
+    candidates = [
+        (start, end, duration)
+        for start, end, duration in silence_intervals(path)
+        if 0.4 <= start and end <= total - 0.4
+    ]
+    if len(candidates) >= len(group) - 1:
+        chosen = sorted(
+            sorted(candidates, key=lambda item: item[2], reverse=True)[: len(group) - 1],
+            key=lambda item: item[0],
+        )
+        points = [0.0] + [(start + end) / 2 for start, end, _ in chosen] + [total]
+        durations = [right - left for left, right in zip(points, points[1:])]
+        if all(value > 0.2 for value in durations):
+            return durations
+    scale = total / sum(words)
+    durations = [words_value * scale for words_value in words]
+    durations[-1] += total - sum(durations)
+    return durations
+
+
+def group_target_wpm(group):
+    words = [max(1, word_count(segment["text"])) for segment in group]
+    total = sum(words)
+    return sum(segment_wpm(segment["kind"]) * count for segment, count in zip(group, words)) / total
+
+
+def render_group(group, target, provider=None, target_wpm=None):
+    text = "\n\n".join(segment["text"].strip() for segment in group)
+    engine = synthesize_chunk(text, target, provider)
+    normalize_pace(target, text, target_wpm or group_target_wpm(group))
+    return engine
 
 
 def split_text(text, limit=None):
@@ -433,28 +522,24 @@ def main():
                     timings = []
                     chunks = 0
                     engines = []
-                    for index, segment in enumerate(segments):
-                        part = pathlib.Path(tmp) / f"segment-{index:03d}.mp3"
-                        count, used = render_segment(
-                            segment["text"],
-                            part,
-                            provider,
-                            target_wpm=segment_wpm(segment["kind"]),
-                        )
-                        duration = audio_duration(part)
+                    for group_index, group in enumerate(group_segments(segments)):
+                        part = pathlib.Path(tmp) / f"group-{group_index:03d}.mp3"
+                        engines.append(render_group(group, part, provider))
+                        group_duration = audio_duration(part)
+                        durations = segment_durations(part, group, group_duration)
                         files.append(part)
-                        chunks += count
-                        engines.extend(used)
-                        timings.append(
-                            {
-                                "kind": segment["kind"],
-                                "index": segment["index"],
-                                "text": segment["text"],
-                                "duration": round(duration, 3),
-                                "words": word_count(segment["text"]),
-                                "target_wpm": segment_wpm(segment["kind"]),
-                            }
-                        )
+                        chunks += 1
+                        for segment, duration in zip(group, durations):
+                            timings.append(
+                                {
+                                    "kind": segment["kind"],
+                                    "index": segment["index"],
+                                    "text": segment["text"],
+                                    "duration": round(duration, 3),
+                                    "words": word_count(segment["text"]),
+                                    "target_wpm": segment_wpm(segment["kind"]),
+                                }
+                            )
                     concat_audio(files, target)
                 total = audio_duration(target)
                 drift = total - sum(item["duration"] for item in timings)

@@ -267,17 +267,19 @@ python scripts/generate_narration.py
   `narration-timings-*.json`, falling back to the narration audio duration.
 - `scripts/generate_narration.py` turns the per-edition text into MP3 with Gemini
   TTS only (voice `Sulafat` by default). It tries `GEMINI_TTS_MODEL` (default
-  `gemini-2.5-flash-preview-tts`), then `gemini-2.5-pro-preview-tts`. Override
-  the voice with `GEMINI_TTS_VOICE`. Narration is generated per intro, story and
-  outro from `output/narration-segments-*.json`; every segment is resampled to
-  48 kHz mono and normalised with FFmpeg `atempo` to `NARRATION_TARGET_WPM`
-  (default 145), with slightly slower intro/outro and slightly faster story
-  segments so the pace varies naturally. The Short is generated first so it
+  `gemini-3.8-flash-tts`), then `gemini-3.8-flash-lite-tts`, then the legacy `gemini-2.5-pro-preview-tts`. Override
+  the voice with `GEMINI_TTS_VOICE`. Narration segments from
+  `output/narration-segments-*.json` are grouped into up to six per Gemini TTS
+  request (`GEMINI_TTS_GROUP_SEGMENTS`, default 6) so a normal edition uses two
+  or three requests instead of fifteen. Each group is resampled to 48 kHz mono
+  and normalised with FFmpeg `atempo` to `NARRATION_TARGET_WPM` (default 145).
+  Segment timings are recovered from the pauses between paragraphs, with a
+  word-count fallback, and written to
+  `remotion/public/narration-timings-*.json`. The Short is generated first so it
   gets the Gemini voice before the rate limit. Gemini requests are spaced by
-  `GEMINI_TTS_DELAY` (default 7.5 seconds, minimum 7.5). The chosen model is used for the whole
-  edition, so a bulletin never switches voices halfway through. It writes
-  `remotion/public/narration-timings-*.json` for exact visual timing. If both
-  Gemini models fail, the run stops; there is no Edge or espeak fallback.
+  `GEMINI_TTS_DELAY` (default 7.5 seconds, minimum 7.5). The chosen model is used
+  for the whole edition, so a bulletin never switches voices halfway through. If
+  both Gemini models fail, the run stops; there is no Edge or espeak fallback.
 - `pipeline/run.py` tries `GEMINI_MODEL`, then `gemini-flash-latest`,
   `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash` for the script.
   If all fail, `main()` catches the error and uses `fallback_script`.

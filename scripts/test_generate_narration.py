@@ -79,6 +79,74 @@ class GenerateNarrationTest(unittest.TestCase):
             self.assertIn("Hello", payload["contents"][0]["parts"][0]["text"])
             write_audio.assert_called_once()
 
+    def test_gemini_38_puts_style_in_metadata_not_transcript(self):
+        class Response:
+            status_code = 200
+
+            def json(self):
+                return {
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [
+                                    {
+                                        "inlineData": {
+                                            "mimeType": "audio/wav",
+                                            "data": "AAAA",
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = pathlib.Path(tmp) / "narration.mp3"
+            with (
+                mock.patch.object(gn, "KEY", "test-key"),
+                mock.patch.object(gn.requests, "post", return_value=Response()) as post,
+                mock.patch.object(gn, "write_audio"),
+            ):
+                gn.gemini_tts("Hello", target, "gemini-3.8-flash-tts")
+            part = post.call_args.kwargs["json"]["contents"][0]["parts"][0]
+            self.assertEqual(part["text"], "Hello")
+            self.assertEqual(part["speechMetadata"]["style"], gn.STYLE_METADATA)
+
+    def test_gemini_25_keeps_style_in_transcript(self):
+        class Response:
+            status_code = 200
+
+            def json(self):
+                return {
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [
+                                    {
+                                        "inlineData": {
+                                            "mimeType": "audio/L16",
+                                            "data": "AAAA",
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = pathlib.Path(tmp) / "narration.mp3"
+            with (
+                mock.patch.object(gn, "KEY", "test-key"),
+                mock.patch.object(gn.requests, "post", return_value=Response()) as post,
+                mock.patch.object(gn, "write_audio"),
+            ):
+                gn.gemini_tts("Hello", target, "gemini-2.5-pro-preview-tts")
+            text = post.call_args.kwargs["json"]["contents"][0]["parts"][0]["text"]
+            self.assertIn(gn.STYLE, text)
+            self.assertIn("Hello", text)
+
     def test_gemini_retries_when_response_has_no_audio(self):
         class Response:
             status_code = 200
@@ -120,6 +188,32 @@ class GenerateNarrationTest(unittest.TestCase):
                 gn.gemini_tts("Hello", target)
         self.assertEqual(post.call_count, 2)
         write_audio.assert_called_once()
+
+    def test_group_segments_splits_by_size(self):
+        segments = [{"text": str(index)} for index in range(5)]
+        self.assertEqual(
+            [[item["text"] for item in group] for group in gn.group_segments(segments, 2)],
+            [["0", "1"], ["2", "3"], ["4"]],
+        )
+
+    def test_silence_intervals_parses_ffmpeg_output(self):
+        result = mock.Mock()
+        result.stderr = (
+            "[silencedetect @ 0x1] silence_start: 1.25\n"
+            "[silencedetect @ 0x1] silence_end: 1.75 | silence_duration: 0.5\n"
+        )
+        with mock.patch.object(gn.subprocess, "run", return_value=result):
+            self.assertEqual(gn.silence_intervals("unused"), [(1.25, 1.75, 0.5)])
+
+    def test_segment_durations_uses_detected_silences(self):
+        group = [{"text": "one"}, {"text": "two"}]
+        with mock.patch.object(gn, "silence_intervals", return_value=[(2.0, 2.5, 0.5)]):
+            self.assertEqual(gn.segment_durations("unused", group, 5.0), [2.25, 2.75])
+
+    def test_segment_durations_falls_back_to_word_counts(self):
+        group = [{"text": "one"}, {"text": "two two"}]
+        with mock.patch.object(gn, "silence_intervals", return_value=[]):
+            self.assertEqual(gn.segment_durations("unused", group, 3.0), [1.0, 2.0])
 
     def test_gemini_requires_key(self):
         with tempfile.TemporaryDirectory() as tmp:

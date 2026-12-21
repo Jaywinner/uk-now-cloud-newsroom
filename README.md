@@ -154,7 +154,7 @@ The JSON fetch is cache-busted with a query string. The `latest` release only ke
 - **Render Free:** the dashboard/API web service can run on the free plan, but it spins down after inactivity. Scheduling, video rendering and YouTube uploads run in GitHub Actions, so no Render cron job or scheduler charge is needed. The videos are served by GitHub, not Render, which keeps bandwidth low. Check Render's current pricing before relying on the free plan.
 - **GitHub Actions:** free for public repositories. This repository is public. Private repositories have limited included minutes.
 - **GitHub Releases:** the latest two MP4s are public release assets. No extra account or storage charge. GitHub's fair-use and release limits still apply.
-- **Gemini:** preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has quotas; if Gemini TTS is rate-limited, the run retries and then fails rather than switching to another voice.
+- **Gemini:** preferred for the script and narration. With `GEMINI_API_KEY`, Gemini writes the script and provides the natural TTS voice. The free tier has tight per-minute and daily TTS quotas, so narration segments are grouped into a few requests. If Gemini TTS is rate-limited, the run retries and then fails rather than switching to another voice.
 - **YouTube Data API:** free, but the default project quota is 10,000 units per day. Each `videos.insert` upload costs 1,600 units, and captions, thumbnails, comments and playlists add a few hundred more. Production starts on the retry schedule (03:00–05:00, 09:00–11:00 and 15:00–17:00 UTC) and the workflow uploads every rendered video immediately: landscape for the 06:00 and 18:00 slots, plus Shorts for the 06:00, 12:00 and 18:00 slots. That is five uploads per day. Shorts skip captions, the evergreen series playlist, the first comment and the post-upload description update by default so the day stays inside the 10,000-unit quota. Request a quota increase in Google Cloud before increasing `YOUTUBE_SHORTS_UPLOAD_HOURS` or adding production runs.
 - **`espeak-ng`:** no longer used. Narration is Gemini TTS only; there is no Edge or espeak fallback.
 
@@ -219,16 +219,16 @@ Generate narration from the text files:
 python scripts/generate_narration.py
 ```
 
-Narration uses Gemini TTS (Flash, then Pro). `GEMINI_API_KEY` and `ffmpeg` are required. There is no Edge, espeak or other fallback; if both Gemini models fail, the run stops.
+Narration uses Gemini TTS (Flash, then Pro). `GEMINI_API_KEY` and `ffmpeg` are required. Segments are grouped into up to six per request to stay inside the free-tier quota, then split back into visual timings by detected pauses, with a word-count fallback. There is no Edge, espeak or other fallback; if both Gemini models fail, the run stops.
 
 ### Gemini TTS voice
 
-Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step tries `GEMINI_TTS_MODEL` (default `gemini-2.5-flash-preview-tts`), then `gemini-2.5-pro-preview-tts`, with the warm `Sulafat` voice by default. The Short is narrated first so it gets the Gemini voice before any rate limit; the long-form bulletin follows. Override it with repository variables:
+Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Actions → Secrets**. The narration step tries `GEMINI_TTS_MODEL` (default `gemini-3.8-flash-tts`), then `gemini-3.8-flash-lite-tts`, then the legacy `gemini-2.5-pro-preview-tts`, with the warm `Sulafat` voice by default. The Short is narrated first so it gets the Gemini voice before any rate limit; the long-form bulletin follows. Override it with repository variables:
 
 - `GEMINI_TTS_VOICE`: `Sulafat` (default, warm), or `Schedar`, `Achird`, `Algieba`, `Achernar`, `Vindemiatrix`, `Charon`, `Orus`, `Kore`, `Puck`, `Aoede`, `Fenrir`, `Leda` or `Zephyr`.
-- `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-flash-preview-tts`.
-- `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 4,000) and the audio is concatenated. Larger chunks reduce joins and keep the delivery natural. Every segment is resampled to 48 kHz mono and normalised to its words-per-minute target.
-- `GEMINI_TTS_DELAY`: seconds between Gemini TTS requests (default 7.5, minimum 7.5). The preview endpoint rate-limits at roughly ten requests per minute, so the workflow paces requests instead of bursting them. Increase it further if the free tier still returns HTTP 429.
+- `GEMINI_TTS_MODEL`: defaults to `gemini-3.8-flash-tts`.
+- `GEMINI_TTS_GROUP_SEGMENTS`: number of narration segments sent in one Gemini TTS request (default 6). Grouping keeps a full edition to two or three requests, which matters on the free tier. Lower it if a long group is rejected.
+- `GEMINI_TTS_DELAY`: seconds between Gemini TTS requests (default 7.5, minimum 7.5). The preview endpoint has both per-minute and daily quotas, so the workflow paces requests and groups segments instead of sending one request per segment. Increase it further if the free tier still returns HTTP 429.
 - `NARRATION_TARGET_WPM`: the normal newsreader pace target (default 145). Intro and outro run a little slower, stories a little faster, and each segment is gently time-stretched with FFmpeg `atempo` only within 0.97–1.03 so the delivery varies naturally without chipmunk or slow-motion artefacts.
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 
