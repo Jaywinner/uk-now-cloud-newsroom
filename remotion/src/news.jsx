@@ -157,7 +157,7 @@ function BrandMark({ size = 56 }) {
         borderRadius: "50%",
         objectFit: "cover",
         flexShrink: 0,
-        boxShadow: "0 12px 30px rgba(225,29,46,0.3)",
+        boxShadow: "0 12px 30px rgba(225,29,46,0.16)",
       }}
     />
   );
@@ -174,19 +174,19 @@ function Orbs({ vertical, frame }) {
       size: vertical ? 540 : 760,
       x: 18 + Math.sin(t * 0.6) * 9,
       y: 12 + Math.cos(t * 0.5) * 7,
-      color: "rgba(225,29,46,0.24)",
+      color: "rgba(225,29,46,0.10)",
     },
     {
       size: vertical ? 430 : 590,
       x: 78 + Math.cos(t * 0.4) * 7,
       y: 68 + Math.sin(t * 0.7) * 9,
-      color: "rgba(60,130,246,0.18)",
+      color: "rgba(60,130,246,0.10)",
     },
     {
       size: vertical ? 320 : 440,
       x: 54 + Math.sin(t * 0.8) * 11,
       y: 36 + Math.cos(t * 0.6) * 8,
-      color: "rgba(255,255,255,0.07)",
+      color: "rgba(255,255,255,0.04)",
     },
   ];
   return (
@@ -203,7 +203,7 @@ function Orbs({ vertical, frame }) {
             top: `${orb.y}%`,
             transform: "translate(-50%, -50%)",
             background: `radial-gradient(circle, ${orb.color} 0%, transparent 70%)`,
-            filter: "blur(30px)",
+            filter: "blur(40px)",
           }}
         />
       ))}
@@ -263,7 +263,7 @@ function StoryBackdrop({ story, vertical, duration }) {
         <>
           <AbsoluteFill
             style={{
-              background: `radial-gradient(circle at 74% 26%, ${accent}38 0%, transparent 58%)`,
+              background: `radial-gradient(circle at 74% 26%, ${accent}18 0%, transparent 58%)`,
             }}
           />
           <div
@@ -274,8 +274,8 @@ function StoryBackdrop({ story, vertical, duration }) {
               width: vertical ? 340 : 460,
               height: vertical ? 340 : 460,
               borderRadius: "50%",
-              border: `2px solid ${accent}40`,
-              boxShadow: `inset 0 0 90px ${accent}18`,
+              border: `2px solid ${accent}24`,
+              boxShadow: `inset 0 0 90px ${accent}0a`,
             }}
           />
           <div
@@ -356,7 +356,7 @@ function StoryBackdrop({ story, vertical, duration }) {
       />
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at 72% 28%, ${accent}29, transparent 46%)`,
+          background: `radial-gradient(circle at 72% 28%, ${accent}12, transparent 46%)`,
         }}
       />
     </AbsoluteFill>
@@ -387,7 +387,7 @@ function ProgressBar() {
           height: "100%",
           width: `${width}%`,
           background: `linear-gradient(90deg, #a80f1f, ${redLight})`,
-          boxShadow: "0 0 18px rgba(225,29,46,0.7)",
+          boxShadow: "0 0 12px rgba(225,29,46,0.32)",
         }}
       />
     </div>
@@ -609,6 +609,7 @@ function VerticalIntro({ script }) {
           right: 97,
           top: 260,
           bottom: 260,
+          paddingBottom: 300,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -737,7 +738,7 @@ function VerticalIntro({ script }) {
           position: "absolute",
           left: 97,
           right: 97,
-          bottom: 430,
+          bottom: 600,
           opacity: clamp01(enter),
         }}
       >
@@ -823,7 +824,7 @@ function VerticalRail({ total, active }) {
         position: "absolute",
         left: 97,
         right: 97,
-        bottom: 230,
+        bottom: 400,
         pointerEvents: "none",
       }}
     >
@@ -837,7 +838,7 @@ function VerticalRail({ total, active }) {
               borderRadius: 999,
               background: index <= active ? red : "rgba(255,255,255,0.18)",
               boxShadow:
-                index === active ? "0 0 18px rgba(225,29,46,0.55)" : "none",
+                index === active ? "0 0 12px rgba(225,29,46,0.22)" : "none",
             }}
           />
         ))}
@@ -951,8 +952,8 @@ function VerticalStory({ story, index, total, duration, next }) {
           position: "absolute",
           left: 97,
           right: 97,
-          top: 0,
-          bottom: 0,
+          top: 120,
+          bottom: 460,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -966,7 +967,7 @@ function VerticalStory({ story, index, total, duration, next }) {
             padding: "104px 52px 92px",
             borderRadius: 28,
             background:
-              "linear-gradient(145deg, rgba(5,11,46,0.96) 0%, rgba(5,11,46,0.82) 100%)",
+              "linear-gradient(145deg, rgba(5,11,46,0.97) 0%, rgba(5,11,46,0.90) 100%)",
             border: "1px solid rgba(255,255,255,0.16)",
             borderTop: `6px solid ${accent}`,
             boxShadow: "0 28px 80px rgba(0,0,0,0.48)",
@@ -989,7 +990,7 @@ function VerticalStory({ story, index, total, duration, next }) {
               width: 240,
               height: 240,
               borderRadius: "50%",
-              background: `radial-gradient(circle, ${accent}38 0%, transparent 70%)`,
+              background: `radial-gradient(circle, ${accent}12 0%, transparent 70%)`,
               filter: "blur(6px)",
             }}
           />
@@ -1181,28 +1182,20 @@ function VerticalStory({ story, index, total, duration, next }) {
             <Waveform vertical />
           </div>
         </div>
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 97,
-          right: 97,
-          bottom: 430,
-          textAlign: "center",
-        }}
-      >
-        <div
-          style={{
-            fontSize: 16,
-            color: red,
-            letterSpacing: 3.4,
-            fontWeight: 900,
-          }}
-        >
-          {next ? "NEXT" : "THAT'S THE BRIEFING"}
-        </div>
-        <div style={{ marginTop: 12, fontSize: 24, color: "#dbe6f3" }}>
-          {next ? shortHeadline(next, 5) : "Britain, informed."}
+        <div style={{ marginTop: 48, textAlign: "center" }}>
+          <div
+            style={{
+              fontSize: 16,
+              color: red,
+              letterSpacing: 3.4,
+              fontWeight: 900,
+            }}
+          >
+            {next ? "NEXT" : "THAT'S THE BRIEFING"}
+          </div>
+          <div style={{ marginTop: 12, fontSize: 24, color: "#dbe6f3" }}>
+            {next ? shortHeadline(next, 5) : "Britain, informed."}
+          </div>
         </div>
       </div>
       <VerticalRail total={total} active={index} />
@@ -1261,7 +1254,7 @@ function VerticalOutro({ script }) {
           left: 140,
           right: 140,
           top: 160,
-          bottom: 300,
+          bottom: 420,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -1331,7 +1324,7 @@ function VerticalOutro({ script }) {
               padding: "19px 36px",
               borderRadius: 999,
               background: red,
-              boxShadow: "0 14px 40px rgba(225,29,46,0.4)",
+              boxShadow: "0 14px 40px rgba(225,29,46,0.24)",
               fontSize: 24,
               fontWeight: 900,
               letterSpacing: 3,
@@ -1361,7 +1354,7 @@ function VerticalOutro({ script }) {
             position: "absolute",
             left: 97,
             right: 97,
-            bottom: 330,
+            bottom: 500,
             textAlign: "center",
             fontSize: 17,
             color: "#9fb1c5",
