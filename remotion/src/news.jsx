@@ -592,6 +592,19 @@ function VerticalIntro({ script }) {
       <div
         style={{
           position: "absolute",
+          top: 120,
+          left: 0,
+          right: 0,
+          display: "flex",
+          justifyContent: "center",
+          opacity: clamp01(enter),
+        }}
+      >
+        <BrandMark size={110} />
+      </div>
+      <div
+        style={{
+          position: "absolute",
           left: 97,
           right: 97,
           top: 260,
@@ -719,9 +732,73 @@ function VerticalIntro({ script }) {
           ))}
         </div>
       </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 97,
+          right: 97,
+          bottom: 430,
+          opacity: clamp01(enter),
+        }}
+      >
+        <div
+          style={{
+            textAlign: "center",
+            fontSize: 16,
+            color: red,
+            letterSpacing: 3.4,
+            fontWeight: 900,
+          }}
+        >
+          IN THIS BRIEFING
+        </div>
+        <div
+          style={{
+            marginTop: 16,
+            display: "flex",
+            flexDirection: "column",
+            gap: 12,
+          }}
+        >
+          {stories.map((story, index) => (
+            <div
+              key={index}
+              style={{
+                display: "flex",
+                alignItems: "baseline",
+                justifyContent: "center",
+                gap: 14,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: 17,
+                  color: red,
+                  fontWeight: 900,
+                  letterSpacing: 1.5,
+                }}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span style={{ fontSize: 23, color: "#dbe6f3" }}>
+                {shortHeadline(story)}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
       <VerticalRail total={stories.length} active={-1} />
     </AbsoluteFill>
   );
+}
+
+function shortHeadline(story, limit = 4) {
+  const words = String(story?.headline || "")
+    .split(/\s+/)
+    .filter(Boolean);
+  return words.length > limit
+    ? `${words.slice(0, limit).join(" ")}…`
+    : words.join(" ");
 }
 
 function storyCue(story) {
@@ -792,7 +869,7 @@ function VerticalRail({ total, active }) {
   );
 }
 
-function VerticalStory({ story, index, total, duration }) {
+function VerticalStory({ story, index, total, duration, next }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({
@@ -810,15 +887,17 @@ function VerticalStory({ story, index, total, duration }) {
   const points = Array.isArray(story.points)
     ? story.points.filter(Boolean)
     : [];
+  const stem = (word) => word.replace(/(ing|ed|es|s)$/, "");
   const headlineText = String(story.headline || "").trim();
   const headlineWords = new Set(
-    headlineText.toLowerCase().match(/[a-z0-9]+/g) || [],
+    (headlineText.toLowerCase().match(/[a-z0-9]+/g) || []).map(stem),
   );
   const rawPoint = trimToSentence(points[0], 150);
-  const pointWords =
+  const pointWords = (
     String(rawPoint || "")
       .toLowerCase()
-      .match(/[a-z0-9]+/g) || [];
+      .match(/[a-z0-9]+/g) || []
+  ).map(stem);
   const point =
     rawPoint && !pointWords.every((word) => headlineWords.has(word))
       ? rawPoint
@@ -1101,6 +1180,29 @@ function VerticalStory({ story, index, total, duration }) {
             </div>
             <Waveform vertical />
           </div>
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 97,
+          right: 97,
+          bottom: 430,
+          textAlign: "center",
+        }}
+      >
+        <div
+          style={{
+            fontSize: 16,
+            color: red,
+            letterSpacing: 3.4,
+            fontWeight: 900,
+          }}
+        >
+          {next ? "NEXT" : "THAT'S THE BRIEFING"}
+        </div>
+        <div style={{ marginTop: 12, fontSize: 24, color: "#dbe6f3" }}>
+          {next ? shortHeadline(next, 5) : "Britain, informed."}
         </div>
       </div>
       <VerticalRail total={total} active={index} />
@@ -2150,6 +2252,7 @@ export function UKNews({
               index={index}
               total={stories.length}
               duration={starts[index].duration}
+              next={stories[index + 1] || null}
             />
           ) : (
             <Story

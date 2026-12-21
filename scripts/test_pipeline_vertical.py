@@ -95,7 +95,8 @@ class VerticalTemplateLockTests(unittest.TestCase):
         self.assertIn("right: 97", intro)
         self.assertIn("left: 97", vertical_story)
         self.assertIn("right: 97", vertical_story)
-        self.assertNotIn("NEXT", vertical_story)
+        self.assertIn("NEXT", vertical_story)
+        self.assertIn("VerticalRail", vertical_story)
         self.assertIn("left: 140", outro)
         self.assertIn("right: 140", outro)
 
