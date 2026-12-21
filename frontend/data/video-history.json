@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-50771889628",
+    "title": "Why Britain is blocking the UN's top choice · Short · 21 December 2026, 09:59 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2026-12-21T09:59:09+00:00",
+    "youtube_url": "https://youtu.be/6dPHWRM5ZiM",
+    "youtube_id": "6dPHWRM5ZiM",
+    "youtube_title": "UK news: Why Britain is blocking the UN's top candidate… | 21 December 2026, 09:58 UTC #Shorts",
+    "youtube_privacy": "private",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLCQubmYwj0oA",
+    "youtube_playlist_title": "UK NOW Daily | 21 December 2026",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-50771889628.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-vertical-50771889628.mp4"
+  },
+  {
     "id": "uk-now-landscape-50765868218",
     "title": "UK blocks UN leader favourite and school attack trial concludes · Landscape · 21 December 2026, 09:22 UTC",
     "format": "landscape",
