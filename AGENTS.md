@@ -194,6 +194,15 @@ python scripts/generate_narration.py
   `recordingDetails.locationDescription` and `location`; the description line
   `Location: United Kingdom` is the API-safe workaround. Keep the thumbnail
   render step before upload so `thumbnails.set` has a file.
+- `frontend/data/covered-stories.json` is the published-story ledger. The
+  pipeline drops URLs and near-identical headlines already in it, refuses to
+  produce an edition with fewer than four fresh stories, and
+  `scripts/update_newsroom.py` appends every published story after a run. Keep
+  the file committed; it is what stops the channel repeating a story.
+- Remotion vertical scenes use the shared `verticalContent` safe area and
+  `verticalPanel` background in `remotion/src/news.jsx`. Keep the Short card
+  centred, clear of the YouTube right-hand action rail and bottom metadata, and
+  keep small labels at 24px or larger at the 1080x1920 composition size.
 - `pipeline/run.py` is UK-news-first by default. It collects BBC Sport and Sky
   Sports alongside UK news, ranks stories by category balance, engagement
   language, recency and current Google Trends demand, and caps sport at two

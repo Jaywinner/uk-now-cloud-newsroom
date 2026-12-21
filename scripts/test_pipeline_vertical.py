@@ -9,8 +9,10 @@ from pipeline.run import (
     annotate_trend_matches,
     build_vertical,
     category_for,
+    dedupe_stories,
     editorial_mix,
     fallback_script,
+    filter_covered_stories,
     normalise_script,
     rank_stories,
     story_engagement_score,
@@ -154,6 +156,80 @@ class VerticalScriptTests(unittest.TestCase):
         self.assertEqual(vertical["thumbnail_badge"], "SPORT")
         self.assertEqual(vertical["comment_question"], "Who wins the title from here?")
         self.assertEqual(vertical["trend_terms"], ["arsenal", "premier league"])
+
+    def test_covered_story_url_is_skipped(self):
+        stories = [
+            {"url": "https://example.com/old", "title": "Old story"},
+            {"url": "https://example.com/new", "title": "New story"},
+        ]
+        fresh, skipped = filter_covered_stories(
+            stories, [{"url": "https://example.com/old?utm=1", "headline": "Old story"}]
+        )
+        self.assertEqual([story["title"] for story in fresh], ["New story"])
+        self.assertEqual(skipped, ["Old story"])
+
+    def test_covered_story_similar_headline_is_skipped(self):
+        stories = [
+            {"url": "https://example.com/a", "title": "Arsenal edge thriller to leave Man Utd bottom"},
+            {"url": "https://example.com/b", "title": "NHS waiting lists hit record high"},
+        ]
+        fresh, skipped = filter_covered_stories(
+            stories,
+            [{"headline": "Arsenal edge five-goal contest to leave Man Utd bottom"}],
+        )
+        self.assertEqual([story["title"] for story in fresh], ["NHS waiting lists hit record high"])
+        self.assertEqual(len(skipped), 1)
+
+    def test_dedupe_removes_same_story_from_two_feeds(self):
+        stories = [
+            {"url": "https://example.com/a", "title": "Arsenal edge thriller to leave Man Utd bottom"},
+            {"url": "https://example.com/b", "title": "Arsenal edge five-goal contest to leave Man Utd bottom"},
+            {"url": "https://example.com/c", "title": "NHS waiting lists hit record high"},
+        ]
+        unique = dedupe_stories(stories)
+        self.assertEqual(len(unique), 2)
+        self.assertEqual(unique[1]["url"], "https://example.com/c")
+
+    def test_short_clips_use_highest_engagement_story(self):
+        stories = [
+            {
+                "url": "https://example.com/low",
+                "title": "Low story",
+                "source": "BBC News",
+                "summary": "Low summary.",
+                "engagement_score": 1,
+            },
+            {
+                "url": "https://example.com/high",
+                "title": "High story",
+                "source": "BBC News",
+                "summary": "High summary.",
+                "engagement_score": 20,
+            },
+            {
+                "url": "https://example.com/mid",
+                "title": "Middle story",
+                "source": "BBC News",
+                "summary": "Middle summary.",
+                "engagement_score": 10,
+            },
+        ]
+        script = {
+            "title": "Long title",
+            "stories": [
+                {"headline": "Low story", "narration": "Low narration.", "source_url": "https://example.com/low"},
+                {"headline": "High story", "narration": "High narration.", "source_url": "https://example.com/high"},
+                {"headline": "Middle story", "narration": "Middle narration.", "source_url": "https://example.com/mid"},
+            ],
+            "short_clips": [
+                {"headline": "Low story", "narration": "Low short narration.", "source_url": "https://example.com/low"},
+                {"headline": "High story", "narration": "High short narration.", "source_url": "https://example.com/high"},
+                {"headline": "Middle story", "narration": "Middle short narration.", "source_url": "https://example.com/mid"},
+            ],
+        }
+        normalised = normalise_script(script, stories)
+        self.assertEqual(normalised["short_clips"][0]["headline"], "High story")
+        self.assertEqual(normalised["short_title"], "High story")
 
     def test_sport_source_and_score_outrank_generic_news(self):
         sport = {

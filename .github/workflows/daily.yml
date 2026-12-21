@@ -408,7 +408,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/data/stories.json frontend/data/videos.json frontend/data/video-history.json frontend/data/feedback.json
+          git add frontend/data/stories.json frontend/data/videos.json frontend/data/video-history.json frontend/data/covered-stories.json frontend/data/feedback.json
           if git diff --cached --quiet; then
             echo "No dashboard changes"
           else

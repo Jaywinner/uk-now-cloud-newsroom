@@ -26,6 +26,23 @@ def edition_title(title, fmt, created, short_title=""):
     return f"{headline} · {label} · {stamp}"
 
 
+def canonical_url(value):
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    from urllib.parse import urlparse
+    parsed = urlparse(raw)
+    host = parsed.netloc.lower().removeprefix("www.")
+    path = parsed.path.rstrip("/")
+    return f"{host}{path}".lower()
+
+
+def story_key(story):
+    return canonical_url(story.get("source_url") or story.get("url")) or " ".join(
+        str(story.get("headline") or story.get("title") or "").lower().split()
+    )
+
+
 def available_formats(root):
     formats = (
         ("landscape", "uk-now-landscape.mp4"),
@@ -126,6 +143,37 @@ def main():
     )
     (DATA / "video-history.json").write_text(
         json.dumps(history, indent=2, ensure_ascii=False) + "\n"
+    )
+
+    covered_path = DATA / "covered-stories.json"
+    covered = read_json(covered_path, [])
+    if not isinstance(covered, list):
+        covered = []
+    existing = {item.get("key") for item in covered if isinstance(item, dict)}
+    fresh = []
+    for story in (script.get("stories") or []) + (script.get("short_clips") or []):
+        if not isinstance(story, dict):
+            continue
+        key = story_key(story)
+        headline = " ".join(
+            str(story.get("headline") or story.get("title") or "").split()
+        )
+        if not key or key in existing:
+            continue
+        existing.add(key)
+        fresh.append(
+            {
+                "key": key,
+                "url": canonical_url(story.get("source_url") or story.get("url")),
+                "headline": headline,
+                "run_id": run_id,
+                "created_at": created,
+            }
+        )
+    covered = fresh + covered
+    covered = covered[:1200]
+    covered_path.write_text(
+        json.dumps(covered, indent=2, ensure_ascii=False) + "\n"
     )
     print(
         f"Wrote {len(public_stories)} stories, {len(videos)} videos "

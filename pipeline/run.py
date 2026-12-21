@@ -84,6 +84,7 @@ ENGAGEMENT_TERMS = re.compile(
     re.I,
 )
 GROWTH_BRIEF_PATH = pathlib.Path("frontend/data/growth-brief.json")
+COVERED_STORIES_PATH = pathlib.Path("frontend/data/covered-stories.json")
 UK_TZ = ZoneInfo("Europe/London")
 GOOGLE_BATCHEXECUTE = "https://news.google.com/_/DotsSplashUi/data/batchexecute"
 GOOGLE_NEWS_CTX = [
@@ -349,6 +350,117 @@ def load_growth_brief():
     except (FileNotFoundError, json.JSONDecodeError):
         return {}
     return data if isinstance(data, dict) else {}
+
+
+COVERAGE_STOPWORDS = {
+    "the", "and", "for", "with", "from", "that", "this", "after", "over", "into",
+    "about", "says", "said", "will", "has", "have", "was", "were", "are", "its",
+    "his", "her", "their", "our", "your", "you", "not", "but", "new", "news",
+    "uk", "now", "live", "latest", "update", "updates", "today", "amid", "than",
+}
+
+
+def canonical_story_url(value):
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    try:
+        parsed = urlparse(raw)
+    except ValueError:
+        return raw.lower()
+    host = parsed.netloc.lower().removeprefix("www.")
+    path = re.sub(r"/+$", "", parsed.path)
+    return f"{host}{path}".lower()
+
+
+def story_title_tokens(value):
+    return {
+        word
+        for word in re.findall(r"[a-z0-9]+", str(value or "").lower())
+        if len(word) > 2 and word not in COVERAGE_STOPWORDS
+    }
+
+
+def load_covered_stories(path=None):
+    path = path or COVERED_STORIES_PATH
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+    if not isinstance(rows, list):
+        return []
+    covered = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        url = canonical_story_url(row.get("url") or row.get("source_url"))
+        headline = clean(row.get("headline") or row.get("title"))
+        if url or headline:
+            covered.append({"url": url, "headline": headline})
+    return covered
+
+
+def coverage_index(covered):
+    urls = {
+        canonical_story_url(row.get("url") or row.get("source_url"))
+        for row in covered
+        if row.get("url") or row.get("source_url")
+    }
+    titles = [story_title_tokens(row.get("headline") or row.get("title")) for row in covered]
+    return urls, [tokens for tokens in titles if tokens]
+
+
+def story_is_covered(story, covered_index):
+    urls, covered_titles = covered_index
+    url = canonical_story_url(story.get("url") or story.get("source_url"))
+    if url and url in urls:
+        return True
+    tokens = story_title_tokens(story.get("title") or story.get("headline"))
+    if len(tokens) < 3:
+        return False
+    for previous in covered_titles:
+        overlap = len(tokens & previous)
+        if not overlap:
+            continue
+        if overlap / min(len(tokens), len(previous)) >= 0.8:
+            return True
+        if overlap / len(tokens | previous) >= 0.65:
+            return True
+    return False
+
+
+def same_story(left, right):
+    left_url = canonical_story_url(left.get("url") or left.get("source_url"))
+    right_url = canonical_story_url(right.get("url") or right.get("source_url"))
+    if left_url and left_url == right_url:
+        return True
+    left_tokens = story_title_tokens(left.get("title") or left.get("headline"))
+    right_tokens = story_title_tokens(right.get("title") or right.get("headline"))
+    if not left_tokens or not right_tokens:
+        return False
+    overlap = len(left_tokens & right_tokens)
+    return overlap / min(len(left_tokens), len(right_tokens)) >= 0.8
+
+
+def dedupe_stories(stories):
+    unique = []
+    for story in stories:
+        if any(same_story(story, existing) for existing in unique):
+            continue
+        unique.append(story)
+    return unique
+
+
+def filter_covered_stories(stories, covered):
+    index = coverage_index(covered)
+    fresh = []
+    skipped = []
+    for story in stories:
+        if story_is_covered(story, index):
+            skipped.append(story.get("title") or story.get("headline") or "")
+        else:
+            fresh.append(story)
+    return fresh, skipped
 
 
 def story_engagement_score(story, trend_terms=(), growth_brief=None, now=None):
@@ -813,18 +925,24 @@ def hook_for(story):
 
 def compact_short_row(story):
     summary = story.get("summary") or story.get("narration", "")
+    headline = story.get("headline") or story.get("title") or ""
+    source_name = story.get("source_name") or story.get("source") or ""
     return {
         **story,
+        "headline": headline,
+        "source_name": source_name,
+        "source_url": story.get("source_url") or story.get("url") or "",
         "narration": fallback_narration(
             {
-                "headline": story.get("headline"),
+                "headline": headline,
                 "summary": summary,
-                "source_name": story.get("source_name"),
+                "source_name": source_name,
             },
             short=True,
         ),
         "points": (story.get("points") or [])[:1],
         "why_it_matters": story.get("why_it_matters", ""),
+        "engagement_score": float(story.get("engagement_score") or 0),
     }
 
 
@@ -841,6 +959,14 @@ def normalise_script(script, stories, research=False, specific=False):
     by_url_summary = {s["url"]: s.get("summary", "") for s in stories if s.get("url")}
     by_headline_summary = {
         s["title"].strip().lower(): s.get("summary", "") for s in stories if s.get("title")
+    }
+    by_url_score = {
+        s["url"]: float(s.get("engagement_score") or 0) for s in stories if s.get("url")
+    }
+    by_headline_score = {
+        s["title"].strip().lower(): float(s.get("engagement_score") or 0)
+        for s in stories
+        if s.get("title")
     }
 
     def normalise_story(raw):
@@ -886,6 +1012,12 @@ def normalise_script(script, stories, research=False, specific=False):
                 or by_headline_image.get(headline.lower())
                 or ""
             ),
+            "engagement_score": float(
+                raw.get("engagement_score")
+                or by_url_score.get(url)
+                or by_headline_score.get(headline.lower())
+                or 0
+            ),
         }
 
     story_rows = [s for s in (normalise_story(x) for x in script.get("stories", []) or []) if s]
@@ -901,6 +1033,48 @@ def normalise_script(script, stories, research=False, specific=False):
     else:
         clip_rows = [compact_short_row(row) for row in story_rows[:3]]
 
+    if not research and not specific:
+        story_rows.sort(
+            key=lambda row: float(row.get("engagement_score") or 0), reverse=True
+        )
+
+    def mentions(text, headline):
+        left = story_title_tokens(text)
+        right = story_title_tokens(headline)
+        return bool(left and right) and len(left & right) / min(len(left), len(right)) >= 0.5
+
+    if not specific:
+        ranked_candidates = sorted(
+            stories, key=lambda item: float(item.get("engagement_score") or 0), reverse=True
+        )
+        selected_clips = []
+        for candidate in ranked_candidates:
+            if len(selected_clips) >= 3:
+                break
+            match = next(
+                (row for row in clip_rows if same_story(candidate, row)), None
+            ) or next(
+                (compact_short_row(row) for row in story_rows if same_story(candidate, row)),
+                None,
+            )
+            if not match:
+                match = compact_short_row(
+                    {
+                        **candidate,
+                        "headline": candidate.get("title") or candidate.get("headline"),
+                        "source_url": candidate.get("url") or "",
+                    }
+                )
+            if any(same_story(match, existing) for existing in selected_clips):
+                continue
+            selected_clips.append(match)
+        for row in clip_rows:
+            if len(selected_clips) >= 3:
+                break
+            if not any(same_story(row, existing) for existing in selected_clips):
+                selected_clips.append(row)
+        clip_rows = selected_clips[:3]
+
     first = story_rows[0] if story_rows else {"headline": "UK NOW Daily News"}
     hook = as_text(script.get("hook")) or hook_for(first)
     short_hook = as_text(script.get("short_hook"))
@@ -909,15 +1083,32 @@ def normalise_script(script, stories, research=False, specific=False):
     )
     if hook and hook.lower() not in intro.lower():
         intro = f"{hook} {intro}"
+    top_clip = clip_rows[0] if clip_rows else first
+    top_headline = as_text(top_clip.get("headline")) or first["headline"]
     short_intro = as_text(script.get("short_intro")) or short_intro_line(
-        first, len(clip_rows), research=research, specific=specific
+        top_clip, len(clip_rows), research=research, specific=specific
     )
-    if short_hook and short_hook.lower() not in short_intro.lower():
-        short_intro = f"{short_hook} {short_intro}"
-    short_title = as_text(script.get("short_title")) or first["headline"]
+    short_title = as_text(script.get("short_title")) or top_headline
+    short_youtube_title = as_text(script.get("short_youtube_title"))[:90]
     short_thumbnail_text = as_text(script.get("short_thumbnail_text")) or thumbnail_text_for(
         {"thumbnail_text": short_title}, clip_rows
     )
+    if not specific and len(clip_rows) > 1:
+        short_hook = top_headline
+        if not mentions(short_intro, top_headline):
+            short_intro = short_intro_line(
+                top_clip, len(clip_rows), research=research, specific=specific
+            )
+        if not mentions(short_title, top_headline):
+            short_title = top_headline[:55]
+        if not mentions(short_youtube_title, top_headline):
+            short_youtube_title = top_headline[:85]
+        if not mentions(short_thumbnail_text, top_headline):
+            short_thumbnail_text = thumbnail_text_for(
+                {"thumbnail_text": short_title}, clip_rows
+            )
+    elif short_hook and short_hook.lower() not in short_intro.lower():
+        short_intro = f"{short_hook} {short_intro}"
     comment_question = as_text(script.get("comment_question")) or (
         "Which story matters most to you? Tell us below."
     )
@@ -938,7 +1129,7 @@ def normalise_script(script, stories, research=False, specific=False):
             else "That is your UK NOW briefing."
         ),
         "short_title": short_title,
-        "short_youtube_title": as_text(script.get("short_youtube_title"))[:90],
+        "short_youtube_title": short_youtube_title,
         "short_thumbnail_text": short_thumbnail_text[:32],
         "short_intro": short_intro,
         "short_hook": short_hook or as_text(script.get("hook")),
@@ -1216,7 +1407,7 @@ thumbnail_text: 2-4 words, max 28 characters, concrete and high-contrast for mob
 short_thumbnail_text: 2-4 words, max 28 characters, made for the 9:16 Short thumbnail. Use a person, place, team or stakes word.
 thumbnail_badge: 1-3 words, max 18 characters, e.g. "TITLE RACE", "RELEGATION", "RECORD", "NHS CRISIS".
 short_intro: 12-20 words (5-7 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident.
-short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 10-14 seconds each (25-38 words). Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
+short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 10-14 seconds each (25-38 words). Use the stories with the highest engagement_score in the supplied list, strongest first; do not choose a lower-scoring story when a higher-scoring one fits the Short. Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
 short_outro: 8-14 words (3-5 seconds), ask a specific comment question or tell viewers what to do next. No false urgency. If possible, loop back to the opening hook.
 comment_question: one specific question, max 90 characters, that is easy to answer and invites a real opinion or prediction. Lead with the consequence or priority angle for UK news; when sport is the story, a team/player/result angle is fine. Do not ask "What do you think?".
 {trend_block}{growth_block}
@@ -1452,6 +1643,22 @@ def main():
                 continue
             existing_urls.add(str(row.get("url") or ""))
             stories.append(row)
+        covered = load_covered_stories()
+        stories, skipped = filter_covered_stories(stories, covered)
+        stories = dedupe_stories(stories)
+        print(
+            "Freshness filter:",
+            f"covered={len(covered)}",
+            f"skipped={len(skipped)}",
+            f"fresh={len(stories)}",
+        )
+        if skipped:
+            print("Already covered:", skipped[:8])
+        if len(stories) < 4:
+            raise RuntimeError(
+                "Not enough fresh UK stories today; refusing to repeat stories already "
+                "published on the channel."
+            )
         stories = annotate_trend_matches(stories, trends)
         stories = rank_stories(
             stories, trend_terms=trend_terms, growth_brief=growth_brief
