@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-50737741973",
+    "title": "Sentences handed down in 13-year abuse case · Short · 21 December 2026, 06:01 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2026-12-21T06:01:52+00:00",
+    "youtube_url": "https://youtu.be/OrdJV9tE2QU",
+    "youtube_id": "OrdJV9tE2QU",
+    "youtube_title": "Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts",
+    "youtube_privacy": "public",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLCQubmYwj0oA",
+    "youtube_playlist_title": "UK NOW Daily | 21 December 2026",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-50737741973.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=50737741973"
+  },
+  {
     "id": "uk-now-landscape-50727634279",
     "title": "UK News Explainer: Downing Street Defends King, NHS Organ Breakthrough and Highgrove Royal Speech · Landscape · 21 December 2026, 04:59 UTC",
     "format": "landscape",
