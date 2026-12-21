@@ -228,7 +228,7 @@ Set `GEMINI_API_KEY` in **GitHub → Settings → Secrets and variables → Acti
 - `GEMINI_TTS_VOICE`: `Sulafat` (default, warm), or `Schedar`, `Achird`, `Algieba`, `Achernar`, `Vindemiatrix`, `Charon`, `Orus`, `Kore`, `Puck`, `Aoede`, `Fenrir`, `Leda` or `Zephyr`.
 - `GEMINI_TTS_MODEL`: defaults to `gemini-2.5-flash-preview-tts`.
 - `GEMINI_TTS_CHUNK_CHARS`: the narration is split into chunks of this size (default 4,000) and the audio is concatenated. Larger chunks reduce joins and keep the delivery natural. Every segment is resampled to 48 kHz mono and normalised to its words-per-minute target.
-- `GEMINI_TTS_DELAY`: seconds between Gemini TTS requests (default 3.0). Increase it if the free tier returns HTTP 429.
+- `GEMINI_TTS_DELAY`: seconds between Gemini TTS requests (default 7.5, minimum 7.5). The preview endpoint rate-limits at roughly ten requests per minute, so the workflow paces requests instead of bursting them. Increase it further if the free tier still returns HTTP 429.
 - `NARRATION_TARGET_WPM`: the normal newsreader pace target (default 145). Intro and outro run a little slower, stories a little faster, and each segment is gently time-stretched with FFmpeg `atempo` only within 0.97–1.03 so the delivery varies naturally without chipmunk or slow-motion artefacts.
 - `GEMINI_MODEL`: text model for the script. The pipeline tries it, then `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` and `gemini-1.5-flash`.
 

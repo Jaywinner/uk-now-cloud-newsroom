@@ -33,9 +33,10 @@ TEMPO_MIN = 0.97
 TEMPO_MAX = 1.03
 SEGMENT_OFFSETS = {"intro": -3, "story": 3, "outro": -4}
 try:
-    GEMINI_TTS_DELAY = max(0.0, float(os.environ.get("GEMINI_TTS_DELAY", "3.0")))
+    # The preview TTS endpoint rate-limits at roughly ten requests per minute.
+    GEMINI_TTS_DELAY = max(7.5, float(os.environ.get("GEMINI_TTS_DELAY", "7.5")))
 except ValueError:
-    GEMINI_TTS_DELAY = 3.0
+    GEMINI_TTS_DELAY = 7.5
 _last_gemini_call = 0.0
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 STYLE = (

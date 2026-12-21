@@ -274,7 +274,7 @@ python scripts/generate_narration.py
   (default 145), with slightly slower intro/outro and slightly faster story
   segments so the pace varies naturally. The Short is generated first so it
   gets the Gemini voice before the rate limit. Gemini requests are spaced by
-  `GEMINI_TTS_DELAY` (default 3 seconds). The chosen model is used for the whole
+  `GEMINI_TTS_DELAY` (default 7.5 seconds, minimum 7.5). The chosen model is used for the whole
   edition, so a bulletin never switches voices halfway through. It writes
   `remotion/public/narration-timings-*.json` for exact visual timing. If both
   Gemini models fail, the run stops; there is no Edge or espeak fallback.
