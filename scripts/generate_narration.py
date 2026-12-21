@@ -218,10 +218,19 @@ def gemini_tts(text, target, model=None):
                 f"Gemini TTS {model} HTTP {response.status_code}: {response.text[:300]}"
             )
         data = response.json()
-        parts = (data.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
+        candidate = (data.get("candidates") or [{}])[0]
+        parts = candidate.get("content", {}).get("parts", [])
         inline = next((part["inlineData"] for part in parts if part.get("inlineData")), None)
         if not inline:
-            raise RuntimeError(f"Gemini TTS returned no audio: {str(data)[:300]}")
+            reason = (
+                candidate.get("finishReason")
+                or data.get("promptFeedback", {}).get("blockReason")
+                or "no audio"
+            )
+            last_error = f"{model}: {reason}"
+            print(f"Gemini TTS returned no audio ({reason}); retrying: {str(data)[:500]}")
+            time.sleep(5 * (attempt + 1))
+            continue
         write_audio(inline, target)
         return
     raise RuntimeError(f"Gemini TTS failed after retries: {last_error}")

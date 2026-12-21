@@ -79,6 +79,48 @@ class GenerateNarrationTest(unittest.TestCase):
             self.assertIn("Hello", payload["contents"][0]["parts"][0]["text"])
             write_audio.assert_called_once()
 
+    def test_gemini_retries_when_response_has_no_audio(self):
+        class Response:
+            status_code = 200
+
+            def __init__(self, payload):
+                self.payload = payload
+
+            def json(self):
+                return self.payload
+
+        empty = Response({"candidates": [{"finishReason": "OTHER"}]})
+        audio = Response(
+            {
+                "candidates": [
+                    {
+                        "content": {
+                            "parts": [
+                                {
+                                    "inlineData": {
+                                        "mimeType": "audio/mpeg",
+                                        "data": "AAAA",
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            target = pathlib.Path(tmp) / "narration.mp3"
+            with (
+                mock.patch.object(gn, "KEY", "test-key"),
+                mock.patch.object(gn, "GEMINI_TTS_DELAY", 0),
+                mock.patch.object(gn.requests, "post", side_effect=[empty, audio]) as post,
+                mock.patch.object(gn, "write_audio") as write_audio,
+                mock.patch.object(gn.time, "sleep"),
+            ):
+                gn.gemini_tts("Hello", target)
+        self.assertEqual(post.call_count, 2)
+        write_audio.assert_called_once()
+
     def test_gemini_requires_key(self):
         with tempfile.TemporaryDirectory() as tmp:
             with mock.patch.object(gn, "KEY", ""):
