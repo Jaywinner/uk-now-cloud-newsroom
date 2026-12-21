@@ -197,8 +197,10 @@ python scripts/generate_narration.py
 - `frontend/data/covered-stories.json` is the published-story ledger. The
   pipeline drops URLs and near-identical headlines already in it, refuses to
   produce an edition with fewer than four fresh stories, and
-  `scripts/update_newsroom.py` appends every published story after a run. Keep
-  the file committed; it is what stops the channel repeating a story.
+  `scripts/update_newsroom.py` appends the stories from the formats that were
+  actually published after a run. A Short-only run records the Short clips, not
+  the unused landscape script. Keep the file committed; it is what stops the
+  channel repeating a story.
 - Remotion vertical scenes use the shared `verticalContent` safe area and
   `verticalPanel` background in `remotion/src/news.jsx`. Keep the Short card
   centred, clear of the YouTube right-hand action rail and bottom metadata, and
@@ -206,7 +208,8 @@ python scripts/generate_narration.py
 - `pipeline/run.py` is UK-news-first by default. It collects BBC Sport and Sky
   Sports alongside UK news, ranks stories by category balance, engagement
   language, recency and current Google Trends demand, and caps sport at two
-  stories in the editorial mix. `scripts/trends.py` owns the public Google
+  stories in the editorial mix. Foreign sports sources and sports without a
+  UK team are demoted, and Shorts include at most one sport clip. `scripts/trends.py` owns the public Google
   Trends GB RSS reader and needs no API key. It filters foreign and
   entertainment trends, matches remaining trends to today's stories, and
   returns only matched terms for titles, descriptions, tags and hashtags. The
