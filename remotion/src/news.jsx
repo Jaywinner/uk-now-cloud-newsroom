@@ -174,13 +174,13 @@ function Orbs({ vertical, frame }) {
       size: vertical ? 540 : 760,
       x: 18 + Math.sin(t * 0.6) * 9,
       y: 12 + Math.cos(t * 0.5) * 7,
-      color: "rgba(225,29,46,0.10)",
+      color: "rgba(225,29,46,0.05)",
     },
     {
       size: vertical ? 430 : 590,
       x: 78 + Math.cos(t * 0.4) * 7,
       y: 68 + Math.sin(t * 0.7) * 9,
-      color: "rgba(60,130,246,0.10)",
+      color: "rgba(60,130,246,0.08)",
     },
     {
       size: vertical ? 320 : 440,
@@ -678,11 +678,13 @@ function VerticalIntro({ script }) {
           <div
             style={{
               marginTop: 28,
-              maxWidth: 820,
-              fontSize: 26,
-              lineHeight: 1.4,
-              color: "#dbe6f3",
+              maxWidth: 860,
+              fontSize: 30,
+              fontWeight: 500,
+              lineHeight: 1.38,
+              color: "#eaf2fa",
               textAlign: "center",
+              textShadow: "0 2px 10px rgba(0,0,0,0.35)",
             }}
           >
             {subline}
