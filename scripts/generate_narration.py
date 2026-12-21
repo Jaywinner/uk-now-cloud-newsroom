@@ -289,26 +289,31 @@ def silence_intervals(path):
     return intervals
 
 
+def timing_weight(text):
+    weight = 0.0
+    for match in re.finditer(
+        r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*|[.!?]+|[,;:]+", text
+    ):
+        token = match.group(0)
+        if token[0] in ".!?":
+            weight += 0.45
+        elif token[0] in ",;:":
+            weight += 0.18
+        else:
+            weight += 1.0
+    return max(1.0, weight)
+
+
 def segment_durations(path, group, total):
-    words = [max(1, word_count(segment["text"])) for segment in group]
+    # Gemini TTS can pause dramatically inside a sentence, so silence detection
+    # does not reliably identify the boundaries between script segments. Weight
+    # each segment by its spoken text instead; the group is already normalized
+    # to a consistent words-per-minute rate.
+    weights = [timing_weight(segment["text"]) for segment in group]
     if len(group) == 1:
         return [total]
-    candidates = [
-        (start, end, duration)
-        for start, end, duration in silence_intervals(path)
-        if 0.4 <= start and end <= total - 0.4
-    ]
-    if len(candidates) >= len(group) - 1:
-        chosen = sorted(
-            sorted(candidates, key=lambda item: item[2], reverse=True)[: len(group) - 1],
-            key=lambda item: item[0],
-        )
-        points = [0.0] + [(start + end) / 2 for start, end, _ in chosen] + [total]
-        durations = [right - left for left, right in zip(points, points[1:])]
-        if all(value > 0.2 for value in durations):
-            return durations
-    scale = total / sum(words)
-    durations = [words_value * scale for words_value in words]
+    scale = total / sum(weights)
+    durations = [weight * scale for weight in weights]
     durations[-1] += total - sum(durations)
     return durations
 

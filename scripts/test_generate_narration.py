@@ -205,15 +205,15 @@ class GenerateNarrationTest(unittest.TestCase):
         with mock.patch.object(gn.subprocess, "run", return_value=result):
             self.assertEqual(gn.silence_intervals("unused"), [(1.25, 1.75, 0.5)])
 
-    def test_segment_durations_uses_detected_silences(self):
-        group = [{"text": "one"}, {"text": "two"}]
-        with mock.patch.object(gn, "silence_intervals", return_value=[(2.0, 2.5, 0.5)]):
-            self.assertEqual(gn.segment_durations("unused", group, 5.0), [2.25, 2.75])
-
-    def test_segment_durations_falls_back_to_word_counts(self):
+    def test_segment_durations_weights_by_text(self):
         group = [{"text": "one"}, {"text": "two two"}]
-        with mock.patch.object(gn, "silence_intervals", return_value=[]):
-            self.assertEqual(gn.segment_durations("unused", group, 3.0), [1.0, 2.0])
+        self.assertEqual(gn.segment_durations("unused", group, 3.0), [1.0, 2.0])
+
+    def test_segment_durations_adds_punctuation_pauses(self):
+        group = [{"text": "One two."}, {"text": "One two"}]
+        first, second = gn.segment_durations("unused", group, 10.0)
+        self.assertGreater(first, second)
+        self.assertAlmostEqual(first + second, 10.0)
 
     def test_gemini_requires_key(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -216,7 +216,7 @@ function StoryBackdrop({ story, vertical, duration }) {
   const [failed, setFailed] = React.useState(false);
   const image = story?.image_url;
   const category = categoryFor(story);
-  const accent = CATEGORY_COLORS[category] || red;
+  const accent = vertical ? red : CATEGORY_COLORS[category] || red;
   const scale = interpolate(frame, [0, Math.max(1, duration)], [1.05, 1.18], {
     extrapolateRight: "clamp",
   });
@@ -599,12 +599,15 @@ function VerticalIntro({ script }) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
+          alignItems: "center",
+          textAlign: "center",
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
+            justifyContent: "center",
             gap: 12,
             opacity: clamp01(enter),
             transform: revealTransform(enter, 18),
@@ -632,6 +635,7 @@ function VerticalIntro({ script }) {
             lineHeight: 1.02,
             letterSpacing: -2.8,
             overflowWrap: "break-word",
+            textAlign: "center",
             textShadow: "0 4px 14px rgba(0,0,0,0.55)",
           }}
         >
@@ -664,6 +668,7 @@ function VerticalIntro({ script }) {
               fontSize: 26,
               lineHeight: 1.4,
               color: "#dbe6f3",
+              textAlign: "center",
             }}
           >
             {subline}
@@ -674,6 +679,7 @@ function VerticalIntro({ script }) {
             marginTop: 30,
             display: "flex",
             alignItems: "center",
+            justifyContent: "center",
             gap: 14,
             flexWrap: "wrap",
             opacity: clamp01(enter),
@@ -701,9 +707,9 @@ function VerticalIntro({ script }) {
               style={{
                 padding: "9px 14px",
                 borderRadius: 999,
-                border: "1px solid rgba(201,214,230,0.3)",
-                background: "rgba(255,255,255,0.07)",
-                color: "#dbe6f3",
+                border: "1px solid rgba(225,29,46,0.45)",
+                background: "rgba(225,29,46,0.12)",
+                color: "#ffb3bb",
                 fontSize: 16,
                 letterSpacing: 1,
               }}
@@ -723,13 +729,24 @@ function captionFor(text, frame, duration) {
     .filter(Boolean);
   if (!words.length) return "";
   const chunks = [];
-  for (let index = 0; index < words.length; index += 6) {
-    chunks.push(words.slice(index, index + 6).join(" "));
+  for (let index = 0; index < words.length; index += 5) {
+    chunks.push(words.slice(index, index + 5).join(" "));
   }
-  const progress = Math.min(0.999, Math.max(0, frame / Math.max(1, duration)));
-  return chunks[
-    Math.min(chunks.length - 1, Math.floor(progress * chunks.length))
-  ];
+  const weights = chunks.map((chunk) => Math.max(1, chunk.length));
+  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+  const progress = Math.min(
+    0.999,
+    Math.max(0, frame / Math.max(1, duration - 1)),
+  );
+  const target = progress * totalWeight;
+  let cursor = 0;
+  for (let index = 0; index < chunks.length; index += 1) {
+    cursor += weights[index];
+    if (target < cursor || index === chunks.length - 1) {
+      return chunks[index];
+    }
+  }
+  return chunks[chunks.length - 1];
 }
 
 function storyCue(story) {
@@ -754,7 +771,7 @@ function VerticalStory({ story, index, total, duration }) {
   const headlineSize = words.length > 10 ? 60 : words.length > 8 ? 64 : 70;
   const source = sourceLabel(story);
   const category = categoryFor(story);
-  const accent = CATEGORY_COLORS[category] || red;
+  const accent = red;
   const points = Array.isArray(story.points)
     ? story.points.filter(Boolean)
     : [];
@@ -783,10 +800,10 @@ function VerticalStory({ story, index, total, duration }) {
         style={{
           position: "absolute",
           top: 150,
-          right: 24,
-          maxWidth: 900,
+          left: 0,
+          right: 0,
           overflow: "hidden",
-          textAlign: "right",
+          textAlign: "center",
           whiteSpace: "nowrap",
           fontSize: 130,
           lineHeight: 1,
@@ -829,6 +846,7 @@ function VerticalStory({ story, index, total, duration }) {
             border: "1px solid rgba(255,255,255,0.16)",
             borderLeft: `6px solid ${accent}`,
             boxShadow: "0 28px 80px rgba(0,0,0,0.48)",
+            textAlign: "center",
             opacity: clamp01(enter),
             transform:
               enter >= 0.999
@@ -855,7 +873,8 @@ function VerticalStory({ story, index, total, duration }) {
               position: "relative",
               display: "flex",
               alignItems: "center",
-              justifyContent: "space-between",
+              justifyContent: "center",
+              flexWrap: "wrap",
               gap: 12,
             }}
           >
@@ -894,6 +913,7 @@ function VerticalStory({ story, index, total, duration }) {
               lineHeight: 1.06,
               letterSpacing: -1.6,
               overflowWrap: "break-word",
+              textAlign: "center",
               textShadow: "0 2px 8px rgba(0,0,0,0.35)",
             }}
           >
@@ -1011,9 +1031,9 @@ function VerticalStory({ story, index, total, duration }) {
               position: "relative",
               marginTop: 32,
               display: "flex",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: 16,
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 24,
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -1043,7 +1063,7 @@ function VerticalStory({ story, index, total, duration }) {
             position: "absolute",
             left: 70,
             right: 70,
-            bottom: 150,
+            bottom: 280,
             display: "flex",
             justifyContent: "center",
             pointerEvents: "none",
@@ -1054,8 +1074,8 @@ function VerticalStory({ story, index, total, duration }) {
               maxWidth: 900,
               padding: "12px 18px",
               borderRadius: 14,
-              background: "rgba(2,6,23,0.78)",
-              border: "1px solid rgba(255,255,255,0.18)",
+              background: "rgba(2,6,23,0.82)",
+              border: "1px solid rgba(225,29,46,0.5)",
               color: "#ffffff",
               fontSize: 26,
               lineHeight: 1.3,
@@ -1661,14 +1681,14 @@ function Outro({ script, vertical }) {
             opacity: clamp01(enter),
           }}
         >
-          <BrandMark size={vertical ? 100 : 120} />
+          <BrandMark size={vertical ? 100 : 180} />
         </div>
         <div
           style={{
-            marginTop: vertical ? 40 : 36,
-            fontSize: 22,
+            marginTop: vertical ? 40 : 38,
+            fontSize: vertical ? 22 : 40,
             color: red,
-            letterSpacing: 8,
+            letterSpacing: vertical ? 8 : 9,
             fontWeight: 800,
             opacity: clamp01(enter),
           }}
@@ -1678,9 +1698,9 @@ function Outro({ script, vertical }) {
         <div
           style={{
             marginTop: 16,
-            fontSize: vertical ? 17 : 16,
+            fontSize: vertical ? 17 : 26,
             color: muted,
-            letterSpacing: 3,
+            letterSpacing: 4,
             opacity: clamp01(enter),
           }}
         >
@@ -1700,12 +1720,12 @@ function Outro({ script, vertical }) {
             <span
               key={category}
               style={{
-                padding: vertical ? "10px 16px" : "9px 15px",
+                padding: vertical ? "10px 16px" : "14px 22px",
                 borderRadius: 999,
                 background: "rgba(255,255,255,0.06)",
                 border: "1px solid rgba(201,214,230,0.28)",
                 color: "#dbe6f3",
-                fontSize: vertical ? 18 : 17,
+                fontSize: vertical ? 18 : 26,
                 letterSpacing: 1.2,
               }}
             >
@@ -1719,7 +1739,7 @@ function Outro({ script, vertical }) {
             display: "inline-flex",
             alignItems: "center",
             gap: 12,
-            padding: vertical ? "16px 28px" : "14px 24px",
+            padding: vertical ? "16px 28px" : "22px 38px",
             borderRadius: 999,
             background: red,
             boxShadow: "0 12px 34px rgba(225,29,46,0.35)",
@@ -1729,10 +1749,10 @@ function Outro({ script, vertical }) {
             })})`,
           }}
         >
-          <span style={{ fontSize: vertical ? 24 : 22 }}>▶</span>
+          <span style={{ fontSize: vertical ? 24 : 34 }}>▶</span>
           <span
             style={{
-              fontSize: vertical ? 20 : 18,
+              fontSize: vertical ? 20 : 30,
               fontWeight: 900,
               letterSpacing: 3,
             }}
@@ -1753,11 +1773,11 @@ function Outro({ script, vertical }) {
             <span
               key={index}
               style={{
-                padding: "10px 16px",
+                padding: vertical ? "10px 16px" : "13px 20px",
                 borderRadius: 999,
                 border: "1px solid rgba(225,29,46,0.35)",
                 color: "#dbe6f3",
-                fontSize: vertical ? 17 : 16,
+                fontSize: vertical ? 17 : 24,
                 letterSpacing: 1,
               }}
             >
@@ -1767,10 +1787,10 @@ function Outro({ script, vertical }) {
         </div>
         <div
           style={{
-            marginTop: vertical ? 50 : 44,
-            fontSize: vertical ? 18 : 17,
+            marginTop: vertical ? 50 : 46,
+            fontSize: vertical ? 18 : 28,
             color: red,
-            letterSpacing: 5,
+            letterSpacing: vertical ? 5 : 8,
             fontWeight: 800,
           }}
         >
@@ -1795,7 +1815,7 @@ export function Thumbnail({ script, format }) {
   ).trim();
   const words = text.split(/\s+/).filter(Boolean).slice(0, 6);
   const category = categoryFor(top);
-  const accent = CATEGORY_COLORS[category] || red;
+  const accent = vertical ? red : CATEGORY_COLORS[category] || red;
   const image = top.image_url;
   const badge = String(
     script?.thumbnail_badge || (vertical ? "60-SECOND BRIEF" : "THE BIG STORY"),
