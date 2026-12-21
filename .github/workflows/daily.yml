@@ -63,6 +63,10 @@ on:
         description: "Optional YouTube title"
         required: false
         default: ""
+      upload_formats:
+        description: "Optional comma-separated formats to upload: landscape,vertical"
+        required: false
+        default: ""
       upload_privacy:
         description: "private, unlisted or public"
         required: false
@@ -368,7 +372,7 @@ jobs:
           YOUTUBE_FORMAT: ${{ inputs.upload_video_url != '' && inputs.upload_format || '' }}
           YOUTUBE_TITLE: ${{ inputs.upload_title }}
           YOUTUBE_PRIVACY_STATUS: ${{ inputs.upload_privacy || vars.YOUTUBE_PRIVACY_STATUS }}
-          YOUTUBE_UPLOAD_FORMATS: ${{ vars.YOUTUBE_UPLOAD_FORMATS }}
+          YOUTUBE_UPLOAD_FORMATS: ${{ inputs.upload_formats || vars.YOUTUBE_UPLOAD_FORMATS }}
           YOUTUBE_UPLOAD_HOURS: ${{ vars.YOUTUBE_UPLOAD_HOURS }}
           YOUTUBE_LANDSCAPE_UPLOAD_HOURS: ${{ vars.YOUTUBE_LANDSCAPE_UPLOAD_HOURS || vars.YOUTUBE_UPLOAD_HOURS || '6,18' }}
           YOUTUBE_SHORTS_UPLOAD_HOURS: ${{ vars.YOUTUBE_SHORTS_UPLOAD_HOURS || '6,12,18' }}

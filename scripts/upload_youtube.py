@@ -537,7 +537,7 @@ def build_metadata(
     channel_cta = str(promotion.get("channel_cta") or "").strip()
     lines += [
         channel_cta
-        or "Subscribe to UK NOW for the next briefing. Which story should we follow next? Tell us in the comments."
+        or "Follow UK NOW for the daily UK briefings. Which story should we follow next? Tell us in the comments."
     ]
     channel_url = env("YOUTUBE_CHANNEL_URL") or str(promotion.get("channel_url") or "").strip()
     if channel_url:
@@ -704,7 +704,7 @@ def first_comment_text(script, fmt, promotion=None):
     promotion = promotion or {}
     cta = str(promotion.get("channel_cta") or promotion.get("pinned_comment") or "").strip()
     if not cta:
-        cta = "Subscribe for the next UK NOW briefing."
+        cta = "Follow UK NOW for the daily UK briefings."
     return f"{question}\n\n{cta}"
 
 
@@ -791,7 +791,7 @@ def series_playlist_title():
 def series_playlist_description():
     return (
         "The full UK NOW news library: clear, calm explainers on the UK stories that matter. "
-        "New briefings every day."
+        "New briefings throughout the day. Follow UK NOW for the next UK briefing."
     )
 
 
@@ -800,7 +800,10 @@ def shorts_playlist_title():
 
 
 def shorts_playlist_description():
-    return "The fastest UK NOW headlines, in 60 seconds or less."
+    return (
+        "The fastest UK NOW headlines, in 60 seconds or less. "
+        "New UK news Shorts throughout the day. Follow UK NOW for the next briefing."
+    )
 
 
 def add_video_to_playlist(youtube, playlist_id, video_id):

@@ -298,6 +298,14 @@ def video_metrics(video, analytics_key="analytics_7d"):
         ),
         "subscribers_gained": max(0, int(analytics.get("subscribersGained") or 0)),
         "subscribers_lost": max(0, int(analytics.get("subscribersLost") or 0)),
+        "subscriber_conversion_per_1k": round(
+            (
+                max(0, int(analytics.get("subscribersGained") or 0))
+                / max(1, analytics_views if analytics_views is not None else views)
+            )
+            * 1000,
+            2,
+        ),
     }
 
 
@@ -363,6 +371,7 @@ def video_diagnosis(video, baseline):
             "average_view_duration": metrics["average_view_duration"],
             "watch_minutes": metrics["watch_minutes"],
             "subscribers_gained": metrics["subscribers_gained"],
+            "subscriber_conversion_per_1k": metrics["subscriber_conversion_per_1k"],
         },
     }
 

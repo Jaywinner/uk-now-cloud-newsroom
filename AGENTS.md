@@ -46,6 +46,12 @@ python pipeline/run.py
 python scripts/generate_narration.py
 ```
 
+## Locked vertical Short template
+
+- `remotion/src/news.jsx` `VerticalIntro`, `VerticalStory` and `VerticalOutro` are the fixed vertical Short template. Only the text values change per story; do not alter the layout, margins, component order or CTA structure for individual videos.
+- `pipeline/run.py` owns `VERTICAL_TEMPLATE`, `vertical_card_row()` and `assert_vertical_contract()`. `build_vertical()` must fail if a generated Short is missing a headline, detail point, why-it-matters line, source, category, intro or daily CTA.
+- `scripts/test_pipeline_vertical.py::VerticalTemplateLockTests` locks the template contract and the Remotion wiring. Run the Python test suite after any vertical change.
+
 ## Conventions
 
 - Frontend and functions are dependency-light vanilla JavaScript. Do not add a

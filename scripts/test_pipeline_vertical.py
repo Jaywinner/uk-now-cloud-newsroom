@@ -6,6 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from pipeline.run import (
+    VERTICAL_TEMPLATE,
     annotate_trend_matches,
     build_vertical,
     category_for,
@@ -17,6 +18,84 @@ from pipeline.run import (
     rank_stories,
     story_engagement_score,
 )
+
+
+class VerticalTemplateLockTests(unittest.TestCase):
+    def setUp(self):
+        self.stories = [
+            {
+                "url": "https://example.com/top",
+                "title": "Top story",
+                "source": "BBC News",
+                "summary": "A short summary for the card.",
+                "image": "",
+            }
+        ]
+
+    def test_every_generated_vertical_uses_the_locked_template(self):
+        vertical = build_vertical(fallback_script(self.stories))
+        self.assertEqual(vertical["template"], VERTICAL_TEMPLATE)
+        self.assertEqual(len(vertical["stories"]), 1)
+        self.assertIn("daily", vertical["outro"].lower())
+        for clip in vertical["stories"]:
+            self.assertTrue(clip["headline"])
+            self.assertTrue(clip["narration"])
+            self.assertTrue(clip["source_name"])
+            self.assertTrue(clip["category"])
+            self.assertTrue(clip["points"][0])
+            self.assertTrue(clip["why_it_matters"])
+
+    def test_missing_card_fields_are_filled_not_left_blank(self):
+        vertical = build_vertical(
+            {
+                **fallback_script(self.stories),
+                "short_clips": [
+                    {
+                        "headline": "Top story",
+                        "narration": "Top story narration.",
+                        "points": [],
+                        "why_it_matters": "",
+                    }
+                ],
+                "short_outro": "",
+            }
+        )
+        clip = vertical["stories"][0]
+        self.assertTrue(clip["points"][0])
+        self.assertTrue(clip["why_it_matters"])
+        self.assertEqual(clip["source_name"], "Source")
+        self.assertIn("daily", vertical["outro"].lower())
+
+    def test_remotion_vertical_components_are_wired_to_the_locked_layout(self):
+        source = (ROOT / "remotion/src/news.jsx").read_text()
+        for marker in (
+            "function VerticalIntro",
+            "function VerticalStory",
+            "function VerticalOutro",
+            "REPORT ",
+            "left: 97",
+            "right: 97",
+            "THAT'S THE BRIEFING",
+            "Your turn.",
+            "FOR DAILY UK BRIEFINGS",
+        ):
+            self.assertIn(marker, source)
+        intro = source[
+            source.index("function VerticalIntro") : source.index("function captionFor")
+        ]
+        vertical_story = source[
+            source.index("function VerticalStory") : source.index("function VerticalOutro")
+        ]
+        outro = source[
+            source.index("function VerticalOutro") : source.index("function Intro")
+        ]
+        self.assertIn("left: 97", intro)
+        self.assertIn("right: 97", intro)
+        self.assertIn("left: 97", vertical_story)
+        self.assertIn("right: 97", vertical_story)
+        self.assertNotIn("NEXT", vertical_story)
+        self.assertIn("left: 140", outro)
+        self.assertIn("right: 140", outro)
 
 
 class VerticalScriptTests(unittest.TestCase):
@@ -46,7 +125,7 @@ class VerticalScriptTests(unittest.TestCase):
             "outro": "This is the long landscape outro.",
             "short_title": "Three UK stories to know",
             "short_intro": "Three stories in under a minute. First: Top story.",
-            "short_outro": "Follow UK NOW for tomorrow's briefing.",
+            "short_outro": "Follow UK NOW for the daily UK briefings.",
             "short_clips": [
                 {
                     "headline": "Top story",
@@ -63,7 +142,7 @@ class VerticalScriptTests(unittest.TestCase):
         script = normalise_script(self.script, self.stories)
         self.assertEqual(script["short_title"], "Three UK stories to know")
         self.assertEqual(script["short_intro"], "Three stories in under a minute. First: Top story.")
-        self.assertEqual(script["short_outro"], "Follow UK NOW for tomorrow's briefing.")
+        self.assertEqual(script["short_outro"], "Follow UK NOW for the daily UK briefings.")
         self.assertEqual(script["short_clips"][0]["points"], ["The detail that matters"])
         self.assertEqual(
             script["short_clips"][0]["why_it_matters"], "This is why it matters."
@@ -98,7 +177,7 @@ class VerticalScriptTests(unittest.TestCase):
         self.assertIn("One story in under a minute", fallback["short_intro"])
         self.assertIn("Top story", fallback["short_intro"])
         self.assertIn("UK NOW briefing", fallback["outro"])
-        self.assertIn("tomorrow", fallback["short_outro"])
+        self.assertIn("daily", fallback["short_outro"])
         self.assertEqual(len(fallback["short_clips"]), 1)
 
     def test_fallback_specific_keeps_requested_story(self):

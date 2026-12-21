@@ -20,6 +20,9 @@ GEMINI = os.environ.get("GEMINI_API_KEY", "")
 USE_RSS_IMAGES = os.environ.get("USE_RSS_IMAGES", "").strip().lower() in {"1", "true", "yes"}
 OUT = pathlib.Path("output")
 OUT.mkdir(exist_ok=True)
+VERTICAL_TEMPLATE = "uk-now-vertical-v1"
+VERTICAL_OUTRO = "Follow UK NOW for the daily UK briefings."
+VERTICAL_RESEARCH_OUTRO = "Follow UK NOW for the daily research briefings."
 HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 USER_AGENT = "UKNOWNewsroomBot/1.0 (+https://github.com/)"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -972,17 +975,6 @@ def fallback_narration(story, short=False):
     return "The original report has more detail."
 
 
-def clamp_words(value, limit):
-    text = " ".join(str(value or "").split())
-    cut = text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0].rstrip(" ,.;:-")
-    words = cut.split()
-    while len(words) > 3 and words[-1].lower() in {
-        "a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "the", "to", "with",
-    }:
-        words.pop()
-    return " ".join(words) or text[:limit]
-
-
 def short_intro_line(first, count, research=False, specific=False):
     hook = (first.get("headline") or "UK NOW Daily News").rstrip(".!?")
     number = {1: "One", 2: "Two", 3: "Three"}.get(count, str(count))
@@ -1116,7 +1108,7 @@ def normalise_script(script, stories, research=False, specific=False):
     clip_rows = [s for s in (normalise_story(x) for x in script.get("short_clips", []) or []) if s]
     if clip_rows:
         clip_rows = [
-            {**row, "narration": first_sentences(row["narration"], 55, ellipsis=".")}
+            {**row, "narration": first_sentences(row["narration"], 45, ellipsis=".")}
             for row in clip_rows
         ]
     else:
@@ -1126,11 +1118,6 @@ def normalise_script(script, stories, research=False, specific=False):
         story_rows.sort(
             key=lambda row: float(row.get("engagement_score") or 0), reverse=True
         )
-
-    def mentions(text, headline):
-        left = story_title_tokens(text)
-        right = story_title_tokens(headline)
-        return bool(left and right) and len(left & right) / min(len(left), len(right)) >= 0.5
 
     if not specific:
         ranked_candidates = sorted(
@@ -1183,32 +1170,16 @@ def normalise_script(script, stories, research=False, specific=False):
     )
     if hook and hook.lower() not in intro.lower():
         intro = f"{hook} {intro}"
-    top_clip = clip_rows[0] if clip_rows else first
-    top_headline = as_text(top_clip.get("headline")) or first["headline"]
     short_intro = as_text(script.get("short_intro")) or short_intro_line(
-        top_clip, len(clip_rows), research=research, specific=specific
+        first, len(clip_rows), research=research, specific=specific
     )
-    short_title = as_text(script.get("short_title")) or top_headline
-    short_youtube_title = clamp_words(script.get("short_youtube_title"), 90)
+    if short_hook and short_hook.lower() not in short_intro.lower():
+        short_intro = f"{short_hook} {short_intro}"
+    short_title = as_text(script.get("short_title")) or first["headline"]
+    short_youtube_title = as_text(script.get("short_youtube_title"))[:90]
     short_thumbnail_text = as_text(script.get("short_thumbnail_text")) or thumbnail_text_for(
         {"thumbnail_text": short_title}, clip_rows
     )
-    if not specific and len(clip_rows) > 1:
-        short_hook = clamp_words(top_headline, 80)
-        if not mentions(short_intro, top_headline):
-            short_intro = short_intro_line(
-                top_clip, len(clip_rows), research=research, specific=specific
-            )
-        if not mentions(short_title, top_headline):
-            short_title = clamp_words(top_headline, 55)
-        if not mentions(short_youtube_title, top_headline):
-            short_youtube_title = clamp_words(top_headline, 85)
-        if not mentions(short_thumbnail_text, top_headline):
-            short_thumbnail_text = thumbnail_text_for(
-                {"thumbnail_text": short_title}, clip_rows
-            )
-    elif short_hook and short_hook.lower() not in short_intro.lower():
-        short_intro = f"{short_hook} {short_intro}"
     comment_question = as_text(script.get("comment_question")) or (
         "Which story matters most to you? Tell us below."
     )
@@ -1217,7 +1188,7 @@ def normalise_script(script, stories, research=False, specific=False):
         or (f"Research briefing: {first['headline']}" if research else "UK NOW Daily News"),
         "intro": intro,
         "hook": hook,
-        "youtube_title": clamp_words(script.get("youtube_title"), 90),
+        "youtube_title": as_text(script.get("youtube_title"))[:90],
         "thumbnail_text": thumbnail_text_for(script, story_rows),
         "thumbnail_badge": as_text(script.get("thumbnail_badge"))
         or (first.get("category") or "UK NOW")[:18],
@@ -1237,7 +1208,7 @@ def normalise_script(script, stories, research=False, specific=False):
         or (
             "Follow UK NOW for more research briefings."
             if research
-            else "Follow UK NOW for tomorrow's briefing."
+            else "Follow UK NOW for the daily UK briefings."
         ),
         "comment_question": comment_question[:160],
         "trend_terms": [
@@ -1313,7 +1284,7 @@ def fallback_script(stories, focus="", research=False, specific=False):
         "short_outro": (
             "Follow UK NOW for more research briefings."
             if research
-            else "Follow UK NOW for tomorrow's briefing."
+            else "Follow UK NOW for the daily UK briefings."
         ),
         "comment_question": "Which story matters most to you? Tell us below.",
         "trend_terms": [],
@@ -1506,9 +1477,9 @@ youtube_title: max 90 characters for the landscape video. Same rules, but broade
 thumbnail_text: 2-4 words, max 28 characters, concrete and high-contrast for mobile. Put the most clickable word last. No misleading claim, no emojis.
 short_thumbnail_text: 2-4 words, max 28 characters, made for the 9:16 Short thumbnail. Use a person, place, team or stakes word.
 thumbnail_badge: 1-3 words, max 18 characters, e.g. "TITLE RACE", "RELEGATION", "RECORD", "NHS CRISIS".
-short_intro: 12-20 words (5-7 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident.
-short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 10-14 seconds each (25-38 words). Use the stories with the highest engagement_score in the supplied list, strongest first; do not choose a lower-scoring story when a higher-scoring one fits the Short. Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
-short_outro: 8-14 words (3-5 seconds), ask a specific comment question or tell viewers what to do next. No false urgency. If possible, loop back to the opening hook.
+short_intro: 10-16 words (4-6 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident.
+short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 9-12 seconds each (22-32 words). Use the stories with the highest engagement_score in the supplied list, strongest first; do not choose a lower-scoring story when a higher-scoring one fits the Short. Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
+short_outro: 7-11 words (3-4 seconds), ask one specific comment question and include the exact follow line "Follow UK NOW for the daily UK briefings." No false urgency. If possible, loop back to the opening hook.
 comment_question: one specific question, max 90 characters, that is easy to answer and invites a real opinion or prediction. Lead with the consequence or priority angle for UK news; when sport is the story, a team/player/result angle is fine. Do not ask "What do you think?".
 {trend_block}{growth_block}
 Editorial standards:
@@ -1579,10 +1550,87 @@ INPUT:
     raise RuntimeError(f"Gemini request failed for all models: {last_error}")
 
 
+def vertical_card_row(clip):
+    row = dict(clip)
+    headline = as_text(row.get("headline")) or "UK NOW Daily News"
+    narration = as_text(row.get("narration")) or fallback_narration(
+        {
+            "headline": headline,
+            "summary": as_text(row.get("summary")),
+            "source_name": as_text(row.get("source_name")),
+        },
+        short=True,
+    )
+    raw_points = row.get("points")
+    if isinstance(raw_points, str):
+        raw_points = [raw_points]
+    detail = next(
+        (as_text(item) for item in (raw_points or []) if as_text(item)), ""
+    )
+    if not detail:
+        detail = first_sentences(
+            row.get("summary") or narration or headline, 14, ellipsis="."
+        )
+    category = as_text(row.get("category")) or category_for(row)
+    why = as_text(row.get("why_it_matters"))
+    if not why:
+        why = (
+            f"This is one of the UK {category.lower()} stories shaping the day."
+            if category and category != "UK News"
+            else "This is one of the UK stories shaping the day."
+        )
+    row.update(
+        {
+            "headline": headline,
+            "narration": narration,
+            "source_name": as_text(row.get("source_name")) or "Source",
+            "source_url": as_text(row.get("source_url")),
+            "category": category,
+            "points": [detail or headline],
+            "why_it_matters": first_sentences(why, 18, ellipsis=".") or why,
+        }
+    )
+    return row
+
+
+def assert_vertical_contract(vertical):
+    if vertical.get("template") != VERTICAL_TEMPLATE:
+        raise RuntimeError("Vertical template version mismatch")
+    clips = vertical.get("stories") or []
+    if not 1 <= len(clips) <= 3:
+        raise RuntimeError("Vertical template requires 1-3 stories")
+    if not as_text(vertical.get("intro")) or not as_text(vertical.get("outro")):
+        raise RuntimeError("Vertical template requires intro and outro")
+    if "daily" not in vertical["outro"].lower():
+        raise RuntimeError("Vertical template requires the daily briefing CTA")
+    for index, clip in enumerate(clips):
+        missing = [
+            key
+            for key in ("headline", "narration", "source_name", "category", "why_it_matters")
+            if not as_text(clip.get(key))
+        ]
+        if missing:
+            raise RuntimeError(
+                f"Vertical story {index + 1} missing template fields: {missing}"
+            )
+        if not (clip.get("points") or []):
+            raise RuntimeError(f"Vertical story {index + 1} missing detail point")
+
+
 def build_vertical(script):
     clips = (script.get("short_clips") or [])[:3]
     top = clips[0]["headline"] if clips else script.get("title", "UK NOW Daily News")
-    return {
+    research = bool(
+        re.search(
+            r"research", f"{script.get('title', '')} {script.get('short_outro', '')}", re.I
+        )
+    )
+    fallback_outro = VERTICAL_RESEARCH_OUTRO if research else VERTICAL_OUTRO
+    outro = as_text(script.get("short_outro")) or fallback_outro
+    if "follow uk now" not in outro.lower():
+        outro = fallback_outro
+    vertical = {
+        "template": VERTICAL_TEMPLATE,
         "title": script["title"],
         "short_title": script.get("short_title") or top,
         "intro": script.get("short_intro") or f"Three stories in under a minute. First: {top}.",
@@ -1594,13 +1642,20 @@ def build_vertical(script):
         or script.get("thumbnail_text")
         or thumbnail_text_for(script, clips),
         "thumbnail_badge": script.get("thumbnail_badge") or "",
-        "comment_question": script.get("comment_question") or "",
+        "comment_question": script.get("comment_question")
+        or (
+            "Which research topic should we cover next?"
+            if research
+            else "Which UK story should we cover next?"
+        ),
         "trend_terms": script.get("trend_terms") or [],
         "search_terms": script.get("search_terms") or [],
         "trend_hashtags": script.get("trend_hashtags") or [],
-        "stories": clips,
-        "outro": script.get("short_outro") or "Follow UK NOW for tomorrow's briefing.",
+        "stories": [vertical_card_row(clip) for clip in clips],
+        "outro": outro,
     }
+    assert_vertical_contract(vertical)
+    return vertical
 
 
 def narration_segments(script):

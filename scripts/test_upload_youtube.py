@@ -16,7 +16,7 @@ class YouTubeMetadataTests(unittest.TestCase):
             "intro": "The latest UK headlines.",
             "short_title": "Three UK stories to know today",
             "short_intro": "Three stories in under a minute. First: Short one.",
-            "short_outro": "Follow UK NOW for tomorrow's briefing.",
+            "short_outro": "Follow UK NOW for the daily UK briefings.",
             "stories": [
                 {
                     "headline": "Story one",
@@ -382,7 +382,7 @@ class YouTubeMetadataTests(unittest.TestCase):
         )
         self.assertIn("A quiet change", meta["snippet"]["description"])
         self.assertIn("Location: United Kingdom", meta["snippet"]["description"])
-        self.assertIn("Subscribe to UK NOW", meta["snippet"]["description"])
+        self.assertIn("Follow UK NOW", meta["snippet"]["description"])
         self.assertIn("cost of living", meta["snippet"]["tags"])
         self.assertTrue(meta["status"]["embeddable"])
         self.assertEqual(meta["status"]["license"], "youtube")

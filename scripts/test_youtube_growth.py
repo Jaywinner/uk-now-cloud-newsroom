@@ -81,6 +81,20 @@ class VideoTests(unittest.TestCase):
         )
         self.assertGreater(growth.video_score(chatty), growth.video_score(quiet))
 
+    def test_subscriber_conversion_is_reported_per_thousand_views(self):
+        metrics = growth.video_metrics(
+            {
+                "views": 10_000,
+                "analytics_7d": {
+                    "views": 2_000,
+                    "subscribersGained": 10,
+                    "subscribersLost": 2,
+                },
+            }
+        )
+        self.assertEqual(metrics["subscribers_gained"], 10)
+        self.assertEqual(metrics["subscriber_conversion_per_1k"], 5.0)
+
     def test_diagnosis_explains_strong_and_weak_videos(self):
         baseline = {"views": 100, "retention": 40, "engagement": 0.02}
         strong = {
