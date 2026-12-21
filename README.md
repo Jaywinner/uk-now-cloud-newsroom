@@ -240,9 +240,9 @@ The workflow can upload the landscape video, the vertical Short, or both to a Yo
 
 Each upload now uses the full YouTube metadata surface available to the API: an attention-led title, a separate `short_youtube_title` for Shorts, a 3-second spoken and on-screen hook, a 2-4 word thumbnail caption plus a red `thumbnail_badge`, a specific `comment_question`, a description with the hook, story list, sources, location, growth-promotion CTA, rankable search-term line, subscribe CTA and 5 hashtags, UK-focused tags plus growth search terms, Google Trends and YouTube trend terms, chapters for the long video, `en-GB` language, category 25, made-for-kids, synthetic-media, embeddable, licence and public-stats flags, and a `recordingDate`.
 
-The workflow renders two custom thumbnails (`1280x720` landscape and `1080x1920` vertical) and uploads them with `thumbnails.set`. It also generates and uploads an English (UK) SRT caption track from the exact narration timings for the long-form video, adds a first comment with an engagement question to the long-form video, and adds each video to the daily playlist plus an evergreen `UK NOW | UK News Explained` playlist for long-form and `UK NOW Shorts` for vertical. The landscape description is updated once with the daily playlist link. Shorts captions, the Shorts first comment, the series playlist for Shorts and the Shorts description update are off by default to stay inside the YouTube API quota; enable them with the `YOUTUBE_SHORTS_*` variables.
+The workflow renders two custom thumbnails (`1280x720` landscape and `1080x1920` vertical) and uploads them with `thumbnails.set`. It relies on YouTube's automatic captions and does not upload an SRT track. It adds a first comment with an engagement question to the long-form video and adds each video to the daily playlist plus an evergreen `UK NOW | UK News Explained` playlist for long-form and `UK NOW Shorts` for vertical. The landscape description is updated once with the daily playlist link. The Shorts first comment, the series playlist for Shorts and the Shorts description update are off by default to stay inside the YouTube API quota; enable them with the `YOUTUBE_SHORTS_*` variables.
 
-Each day's landscape and Short are added to a daily playlist such as `UK NOW Daily | 9 December 2026`. The playlist is reused if it already exists, so both uploads land in the same place. Daily playlists, thumbnails, captions and comments need the `.../auth/youtube` scope; if you already have a refresh token from the upload-only setup, re-run the helper and replace `YOUTUBE_REFRESH_TOKEN` once. Captions and comments may still return a scope warning if the refresh token was created before those features; the upload itself continues.
+Each day's landscape and Short are added to a daily playlist such as `UK NOW Daily | 9 December 2026`. The playlist is reused if it already exists, so both uploads land in the same place. Daily playlists, thumbnails and comments need the `.../auth/youtube` scope; if you already have a refresh token from the upload-only setup, re-run the helper and replace `YOUTUBE_REFRESH_TOKEN` once. Comments may still return a scope warning if the refresh token was created before that feature; the upload itself continues.
 
 ### YouTube growth agent
 
@@ -309,8 +309,7 @@ YouTube deprecated and now clears `recordingDetails.locationDescription` and `re
    - `YOUTUBE_SHORTS_PLAYLIST_ENABLED`: `true` (default). Adds Shorts to the Shorts playlist.
    - `YOUTUBE_SHORTS_PLAYLIST_TITLE`: `UK NOW Shorts` (default).
    - `YOUTUBE_THUMBNAIL_ENABLED`: `true` (default). Uploads the rendered custom thumbnail.
-   - `YOUTUBE_CAPTIONS_ENABLED`: `true` (default for landscape). Uploads the generated English (UK) SRT track.
-   - `YOUTUBE_SHORTS_CAPTIONS_ENABLED`: `false` (default). Set `true` to upload captions for Shorts; this adds 400 quota units per Short.
+   - Captions: YouTube's automatic captions are used; no caption track is uploaded.
    - `YOUTUBE_COMMENT_ENABLED`: `true` (default for landscape). Adds a first engagement comment.
    - `YOUTUBE_SHORTS_COMMENT_ENABLED`: `false` (default). Set `true` to add a first comment to Shorts; this adds 50 quota units per Short.
    - `YOUTUBE_TRENDS_ENABLED`: `true` (default). Adds current UK news trend terms to tags via `videos.list` most-popular.

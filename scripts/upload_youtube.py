@@ -951,10 +951,6 @@ def main():
     thumbnail_enabled = {
         fmt: format_enabled("THUMBNAIL_ENABLED", fmt, True) for fmt in formats
     }
-    captions_enabled = {
-        fmt: format_enabled("CAPTIONS_ENABLED", fmt, fmt != "vertical")
-        for fmt in formats
-    }
     comment_enabled = {
         fmt: format_enabled("COMMENT_ENABLED", fmt, fmt != "vertical")
         for fmt in formats
@@ -1115,17 +1111,6 @@ def main():
                             f"::warning::YouTube landscape thumbnail fallback failed: "
                             f"{fallback_ex}"
                         )
-        if captions_enabled[fmt]:
-            try:
-                uploaded, caption_error = upload_captions(
-                    youtube, video["id"], fmt, script, timings
-                )
-                result["captions_uploaded"] = uploaded
-                if caption_error:
-                    result["captions_error"] = caption_error
-            except Exception as ex:
-                result["captions_error"] = str(ex)
-                print(f"::warning::YouTube captions failed for {fmt}: {ex}")
         if comment_enabled[fmt]:
             try:
                 add_first_comment(youtube, video["id"], script, fmt, video_promotion)

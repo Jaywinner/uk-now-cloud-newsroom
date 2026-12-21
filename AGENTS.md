@@ -195,8 +195,9 @@ python scripts/generate_narration.py
   `thumbnail_text`, `short_thumbnail_text`, `thumbnail_badge` and
   `comment_question`; the uploader writes a 3-second hook, full description,
   growth search terms, promotion CTA, 5 hashtags, trend terms, `recordingDate`,
-  full status flags, custom thumbnails, SRT captions, a first comment and
-  daily/series/Shorts playlists. YouTube clears
+  full status flags, custom thumbnails, a first comment and
+  daily/series/Shorts playlists. Captions come from YouTube automatically;
+  do not upload an SRT track. YouTube clears
   `recordingDetails.locationDescription` and `location`; the description line
   `Location: United Kingdom` is the API-safe workaround. Keep the thumbnail
   render step before upload so `thumbnails.set` has a file.
@@ -250,8 +251,8 @@ python scripts/generate_narration.py
   cannot prove watch hours. The `YouTube growth agent` workflow runs at 20:30
   UTC and commits the two JSON files to `main`. Missing secrets are a clean
   skip; do not make production depend on the analytics call.
-- `scripts/generate_narration.py` includes each segment's text in
-  `narration-timings-*.json` so caption SRT files can be built for both formats,
+- `scripts/generate_narration.py` includes each segment's text and duration in
+  `narration-timings-*.json` so the Remotion scenes stay in sync with the voice,
   including vertical Shorts whose stories differ from the landscape script.
 - `scripts/notify_approval.py` runs after the dashboard commit and emails the
   new run's videos with preview, metadata, dashboard and run links.

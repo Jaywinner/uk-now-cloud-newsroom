@@ -1,6 +1,7 @@
 import pathlib
 import sys
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -15,6 +16,7 @@ from pipeline.run import (
     fallback_script,
     filter_covered_stories,
     normalise_script,
+    page_image,
     rank_stories,
     story_engagement_score,
 )
@@ -81,7 +83,7 @@ class VerticalTemplateLockTests(unittest.TestCase):
         ):
             self.assertIn(marker, source)
         intro = source[
-            source.index("function VerticalIntro") : source.index("function captionFor")
+            source.index("function VerticalIntro") : source.index("function storyCue")
         ]
         vertical_story = source[
             source.index("function VerticalStory") : source.index("function VerticalOutro")
@@ -96,6 +98,20 @@ class VerticalTemplateLockTests(unittest.TestCase):
         self.assertNotIn("NEXT", vertical_story)
         self.assertIn("left: 140", outro)
         self.assertIn("right: 140", outro)
+
+
+class PageImageTests(unittest.TestCase):
+    def test_page_image_reads_open_graph_image(self):
+        response = mock.Mock(status_code=200)
+        response.text = (
+            '<meta property="og:image" '
+            'content="https://example.com/photo.jpg">'
+        )
+        with mock.patch("pipeline.run.requests.get", return_value=response):
+            self.assertEqual(
+                page_image("https://example.com/story"),
+                "https://example.com/photo.jpg",
+            )
 
 
 class VerticalScriptTests(unittest.TestCase):

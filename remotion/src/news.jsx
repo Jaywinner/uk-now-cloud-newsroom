@@ -719,34 +719,9 @@ function VerticalIntro({ script }) {
           ))}
         </div>
       </div>
+      <VerticalRail total={stories.length} active={-1} />
     </AbsoluteFill>
   );
-}
-
-function captionFor(text, frame, duration) {
-  const words = String(text || "")
-    .split(/\s+/)
-    .filter(Boolean);
-  if (!words.length) return "";
-  const chunks = [];
-  for (let index = 0; index < words.length; index += 5) {
-    chunks.push(words.slice(index, index + 5).join(" "));
-  }
-  const weights = chunks.map((chunk) => Math.max(1, chunk.length));
-  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
-  const progress = Math.min(
-    0.999,
-    Math.max(0, frame / Math.max(1, duration - 1)),
-  );
-  const target = progress * totalWeight;
-  let cursor = 0;
-  for (let index = 0; index < chunks.length; index += 1) {
-    cursor += weights[index];
-    if (target < cursor || index === chunks.length - 1) {
-      return chunks[index];
-    }
-  }
-  return chunks[chunks.length - 1];
 }
 
 function storyCue(story) {
@@ -755,6 +730,66 @@ function storyCue(story) {
     /(?:£|\$)?\d[\d,.]*\s*(?:%|bn|billion|million|m|years?|months?|weeks?|days?)?/i,
   );
   return (match ? match[0] : categoryFor(story) || "UK NOW").toUpperCase();
+}
+
+function VerticalRail({ total, active }) {
+  const count = Math.max(0, Number(total) || 0);
+  const label =
+    active < 0
+      ? `${count} STORIES · 60-SECOND BRIEFING`
+      : active >= count
+        ? "THAT'S THE BRIEFING"
+        : `REPORT ${String(active + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 97,
+        right: 97,
+        bottom: 230,
+        pointerEvents: "none",
+      }}
+    >
+      <div style={{ display: "flex", gap: 9 }}>
+        {Array.from({ length: count }).map((_, index) => (
+          <div
+            key={index}
+            style={{
+              flex: 1,
+              height: 7,
+              borderRadius: 999,
+              background: index <= active ? red : "rgba(255,255,255,0.18)",
+              boxShadow:
+                index === active ? "0 0 18px rgba(225,29,46,0.55)" : "none",
+            }}
+          />
+        ))}
+      </div>
+      <div
+        style={{
+          marginTop: 16,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 14,
+        }}
+      >
+        <span
+          style={{
+            fontSize: 17,
+            color: red,
+            letterSpacing: 3,
+            fontWeight: 900,
+          }}
+        >
+          UK NOW
+        </span>
+        <span style={{ fontSize: 17, color: "#c7d5e5", letterSpacing: 2 }}>
+          {label}
+        </span>
+      </div>
+    </div>
+  );
 }
 
 function VerticalStory({ story, index, total, duration }) {
@@ -775,7 +810,19 @@ function VerticalStory({ story, index, total, duration }) {
   const points = Array.isArray(story.points)
     ? story.points.filter(Boolean)
     : [];
-  const point = trimToSentence(points[0], 150);
+  const headlineText = String(story.headline || "").trim();
+  const headlineWords = new Set(
+    headlineText.toLowerCase().match(/[a-z0-9]+/g) || [],
+  );
+  const rawPoint = trimToSentence(points[0], 150);
+  const pointWords =
+    String(rawPoint || "")
+      .toLowerCase()
+      .match(/[a-z0-9]+/g) || [];
+  const point =
+    rawPoint && !pointWords.every((word) => headlineWords.has(word))
+      ? rawPoint
+      : "";
   const why = trimToSentence(story.why_it_matters, 130);
   const context = !point && !why ? trimToSentence(story.summary, 150) : "";
   const cue = storyCue(story);
@@ -789,8 +836,6 @@ function VerticalStory({ story, index, total, duration }) {
     fps,
     config: { damping: 18 },
   });
-  const caption = captionFor(story.narration, frame, duration);
-
   return (
     <AbsoluteFill style={{ color: "white", overflow: "hidden" }}>
       <StoryBackdrop story={story} vertical duration={duration} />
@@ -844,7 +889,7 @@ function VerticalStory({ story, index, total, duration }) {
             background:
               "linear-gradient(145deg, rgba(5,11,46,0.96) 0%, rgba(5,11,46,0.82) 100%)",
             border: "1px solid rgba(255,255,255,0.16)",
-            borderLeft: `6px solid ${accent}`,
+            borderTop: `6px solid ${accent}`,
             boxShadow: "0 28px 80px rgba(0,0,0,0.48)",
             textAlign: "center",
             opacity: clamp01(enter),
@@ -859,7 +904,8 @@ function VerticalStory({ story, index, total, duration }) {
           <div
             style={{
               position: "absolute",
-              right: -70,
+              left: "50%",
+              marginLeft: -120,
               top: -70,
               width: 240,
               height: 240,
@@ -1057,44 +1103,20 @@ function VerticalStory({ story, index, total, duration }) {
           </div>
         </div>
       </div>
-      {caption ? (
-        <div
-          style={{
-            position: "absolute",
-            left: 70,
-            right: 70,
-            bottom: 280,
-            display: "flex",
-            justifyContent: "center",
-            pointerEvents: "none",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: 900,
-              padding: "12px 18px",
-              borderRadius: 14,
-              background: "rgba(2,6,23,0.82)",
-              border: "1px solid rgba(225,29,46,0.5)",
-              color: "#ffffff",
-              fontSize: 26,
-              lineHeight: 1.3,
-              fontWeight: 700,
-              textAlign: "center",
-            }}
-          >
-            {caption}
-          </div>
-        </div>
-      ) : null}
+      <VerticalRail total={total} active={index} />
     </AbsoluteFill>
   );
 }
 
 function VerticalOutro({ script }) {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const enter = spring({ frame: frame + 12, fps, config: { damping: 16 } });
+  const stories = Array.isArray(script.stories) ? script.stories : [];
+  const top = stories[stories.length - 1] || {};
+  const sources = [
+    ...new Set(stories.map((story) => story.source_name).filter(Boolean)),
+  ].slice(0, 3);
   const outro = String(script.outro || "").trim();
   const isResearch = /research/i.test(`${script.title || ""} ${outro}`);
   const commentQuestion =
@@ -1110,6 +1132,25 @@ function VerticalOutro({ script }) {
     <AbsoluteFill
       style={{ background: navy, overflow: "hidden", color: "white" }}
     >
+      {top.image_url ? (
+        <Img
+          src={top.image_url}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            opacity: 0.48,
+            filter: "blur(22px) brightness(0.6)",
+            transform: "scale(1.12)",
+          }}
+        />
+      ) : null}
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(2,6,23,0.62) 0%, rgba(2,6,23,0.94) 100%)",
+        }}
+      />
       <Orbs vertical frame={frame} />
       <Grid />
       <div
@@ -1212,6 +1253,23 @@ function VerticalOutro({ script }) {
           AND COMMENT YOUR ANSWER BELOW
         </div>
       </div>
+      {sources.length ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 97,
+            right: 97,
+            bottom: 330,
+            textAlign: "center",
+            fontSize: 17,
+            color: "#9fb1c5",
+            letterSpacing: 2,
+          }}
+        >
+          SOURCES · {sources.join(" · ").toUpperCase()}
+        </div>
+      ) : null}
+      <VerticalRail total={stories.length} active={stories.length} />
     </AbsoluteFill>
   );
 }
@@ -2069,7 +2127,7 @@ export function UKNews({
   return (
     <AbsoluteFill style={{ ...fontStyle, background: navy }}>
       <FontLoader />
-      {!vertical ? <ProgressBar /> : null}
+      <ProgressBar />
       {audioAvailable !== false ? (
         <Audio src={staticFile(`narration-${format}.mp3`)} volume={0.98} />
       ) : null}

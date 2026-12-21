@@ -299,6 +299,44 @@ def category_for(story):
     return "UK News"
 
 
+PAGE_IMAGE_CACHE = {}
+
+
+def page_image(url):
+    if not url:
+        return ""
+    if url in PAGE_IMAGE_CACHE:
+        return PAGE_IMAGE_CACHE[url]
+    image = ""
+    try:
+        response = requests.get(
+            url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/124.0 Safari/537.36"
+                )
+            },
+            timeout=12,
+        )
+        if response.status_code == 200:
+            html = response.text
+            for pattern in (
+                r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+                r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)',
+            ):
+                match = re.search(pattern, html, re.I)
+                if match:
+                    image = urljoin(url, unescape(match.group(1)))
+                    break
+    except Exception:
+        image = ""
+    PAGE_IMAGE_CACHE[url] = image
+    return image
+
+
 def entry_image(entry, base):
     def usable(url, kind=""):
         if not url:
@@ -1091,7 +1129,7 @@ def normalise_script(script, stories, research=False, specific=False):
                 as_text(raw.get("image_url"))
                 or by_url_image.get(url)
                 or by_headline_image.get(headline.lower())
-                or ""
+                or page_image(url)
             ),
             "engagement_score": float(
                 raw.get("engagement_score")
