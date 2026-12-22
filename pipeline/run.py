@@ -1200,6 +1200,11 @@ def normalise_script(script, stories, research=False, specific=False):
                     sport_clips += 1
         clip_rows = selected_clips[:3]
 
+    if not specific:
+        clip_rows = _promote_title_story(
+            clip_rows, story_rows, as_text(script.get("short_title"))
+        )
+
     first = story_rows[0] if story_rows else {"headline": "UK NOW Daily News"}
     hook = as_text(script.get("hook")) or hook_for(first)
     short_hook = as_text(script.get("short_hook"))
@@ -1683,7 +1688,7 @@ def _dedupe_repeated_sentences(value):
         if kept:
             previous = _copy_words(kept[-1])
             shared = len(words & previous)
-            if shared and shared >= min(len(words), len(previous)):
+            if shared and shared * 4 >= 3 * min(len(words), len(previous)):
                 if len(sentence.split()) > len(kept[-1].split()):
                     kept[-1] = sentence
                 continue
@@ -1691,8 +1696,53 @@ def _dedupe_repeated_sentences(value):
     return " ".join(kept)
 
 
+def _comment_question_fits(question, clips):
+    asked = _copy_words(question)
+    covered = set()
+    for clip in clips:
+        covered |= _copy_words(
+            " ".join(
+                str(clip.get(key) or "")
+                for key in ("headline", "summary", "why_it_matters")
+            )
+            + " "
+            + " ".join(str(point) for point in clip.get("points") or [])
+        )
+    return bool(asked & covered)
+
+
+def _promote_title_story(clip_rows, story_rows, short_title):
+    title_words = _copy_words(short_title)
+    if not title_words or not clip_rows:
+        return clip_rows
+    candidates = clip_rows + story_rows
+    scored = [
+        (
+            len(title_words & _copy_words(f"{row.get('headline', '')} {row.get('summary', '')}")),
+            index,
+            row,
+        )
+        for index, row in enumerate(candidates)
+    ]
+    score, _, best = max(scored, key=lambda item: (item[0], -item[1]))
+    if score < 2:
+        return clip_rows
+    existing = next((row for row in clip_rows if same_story(row, best)), None)
+    if existing:
+        return [existing] + [row for row in clip_rows if not same_story(row, existing)]
+    promoted = compact_short_row(best)
+    rest = [row for row in clip_rows if not same_story(row, promoted)]
+    if (promoted.get("category") or category_for(promoted)) == "Sport":
+        rest = [row for row in rest if (row.get("category") or category_for(row)) != "Sport"]
+    return [promoted] + rest[:2]
+
+
 def build_vertical(script):
-    clips = (script.get("short_clips") or [])[:3]
+    clips = _promote_title_story(
+        (script.get("short_clips") or [])[:3],
+        script.get("stories") or [],
+        as_text(script.get("short_title")),
+    )
     top = clips[0]["headline"] if clips else script.get("title", "UK NOW Daily News")
     research = bool(
         re.search(
@@ -1706,6 +1756,17 @@ def build_vertical(script):
     intro = _dedupe_repeated_sentences(
         script.get("short_intro") or f"Three stories in under a minute. First: {top}."
     )
+    comment_question = script.get("comment_question") or (
+        "Which research topic should we cover next?"
+        if research
+        else "Which UK story should we cover next?"
+    )
+    if not _comment_question_fits(comment_question, clips):
+        comment_question = (
+            "Which research topic should we cover next?"
+            if research
+            else "Which UK story should we cover next?"
+        )
     vertical = {
         "template": VERTICAL_TEMPLATE,
         "title": script["title"],
@@ -1719,12 +1780,7 @@ def build_vertical(script):
         or script.get("thumbnail_text")
         or thumbnail_text_for(script, clips),
         "thumbnail_badge": script.get("thumbnail_badge") or "",
-        "comment_question": script.get("comment_question")
-        or (
-            "Which research topic should we cover next?"
-            if research
-            else "Which UK story should we cover next?"
-        ),
+        "comment_question": comment_question,
         "trend_terms": script.get("trend_terms") or [],
         "search_terms": script.get("search_terms") or [],
         "trend_hashtags": script.get("trend_hashtags") or [],

@@ -256,7 +256,7 @@ class VerticalScriptTests(unittest.TestCase):
             "short_youtube_title": "Arsenal's title statement",
             "short_thumbnail_text": "TITLE RACE",
             "thumbnail_badge": "SPORT",
-            "comment_question": "Who wins the title from here?",
+            "comment_question": "What matters most in this story?",
             "trend_terms": ["arsenal", "premier league"],
         }
         normalised = normalise_script(script, self.stories)
@@ -264,8 +264,16 @@ class VerticalScriptTests(unittest.TestCase):
         self.assertEqual(vertical["youtube_title"], "Arsenal's title statement")
         self.assertEqual(vertical["thumbnail_text"], "TITLE RACE")
         self.assertEqual(vertical["thumbnail_badge"], "SPORT")
-        self.assertEqual(vertical["comment_question"], "Who wins the title from here?")
+        self.assertEqual(vertical["comment_question"], "What matters most in this story?")
         self.assertEqual(vertical["trend_terms"], ["arsenal", "premier league"])
+
+    def test_unrelated_comment_question_falls_back(self):
+        script = {
+            **self.script,
+            "comment_question": "Should the Premier League impose a points deduction?",
+        }
+        vertical = build_vertical(normalise_script(script, self.stories))
+        self.assertEqual(vertical["comment_question"], "Which UK story should we cover next?")
 
     def test_covered_story_url_is_skipped(self):
         stories = [
