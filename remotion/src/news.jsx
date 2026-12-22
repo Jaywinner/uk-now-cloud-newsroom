@@ -2258,6 +2258,31 @@ function coverPhrase(value, maxWords = 4) {
   return text;
 }
 
+function coverDeck(script, top, phrase) {
+  const options = [
+    script?.short_hook,
+    script?.hook,
+    script?.short_intro,
+    script?.intro,
+    top?.summary,
+    top?.why_it_matters,
+  ];
+  const normalizedPhrase = phrase.toLowerCase();
+  for (const option of options) {
+    const text = String(option || "").replace(/\s+/g, " ").trim();
+    if (!text) continue;
+    const normalized = text.toLowerCase();
+    if (
+      normalized.startsWith(normalizedPhrase) ||
+      normalizedPhrase.startsWith(normalized)
+    ) {
+      continue;
+    }
+    return text;
+  }
+  return "";
+}
+
 export function ShortCover({ script }) {
   const stories = Array.isArray(script?.short_clips)
     ? script.short_clips
@@ -2283,13 +2308,7 @@ export function ShortCover({ script }) {
     .toUpperCase()
     .slice(0, 18);
   const deck = trimToSentence(
-    script?.short_hook ||
-      script?.hook ||
-      script?.short_intro ||
-      script?.intro ||
-      top.summary ||
-      top.headline ||
-      "",
+    coverDeck(script, top, phrase) || top.headline || "",
     118,
   );
   const date = String(script?.date_label || TODAY).toUpperCase();
