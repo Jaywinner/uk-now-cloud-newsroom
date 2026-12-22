@@ -211,6 +211,125 @@ function Orbs({ vertical, frame }) {
   );
 }
 
+
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E\")";
+
+function VerticalAtmosphere({ story, frame, duration, accent = red }) {
+  const t = frame / 30;
+  const driftX = Math.sin(t * 0.24) * 28;
+  const driftY = Math.cos(t * 0.19) * 22;
+  const image = story?.image_url;
+  return (
+    <AbsoluteFill style={{ background: "#020617", overflow: "hidden" }}>
+      <AbsoluteFill
+        style={{
+          background: `
+            radial-gradient(ellipse 90% 60% at 16% 6%, rgba(39,92,220,0.30) 0%, transparent 62%),
+            radial-gradient(ellipse 75% 48% at 88% 20%, ${accent}22 0%, transparent 64%),
+            radial-gradient(ellipse 120% 75% at 50% 105%, rgba(20,48,135,0.42) 0%, transparent 72%),
+            linear-gradient(180deg, #071536 0%, #030a20 48%, #01040d 100%)
+          `,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          width: "95%",
+          height: "72%",
+          left: "-28%",
+          top: "-16%",
+          borderRadius: "50%",
+          background:
+            "radial-gradient(ellipse at center, rgba(55,120,255,0.30) 0%, rgba(55,120,255,0.08) 45%, transparent 70%)",
+          transform: `translate(${driftX}px, ${driftY}px) scale(1.08)`,
+          mixBlendMode: "screen",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          width: "88%",
+          height: "66%",
+          right: "-30%",
+          top: "42%",
+          borderRadius: "50%",
+          background: `radial-gradient(ellipse at center, ${accent}2e 0%, ${accent}0a 46%, transparent 70%)`,
+          transform: `translate(${-driftX * 0.8}px, ${-driftY}px) scale(1.06)`,
+          mixBlendMode: "screen",
+        }}
+      />
+      {image ? (
+        <Img
+          src={image}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            opacity: 0.32,
+            filter: "blur(26px) saturate(1.12) brightness(0.52)",
+            transform: "scale(1.14)",
+          }}
+        />
+      ) : null}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "38%",
+          width: 1240,
+          height: 1240,
+          marginLeft: -620,
+          marginTop: -620,
+          borderRadius: "50%",
+          border: "1px solid rgba(255,255,255,0.045)",
+          transform: `rotate(${t * 1.2}deg)`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "38%",
+          width: 980,
+          height: 980,
+          marginLeft: -490,
+          marginTop: -490,
+          borderRadius: "50%",
+          border: `1px solid ${accent}18`,
+          transform: `rotate(${-t * 0.8}deg)`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: "-18%",
+          right: "-18%",
+          top: "44%",
+          height: 1,
+          background: `linear-gradient(90deg, transparent, ${accent}66, transparent)`,
+          transform: "rotate(-11deg)",
+          opacity: 0.45,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          backgroundImage: GRAIN,
+          backgroundSize: "180px 180px",
+          opacity: 0.05,
+          mixBlendMode: "overlay",
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(1,4,14,0.74) 100%)",
+        }}
+      />
+    </AbsoluteFill>
+  );
+}
+
 function StoryBackdrop({ story, vertical, duration }) {
   const frame = useCurrentFrame();
   const [failed, setFailed] = React.useState(false);
@@ -586,21 +705,55 @@ function VerticalIntro({ script }) {
 
   return (
     <AbsoluteFill style={{ color: "white", overflow: "hidden" }}>
-      <StoryBackdrop story={top} vertical duration={durationInFrames} />
-      <Orbs vertical frame={frame} />
-      <Grid />
+      <VerticalAtmosphere
+        story={top}
+        frame={frame}
+        duration={durationInFrames}
+        accent={CATEGORY_COLORS[categories[0]] || red}
+      />
       <div
         style={{
           position: "absolute",
-          top: 120,
+          top: 58,
+          left: "50%",
+          width: 520,
+          height: 520,
+          marginLeft: -260,
+          borderRadius: "50%",
+          background:
+            "radial-gradient(circle, rgba(225,29,46,0.24) 0%, rgba(47,107,255,0.10) 42%, transparent 70%)",
+          opacity: clamp01(enter),
+          transform: `scale(${interpolate(enter, [0, 1], [0.8, 1], {
+            extrapolateRight: "clamp",
+          })})`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: 112,
           left: 0,
           right: 0,
           display: "flex",
           justifyContent: "center",
           opacity: clamp01(enter),
+          transform: `translateY(${interpolate(enter, [0, 1], [12, 0], {
+            extrapolateRight: "clamp",
+          })}px)`,
         }}
       >
-        <BrandMark size={110} />
+        <div
+          style={{
+            padding: 8,
+            borderRadius: "50%",
+            background: "transparent",
+            border: "1px solid rgba(255,255,255,0.20)",
+            boxShadow:
+              "0 0 0 10px rgba(255,255,255,0.025), 0 24px 70px rgba(0,0,0,0.48), 0 0 52px rgba(225,29,46,0.18), inset 0 1px 0 rgba(255,255,255,0.18)",
+          }}
+        >
+          <BrandMark size={112} />
+        </div>
       </div>
       <div
         style={{
@@ -619,27 +772,38 @@ function VerticalIntro({ script }) {
       >
         <div
           style={{
-            display: "flex",
+            display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
             gap: 12,
+            padding: "10px 20px",
+            borderRadius: 999,
+            background: "rgba(255,255,255,0.055)",
+            border: "1px solid rgba(255,255,255,0.14)",
+            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.10)",
             opacity: clamp01(enter),
             transform: revealTransform(enter, 18),
           }}
         >
-          <div
-            style={{ width: 48, height: 5, background: red, borderRadius: 3 }}
+          <span
+            style={{
+              width: 7,
+              height: 7,
+              borderRadius: "50%",
+              background: "#ff4d5e",
+              boxShadow: "0 0 12px rgba(255,77,94,0.85)",
+            }}
           />
-          <div
+          <span
             style={{
               fontSize: 17,
-              color: "#ff7b87",
-              letterSpacing: 4.4,
-              fontWeight: 900,
+              color: "#ffd6da",
+              letterSpacing: 4.2,
+              fontWeight: 800,
             }}
           >
             UK NOW · 60-SECOND BRIEFING
-          </div>
+          </span>
         </div>
         <div
           style={{
@@ -740,7 +904,15 @@ function VerticalIntro({ script }) {
           position: "absolute",
           left: 97,
           right: 97,
-          bottom: 600,
+          bottom: 548,
+          padding: "26px 30px 28px",
+          borderRadius: 28,
+          background:
+            "linear-gradient(160deg, rgba(17,30,70,0.78) 0%, rgba(5,12,34,0.90) 100%)",
+          border: "1px solid rgba(255,255,255,0.11)",
+          boxShadow:
+            "0 24px 70px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.08)",
+          backdropFilter: "blur(18px)",
           opacity: clamp01(enter),
         }}
       >
@@ -748,7 +920,7 @@ function VerticalIntro({ script }) {
           style={{
             textAlign: "center",
             fontSize: 16,
-            color: red,
+            color: "#ff8e98",
             letterSpacing: 3.4,
             fontWeight: 900,
           }}
@@ -784,7 +956,7 @@ function VerticalIntro({ script }) {
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span style={{ fontSize: 23, color: "#dbe6f3" }}>
-                {shortHeadline(story)}
+                {displayHeadline(story)}
               </span>
             </div>
           ))}
@@ -795,13 +967,10 @@ function VerticalIntro({ script }) {
   );
 }
 
-function shortHeadline(story, limit = 4) {
-  const words = String(story?.headline || "")
-    .split(/\s+/)
-    .filter(Boolean);
-  return words.length > limit
-    ? `${words.slice(0, limit).join(" ")}…`
-    : words.join(" ");
+function displayHeadline(story) {
+  return String(story?.headline || "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function storyCue(story) {
@@ -883,7 +1052,8 @@ function VerticalStory({ story, index, total, duration, next }) {
   const words = String(story.headline || "")
     .split(/\s+/)
     .filter(Boolean);
-  const headlineSize = words.length > 10 ? 60 : words.length > 8 ? 64 : 70;
+  const headlineSize =
+    words.length > 14 ? 50 : words.length > 11 ? 56 : words.length > 8 ? 62 : 70;
   const source = sourceLabel(story);
   const category = categoryFor(story);
   const accent = red;
@@ -920,9 +1090,7 @@ function VerticalStory({ story, index, total, duration, next }) {
   });
   return (
     <AbsoluteFill style={{ color: "white", overflow: "hidden" }}>
-      <StoryBackdrop story={story} vertical duration={duration} />
-      <Orbs vertical frame={frame} />
-      <Grid />
+      <VerticalAtmosphere story={story} frame={frame} duration={duration} />
       <div
         style={{
           position: "absolute",
@@ -936,7 +1104,8 @@ function VerticalStory({ story, index, total, duration, next }) {
           lineHeight: 1,
           fontWeight: 900,
           letterSpacing: -6,
-          color: `${accent}22`,
+          color: `${accent}0d`,
+          WebkitTextStroke: `1px ${accent}38`,
           transform: `translateY(${interpolate(
             frame,
             [0, Math.max(1, duration)],
@@ -965,15 +1134,11 @@ function VerticalStory({ story, index, total, duration, next }) {
           style={{
             position: "relative",
             flexShrink: 0,
-            overflow: "hidden",
-            padding: "104px 52px 92px",
-            borderRadius: 28,
-            background:
-              "linear-gradient(145deg, rgba(5,11,46,0.97) 0%, rgba(5,11,46,0.90) 100%)",
-            border: "1px solid rgba(255,255,255,0.16)",
-            borderTop: `6px solid ${accent}`,
-            boxShadow: "0 28px 80px rgba(0,0,0,0.48)",
-            textAlign: "center",
+            padding: 2,
+            borderRadius: 36,
+            background: `linear-gradient(135deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.07) 22%, ${accent}66 50%, rgba(255,255,255,0.08) 76%, rgba(255,255,255,0.28) 100%)`,
+            boxShadow:
+              "0 34px 96px rgba(0,0,0,0.56), 0 0 70px rgba(225,29,46,0.10)",
             opacity: clamp01(enter),
             transform:
               enter >= 0.999
@@ -985,17 +1150,73 @@ function VerticalStory({ story, index, total, duration, next }) {
         >
           <div
             style={{
-              position: "absolute",
-              left: "50%",
-              marginLeft: -120,
-              top: -70,
-              width: 240,
-              height: 240,
-              borderRadius: "50%",
-              background: `radial-gradient(circle, ${accent}12 0%, transparent 70%)`,
-              filter: "blur(6px)",
+              position: "relative",
+              overflow: "hidden",
+              padding: "96px 52px 86px",
+              borderRadius: 34,
+              background:
+                "linear-gradient(158deg, rgba(18,31,72,0.97) 0%, rgba(7,14,42,0.985) 46%, rgba(3,8,24,0.995) 100%)",
+              border: "1px solid rgba(255,255,255,0.08)",
+              textAlign: "center",
             }}
-          />
+          >
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 44,
+                right: 44,
+                height: 3,
+                borderRadius: 999,
+                background: `linear-gradient(90deg, transparent, ${accent}, #ff8d98, transparent)`,
+                opacity: 0.95,
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                top: -180,
+                left: "50%",
+                marginLeft: -220,
+                width: 440,
+                height: 440,
+                borderRadius: "50%",
+                background: `radial-gradient(circle, ${accent}26 0%, transparent 68%)`,
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background:
+                  "linear-gradient(180deg, rgba(255,255,255,0.07) 0%, transparent 16%)",
+                pointerEvents: "none",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                bottom: 0,
+                left: `${interpolate(frame, [0, Math.max(1, duration)], [-38, 132], { extrapolateRight: "clamp" })}%`,
+                width: "32%",
+                background:
+                  "linear-gradient(90deg, transparent, rgba(255,255,255,0.055), transparent)",
+                transform: "skewX(-14deg)",
+                pointerEvents: "none",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                backgroundImage: GRAIN,
+                backgroundSize: "180px 180px",
+                opacity: 0.035,
+                mixBlendMode: "overlay",
+                pointerEvents: "none",
+              }}
+            />
           <div
             style={{
               position: "relative",
@@ -1164,11 +1385,21 @@ function VerticalStory({ story, index, total, duration, next }) {
               gap: 24,
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  background: accent,
+                  boxShadow: `0 0 14px ${accent}`,
+                  opacity: 0.9,
+                }}
+              />
               <span
                 style={{
                   fontSize: 19,
-                  color: "#ff7b87",
+                  color: "#ff9aa3",
                   letterSpacing: 2.5,
                   fontWeight: 900,
                 }}
@@ -1176,12 +1407,19 @@ function VerticalStory({ story, index, total, duration, next }) {
                 UK NOW
               </span>
               <span
-                style={{ fontSize: 18, color: "#d7e3f0", letterSpacing: 1.2 }}
+                style={{
+                  width: 1,
+                  height: 18,
+                  background: "rgba(255,255,255,0.20)",
+                }}
+              />
+              <span
+                style={{ fontSize: 17, color: "#b9c8dc", letterSpacing: 1.2 }}
               >
                 AI-ASSISTED · SOURCE CITED
               </span>
             </div>
-            <Waveform vertical />
+          </div>
           </div>
         </div>
         <div style={{ marginTop: 48, textAlign: "center" }}>
@@ -1196,7 +1434,7 @@ function VerticalStory({ story, index, total, duration, next }) {
             {next ? "NEXT" : "THAT'S THE BRIEFING"}
           </div>
           <div style={{ marginTop: 12, fontSize: 24, color: "#dbe6f3" }}>
-            {next ? shortHeadline(next, 5) : "Britain, informed."}
+            {next ? displayHeadline(next) : "Britain, informed."}
           </div>
         </div>
       </div>
@@ -1226,30 +1464,54 @@ function VerticalOutro({ script }) {
     : "FOR DAILY UK BRIEFINGS";
 
   return (
-    <AbsoluteFill
-      style={{ background: navy, overflow: "hidden", color: "white" }}
-    >
-      {top.image_url ? (
-        <Img
-          src={top.image_url}
+    <AbsoluteFill style={{ overflow: "hidden", color: "white" }}>
+      <VerticalAtmosphere
+        story={top}
+        frame={frame}
+        duration={durationInFrames}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 97,
+          right: 97,
+          top: 352,
+          bottom: 600,
+          borderRadius: 40,
+          background:
+            "linear-gradient(158deg, rgba(18,31,72,0.70) 0%, rgba(6,13,38,0.86) 54%, rgba(3,8,24,0.92) 100%)",
+          border: "1px solid rgba(255,255,255,0.11)",
+          boxShadow:
+            "0 34px 100px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.08)",
+          backdropFilter: "blur(20px)",
+        }}
+      >
+        <div
           style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            opacity: 0.48,
-            filter: "blur(22px) brightness(0.6)",
-            transform: "scale(1.12)",
+            position: "absolute",
+            top: 0,
+            left: 48,
+            right: 48,
+            height: 2,
+            borderRadius: 999,
+            background:
+              "linear-gradient(90deg, transparent, rgba(255,255,255,0.26), rgba(225,29,46,0.55), transparent)",
           }}
         />
-      ) : null}
-      <AbsoluteFill
+      </div>
+      <div
         style={{
+          position: "absolute",
+          top: 356,
+          left: "50%",
+          width: 620,
+          height: 620,
+          marginLeft: -310,
+          borderRadius: "50%",
           background:
-            "linear-gradient(180deg, rgba(2,6,23,0.62) 0%, rgba(2,6,23,0.94) 100%)",
+            "radial-gradient(circle, rgba(225,29,46,0.18) 0%, rgba(47,107,255,0.10) 44%, transparent 70%)",
         }}
       />
-      <Orbs vertical frame={frame} />
-      <Grid />
       <div
         style={{
           position: "absolute",
@@ -1277,7 +1539,18 @@ function VerticalOutro({ script }) {
             opacity: clamp01(enter),
           }}
         >
-          <BrandMark size={124} />
+          <div
+            style={{
+              padding: 8,
+              borderRadius: "50%",
+              background: "transparent",
+              border: "1px solid rgba(255,255,255,0.20)",
+              boxShadow:
+                "0 0 0 10px rgba(255,255,255,0.025), 0 22px 64px rgba(0,0,0,0.45), 0 0 52px rgba(225,29,46,0.18), inset 0 1px 0 rgba(255,255,255,0.18)",
+            }}
+          >
+            <BrandMark size={116} />
+          </div>
           <div
             style={{
               fontSize: 20,
@@ -1325,8 +1598,11 @@ function VerticalOutro({ script }) {
               gap: 12,
               padding: "19px 36px",
               borderRadius: 999,
-              background: red,
-              boxShadow: "0 14px 40px rgba(225,29,46,0.24)",
+              background:
+                "linear-gradient(135deg, #ff3d52 0%, #e11d2e 48%, #b00f20 100%)",
+              border: "1px solid rgba(255,255,255,0.24)",
+              boxShadow:
+                "0 18px 48px rgba(225,29,46,0.28), inset 0 1px 0 rgba(255,255,255,0.25)",
               fontSize: 24,
               fontWeight: 900,
               letterSpacing: 3,
