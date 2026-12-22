@@ -227,6 +227,22 @@ jobs:
         working-directory: remotion
         run: |
           npx remotion still src/index.jsx UKNowShortCover out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
+      - name: Validate the Short cover
+        if: ${{ !inputs.upload_video_url && needs.prepare.outputs.vertical == 'true' }}
+        run: |
+          python - <<'PY'
+          import subprocess, sys
+          path = "remotion/out/uk-now-thumbnail-vertical.jpg"
+          probe = subprocess.run(
+              ["ffprobe", "-v", "error", "-select_streams", "v:0",
+               "-show_entries", "stream=width,height", "-of", "csv=p=0", path],
+              capture_output=True, text=True,
+          )
+          size = probe.stdout.strip().replace(",", "x")
+          if probe.returncode or size != "1280x720":
+              sys.exit(f"Short cover is {size or 'missing'}; expected 1280x720")
+          print(f"{path}: {size}")
+          PY
       - name: Validate rendered videos with FFmpeg
         if: ${{ !inputs.upload_video_url }}
         run: |
