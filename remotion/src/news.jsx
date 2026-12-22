@@ -976,7 +976,7 @@ function displayHeadline(story) {
 function storyCue(story) {
   const text = `${story?.headline || ""} ${story?.summary || ""}`;
   const match = text.match(
-    /(?:£|\$)?\d[\d,.]*\s*(?:%|bn|billion|million|m|years?|months?|weeks?|days?)?/i,
+    /(?:£|\$)?\b\d[\d,.]*\s*(?:%|bn|billion|million|m|years?|months?|weeks?|days?)?/i,
   );
   return (match ? match[0] : categoryFor(story) || "UK NOW").toUpperCase();
 }
