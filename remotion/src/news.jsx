@@ -1079,12 +1079,12 @@ function VerticalStory({ story, index, total, duration, next }) {
   const context = !point && !why ? trimToSentence(story.summary, 150) : "";
   const cue = storyCue(story);
   const detailReveal = spring({
-    frame: Math.max(0, frame - Math.round(duration * 0.12)),
+    frame: Math.max(0, frame - Math.round(duration * 0.02)),
     fps,
     config: { damping: 18 },
   });
   const whyReveal = spring({
-    frame: Math.max(0, frame - Math.round(duration * 0.28)),
+    frame: Math.max(0, frame - Math.round(duration * 0.10)),
     fps,
     config: { damping: 18 },
   });

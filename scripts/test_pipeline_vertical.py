@@ -175,6 +175,20 @@ class VerticalScriptTests(unittest.TestCase):
         self.assertEqual(vertical["thumbnail_badge"], "Politics")
         self.assertEqual(vertical["comment_question"], "Which story matters most to you? Tell us below.")
 
+    def test_repeated_short_intro_sentences_are_compacted(self):
+        script = {
+            **self.script,
+            "short_intro": (
+                "Two people died on the M5. "
+                "Two people died in a major crash on the M5 today."
+            ),
+        }
+        vertical = build_vertical(normalise_script(script, self.stories))
+        self.assertEqual(
+            vertical["intro"],
+            "Two people died in a major crash on the M5 today.",
+        )
+
     def test_vertical_falls_back_to_top_headline(self):
         script = {
             **self.script,

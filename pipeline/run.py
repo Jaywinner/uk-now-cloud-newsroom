@@ -1515,10 +1515,10 @@ youtube_title: max 90 characters for the landscape video. Same rules, but broade
 thumbnail_text: 2-4 words, max 28 characters, concrete and high-contrast for mobile. Put the most clickable word last. No misleading claim, no emojis.
 short_thumbnail_text: 2-4 words, max 28 characters, made for the 9:16 Short thumbnail. Use a person, place, team or stakes word.
 thumbnail_badge: 1-3 words, max 18 characters, e.g. "TITLE RACE", "RELEGATION", "RECORD", "NHS CRISIS".
-short_intro: 10-16 words (4-6 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident.
+short_intro: 10-16 words (4-6 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident. Do not repeat the same fact in consecutive sentences.
 short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 9-12 seconds each (22-32 words). Use the stories with the highest engagement_score in the supplied list, strongest first; do not choose a lower-scoring story when a higher-scoring one fits the Short. Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
 short_outro: 7-11 words (3-4 seconds), ask one specific comment question and include the exact follow line "Follow UK NOW for the daily UK briefings." No false urgency. If possible, loop back to the opening hook.
-comment_question: one specific question, max 90 characters, that is easy to answer and invites a real opinion or prediction. Lead with the consequence or priority angle for UK news; when sport is the story, a team/player/result angle is fine. Do not ask "What do you think?".
+comment_question: one specific question, max 90 characters, that is easy to answer and invites a real opinion or prediction. Lead with the consequence or priority angle for UK news; when sport is the story, a team/player/result angle is fine. It must be answerable from the selected stories; never introduce a topic, policy, number or event that is not in them. Do not ask "What do you think?".
 {trend_block}{growth_block}
 Editorial standards:
 - Attribute every factual claim to its source.
@@ -1655,6 +1655,42 @@ def assert_vertical_contract(vertical):
             raise RuntimeError(f"Vertical story {index + 1} missing detail point")
 
 
+_COPY_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "been", "but", "by", "for",
+    "from", "has", "have", "in", "is", "it", "its", "of", "on", "or", "that",
+    "the", "their", "this", "to", "was", "were", "will", "with", "you", "your",
+    "we", "our", "uk", "now", "story", "stories", "below", "know", "let",
+}
+
+
+def _copy_words(value):
+    return {
+        word
+        for word in re.findall(r"[a-z0-9£]+", str(value or "").lower())
+        if word not in _COPY_STOPWORDS and len(word) > 1
+    }
+
+
+def _dedupe_repeated_sentences(value):
+    sentences = [
+        part.strip()
+        for part in re.split(r"(?<=[.!?])\s+", str(value or "").strip())
+        if part.strip()
+    ]
+    kept = []
+    for sentence in sentences:
+        words = _copy_words(sentence)
+        if kept:
+            previous = _copy_words(kept[-1])
+            shared = len(words & previous)
+            if shared and shared >= min(len(words), len(previous)):
+                if len(sentence.split()) > len(kept[-1].split()):
+                    kept[-1] = sentence
+                continue
+        kept.append(sentence)
+    return " ".join(kept)
+
+
 def build_vertical(script):
     clips = (script.get("short_clips") or [])[:3]
     top = clips[0]["headline"] if clips else script.get("title", "UK NOW Daily News")
@@ -1667,11 +1703,14 @@ def build_vertical(script):
     outro = as_text(script.get("short_outro")) or fallback_outro
     if "follow uk now" not in outro.lower():
         outro = fallback_outro
+    intro = _dedupe_repeated_sentences(
+        script.get("short_intro") or f"Three stories in under a minute. First: {top}."
+    )
     vertical = {
         "template": VERTICAL_TEMPLATE,
         "title": script["title"],
         "short_title": script.get("short_title") or top,
-        "intro": script.get("short_intro") or f"Three stories in under a minute. First: {top}.",
+        "intro": intro,
         "hook": script.get("short_hook") or script.get("hook") or top,
         "youtube_title": script.get("short_youtube_title")
         or script.get("youtube_title")
