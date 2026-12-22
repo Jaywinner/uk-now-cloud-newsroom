@@ -13,6 +13,11 @@ import {
   useVideoConfig,
 } from "remotion";
 import { getTimeline } from "./timeline";
+import {
+  PaperVerticalIntro,
+  PaperVerticalStory,
+  PaperVerticalOutro,
+} from "./short-v2";
 
 const navy = "#050b2e";
 const red = "#e11d2e";
@@ -32,13 +37,20 @@ function FontLoader() {
   React.useEffect(() => {
     const face = `@font-face{font-family:'Inter';src:url(${staticFile(
       "fonts/InterVariable.woff2",
-    )}) format('woff2');font-weight:100 900;font-style:normal;font-display:block;}`;
+    )}) format('woff2');font-weight:100 900;font-style:normal;font-display:block;}
+    @font-face{font-family:'DM Serif Display';src:url(${staticFile(
+      "fonts/DMSerifDisplay-Regular.ttf",
+    )}) format('truetype');font-weight:400;font-style:normal;font-display:block;}
+    @font-face{font-family:'DM Serif Display';src:url(${staticFile(
+      "fonts/DMSerifDisplay-Italic.ttf",
+    )}) format('truetype');font-weight:400;font-style:italic;font-display:block;}`;
     const style = document.createElement("style");
     style.textContent = face;
     document.head.appendChild(style);
     Promise.all([
       document.fonts.load("400 16px Inter"),
       document.fonts.load("900 16px Inter"),
+      document.fonts.load("400 16px 'DM Serif Display'"),
     ])
       .then(() => continueRender(handle))
       .catch(() => continueRender(handle));
@@ -2506,7 +2518,7 @@ export function UKNews({
       ) : null}
       <Sequence from={0} durationInFrames={timeline.introFrames}>
         {vertical ? (
-          <VerticalIntro script={script} />
+          <PaperVerticalIntro script={script} />
         ) : (
           <Intro script={script} vertical={vertical} />
         )}
@@ -2518,7 +2530,7 @@ export function UKNews({
           durationInFrames={starts[index].duration}
         >
           {vertical ? (
-            <VerticalStory
+            <PaperVerticalStory
               story={story}
               index={index}
               total={stories.length}
@@ -2541,7 +2553,7 @@ export function UKNews({
       ))}
       <Sequence from={outroFrom} durationInFrames={timeline.outroFrames}>
         {vertical ? (
-          <VerticalOutro script={script} />
+          <PaperVerticalOutro script={script} />
         ) : (
           <Outro script={script} vertical={vertical} />
         )}
