@@ -37,7 +37,7 @@ npm run studio
 npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
 npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --scale=1.5 --video-bitrate=24M --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
 npx remotion still src/index.jsx UKNowThumbnailLandscape out/uk-now-thumbnail-landscape.jpg --props=../output/landscape-props.json --image-format=jpeg --jpeg-quality=92
-npx remotion still src/index.jsx UKNowThumbnailVertical out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
+npx remotion still src/index.jsx UKNowShortCover out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
 
 # Pipeline (writes output/, no API required)
 python pipeline/run.py
