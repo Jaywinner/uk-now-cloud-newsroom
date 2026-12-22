@@ -226,7 +226,7 @@ jobs:
         if: ${{ !inputs.upload_video_url && needs.prepare.outputs.vertical == 'true' }}
         working-directory: remotion
         run: |
-          npx remotion still src/index.jsx UKNowThumbnailVertical out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
+          npx remotion still src/index.jsx UKNowShortCover out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
       - name: Validate rendered videos with FFmpeg
         if: ${{ !inputs.upload_video_url }}
         run: |

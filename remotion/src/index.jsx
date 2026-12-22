@@ -1,7 +1,7 @@
 import React from "react";
 import {registerRoot, Composition, staticFile} from "remotion";
 import {getAudioDurationInSeconds} from "@remotion/media-utils";
-import {Thumbnail, UKNews} from "./news";
+import {ShortCover, Thumbnail, UKNews} from "./news";
 import {getTimeline} from "./timeline";
 
 const FPS = 30;
@@ -94,6 +94,22 @@ const Root = () => (
           title: "UK NOW Daily News",
           thumbnail_text: "The UK story that matters",
           stories: [],
+        },
+      }}
+    />
+    <Composition
+      id="UKNowShortCover"
+      component={ShortCover}
+      durationInFrames={1}
+      fps={FPS}
+      width={1280}
+      height={720}
+      defaultProps={{
+        script: {
+          title: "UK NOW News Brief",
+          short_title: "The UK story that matters",
+          thumbnail_text: "THE UK STORY THAT MATTERS",
+          thumbnail_badge: "UK NEWS",
         },
       }}
     />

@@ -2244,6 +2244,436 @@ function Outro({ script, vertical }) {
   );
 }
 
+function coverPhrase(value, maxWords = 4) {
+  let text = String(value || "")
+    .replace(/\s+/g, " ")
+    .replace(/[.]+$/, "")
+    .trim();
+  text = text.replace(
+    /\s+(?:the|a|an|of|to|in|on|for|and|is|are|was|were)$/i,
+    "",
+  );
+  const words = text.split(" ").filter(Boolean);
+  if (words.length > maxWords) text = words.slice(0, maxWords).join(" ");
+  return text;
+}
+
+export function ShortCover({ script }) {
+  const stories = Array.isArray(script?.short_clips)
+    ? script.short_clips
+    : Array.isArray(script?.stories)
+      ? script.stories
+      : [];
+  const top = stories[0] || {};
+  const raw = String(
+    script?.short_thumbnail_text ||
+      script?.thumbnail_text ||
+      script?.short_title ||
+      top.headline ||
+      script?.title ||
+      "UK NOW",
+  ).trim();
+  const phrase = coverPhrase(raw);
+  const words = phrase.split(" ").filter(Boolean);
+  const accentIndex = words.length - 1;
+  const category = String(
+    script?.thumbnail_badge || categoryFor(top) || "UK NOW",
+  )
+    .trim()
+    .toUpperCase()
+    .slice(0, 18);
+  const deck = trimToSentence(
+    script?.short_hook ||
+      script?.hook ||
+      script?.short_intro ||
+      script?.intro ||
+      top.summary ||
+      top.headline ||
+      "",
+    118,
+  );
+  const date = String(script?.date_label || TODAY).toUpperCase();
+  const storyRows = (stories.length ? stories : [top])
+    .filter((story) => story?.headline)
+    .slice(0, 3);
+  if (!storyRows.length && phrase) {
+    storyRows.push({
+      headline: script?.short_title || script?.title || phrase,
+    });
+  }
+  const size =
+    words.length <= 2
+      ? phrase.length > 12
+        ? 108
+        : 128
+      : words.length === 3
+        ? 100
+        : 82;
+
+  return (
+    <AbsoluteFill
+      style={{
+        ...fontStyle,
+        background: "#0c1734",
+        color: "#0c1734",
+        overflow: "hidden",
+      }}
+    >
+      <FontLoader />
+      <AbsoluteFill style={{ background: "#f4f0e8" }} />
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse 62% 55% at 18% 0%, rgba(255,255,255,0.9), transparent 68%), radial-gradient(ellipse 52% 46% at 94% 8%, rgba(217,45,58,0.09), transparent 70%)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          bottom: 0,
+          width: 13,
+          background: "#d92d3a",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          border: "10px solid #0c1734",
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: 0,
+          height: 6,
+          background: "#0c1734",
+        }}
+      />
+
+      <div
+        style={{
+          position: "absolute",
+          left: 52,
+          right: 52,
+          top: 38,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 24,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <BrandMark size={56} />
+          <div>
+            <div style={{ fontSize: 27, fontWeight: 900, letterSpacing: 2 }}>
+              UK <span style={{ color: "#d92d3a" }}>NOW</span>
+            </div>
+            <div
+              style={{
+                marginTop: 3,
+                fontSize: 10,
+                fontWeight: 900,
+                letterSpacing: 3,
+                color: "#667085",
+              }}
+            >
+              THE BRIEFING
+            </div>
+          </div>
+        </div>
+        <div style={{ textAlign: "right" }}>
+          <div
+            style={{
+              fontSize: 14,
+              fontWeight: 900,
+              letterSpacing: 1.4,
+              color: "#0c1734",
+            }}
+          >
+            {date}
+          </div>
+          <div
+            style={{
+              marginTop: 4,
+              fontSize: 10,
+              fontWeight: 900,
+              letterSpacing: 3,
+              color: "#b31f2c",
+            }}
+          >
+            DAILY EDITION
+          </div>
+        </div>
+      </div>
+
+      <div
+        style={{
+          position: "absolute",
+          left: 52,
+          right: 52,
+          top: 118,
+          height: 1,
+          background: "rgba(12,23,52,0.18)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          right: 54,
+          bottom: 158,
+          fontFamily: "'DM Serif Display', Georgia, serif",
+          fontSize: 210,
+          lineHeight: 0.7,
+          color: "rgba(12,23,52,0.055)",
+          pointerEvents: "none",
+        }}
+      >
+        60
+      </div>
+
+      <div
+        style={{
+          position: "absolute",
+          left: 52,
+          top: 152,
+          display: "flex",
+          alignItems: "center",
+          gap: 16,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 9,
+            background: "#d92d3a",
+            color: "#fbf7ef",
+            borderRadius: 999,
+            padding: "10px 17px",
+            fontSize: 12,
+            fontWeight: 900,
+            letterSpacing: 2.2,
+          }}
+        >
+          <span style={{ fontSize: 14 }}>▶</span> WATCH · 60 SECONDS
+        </div>
+        <div
+          style={{
+            color: "#b31f2c",
+            fontSize: 12,
+            fontWeight: 900,
+            letterSpacing: 3,
+          }}
+        >
+          {category}
+        </div>
+      </div>
+
+      <div
+        style={{
+          position: "absolute",
+          left: 48,
+          right: 92,
+          top: 205,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+        }}
+      >
+        <div
+          style={{
+            fontFamily: "'DM Serif Display', Georgia, serif",
+            fontSize: size,
+            lineHeight: 0.9,
+            letterSpacing: -2.5,
+            textTransform: "uppercase",
+            textWrap: "balance",
+          }}
+        >
+          {words.map((word, index) => (
+            <span
+              key={`${word}-${index}`}
+              style={{
+                display: "inline-block",
+                marginRight: 16,
+                color: index === accentIndex ? "#d92d3a" : "#0c1734",
+              }}
+            >
+              {word}
+            </span>
+          ))}
+        </div>
+
+        {deck ? (
+          <div
+            style={{
+              marginTop: 18,
+              maxWidth: 1010,
+              color: "#344054",
+              fontSize: 25,
+              lineHeight: 1.32,
+              fontWeight: 500,
+            }}
+          >
+            {deck}
+          </div>
+        ) : null}
+
+        <div
+          style={{
+            marginTop: 28,
+            display: "flex",
+            alignItems: "center",
+            gap: 18,
+          }}
+        >
+          <div
+            style={{
+              width: 58,
+              height: 4,
+              background: "#d92d3a",
+            }}
+          />
+          <div
+            style={{
+              color: "#b31f2c",
+              fontSize: 11,
+              fontWeight: 900,
+              letterSpacing: 2.6,
+            }}
+          >
+            {storyRows.length || 1} {storyRows.length === 1 ? "STORY" : "STORIES"} · UNDER A MINUTE
+          </div>
+        </div>
+      </div>
+
+      <div
+        style={{
+          position: "absolute",
+          left: 52,
+          right: 52,
+          bottom: 140,
+          height: 1,
+          background: "rgba(12,23,52,0.16)",
+        }}
+      />
+
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 140,
+          background: "#0c1734",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: 0,
+            height: 4,
+            background: "#d92d3a",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 52,
+            top: 25,
+            color: "#ff9aa3",
+            fontSize: 10,
+            fontWeight: 900,
+            letterSpacing: 3,
+          }}
+        >
+          IN THIS BRIEFING
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: 52,
+            right: 330,
+            top: 50,
+            display: "flex",
+            flexDirection: "column",
+            gap: 6,
+          }}
+        >
+          {storyRows.map((story, index) => (
+            <div
+              key={`${story.headline}-${index}`}
+              style={{
+                display: "flex",
+                alignItems: "baseline",
+                gap: 12,
+                color: "#f4f0e8",
+                fontSize: 18,
+                fontWeight: 700,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              <span
+                style={{
+                  color: "#ff6470",
+                  fontFamily: "'DM Serif Display', Georgia, serif",
+                  fontSize: 16,
+                  minWidth: 20,
+                }}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+                {story.headline}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            right: 46,
+            top: 25,
+            textAlign: "right",
+          }}
+        >
+          <div
+            style={{
+              color: "#f4f0e8",
+              fontFamily: "'DM Serif Display', Georgia, serif",
+              fontSize: 66,
+              lineHeight: 0.8,
+            }}
+          >
+            {String(storyRows.length || 1).padStart(2, "0")}
+          </div>
+          <div
+            style={{
+              marginTop: 10,
+              color: "#ff9aa3",
+              fontSize: 9,
+              fontWeight: 900,
+              letterSpacing: 2.6,
+            }}
+          >
+            STORIES
+          </div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+}
+
 export function Thumbnail({ script, format }) {
   const vertical = format === "vertical";
   const stories = Array.isArray(script?.stories) ? script.stories : [];
