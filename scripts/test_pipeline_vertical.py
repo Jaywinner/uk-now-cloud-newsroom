@@ -165,6 +165,71 @@ class VerticalScriptTests(unittest.TestCase):
             script["short_clips"][0]["why_it_matters"], "This is why it matters."
         )
 
+    def test_unsupplied_story_is_dropped_and_copy_is_rebuilt(self):
+        script = {
+            "title": "UK NOW Daily News",
+            "hook": "Werwulf review: a cursed beast is hard to love.",
+            "intro": "Werwulf review: a cursed beast is hard to love. The latest headlines.",
+            "stories": [
+                {
+                    "headline": "Top story",
+                    "narration": "Top narration.",
+                    "source_url": "https://example.com/top",
+                },
+                {
+                    "headline": "Werwulf review: a cursed beast is hard to love",
+                    "narration": "An unsupplied review.",
+                    "source_url": "https://example.com/werwulf",
+                },
+            ],
+            "short_title": "Werwulf review: a cursed beast is hard to love",
+            "short_hook": "Werwulf review: a cursed beast is hard to love.",
+            "short_intro": "Werwulf review: a cursed beast is hard to love. One story.",
+            "short_clips": [
+                {
+                    "headline": "Werwulf review: a cursed beast is hard to love",
+                    "narration": "An unsupplied review.",
+                    "source_url": "https://example.com/werwulf",
+                }
+            ],
+        }
+        normalised = normalise_script(script, self.stories)
+        self.assertEqual([row["headline"] for row in normalised["stories"]], ["Top story"])
+        self.assertEqual(normalised["stories"][0]["source_url"], "https://example.com/top")
+        self.assertEqual(normalised["hook"], "Top story.")
+        self.assertNotIn("Werwulf", normalised["intro"])
+        self.assertEqual(normalised["short_title"], "Top story")
+        self.assertEqual(normalised["short_clips"][0]["headline"], "Top story")
+
+    def test_long_bulletin_is_filled_from_supplied_stories(self):
+        stories = [
+            {
+                "url": f"https://example.com/{index}",
+                "title": f"Supplied story {index}",
+                "source": "BBC News",
+                "summary": f"Summary {index}.",
+                "engagement_score": 20 - index,
+            }
+            for index in range(8)
+        ]
+        script = {
+            "title": "UK NOW Daily News",
+            "stories": [
+                {
+                    "headline": "Supplied story 0",
+                    "narration": "Narration.",
+                    "source_url": "https://example.com/0",
+                }
+            ],
+            "short_clips": [],
+        }
+        normalised = normalise_script(script, stories)
+        self.assertEqual(len(normalised["stories"]), 8)
+        self.assertEqual(
+            {row["source_url"] for row in normalised["stories"]},
+            {story["url"] for story in stories},
+        )
+
     def test_vertical_uses_short_intro_not_landscape_intro(self):
         script = normalise_script(self.script, self.stories)
         vertical = build_vertical(script)

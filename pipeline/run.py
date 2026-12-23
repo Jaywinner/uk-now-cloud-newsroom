@@ -1069,24 +1069,22 @@ def normalise_script(script, stories, research=False, specific=False):
     if not isinstance(script, dict):
         raise RuntimeError("Gemini did not return a JSON object")
 
-    by_url = {s["url"]: s.get("source") for s in stories if s.get("url")}
-    by_headline = {s["title"].strip().lower(): s.get("source") for s in stories if s.get("title")}
-    by_url_image = {s["url"]: s.get("image", "") for s in stories if s.get("url")}
-    by_headline_image = {
-        s["title"].strip().lower(): s.get("image", "") for s in stories if s.get("title")
+    by_url_story = {
+        canonical_story_url(s.get("url")): s for s in stories if s.get("url")
     }
-    by_url_summary = {s["url"]: s.get("summary", "") for s in stories if s.get("url")}
-    by_headline_summary = {
-        s["title"].strip().lower(): s.get("summary", "") for s in stories if s.get("title")
-    }
-    by_url_score = {
-        s["url"]: float(s.get("engagement_score") or 0) for s in stories if s.get("url")
-    }
-    by_headline_score = {
-        s["title"].strip().lower(): float(s.get("engagement_score") or 0)
-        for s in stories
-        if s.get("title")
-    }
+
+    dropped_headlines = []
+
+    def supplied_story(url, headline):
+        if url:
+            matched = by_url_story.get(canonical_story_url(url))
+            if matched:
+                return matched
+        candidate = {
+            "headline": headline,
+            "source_url": url,
+        }
+        return next((story for story in stories if same_story(candidate, story)), None)
 
     def normalise_story(raw):
         if not isinstance(raw, dict):
@@ -1096,18 +1094,13 @@ def normalise_script(script, stories, research=False, specific=False):
         if not headline or not narration:
             return None
         url = as_text(raw.get("source_url"))
-        name = (
-            as_text(raw.get("source_name"))
-            or by_url.get(url)
-            or by_headline.get(headline.lower())
-            or ""
-        )
-        summary = (
-            as_text(raw.get("summary"))
-            or by_url_summary.get(url)
-            or by_headline_summary.get(headline.lower())
-            or ""
-        )
+        supplied = supplied_story(url, headline)
+        if not supplied:
+            dropped_headlines.append(headline)
+            return None
+        url = supplied.get("url") or url
+        name = as_text(supplied.get("source")) or ""
+        summary = as_text(raw.get("summary")) or as_text(supplied.get("summary"))
         raw_points = raw.get("points")
         if isinstance(raw_points, str):
             raw_points = [raw_points]
@@ -1119,7 +1112,8 @@ def normalise_script(script, stories, research=False, specific=False):
             "source_url": url,
             "caveat": as_text(raw.get("caveat")),
             "summary": summary,
-            "category": as_text(raw.get("category"))
+            "category": supplied.get("category")
+            or as_text(raw.get("category"))
             or category_for({"title": headline, "summary": summary}),
             "points": points,
             "why_it_matters": as_text(raw.get("why_it_matters") or raw.get("why")),
@@ -1127,16 +1121,10 @@ def normalise_script(script, stories, research=False, specific=False):
             if not USE_RSS_IMAGES
             else (
                 as_text(raw.get("image_url"))
-                or by_url_image.get(url)
-                or by_headline_image.get(headline.lower())
+                or supplied.get("image")
                 or page_image(url)
             ),
-            "engagement_score": float(
-                raw.get("engagement_score")
-                or by_url_score.get(url)
-                or by_headline_score.get(headline.lower())
-                or 0
-            ),
+            "engagement_score": float(supplied.get("engagement_score") or 0),
         }
 
     story_rows = [s for s in (normalise_story(x) for x in script.get("stories", []) or []) if s]
@@ -1153,6 +1141,40 @@ def normalise_script(script, stories, research=False, specific=False):
         clip_rows = [compact_short_row(row) for row in story_rows[:3]]
 
     if not research and not specific:
+        story_rows.sort(
+            key=lambda row: float(row.get("engagement_score") or 0), reverse=True
+        )
+        target = min(8, len(stories))
+        existing_urls = {
+            canonical_story_url(row.get("source_url")) for row in story_rows
+        }
+        existing_titles = {
+            str(row.get("headline") or "").strip().lower() for row in story_rows
+        }
+        for candidate in stories:
+            if len(story_rows) >= target:
+                break
+            candidate_url = canonical_story_url(candidate.get("url"))
+            candidate_title = str(candidate.get("title") or "").strip().lower()
+            if candidate_url in existing_urls or candidate_title in existing_titles:
+                continue
+            existing_urls.add(candidate_url)
+            existing_titles.add(candidate_title)
+            story_rows.append(
+                {
+                    "headline": candidate.get("title") or "",
+                    "narration": fallback_narration(candidate),
+                    "source_name": candidate.get("source") or "",
+                    "source_url": candidate.get("url") or "",
+                    "caveat": "Headline-based draft; verify the original source before publication.",
+                    "summary": candidate.get("summary") or "",
+                    "category": candidate.get("category") or category_for(candidate),
+                    "points": [],
+                    "why_it_matters": "",
+                    "image_url": candidate.get("image") or "",
+                    "engagement_score": float(candidate.get("engagement_score") or 0),
+                }
+            )
         story_rows.sort(
             key=lambda row: float(row.get("engagement_score") or 0), reverse=True
         )
@@ -1206,22 +1228,93 @@ def normalise_script(script, stories, research=False, specific=False):
         )
 
     first = story_rows[0] if story_rows else {"headline": "UK NOW Daily News"}
-    hook = as_text(script.get("hook")) or hook_for(first)
-    short_hook = as_text(script.get("short_hook"))
-    intro = as_text(script.get("intro")) or (
-        "A focused research briefing." if research else "The latest UK headlines."
+    short_first = clip_rows[0] if clip_rows else first
+
+    def mentions_dropped(value):
+        words = _copy_words(value)
+        return bool(words) and any(
+            len(words & _copy_words(dropped)) >= 2
+            for dropped in dropped_headlines
+        )
+
+    def matches_rows(value, rows, minimum=1):
+        words = _copy_words(value)
+        if not words:
+            return False
+        return any(
+            len(
+                words
+                & _copy_words(
+                    f"{row.get('headline') or row.get('title') or ''} "
+                    f"{row.get('summary') or ''}"
+                )
+            )
+            >= minimum
+            for row in rows
+        )
+
+    raw_hook = as_text(script.get("hook"))
+    hook = hook_for(first)
+    hook_replaced = (
+        not raw_hook
+        or mentions_dropped(raw_hook)
+        or not matches_rows(raw_hook, [first])
     )
+    if raw_hook and not hook_replaced:
+        hook = raw_hook
+
+    raw_intro = as_text(script.get("intro"))
+    if not raw_intro or mentions_dropped(raw_intro) or hook_replaced:
+        intro = "A focused research briefing." if research else "The latest UK headlines."
+    else:
+        intro = raw_intro
     if hook and hook.lower() not in intro.lower():
         intro = f"{hook} {intro}"
-    short_intro = as_text(script.get("short_intro")) or short_intro_line(
-        first, len(clip_rows), research=research, specific=specific
+
+    raw_short_hook = as_text(script.get("short_hook"))
+    short_hook = raw_short_hook or ""
+    short_hook_replaced = bool(
+        raw_short_hook
+        and (mentions_dropped(raw_short_hook) or not matches_rows(raw_short_hook, [short_first]))
     )
+    if short_hook_replaced:
+        short_hook = hook_for(short_first)
+
+    raw_short_intro = as_text(script.get("short_intro"))
+    if not raw_short_intro or mentions_dropped(raw_short_intro) or short_hook_replaced:
+        short_intro = short_intro_line(
+            short_first, len(clip_rows), research=research, specific=specific
+        )
+    else:
+        short_intro = raw_short_intro
     if short_hook and short_hook.lower() not in short_intro.lower():
         short_intro = f"{short_hook} {short_intro}"
-    short_title = as_text(script.get("short_title")) or first["headline"]
-    short_youtube_title = as_text(script.get("short_youtube_title"))[:90]
-    short_thumbnail_text = as_text(script.get("short_thumbnail_text")) or thumbnail_text_for(
-        {"thumbnail_text": short_title}, clip_rows
+
+    raw_short_title = as_text(script.get("short_title"))
+    short_title = raw_short_title or short_first["headline"]
+    if mentions_dropped(raw_short_title):
+        short_title = short_first["headline"]
+    elif raw_short_title and not re.search(
+        r"\b(stories|story|headlines|briefing|news)\b", raw_short_title, re.I
+    ):
+        if not any(
+            len(_copy_words(raw_short_title) & _copy_words(row.get("headline")))
+            >= 2
+            for row in clip_rows
+        ):
+            short_title = short_first["headline"]
+
+    raw_short_youtube_title = as_text(script.get("short_youtube_title"))
+    short_youtube_title = (
+        ""
+        if mentions_dropped(raw_short_youtube_title)
+        else raw_short_youtube_title[:90]
+    )
+    raw_short_thumb = as_text(script.get("short_thumbnail_text"))
+    short_thumbnail_text = (
+        thumbnail_text_for({"thumbnail_text": ""}, clip_rows)
+        if mentions_dropped(raw_short_thumb)
+        else raw_short_thumb or thumbnail_text_for({"thumbnail_text": short_title}, clip_rows)
     )
     comment_question = as_text(script.get("comment_question")) or (
         "Which story matters most to you? Tell us below."
@@ -1231,8 +1324,12 @@ def normalise_script(script, stories, research=False, specific=False):
         or (f"Research briefing: {first['headline']}" if research else "UK NOW Daily News"),
         "intro": intro,
         "hook": hook,
-        "youtube_title": as_text(script.get("youtube_title"))[:90],
-        "thumbnail_text": thumbnail_text_for(script, story_rows),
+        "youtube_title": ""
+        if mentions_dropped(script.get("youtube_title"))
+        else as_text(script.get("youtube_title"))[:90],
+        "thumbnail_text": thumbnail_text_for({"thumbnail_text": ""}, story_rows)
+        if mentions_dropped(script.get("thumbnail_text"))
+        else thumbnail_text_for(script, story_rows),
         "thumbnail_badge": as_text(script.get("thumbnail_badge"))
         or (first.get("category") or "UK NOW")[:18],
         "stories": story_rows,
@@ -1246,7 +1343,7 @@ def normalise_script(script, stories, research=False, specific=False):
         "short_youtube_title": short_youtube_title,
         "short_thumbnail_text": short_thumbnail_text[:32],
         "short_intro": short_intro,
-        "short_hook": short_hook or as_text(script.get("hook")),
+        "short_hook": short_hook or hook,
         "short_outro": as_text(script.get("short_outro"))
         or (
             "Follow UK NOW for more research briefings."
@@ -1505,6 +1602,7 @@ The video should feel like a sharp research briefing, not a press release. Attri
         )
     prompt = f"""You are the growth editor for UK NOW, a UK news explainer channel competing for attention in a crowded feed.
 Use ONLY the supplied RSS titles and summaries as research notes. Do not invent facts, quotes, statistics, dates or context.
+Every story and short clip MUST be one of the supplied INPUT stories. Copy its source_url exactly. Never add a story, source or URL that is not in INPUT; an unsupplied story is treated as a factual error.
 If a summary is insufficient, say so and avoid making a factual claim beyond the headline.
 Write original British English copy. Do not quote or closely paraphrase the supplied summaries, and do not reproduce article text.
 {format_block}
