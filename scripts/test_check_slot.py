@@ -17,6 +17,23 @@ class CheckSlotTests(unittest.TestCase):
         self.assertTrue(slot_published(videos, "6", today="2026-12-17"))
         self.assertTrue(slot_published(videos, 12, today="2026-12-17"))
 
+    def test_requires_every_scheduled_format(self):
+        videos = [
+            {
+                "slot": "18",
+                "format": "vertical",
+                "created_at": "2026-12-17T17:10:00+00:00",
+            }
+        ]
+        self.assertFalse(
+            slot_published(
+                videos, "18", today="2026-12-17", formats=["landscape", "vertical"]
+            )
+        )
+        self.assertTrue(
+            slot_published(videos, "18", today="2026-12-17", formats=["vertical"])
+        )
+
     def test_ignores_other_slots_and_dates(self):
         videos = [
             {"slot": "6", "created_at": "2026-12-17T03:55:00+00:00"},

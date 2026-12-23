@@ -95,6 +95,7 @@ jobs:
       hour: ${{ steps.formats.outputs.hour }}
       landscape: ${{ steps.formats.outputs.landscape }}
       vertical: ${{ steps.formats.outputs.vertical }}
+      formats: ${{ steps.formats.outputs.formats }}
       skip: ${{ steps.slot.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
@@ -132,15 +133,21 @@ jobs:
           else
             landscape=true
           fi
+          formats="vertical"
+          if [ "$landscape" = "true" ]; then
+            formats="landscape,vertical"
+          fi
           echo "hour=$edition_hour" >> "$GITHUB_OUTPUT"
           echo "landscape=$landscape" >> "$GITHUB_OUTPUT"
           echo "vertical=true" >> "$GITHUB_OUTPUT"
+          echo "formats=$formats" >> "$GITHUB_OUTPUT"
       - name: Skip an already published slot
         id: slot
         if: ${{ !inputs.upload_video_url && (github.event_name == 'schedule' || (inputs.scheduled_slot != '' && inputs.force != 'true')) }}
         continue-on-error: true
         env:
           TARGET_SLOT: ${{ steps.formats.outputs.hour }}
+          REQUIRED_FORMATS: ${{ steps.formats.outputs.formats }}
         run: python3 scripts/check_slot.py >> "$GITHUB_OUTPUT"
   produce:
     needs: prepare

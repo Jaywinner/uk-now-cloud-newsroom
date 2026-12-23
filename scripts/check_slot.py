@@ -10,16 +10,21 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "frontend" / "data"
 
 
-def slot_published(videos, slot, today=None):
+def slot_published(videos, slot, today=None, formats=None):
     if not slot:
         return False
     today = today or datetime.now(timezone.utc).date().isoformat()
-    return any(
-        isinstance(video, dict)
+    matched = [
+        video
+        for video in videos
+        if isinstance(video, dict)
         and str(video.get("slot", "")) == str(slot)
         and str(video.get("created_at", "")).startswith(today)
-        for video in videos
-    )
+    ]
+    if formats:
+        present = {str(video.get("format", "")) for video in matched}
+        return all(fmt in present for fmt in formats)
+    return bool(matched)
 
 
 def load_videos():
@@ -35,7 +40,16 @@ def load_videos():
 
 
 def main():
-    skip = slot_published(load_videos(), os.environ.get("TARGET_SLOT", ""))
+    formats = {
+        item.strip()
+        for item in os.environ.get("REQUIRED_FORMATS", "").split(",")
+        if item.strip()
+    }
+    skip = slot_published(
+        load_videos(),
+        os.environ.get("TARGET_SLOT", ""),
+        formats=formats or None,
+    )
     print(f"skip={'true' if skip else 'false'}")
 
 
