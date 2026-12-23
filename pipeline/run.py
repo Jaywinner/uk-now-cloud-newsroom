@@ -151,6 +151,37 @@ FOREIGN_HOST_SUFFIXES = (
     ".qa",
     ".kw",
 )
+FOREIGN_SOURCE_NAMES = (
+    "hollywood reporter",
+    "variety",
+    "deadline",
+    "billboard",
+    "rolling stone",
+    "page six",
+    "tmz",
+    "entertainment weekly",
+)
+FOREIGN_HOSTS = (
+    "hollywoodreporter.com",
+    "variety.com",
+    "deadline.com",
+    "billboard.com",
+    "rollingstone.com",
+    "pagesix.com",
+    "tmz.com",
+    "ew.com",
+)
+
+
+def is_foreign_story(story):
+    source = str(story.get("source") or story.get("source_name") or "").lower()
+    if any(name in source for name in FOREIGN_SOURCE_NAMES):
+        return True
+    host = urlparse(str(story.get("url") or story.get("source_url") or "")).netloc.lower()
+    host = host.removeprefix("www.")
+    return any(host == blocked or host.endswith(f".{blocked}") for blocked in FOREIGN_HOSTS)
+
+
 ENGAGEMENT_TERMS = re.compile(
     r"\b(relegation|title|record|fury|warning|warns|survival|crisis|ban|fight|wins|beats|"
     r"hat-trick|crash|row|split|quit|resign|inflation|nhs|storm|strike|shortage|surge|"
@@ -417,6 +448,8 @@ def collect_trend_stories(trends, limit=8):
             if not url or url in seen:
                 continue
             seen.add(url)
+            if is_foreign_story({"source": item.get("source"), "url": url}):
+                continue
             try:
                 row = collect_article(
                     url,
@@ -2029,6 +2062,7 @@ def main():
                 continue
             existing_urls.add(str(row.get("url") or ""))
             stories.append(row)
+        stories = [story for story in stories if not is_foreign_story(story)]
         covered = load_covered_stories()
         stories, skipped = filter_covered_stories(stories, covered)
         stories = dedupe_stories(stories)

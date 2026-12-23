@@ -15,6 +15,7 @@ from pipeline.run import (
     editorial_mix,
     fallback_script,
     filter_covered_stories,
+    is_foreign_story,
     normalise_script,
     page_image,
     rank_stories,
@@ -489,6 +490,26 @@ class VerticalScriptTests(unittest.TestCase):
         self.assertEqual(len(selected), 8)
         self.assertLessEqual(
             sum(1 for story in selected if story["category"] == "Sport"), 2
+        )
+
+    def test_foreign_entertainment_is_rejected_by_source_and_host(self):
+        self.assertTrue(
+            is_foreign_story(
+                {
+                    "source": "The Hollywood Reporter",
+                    "url": "https://www.hollywoodreporter.com/movies/example",
+                }
+            )
+        )
+        self.assertTrue(
+            is_foreign_story(
+                {"source": "", "url": "https://variety.com/2026/film/example"}
+            )
+        )
+        self.assertFalse(
+            is_foreign_story(
+                {"source": "BBC News", "url": "https://www.bbc.co.uk/news/example"}
+            )
         )
 
     def test_foreign_sport_is_demoted_below_uk_stories(self):
