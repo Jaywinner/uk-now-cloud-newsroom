@@ -1,0 +1,30 @@
+name: Remove bad test videos
+
+on:
+  push:
+    paths:
+      - .github/cleanup-trigger
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install YouTube dependencies
+        run: pip install -r scripts/requirements-youtube.txt
+      - name: Delete the two bad test uploads
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_OAUTH_SCOPE: ${{ vars.YOUTUBE_OAUTH_SCOPE }}
+        run: |
+          python scripts/youtube_delete.py YgByvNZZNaU || true
+          python scripts/youtube_delete.py 4OCZMBedza8 || true
