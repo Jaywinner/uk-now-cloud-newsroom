@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-51345676917",
+    "title": "Prince Harry Signals UK Return in New Filing · Short · 23 December 2026, 13:49 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2026-12-23T13:49:37+00:00",
+    "youtube_url": "https://youtu.be/VDLV41KkXFY",
+    "youtube_id": "VDLV41KkXFY",
+    "youtube_title": "Prince Harry UK residence switch revealed | UK news explained | 23 December 2026, 13:49 UTC #Shorts",
+    "youtube_privacy": "public",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "",
+    "youtube_playlist_title": "",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-51345676917.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=51345676917"
+  },
+  {
     "id": "uk-now-landscape-51108628345",
     "title": "UK News: NHS Grampian abuse, supermarket veg row, and motorway chaos · Landscape · 22 December 2026, 17:10 UTC",
     "format": "landscape",
@@ -19,26 +40,5 @@
     "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-51108628345.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
     "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=51108628345"
-  },
-  {
-    "id": "uk-now-vertical-51108628345",
-    "title": "NHS staff abuse and supermarket veg row · Short · 22 December 2026, 17:10 UTC",
-    "format": "vertical",
-    "slot": "18",
-    "status": "pending",
-    "created_at": "2026-12-22T17:10:34+00:00",
-    "youtube_url": "https://youtu.be/6FpakCPsvNY",
-    "youtube_id": "6FpakCPsvNY",
-    "youtube_title": "UK News: NHS staff abuse, supermarket veg row, and motorway… | 22 December 2026, 17:10 UTC #Shorts",
-    "youtube_privacy": "public",
-    "youtube_thumbnail_url": "",
-    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLZwwszAwWrLU",
-    "youtube_playlist_title": "UK NOW Daily | 22 December 2026",
-    "youtube_series_playlist_url": "",
-    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
-    "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-51108628345.json",
-    "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=51108628345"
   }
 ]
