@@ -1,8 +1,5 @@
 name: UK NOW Daily Newsroom
 on:
-  push:
-    paths:
-      - .github/daily-trigger
   schedule:
     - cron: "0 3 * * *"
     - cron: "40 3 * * *"
@@ -113,8 +110,6 @@ jobs:
           slot="${{ inputs.scheduled_slot }}"
           if [ -n "$slot" ]; then
             edition_hour=$slot
-          elif [ "${{ github.event_name }}" = "push" ]; then
-            edition_hour=12
           elif [ "${{ github.event_name }}" = "schedule" ]; then
             # GitHub cron is best-effort and can arrive hours late. Use the
             # current UTC slot so a delayed run still produces the right edition.
@@ -128,7 +123,7 @@ jobs:
           else
             edition_hour=$hour
           fi
-          if [ -n "$slot" ] || [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ -n "$slot" ] || [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "$edition_hour" = "12" ]; then
               landscape=false
             else
