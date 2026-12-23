@@ -1,14 +1,14 @@
 [
   {
-    "id": "uk-now-landscape-51380276726",
-    "title": "UK NOW Daily News · Landscape · 23 December 2026, 16:34 UTC",
+    "id": "uk-now-landscape-51384223547",
+    "title": "UK News: Abuse victim's signal, stolen war medals and Christmas supermoon · Landscape · 23 December 2026, 17:14 UTC",
     "format": "landscape",
     "slot": "18",
     "status": "pending",
-    "created_at": "2026-12-23T16:34:50+00:00",
-    "youtube_url": "https://youtu.be/bLXH39JqiA4",
-    "youtube_id": "bLXH39JqiA4",
-    "youtube_title": "UK News Today: China accuses foreign forces of ‘exploiting’… | UK NOW | 23 December 2026, 16:34 UTC",
+    "created_at": "2026-12-23T17:14:31+00:00",
+    "youtube_url": "https://youtu.be/2lkrWyCxTYg",
+    "youtube_id": "2lkrWyCxTYg",
+    "youtube_title": "UK News: Abuse victim's signal, stolen war medals and… | UK NOW | 23 December 2026, 17:14 UTC",
     "youtube_privacy": "public",
     "youtube_thumbnail_url": "",
     "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLX4yMiiWVqUU",
@@ -16,20 +16,20 @@
     "youtube_series_playlist_url": "https://www.youtube.com/playlist?list=PLCC3kzRRaQ-Y",
     "youtube_shorts_playlist_url": "",
     "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-51380276726.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-51384223547.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=51380276726"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=51384223547"
   },
   {
-    "id": "uk-now-vertical-51380276726",
-    "title": "China accuses foreign forces of ‘exploiting’ Jimmy Lai case · Short · 23 December 2026, 16:34 UTC",
+    "id": "uk-now-vertical-51384223547",
+    "title": "Abuse victim's signal leads to jail · Short · 23 December 2026, 17:14 UTC",
     "format": "vertical",
     "slot": "18",
     "status": "pending",
-    "created_at": "2026-12-23T16:34:50+00:00",
-    "youtube_url": "https://youtu.be/FAsKse-yFpQ",
-    "youtube_id": "FAsKse-yFpQ",
-    "youtube_title": "China accuses foreign forces of ‘exploiting’ Jimmy Lai case | 23 December 2026, 16:34 UTC #Shorts",
+    "created_at": "2026-12-23T17:14:31+00:00",
+    "youtube_url": "https://youtu.be/sGq7oebr8V8",
+    "youtube_id": "sGq7oebr8V8",
+    "youtube_title": "UK News: Abuse victim's signal, stolen war medals and… | 23 December 2026, 17:14 UTC #Shorts",
     "youtube_privacy": "public",
     "youtube_thumbnail_url": "",
     "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLX4yMiiWVqUU",
@@ -37,8 +37,8 @@
     "youtube_series_playlist_url": "",
     "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
     "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-51380276726.json",
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-51384223547.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=51380276726"
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=51384223547"
   }
 ]
