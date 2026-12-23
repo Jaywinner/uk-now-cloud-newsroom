@@ -1,8 +1,5 @@
 name: UK NOW Daily Newsroom
 on:
-  push:
-    paths:
-      - .github/daily-trigger
   schedule:
     - cron: "0 3 * * *"
     - cron: "40 3 * * *"
