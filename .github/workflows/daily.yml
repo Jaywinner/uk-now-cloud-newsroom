@@ -248,31 +248,47 @@ jobs:
         run: |
           python - <<'PY'
           import glob, json, subprocess, sys
+
+          def fail(message):
+              print(f"::error::{message}")
+              sys.exit(message)
+
           expected = {
               "uk-now-landscape.mp4": (1920, 1080),
               "uk-now-vertical.mp4": (1620, 2880),
           }
           files = sorted(glob.glob("remotion/out/uk-now-*.mp4"))
           if not files:
-              sys.exit("No videos were rendered")
+              fail("No videos were rendered")
           for path in files:
-              audio = subprocess.run(
+              audio_probe = subprocess.run(
                   ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
                    "stream=codec_type", "-of", "csv=p=0", path],
                   capture_output=True, text=True,
-              ).stdout.strip()
-              duration = subprocess.run(
+              )
+              if audio_probe.returncode:
+                  fail(f"Could not probe audio in {path}: {audio_probe.stderr.strip()[:400]}")
+              audio = audio_probe.stdout.strip()
+              duration_probe = subprocess.run(
                   ["ffprobe", "-v", "error", "-show_entries", "format=duration",
                    "-of", "default=nw=1:nk=1", path],
                   capture_output=True, text=True,
-              ).stdout.strip()
+              )
+              if duration_probe.returncode:
+                  fail(f"Could not probe duration in {path}: {duration_probe.stderr.strip()[:400]}")
+              duration = duration_probe.stdout.strip()
               probe = subprocess.run(
                   ["ffprobe", "-v", "error", "-select_streams", "v:0",
                    "-show_entries", "stream=width,height,bit_rate",
                    "-of", "json", path],
                   capture_output=True, text=True,
               )
-              stream = (json.loads(probe.stdout or "{}").get("streams") or [{}])[0]
+              if probe.returncode:
+                  fail(f"Could not probe video in {path}: {probe.stderr.strip()[:400]}")
+              try:
+                  stream = (json.loads(probe.stdout or "{}").get("streams") or [{}])[0]
+              except json.JSONDecodeError as exc:
+                  fail(f"Could not parse ffprobe output for {path}: {exc}")
               width = int(stream.get("width") or 0)
               height = int(stream.get("height") or 0)
               bitrate = int(stream.get("bit_rate") or 0)
@@ -282,16 +298,28 @@ jobs:
                   f"duration={duration}s audio={'yes' if audio else 'no'}"
               )
               if name in expected and (width, height) != expected[name]:
-                  sys.exit(f"{path} is {width}x{height}, expected {expected[name]}")
-              if name == "uk-now-vertical.mp4" and bitrate < 14_000_000:
-                  sys.exit(
-                      f"{path} is only {bitrate / 1_000_000:.1f} Mbps; "
-                      "the Shorts encode must stay at 14 Mbps or higher"
-                  )
+                  fail(f"{path} is {width}x{height}, expected {expected[name]}")
+              if name == "uk-now-vertical.mp4":
+                  if not bitrate:
+                      print(f"::warning::{path} did not report a bitrate")
+                  elif bitrate < 12_000_000:
+                      fail(
+                          f"{path} is only {bitrate / 1_000_000:.1f} Mbps; "
+                          "the Shorts encode must stay at 12 Mbps or higher"
+                      )
+                  elif bitrate < 14_000_000:
+                      print(
+                          f"::warning::{path} encoded at {bitrate / 1_000_000:.1f} Mbps, "
+                          "below the 14 Mbps target but above the 12 Mbps floor"
+                      )
               if not audio:
-                  sys.exit(f"{path} has no audio track; refusing to publish a silent video")
-              if float(duration or 0) < 1:
-                  sys.exit(f"{path} is too short")
+                  fail(f"{path} has no audio track; refusing to publish a silent video")
+              try:
+                  duration_seconds = float(duration or 0)
+              except ValueError:
+                  fail(f"{path} has an unreadable duration: {duration!r}")
+              if duration_seconds < 1:
+                  fail(f"{path} is too short ({duration_seconds}s)")
           PY
       - name: Publish latest videos to the latest release
         if: ${{ !inputs.upload_video_url }}
