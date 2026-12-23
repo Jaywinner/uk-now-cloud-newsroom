@@ -171,15 +171,29 @@ FOREIGN_HOSTS = (
     "tmz.com",
     "ew.com",
 )
+FOREIGN_PATH_MARKERS = (
+    "/world/",
+    "/asia/",
+    "/africa/",
+    "/americas/",
+    "/middle-east/",
+    "/europe/",
+    "/us/",
+    "/canada/",
+    "/australia/",
+)
 
 
 def is_foreign_story(story):
     source = str(story.get("source") or story.get("source_name") or "").lower()
     if any(name in source for name in FOREIGN_SOURCE_NAMES):
         return True
-    host = urlparse(str(story.get("url") or story.get("source_url") or "")).netloc.lower()
-    host = host.removeprefix("www.")
-    return any(host == blocked or host.endswith(f".{blocked}") for blocked in FOREIGN_HOSTS)
+    parsed = urlparse(str(story.get("url") or story.get("source_url") or ""))
+    host = parsed.netloc.lower().removeprefix("www.")
+    if any(host == blocked or host.endswith(f".{blocked}") for blocked in FOREIGN_HOSTS):
+        return True
+    path = parsed.path.lower()
+    return any(marker in path for marker in FOREIGN_PATH_MARKERS)
 
 
 ENGAGEMENT_TERMS = re.compile(

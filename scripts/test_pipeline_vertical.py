@@ -506,6 +506,14 @@ class VerticalScriptTests(unittest.TestCase):
                 {"source": "", "url": "https://variety.com/2026/film/example"}
             )
         )
+        self.assertTrue(
+            is_foreign_story(
+                {
+                    "source": "The Times",
+                    "url": "https://www.thetimes.com/world/asia/example",
+                }
+            )
+        )
         self.assertFalse(
             is_foreign_story(
                 {"source": "BBC News", "url": "https://www.bbc.co.uk/news/example"}
