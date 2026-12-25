@@ -261,11 +261,20 @@ def subscriber_growth_scorecard(videos, min_videos=3, min_views=100):
         (
             row
             for row in topics
-            if row["sample_sufficient"] and row["name"] != "Other"
+            if row["sample_sufficient"]
+            and row["name"] != "Other"
+            and row["subscribers_gained"] > 0
         ),
         None,
     )
-    best_format = next((row for row in formats if row["sample_sufficient"]), None)
+    best_format = next(
+        (
+            row
+            for row in formats
+            if row["sample_sufficient"] and row["subscribers_gained"] > 0
+        ),
+        None,
+    )
     total_gained = sum(row["subscribers_gained"] for row in by_topic.values())
     return {
         "total_subscribers_gained": total_gained,
@@ -837,18 +846,18 @@ def build_recommendations(
     subscriber_growth = subscriber_growth or {}
     best_topic = subscriber_growth.get("best_topic") or {}
     best_format = subscriber_growth.get("best_format") or {}
-    if subscriber_growth.get("sample_sufficient") and best_topic:
+    if not subscriber_growth.get("total_subscribers_gained"):
+        recommendations.append(
+            "Views are not turning into subscribers in the measured sample. Every video "
+            "needs one concrete reason to follow, delivered after the payoff, plus one ask; "
+            "do not add repeated begging or a second competing call to action."
+        )
+    elif subscriber_growth.get("sample_sufficient") and best_topic:
         recommendations.append(
             f"Subscriber conversion is strongest on {best_topic['name']}: "
             f"{best_topic['conversion_per_1k']:.2f} subscribers per 1,000 views across "
             f"{best_topic['videos']} videos. Use it as the lead only when it is genuinely "
             "the strongest story, and place one subscription ask after the payoff."
-        )
-    elif not subscriber_growth.get("total_subscribers_gained"):
-        recommendations.append(
-            "Views are not turning into subscribers in the measured sample. Every video "
-            "needs one concrete reason to follow, delivered after the payoff, plus one ask; "
-            "do not add repeated begging or a second competing call to action."
         )
     if subscriber_growth.get("sample_sufficient") and best_format:
         recommendations.append(

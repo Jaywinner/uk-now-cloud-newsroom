@@ -193,6 +193,28 @@ class VideoTests(unittest.TestCase):
         self.assertEqual(scorecard["best_topic"]["conversion_per_1k"], 5.0)
         self.assertTrue(scorecard["sample_sufficient"])
 
+    def test_zero_conversion_is_reported_as_no_signal(self):
+        videos = [
+            {
+                "id": f"health-{index}",
+                "title": "NHS waiting lists rise",
+                "views": 500,
+                "duration_seconds": 400,
+                "format": "landscape",
+                "topic": "Health",
+                "analytics_7d": {
+                    "views": 500,
+                    "subscribersGained": 0,
+                    "subscribersLost": 0,
+                },
+            }
+            for index in range(3)
+        ]
+        scorecard = growth.subscriber_growth_scorecard(videos)
+        self.assertEqual(scorecard["total_subscribers_gained"], 0)
+        self.assertIsNone(scorecard["best_topic"])
+        self.assertFalse(scorecard["sample_sufficient"])
+
     def test_topic_inference_and_top_topics(self):
         videos = [
             {"title": "Arsenal beat Chelsea in title race", "views": 1000},
