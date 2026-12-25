@@ -350,6 +350,8 @@ function renderGrowth() {
   }
   const monetisation = growth.monetisation || {};
   const cohort = (growth.performance && growth.performance.recent_cohort) || {};
+  const subscriberGrowth = growth.subscriber_growth || (growth.insights && growth.insights.subscriber_growth) || {};
+  const bestSubscriberTopic = subscriberGrowth.best_topic || {};
   const progress = Math.round(Number(monetisation.progress || 0) * 100);
   const bestPath = monetisation.best_path === "shorts_views" ? "Shorts views" : "Watch hours";
   status.textContent = String(growth.status || "ready").replaceAll("_", " ");
@@ -359,6 +361,7 @@ function renderGrowth() {
     <div class="growth-metric"><span>Shorts views</span><strong>${esc(compactNumber(monetisation.shorts_views_90d))}</strong><small>target 10M / 90 days</small></div>
     <div class="growth-metric"><span>Best path</span><strong>${progress}%</strong><small>${esc(bestPath)}</small></div>
     <div class="growth-metric"><span>Recent 14-day</span><strong>${esc(compactNumber(cohort.average_views))}</strong><small>${esc(cohort.trend || "flat")} trend · ${esc(cohort.confidence || "low")} confidence · ${esc(compactNumber(cohort.videos))} videos</small></div>
+    <div class="growth-metric"><span>Subs / 1K views</span><strong>${esc(Number(bestSubscriberTopic.conversion_per_1k || 0).toFixed(2))}</strong><small>${esc(bestSubscriberTopic.name || "not enough data")}</small></div>
     <div class="growth-metric growth-progress"><span>Monetisation progress</span><strong>${progress}%</strong><div class="growth-progress-track"><span style="width:${Math.min(100, Math.max(0, progress))}%"></span></div></div>
   `;
   const recommendations = Array.isArray(growth.recommendations) ? growth.recommendations : [];

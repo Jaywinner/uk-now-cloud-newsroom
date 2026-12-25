@@ -11,6 +11,7 @@ from pipeline.run import (
     annotate_trend_matches,
     build_vertical,
     category_for,
+    collect_x_trend_stories,
     dedupe_stories,
     editorial_mix,
     fallback_script,
@@ -20,7 +21,73 @@ from pipeline.run import (
     page_image,
     rank_stories,
     story_engagement_score,
+    subscriber_outro,
 )
+
+
+class XTrendStoryTests(unittest.TestCase):
+    def test_x_trend_searches_news_and_keeps_a_uk_story(self):
+        candidate = {
+            "title": "NHS waiting lists fall in England",
+            "source": "BBC News",
+            "url": "https://example.test/nhs-waiting-lists",
+            "summary": "Waiting lists fell in England.",
+            "published_at": "2026-12-23T12:00:00+00:00",
+        }
+        with mock.patch(
+            "pipeline.run.collect_query", return_value=[candidate]
+        ) as query:
+            rows = collect_x_trend_stories(
+                [{"term": "NHS", "kind": "x_trend", "news": []}]
+            )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["trend_terms"], ["NHS"])
+        self.assertEqual(rows[0]["trend_score"], 10)
+        query.assert_called_once()
+
+    def test_x_trend_must_match_the_story_text(self):
+        candidate = {
+            "title": "Christmas Day one of the mildest on record",
+            "source": "Manchester Evening News",
+            "url": "https://example.test/weather",
+            "summary": "The Met Office said it was mild.",
+            "published_at": "2026-12-23T12:00:00+00:00",
+        }
+        with mock.patch("pipeline.run.collect_query", return_value=[candidate]):
+            rows = collect_x_trend_stories(
+                [{"term": "Yorkshire", "kind": "x_trend", "news": []}]
+            )
+        self.assertEqual(rows, [])
+
+    def test_multiple_x_trends_do_not_collide_on_the_query_result(self):
+        with mock.patch("pipeline.run.collect_query", return_value=[]) as query:
+            rows = collect_x_trend_stories(
+                [
+                    {"term": "NHS", "kind": "x_trend", "news": []},
+                    {"term": "Yorkshire", "kind": "x_trend", "news": []},
+                ]
+            )
+        self.assertEqual(rows, [])
+        self.assertEqual(query.call_count, 2)
+
+    def test_unrelated_x_trend_does_not_add_a_story(self):
+        with mock.patch("pipeline.run.collect_query", return_value=[]) as query:
+            rows = collect_x_trend_stories(
+                [{"term": "NFL", "kind": "x_trend", "news": []}]
+            )
+        self.assertEqual(rows, [])
+        query.assert_not_called()
+
+
+class SubscriberCopyTests(unittest.TestCase):
+    def test_landscape_outro_always_contains_one_subscribe_ask(self):
+        outro = subscriber_outro("That is your UK NOW briefing.")
+        self.assertIn("Subscribe to UK NOW for the daily UK briefing.", outro)
+        self.assertEqual(outro.count("Subscribe"), 1)
+
+    def test_existing_subscribe_outro_is_not_duplicated(self):
+        original = "That is your briefing. Subscribe to UK NOW for the daily UK briefing."
+        self.assertEqual(subscriber_outro(original), original)
 
 
 class VerticalTemplateLockTests(unittest.TestCase):

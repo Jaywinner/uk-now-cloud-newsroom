@@ -189,6 +189,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          TWITTER_BEARER_TOKEN: ${{ secrets.TWITTER_BEARER_TOKEN }}
+          TWITTER_TRENDS_WOEID: ${{ vars.TWITTER_TRENDS_WOEID }}
           UKNOW_FOCUS: ${{ inputs.focus }}
           UKNOW_RESEARCH_QUERY: ${{ inputs.research_query }}
           UKNOW_RESEARCH_URL: ${{ inputs.research_url }}

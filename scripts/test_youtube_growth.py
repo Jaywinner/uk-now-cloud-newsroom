@@ -153,6 +153,46 @@ class VideoTests(unittest.TestCase):
             " ".join(row["title"] for row in brief["performance"]["weakest_videos"]),
         )
 
+    def test_subscriber_scorecard_ranks_conversion_not_just_views(self):
+        videos = []
+        for index in range(3):
+            videos.append(
+                {
+                    "id": f"sport-{index}",
+                    "title": "Arsenal win the Premier League title race",
+                    "views": 1000,
+                    "duration_seconds": 45,
+                    "format": "short",
+                    "topic": "Sport",
+                    "analytics_7d": {
+                        "views": 1000,
+                        "subscribersGained": 5,
+                        "subscribersLost": 0,
+                    },
+                }
+            )
+        for index in range(3):
+            videos.append(
+                {
+                    "id": f"health-{index}",
+                    "title": "NHS waiting lists rise",
+                    "views": 3000,
+                    "duration_seconds": 400,
+                    "format": "landscape",
+                    "topic": "Health",
+                    "analytics_7d": {
+                        "views": 3000,
+                        "subscribersGained": 0,
+                        "subscribersLost": 0,
+                    },
+                }
+            )
+        scorecard = growth.subscriber_growth_scorecard(videos)
+        self.assertEqual(scorecard["total_subscribers_gained"], 15)
+        self.assertEqual(scorecard["best_topic"]["name"], "Sport")
+        self.assertEqual(scorecard["best_topic"]["conversion_per_1k"], 5.0)
+        self.assertTrue(scorecard["sample_sufficient"])
+
     def test_topic_inference_and_top_topics(self):
         videos = [
             {"title": "Arsenal beat Chelsea in title race", "views": 1000},
@@ -258,6 +298,11 @@ class BriefTests(unittest.TestCase):
         self.assertTrue(brief["promotion"]["channel_cta"])
         self.assertTrue(brief["promotion"]["pinned_comment"])
         self.assertIn("search_terms", brief["editorial_brief"])
+        self.assertEqual(
+            brief["editorial_brief"]["subscriber_strategy"]["primary_goal"],
+            "subscriber growth",
+        )
+        self.assertIn("subscriber_growth", brief)
 
     def test_recent_cohort_and_scorecard_use_publication_dates(self):
         now = datetime(2026, 12, 14, tzinfo=timezone.utc)

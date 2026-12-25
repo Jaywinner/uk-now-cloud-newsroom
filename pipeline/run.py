@@ -38,6 +38,11 @@ from trends import (  # noqa: E402
     match_stories,
     recommended_hashtags,
 )
+from twitter_trends import (  # noqa: E402
+    fetch_twitter_trends,
+    is_x_news_topic,
+    is_x_news_trend,
+)
 
 GOOGLE_NEWS_RSS = "https://news.google.com/rss/search?q={query}&hl=en-GB&gl=GB&ceid=GB:en"
 BING_NEWS_RSS = "https://www.bing.com/news/search?q={query}&format=rss&mkt=en-GB&setlang=en-gb"
@@ -483,6 +488,55 @@ def collect_trend_stories(trends, limit=8):
             rows.append(row)
             if len(rows) >= limit:
                 return rows
+    return rows
+
+
+def collect_x_trend_stories(x_trends, limit=4, max_terms=8):
+    """Find today's UK news for X topics that have real news coverage."""
+    rows = []
+    seen = set()
+    today = uk_today()
+    queried = 0
+    for trend in x_trends or []:
+        term = str(trend.get("term") or "").strip()
+        if not term or not is_x_news_topic(term):
+            continue
+        if queried >= max_terms:
+            break
+        queried += 1
+        try:
+            results = collect_query(term, today.isoformat(), today.isoformat())
+        except Exception as ex:
+            print("X trend news search skipped:", type(ex).__name__)
+            continue
+        for candidate in results[:3]:
+            url = str(candidate.get("url") or "").strip()
+            if not url or url in seen or is_foreign_story(candidate):
+                continue
+            evidence = {
+                "term": term,
+                "news": [
+                    {
+                        "title": candidate.get("title") or "",
+                        "source": candidate.get("source") or "",
+                    }
+                ],
+            }
+            if not is_uk_relevant(evidence) or not is_news_trend(evidence):
+                continue
+            if not match_stories(
+                [candidate], [{"term": term, "kind": "x_trend", "news": []}]
+            ):
+                continue
+            seen.add(url)
+            candidate["trend_terms"] = [term]
+            candidate["trend_term"] = term
+            candidate["trend_score"] = 10
+            candidate["category"] = category_for(candidate)
+            rows.append(candidate)
+            break
+        if len(rows) >= limit:
+            break
     return rows
 
 
@@ -1112,6 +1166,18 @@ def compact_short_row(story):
     }
 
 
+def subscriber_outro(text, research=False):
+    outro = as_text(text)
+    if "subscribe" in outro.lower():
+        return outro
+    cta = (
+        "Subscribe to UK NOW for the daily research briefing."
+        if research
+        else "Subscribe to UK NOW for the daily UK briefing."
+    )
+    return f"{outro.rstrip()} {cta}".strip() if outro else cta
+
+
 def normalise_script(script, stories, research=False, specific=False):
     if not isinstance(script, dict):
         raise RuntimeError("Gemini did not return a JSON object")
@@ -1380,11 +1446,14 @@ def normalise_script(script, stories, research=False, specific=False):
         "thumbnail_badge": as_text(script.get("thumbnail_badge"))
         or (first.get("category") or "UK NOW")[:18],
         "stories": story_rows,
-        "outro": as_text(script.get("outro"))
-        or (
-            "That is your research briefing. Check the original sources before sharing."
-            if research
-            else "That is your UK NOW briefing."
+        "outro": subscriber_outro(
+            script.get("outro")
+            or (
+                "That is your research briefing. Check the original sources before sharing."
+                if research
+                else "That is your UK NOW briefing."
+            ),
+            research=research,
         ),
         "short_title": short_title,
         "short_youtube_title": short_youtube_title,
@@ -1459,9 +1528,11 @@ def fallback_script(stories, focus="", research=False, specific=False):
         "thumbnail_badge": top_category[:18],
         "stories": [story_row(s) for s in selected],
         "outro": (
-            "That is your research briefing. Check the original sources before sharing."
+            "That is your research briefing. Check the original sources before sharing. "
+            "Subscribe to UK NOW for the daily research briefing."
             if research
-            else "That is your UK NOW briefing. Check the original sources before sharing."
+            else "That is your UK NOW briefing. Check the original sources before sharing. "
+            "Subscribe to UK NOW for the daily UK briefing."
         ),
         "short_title": top,
         "short_youtube_title": "",
@@ -1558,7 +1629,7 @@ def gemini_script(
             + "\n"
         )
     trend_block = (
-        "\nCurrent UK search demand (Google Trends, use only where it genuinely fits a story):\n"
+        "\nCurrent UK search demand (Google Trends + X Trends UK, use only where it genuinely fits a story):\n"
         + "\n".join(f"- {term}" for term in trend_terms)
         + "\n"
         if trend_terms
@@ -1609,6 +1680,25 @@ def gemini_script(
                 + "\n".join(f"- {lesson}" for lesson in lessons[:4])
                 + "\n"
             )
+        strategy = brief.get("subscriber_strategy") or {}
+        subscriber_growth = growth_brief.get("subscriber_growth") or {}
+        best_subscriber_topic = (subscriber_growth.get("best_topic") or {}).get("name", "")
+        subscriber_block = (
+            "\nSubscriber-growth objective (primary goal):\n"
+            "- The channel needs subscribers, not only one-off views. Every video must earn a follow.\n"
+            f"- Give one concrete reason to subscribe: {strategy.get('reason') or 'one clear UK briefing every day, with the context that makes the headline make sense.'}\n"
+            "- Deliver the reason and one ask after the payoff. Do not repeat the request throughout the video.\n"
+            "- When it is genuinely the strongest story, prefer a lead with a clear next step or unresolved consequence; that gives viewers a reason to return tomorrow.\n"
+            "- Frame the close as a daily habit: what UK NOW will follow next, not a generic sign-off.\n"
+            f"- Landscape outro: 15-25 seconds, include the exact line \"{strategy.get('cta') or 'Subscribe to UK NOW for the daily UK briefing.'}\" and end on the strongest unresolved question.\n"
+            f"- Short outro: keep the exact follow line \"{strategy.get('short_cta') or 'Follow UK NOW for the daily UK briefings.'}\" after the comment question.\n"
+            + (
+                f"- Subscriber conversion is strongest on {best_subscriber_topic}. Use it as the lead only when it is genuinely the strongest UK story; never force the topic.\n"
+                if best_subscriber_topic
+                else "- There is not enough subscriber-conversion data yet. Keep the UK-news-first mix and test the hook and the single subscription ask.\n"
+            )
+            + "- Never trade accuracy for a subscribe ask. No fake urgency, no 'smash that button', no multiple competing calls to action.\n"
+        )
         growth_block = (
             "\nGrowth-agent brief from recent YouTube performance:\n"
             f"- Priority topics: {priorities or 'UK news, politics, economy, health, local and sport when relevant'}.\n"
@@ -1630,6 +1720,7 @@ def gemini_script(
             "- Do not sacrifice accuracy for a hook. Never invent stakes, conflict or quotes.\n"
             + trend_line
             + lesson_block
+            + subscriber_block
         )
     clip_count = 1 if specific else min(3, len(selected))
     if research:
@@ -1668,6 +1759,7 @@ thumbnail_badge: 1-3 words, max 18 characters, e.g. "TITLE RACE", "RELEGATION", 
 short_intro: 10-16 words (4-6 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident. Do not repeat the same fact in consecutive sentences.
 short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 9-12 seconds each (22-32 words). Use the stories with the highest engagement_score in the supplied list, strongest first; do not choose a lower-scoring story when a higher-scoring one fits the Short. Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
 short_outro: 7-11 words (3-4 seconds), ask one specific comment question and include the exact follow line "Follow UK NOW for the daily UK briefings." No false urgency. If possible, loop back to the opening hook.
+outro: 15-25 seconds for the landscape bulletin. Give one concrete reason to subscribe, include the exact line "Subscribe to UK NOW for the daily UK briefing.", and end on the strongest unresolved question or consequence. Do not use a generic sign-off or repeat the subscribe ask.
 comment_question: one specific question, max 90 characters, that is easy to answer and invites a real opinion or prediction. Lead with the consequence or priority angle for UK news; when sport is the story, a team/player/result angle is fine. It must be answerable from the selected stories; never introduce a topic, policy, number or event that is not in them. Do not ask "What do you think?".
 {trend_block}{growth_block}
 Editorial standards:
@@ -2019,12 +2111,14 @@ def main():
     research = bool(research_url or research_query or selected_research)
     specific = bool(research_url) and not selected_research
 
-    trends = fetch_trends(limit=20)
+    google_trends = fetch_trends(limit=20)
+    x_trends = fetch_twitter_trends(limit=50)
     growth_brief = load_growth_brief()
     cached_trend_brief = growth_brief.get("trend_brief") or {}
-    if not trends:
-        trends = list(cached_trend_brief.get("queries") or [])
-    trend_brief = build_trend_brief(trends)
+    if not google_trends:
+        google_trends = list(cached_trend_brief.get("queries") or [])
+    trends = [*google_trends, *x_trends]
+    trend_brief = build_trend_brief(google_trends, x_trends=x_trends)
     trend_terms = list(
         dict.fromkeys(
             [
@@ -2045,7 +2139,8 @@ def main():
     )[:20]
     print(
         "Growth signals:",
-        f"trends={len(trends)}",
+        f"google_trends={len(google_trends)}",
+        f"x_trends={len(x_trends)}",
         f"trend_terms={len(trend_terms)}",
         f"brief={'yes' if growth_brief else 'no'}",
     )
@@ -2071,7 +2166,7 @@ def main():
     else:
         stories = collect()
         existing_urls = {str(story.get("url") or "") for story in stories}
-        for row in collect_trend_stories(trends):
+        for row in [*collect_trend_stories(trends), *collect_x_trend_stories(x_trends)]:
             if str(row.get("url") or "") in existing_urls:
                 continue
             existing_urls.add(str(row.get("url") or ""))

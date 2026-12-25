@@ -114,6 +114,47 @@ class TrendMatchingTests(unittest.TestCase):
         self.assertEqual(brief["status"], "unavailable")
         self.assertEqual(brief["recommended_search_terms"], [])
 
+    def test_brief_uses_matched_x_trends_as_search_demand(self):
+        x_trends = [
+            {
+                "term": "Al Carns",
+                "traffic_value": 12000,
+                "traffic": "12,000",
+                "published_at": "2026-12-23T12:00:00+00:00",
+                "news": [],
+                "kind": "x_trend",
+                "source": "X Trends UK",
+            }
+        ]
+        stories = [
+            {
+                "id": "al-carns",
+                "title": "Al Carns has war medals stolen",
+                "summary": "The former defence minister reported the theft.",
+            }
+        ]
+        brief = trends.build_trend_brief([], stories, x_trends=x_trends)
+        self.assertEqual(brief["source"], "Google Trends RSS + X Trends UK")
+        self.assertEqual(brief["x_trends_count"], 1)
+        self.assertIn("Al Carns", brief["recommended_search_terms"])
+        self.assertIn("#AlCarns", brief["recommended_hashtags"])
+
+    def test_unmatched_x_trends_do_not_enter_search_terms(self):
+        x_trends = [
+            {
+                "term": "NFL",
+                "traffic_value": 90000,
+                "news": [],
+                "kind": "x_trend",
+                "source": "X Trends UK",
+            }
+        ]
+        brief = trends.build_trend_brief(
+            [], [{"id": "story", "title": "NHS waiting lists fall", "summary": ""}],
+            x_trends=x_trends,
+        )
+        self.assertNotIn("NFL", brief["recommended_search_terms"])
+
 
 if __name__ == "__main__":
     unittest.main()

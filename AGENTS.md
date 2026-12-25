@@ -217,23 +217,30 @@ python scripts/generate_narration.py
   language, recency and current Google Trends demand, and caps sport at two
   stories in the editorial mix. Foreign sports sources and sports without a
   UK team are demoted, and Shorts include at most one sport clip. `scripts/trends.py` owns the public Google
-  Trends GB RSS reader and needs no API key. It filters foreign and
-  entertainment trends, matches remaining trends to today's stories, and
-  returns only matched terms for titles, descriptions, tags and hashtags. The
-  pipeline fetches trends again at production time, adds today's UK trend-linked
-  news articles, and boosts matching stories. Keep the ranking conservative: a
-  sport story must still be current and consequential, never invented or forced,
-  and sport is one category rather than the default lead. Never keyword-stuff or
-  attach a trend that does not describe the story.
+  Trends GB RSS reader and needs no API key. `scripts/twitter_trends.py` adds
+  X/Twitter UK trends: it uses the official X API v2 trends endpoint when
+  `TWITTER_BEARER_TOKEN` is configured and otherwise reads the public Trends24
+  UK fallback, so the feature degrades cleanly without a token. Both readers
+  filter foreign and entertainment trends, match remaining trends to today's
+  stories, and return only matched terms for titles, descriptions, tags and
+  hashtags. The pipeline fetches trends again at production time, adds today's
+  UK trend-linked news articles, and boosts matching stories. Keep the ranking
+  conservative: a sport story must still be current and consequential, never
+  invented or forced, and sport is one category rather than the default lead.
+  Never keyword-stuff or attach a trend that does not describe the story.
 - `scripts/youtube_growth.py` is the daily growth agent. It reads channel and
   video statistics from the Data API, optionally reads watch time and Shorts
   views from YouTube Analytics, and writes `frontend/data/youtube-performance.json`
   for the dashboard plus `frontend/data/growth-brief.json` for the pipeline.
   The brief drives priority topics, hook/thumbnail/title formulas, the
   comment-question style and rankable search terms in `gemini_script`. It also
-  carries the current `trend_brief` from Google Trends GB, with separate
-  `static_search_terms` and matched `trend_hashtags` so unrelated trends are not
-  copied into every upload. It carries `upload_policy` (public, notify subscribers,
+  carries the current `trend_brief` from Google Trends GB plus X/Twitter UK,
+  with separate `static_search_terms` and matched `trend_hashtags` so unrelated
+  trends are not copied into every upload. Subscriber growth is the primary
+  editorial goal: the agent computes a subscriber-conversion scorecard by topic
+  and format, adds a `subscriber_strategy` to the brief, and the prompt requires
+  one reason to follow and one ask after the payoff. It carries `upload_policy`
+  (public, notify subscribers,
   United Kingdom location,
   category and language), `discovery` terms and `promotion` copy. The uploader
   reads the same brief, so growth policy controls the next upload. The agent

@@ -39,6 +39,8 @@ jobs:
           YOUTUBE_CHANNEL_URL: ${{ vars.YOUTUBE_CHANNEL_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          TWITTER_BEARER_TOKEN: ${{ secrets.TWITTER_BEARER_TOKEN }}
+          TWITTER_TRENDS_WOEID: ${{ vars.TWITTER_TRENDS_WOEID }}
         run: python scripts/youtube_growth.py
       - name: Analyse comments and reply
         continue-on-error: true

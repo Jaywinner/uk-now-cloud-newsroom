@@ -705,6 +705,9 @@ def first_comment_text(script, fmt, promotion=None):
     cta = str(promotion.get("channel_cta") or promotion.get("pinned_comment") or "").strip()
     if not cta:
         cta = "Follow UK NOW for the daily UK briefings."
+    reason = str(promotion.get("subscriber_reason") or "").strip()
+    if reason and reason.lower() not in cta.lower():
+        cta = f"{cta} {reason}"
     return f"{question}\n\n{cta}"
 
 

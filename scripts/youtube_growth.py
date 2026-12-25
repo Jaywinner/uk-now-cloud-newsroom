@@ -15,8 +15,10 @@ from datetime import datetime, timedelta, timezone
 
 try:
     from trends import build_trend_brief, fetch_trends
+    from twitter_trends import fetch_twitter_trends
 except ImportError:  # when imported as scripts.youtube_growth
     from scripts.trends import build_trend_brief, fetch_trends
+    from scripts.twitter_trends import fetch_twitter_trends
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "frontend" / "data"
@@ -212,6 +214,67 @@ def top_topics(videos, limit=5):
         reverse=True,
     )
     return rows[:limit]
+
+
+def subscriber_growth_scorecard(videos, min_videos=3, min_views=100):
+    """Rank topics and formats by subscriber conversion, not just reach."""
+    by_topic = {}
+    by_format = {}
+    for video in videos:
+        metrics = video_metrics(video, "analytics_7d")
+        if "views" not in (video.get("analytics_7d") or {}):
+            continue
+        topic = video.get("topic") or infer_topic(video.get("title"))
+        fmt = video.get("format") or classify_format(video.get("duration_seconds", 0))
+        for target, key in ((by_topic, topic), (by_format, fmt)):
+            row = target.setdefault(
+                key,
+                {"name": key, "videos": 0, "views": 0, "subscribers_gained": 0},
+            )
+            row["videos"] += 1
+            row["views"] += metrics["comparison_views"]
+            row["subscribers_gained"] += metrics["subscribers_gained"]
+    def ranked(rows):
+        values = []
+        for row in rows.values():
+            row["conversion_per_1k"] = round(
+                row["subscribers_gained"] / max(1, row["views"]) * 1000, 2
+            )
+            row["sample_sufficient"] = (
+                row["videos"] >= min_videos and row["views"] >= min_views
+            )
+            values.append(row)
+        values.sort(
+            key=lambda row: (
+                row["sample_sufficient"],
+                row["conversion_per_1k"],
+                row["subscribers_gained"],
+                row["views"],
+            ),
+            reverse=True,
+        )
+        return values
+
+    topics = ranked(by_topic)
+    formats = ranked(by_format)
+    best_topic = next(
+        (
+            row
+            for row in topics
+            if row["sample_sufficient"] and row["name"] != "Other"
+        ),
+        None,
+    )
+    best_format = next((row for row in formats if row["sample_sufficient"]), None)
+    total_gained = sum(row["subscribers_gained"] for row in by_topic.values())
+    return {
+        "total_subscribers_gained": total_gained,
+        "by_topic": topics,
+        "by_format": formats,
+        "best_topic": best_topic,
+        "best_format": best_format,
+        "sample_sufficient": bool(best_topic or best_format),
+    }
 
 
 def format_mix(videos):
@@ -668,7 +731,11 @@ def build_discovery(topics, videos, trend_brief=None):
 
 def build_promotion():
     return {
-        "channel_cta": "Subscribe to UK NOW for a UK news briefing every day.",
+        "channel_cta": "Subscribe to UK NOW for the daily UK briefing.",
+        "subscriber_reason": (
+            "One clear UK briefing every day, with the context that makes the headline make sense."
+        ),
+        "short_cta": "Follow UK NOW for the daily UK briefings.",
         "description_intro": (
             "UK NOW explains the UK stories that matter, with clear context and original narration."
         ),
@@ -733,7 +800,9 @@ def monetisation_progress(subscribers, watch_hours, shorts_views_90d):
     }
 
 
-def build_recommendations(progress, videos, top, analytics_available=True, cohort=None):
+def build_recommendations(
+    progress, videos, top, analytics_available=True, cohort=None, subscriber_growth=None
+):
     recommendations = []
     cohort = cohort or {}
     shorts = [video for video in videos if (video.get("format") or "landscape") == "short"]
@@ -764,6 +833,28 @@ def build_recommendations(progress, videos, top, analytics_available=True, cohor
         recommendations.append(
             "Comments are under-used. End every Short with one binary prediction question "
             "and pin the same question in the first comment."
+        )
+    subscriber_growth = subscriber_growth or {}
+    best_topic = subscriber_growth.get("best_topic") or {}
+    best_format = subscriber_growth.get("best_format") or {}
+    if subscriber_growth.get("sample_sufficient") and best_topic:
+        recommendations.append(
+            f"Subscriber conversion is strongest on {best_topic['name']}: "
+            f"{best_topic['conversion_per_1k']:.2f} subscribers per 1,000 views across "
+            f"{best_topic['videos']} videos. Use it as the lead only when it is genuinely "
+            "the strongest story, and place one subscription ask after the payoff."
+        )
+    elif not subscriber_growth.get("total_subscribers_gained"):
+        recommendations.append(
+            "Views are not turning into subscribers in the measured sample. Every video "
+            "needs one concrete reason to follow, delivered after the payoff, plus one ask; "
+            "do not add repeated begging or a second competing call to action."
+        )
+    if subscriber_growth.get("sample_sufficient") and best_format:
+        recommendations.append(
+            f"Subscriber conversion is strongest in {best_format['name']} "
+            f"({best_format['conversion_per_1k']:.2f} per 1,000 views). Use that format "
+            "as the discovery engine and point it to the daily briefing."
         )
     if progress["paths"]["watch_hours"]["progress"] < progress["paths"]["shorts_views"]["progress"]:
         recommendations.append(
@@ -920,12 +1011,14 @@ def build_growth_brief(
     recent = recent_videos(videos, now, days=cohort["window_days"])
     recent_topics = top_topics(recent) if cohort["confidence"] != "low" else topics
     ranked_recent = sorted(recent, key=video_score, reverse=True)
+    subscriber_growth = subscriber_growth_scorecard(videos)
     recommendations = build_recommendations(
         progress,
         videos,
         topics,
         analytics_available=bool(analytics.get("available")),
         cohort=cohort,
+        subscriber_growth=subscriber_growth,
     )
     priority = ["UK News"]
     for row in recent_topics:
@@ -935,6 +1028,13 @@ def build_growth_brief(
         priority.append(topic)
         if len(priority) >= 4:
             break
+    best_subscriber_topic = (subscriber_growth.get("best_topic") or {}).get("name")
+    if (
+        best_subscriber_topic
+        and best_subscriber_topic not in {"Other", "Sport", "UK News"}
+        and best_subscriber_topic not in priority
+    ):
+        priority.insert(1, best_subscriber_topic)
     for topic in ("Sport", "Politics", "Economy", "Health", "Local"):
         if len(priority) >= 5:
             break
@@ -945,7 +1045,10 @@ def build_growth_brief(
         row for row in cohort.get("top_topics") or [] if row.get("name") != "Other"
     ]
     editorial_brief = {
-        "focus": "UK-news-first with sport as one part of the mix and a strong comment prompt",
+        "focus": (
+            "UK-news-first with subscriber growth as the primary goal, sport as one part "
+            "of the mix and a strong comment prompt"
+        ),
         "priority_topics": priority[:5],
         "search_terms": discovery["search_terms"][:10],
         "trend_queries": [
@@ -1002,6 +1105,26 @@ def build_growth_brief(
             "Sport-only framing of unrelated news",
         ],
         "performance_lessons": performance_lessons,
+        "subscriber_strategy": {
+            "primary_goal": "subscriber growth",
+            "reason": (
+                "One clear UK briefing every day, with the context that makes the "
+                "headline make sense."
+            ),
+            "cta": "Subscribe to UK NOW for the daily UK briefing.",
+            "short_cta": "Follow UK NOW for the daily UK briefings.",
+            "rule": (
+                "Earn the subscription after the payoff: give one concrete reason to "
+                "follow, make one ask, and do not repeat the request throughout the video."
+            ),
+            "content_rule": (
+                "Prefer a lead with a clear next step or unresolved consequence when it "
+                "is genuinely the strongest story; it gives viewers a reason to return."
+            ),
+            "best_topic": best_subscriber_topic or "",
+            "best_format": (subscriber_growth.get("best_format") or {}).get("name", ""),
+            "sample_sufficient": subscriber_growth.get("sample_sufficient", False),
+        },
     }
     return {
         "generated_at": now.isoformat(),
@@ -1026,9 +1149,11 @@ def build_growth_brief(
         },
         "insights": {
             "top_topics": topics,
+            "subscriber_growth": subscriber_growth,
             "analytics_available": bool(analytics.get("available")),
             "analytics_error": analytics.get("error", ""),
         },
+        "subscriber_growth": subscriber_growth,
         "recommendations": recommendations,
         "editorial_brief": editorial_brief,
         "upload_policy": build_upload_policy(),
@@ -1329,9 +1454,10 @@ def baseline_brief(status, error="", trend_brief=None):
 
 def main():
     trends = fetch_trends(limit=20)
-    trend_brief = build_trend_brief(trends)
+    x_trends = fetch_twitter_trends(limit=50)
+    trend_brief = build_trend_brief(trends, x_trends=x_trends)
     print(
-        f"Google Trends: {len(trends)} queries, "
+        f"Trends: {len(trends)} Google queries, {len(x_trends)} X topics, "
         f"{len(trend_brief.get('recommended_search_terms') or [])} recommended terms"
     )
     missing = [

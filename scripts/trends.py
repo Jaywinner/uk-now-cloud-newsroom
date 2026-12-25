@@ -229,7 +229,10 @@ def match_stories(stories, trends, limit=12):
         matched = []
         for trend in trends:
             term = clean(trend.get("term"))
-            if not term or not is_uk_relevant(trend) or not is_news_trend(trend):
+            is_x_trend = trend.get("kind") == "x_trend"
+            if not term or (
+                not is_x_trend and (not is_uk_relevant(trend) or not is_news_trend(trend))
+            ):
                 continue
             score = 0
             if term.lower() in text.lower():
@@ -291,8 +294,9 @@ def recommended_hashtags(terms, limit=5):
     return tags[:limit]
 
 
-def build_trend_brief(trends, stories=None, now=None):
+def build_trend_brief(trends, stories=None, now=None, x_trends=None):
     now = now or datetime.now(timezone.utc)
+    x_trends = list(x_trends or [])
     queries = []
     for trend in trends[:20]:
         queries.append(
@@ -304,14 +308,27 @@ def build_trend_brief(trends, stories=None, now=None):
                 "news": list(trend.get("news") or [])[:3],
             }
         )
-    matches = match_stories(stories or [], trends)
-    terms = recommended_search_terms(trends, matches)
+    x_queries = [
+        {
+            "term": clean(trend.get("term")),
+            "traffic": trend.get("traffic", ""),
+            "traffic_value": int(trend.get("traffic_value") or 0),
+            "published_at": trend.get("published_at", ""),
+        }
+        for trend in x_trends[:30]
+    ]
+    combined = [*trends, *x_trends]
+    matches = match_stories(stories or [], combined)
+    terms = recommended_search_terms(combined, matches)
+    has_x = bool(x_trends)
     return {
         "generated_at": now.isoformat(),
         "region": "GB",
-        "source": "Google Trends RSS",
-        "status": "ok" if trends else "unavailable",
+        "source": "Google Trends RSS + X Trends UK" if has_x else "Google Trends RSS",
+        "status": "ok" if combined else "unavailable",
         "queries": queries,
+        "x_queries": x_queries,
+        "x_trends_count": len(x_queries),
         "news_queries": [
             query
             for query in queries
@@ -323,6 +340,7 @@ def build_trend_brief(trends, stories=None, now=None):
         "guidance": (
             "Use a trend term only when it accurately describes the story. Put it "
             "naturally in the title, description and tags. Never keyword-stuff or "
-            "attach unrelated trending terms."
+            "attach unrelated trending terms. X trends are search-demand signals, "
+            "not a licence to invent a story."
         ),
     }
