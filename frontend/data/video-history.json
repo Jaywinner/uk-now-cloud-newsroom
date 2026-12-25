@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-51766154575",
+    "title": "UK news: DWP 2027 benefit rates and top headlines · Short · 25 December 2026, 10:01 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2026-12-25T10:01:06+00:00",
+    "youtube_url": "https://youtu.be/iXA9Yuw0rB8",
+    "youtube_id": "iXA9Yuw0rB8",
+    "youtube_title": "UK news today: DWP 2027 pension rates, flu cases and England… | 25 December 2026, 10:01 UTC #Shorts",
+    "youtube_privacy": "public",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLP15eupGcooY",
+    "youtube_playlist_title": "UK NOW Daily | 25 December 2026",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-51766154575.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-vertical-51766154575.mp4"
+  },
+  {
     "id": "uk-now-landscape-51736121798",
     "title": "UK Weather Forecast: Met Office Warns Cold Snap to Follow Warm Spell · Landscape · 25 December 2026, 06:24 UTC",
     "format": "landscape",
