@@ -303,6 +303,10 @@ function renderChannelReport() {
   const weak = (performance.weakest_videos || []).slice(0, 2);
   const intervention = report.human_intervention || [];
   const needs = comments.needs_human || [];
+  const trendBrief = (state.growth && state.growth.trend_brief) || {};
+  const trendTerms = Array.isArray(trendBrief.recommended_search_terms)
+    ? trendBrief.recommended_search_terms
+    : [];
   const videoCards = (rows, label) => {
     if (!rows.length) return `<p class="growth-empty">No ${label} data yet.</p>`;
     return rows
@@ -322,6 +326,11 @@ function renderChannelReport() {
     <div class="growth-report-block ${intervention.length ? "is-action" : ""}">
       <h3>${intervention.length ? "Action needed" : "Channel report"}</h3>
       ${intervention.length ? `<ul>${intervention.slice(0, 5).map((item) => `<li>${esc(item)}</li>`).join("")}</ul>` : `<p>No human intervention needed.</p>`}
+    </div>
+    <div class="growth-report-block">
+      <h3>Search demand</h3>
+      <p>${esc(String(trendBrief.x_trends_count || 0))} X/Twitter UK topics · ${esc(String(trendTerms.length))} matched search terms</p>
+      ${trendTerms.length ? `<p>${trendTerms.slice(0, 4).map((term) => `<span class="pill">${esc(term)}</span>`).join(" ")}</p>` : ""}
     </div>
     <div class="growth-report-block"><h3>Why it worked</h3>${videoCards(best, "best-video")}</div>
     <div class="growth-report-block"><h3>Why it underperformed</h3>${videoCards(weak, "weak-video")}</div>
