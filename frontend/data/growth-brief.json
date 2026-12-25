@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-25T00:31:31.400876+00:00",
+  "generated_at": "2026-12-25T23:36:51.001974+00:00",
   "status": "ok",
   "error": "",
   "channel": {
     "id": "UCus55O2Fh6OaOPJyFk3HavA",
     "title": "UK NOW",
     "subscribers": 5,
-    "views": 3297,
-    "videos": 76,
+    "views": 3421,
+    "videos": 82,
     "uploads_playlist": "UUus55O2Fh6OaOPJyFk3HavA"
   },
   "monetisation": {
     "subscribers": 5,
-    "watch_hours_12m": 9.5,
-    "shorts_views_90d": 2560,
+    "watch_hours_12m": 9.9,
+    "shorts_views_90d": 2632,
     "thresholds": {
       "subscribers": 1000,
       "watch_hours_12m": 4000,
@@ -22,10 +22,10 @@
     "paths": {
       "watch_hours": {
         "label": "1,000 subscribers + 4,000 public watch hours (12 months)",
-        "progress": 0.0024,
+        "progress": 0.0025,
         "gap": {
           "subscribers": 995,
-          "watch_hours": 3990.5
+          "watch_hours": 3990.1
         }
       },
       "shorts_views": {
@@ -33,129 +33,35 @@
         "progress": 0.0003,
         "gap": {
           "subscribers": 995,
-          "shorts_views": 9997440
+          "shorts_views": 9997368
         }
       }
     },
     "best_path": "watch_hours",
-    "progress": 0.0024,
+    "progress": 0.0025,
     "eligible": false
   },
   "performance": {
     "videos_checked": 50,
     "best_videos": [
       {
-        "id": "1mggl8Brzsg",
-        "title": "UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC #Shorts",
-        "published_at": "2026-12-17T09:05:38Z",
-        "views": 984,
-        "likes": 1,
-        "comments": 0,
-        "duration_seconds": 61,
-        "format": "short",
-        "topic": "Weather",
-        "url": "https://youtu.be/1mggl8Brzsg",
-        "analytics_7d": {},
-        "analytics_28d": {
-          "window_days": 28,
-          "views": 984,
-          "estimatedMinutesWatched": 36.0,
-          "averageViewDuration": 18.0,
-          "averageViewPercentage": 30.329999999999995,
-          "likes": 1,
-          "comments": 0,
-          "shares": 0,
-          "subscribersGained": 0,
-          "subscribersLost": 0
-        },
-        "diagnosis": {
-          "why": [
-            "views reached 984, well above the 12 median"
-          ],
-          "try": [
-            "tighten the Short to 40-55 seconds"
-          ],
-          "metrics": {
-            "views": 984,
-            "retention": 30.3,
-            "engagement_rate": 0.001,
-            "average_view_duration": 18.0,
-            "watch_minutes": 36.0,
-            "subscribers_gained": 0,
-            "subscriber_conversion_per_1k": 0.0
-          }
-        }
-      },
-      {
-        "id": "gW9qUbyddAw",
-        "title": "UK news today: TV licence fee cut for millions explained | 16 December 2026, 13:43 UTC #Shorts",
-        "published_at": "2026-12-17T09:06:30Z",
-        "views": 240,
-        "likes": 0,
-        "comments": 1,
-        "duration_seconds": 54,
-        "format": "short",
-        "topic": "Other",
-        "url": "https://youtu.be/gW9qUbyddAw",
-        "analytics_7d": {},
-        "analytics_28d": {
-          "window_days": 28,
-          "views": 240,
-          "estimatedMinutesWatched": 9.0,
-          "averageViewDuration": 17.0,
-          "averageViewPercentage": 32.23,
-          "likes": 0,
-          "comments": 1,
-          "shares": 0,
-          "subscribersGained": 0,
-          "subscribersLost": 0
-        },
-        "diagnosis": {
-          "why": [
-            "retention held at 32% against a 28% median",
-            "views reached 240, well above the 12 median"
-          ],
-          "try": [],
-          "metrics": {
-            "views": 240,
-            "retention": 32.2,
-            "engagement_rate": 0.0042,
-            "average_view_duration": 17.0,
-            "watch_minutes": 9.0,
-            "subscribers_gained": 0,
-            "subscriber_conversion_per_1k": 0.0
-          }
-        }
-      },
-      {
         "id": "9qOoACERRRI",
         "title": "UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC #Shorts",
         "published_at": "2026-12-19T08:39:37Z",
-        "views": 152,
+        "views": 156,
         "likes": 1,
         "comments": 1,
         "duration_seconds": 56,
         "format": "short",
         "topic": "Other",
         "url": "https://youtu.be/9qOoACERRRI",
-        "analytics_7d": {
-          "window_days": 5.7,
-          "views": 147,
-          "estimatedMinutesWatched": 95.0,
-          "averageViewDuration": 116.0,
-          "averageViewPercentage": 208.49,
-          "subscribersGained": 0,
-          "subscribersLost": 0,
-          "likes": 1,
-          "comments": 1,
-          "shares": 1
-        },
+        "analytics_7d": {},
         "analytics_28d": {
           "window_days": 28,
-          "views": 147,
+          "views": 148,
           "estimatedMinutesWatched": 95.0,
-          "averageViewDuration": 116.0,
-          "averageViewPercentage": 208.49,
+          "averageViewDuration": 114.0,
+          "averageViewPercentage": 204.24,
           "likes": 1,
           "comments": 1,
           "shares": 1,
@@ -164,15 +70,15 @@
         },
         "diagnosis": {
           "why": [
-            "retention held at 208% against a 28% median",
-            "views reached 147, well above the 12 median"
+            "retention held at 204% against a 26% median",
+            "views reached 148, well above the 14 median"
           ],
           "try": [],
           "metrics": {
-            "views": 147,
-            "retention": 208.5,
-            "engagement_rate": 0.0132,
-            "average_view_duration": 116.0,
+            "views": 148,
+            "retention": 204.2,
+            "engagement_rate": 0.0128,
+            "average_view_duration": 114.0,
             "watch_minutes": 95.0,
             "subscribers_gained": 0,
             "subscriber_conversion_per_1k": 0.0
@@ -183,31 +89,20 @@
         "id": "W679R039iRg",
         "title": "UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, 08:39 UTC",
         "published_at": "2026-12-19T08:39:39Z",
-        "views": 135,
+        "views": 141,
         "likes": 0,
         "comments": 0,
         "duration_seconds": 394,
         "format": "landscape",
         "topic": "Other",
         "url": "https://youtu.be/W679R039iRg",
-        "analytics_7d": {
-          "window_days": 5.7,
-          "views": 124,
-          "estimatedMinutesWatched": 53.0,
-          "averageViewDuration": 58.0,
-          "averageViewPercentage": 14.74,
-          "subscribersGained": 0,
-          "subscribersLost": 0,
-          "likes": 0,
-          "comments": 1,
-          "shares": 1
-        },
+        "analytics_7d": {},
         "analytics_28d": {
           "window_days": 28,
-          "views": 124,
-          "estimatedMinutesWatched": 53.0,
-          "averageViewDuration": 58.0,
-          "averageViewPercentage": 14.74,
+          "views": 132,
+          "estimatedMinutesWatched": 56.0,
+          "averageViewDuration": 59.0,
+          "averageViewPercentage": 15.22,
           "likes": 0,
           "comments": 1,
           "shares": 1,
@@ -216,18 +111,18 @@
         },
         "diagnosis": {
           "why": [
-            "retention fell to 15% against a 28% median",
-            "views reached 124, well above the 12 median"
+            "retention fell to 15% against a 26% median",
+            "views reached 132, well above the 14 median"
           ],
           "try": [
             "cut the slow setup and pay off the opening promise sooner"
           ],
           "metrics": {
-            "views": 124,
-            "retention": 14.7,
+            "views": 132,
+            "retention": 15.2,
             "engagement_rate": 0.0,
-            "average_view_duration": 58.0,
-            "watch_minutes": 53.0,
+            "average_view_duration": 59.0,
+            "watch_minutes": 56.0,
             "subscribers_gained": 0,
             "subscriber_conversion_per_1k": 0.0
           }
@@ -245,11 +140,11 @@
         "topic": "Health",
         "url": "https://youtu.be/Qw2IcouOa_A",
         "analytics_7d": {
-          "window_days": 3.8,
-          "views": 86,
-          "estimatedMinutesWatched": 52.0,
-          "averageViewDuration": 71.0,
-          "averageViewPercentage": 19.51,
+          "window_days": 4.8,
+          "views": 84,
+          "estimatedMinutesWatched": 50.0,
+          "averageViewDuration": 72.0,
+          "averageViewPercentage": 19.75,
           "subscribersGained": 0,
           "subscribersLost": 0,
           "likes": 1,
@@ -258,10 +153,10 @@
         },
         "analytics_28d": {
           "window_days": 28,
-          "views": 101,
-          "estimatedMinutesWatched": 71.0,
-          "averageViewDuration": 75.0,
-          "averageViewPercentage": 20.73,
+          "views": 99,
+          "estimatedMinutesWatched": 69.0,
+          "averageViewDuration": 76.0,
+          "averageViewPercentage": 20.91,
           "likes": 1,
           "comments": 0,
           "shares": 1,
@@ -270,18 +165,123 @@
         },
         "diagnosis": {
           "why": [
-            "retention fell to 21% against a 28% median",
-            "views reached 101, well above the 12 median"
+            "retention fell to 21% against a 26% median",
+            "views reached 99, well above the 14 median"
           ],
           "try": [
             "cut the slow setup and pay off the opening promise sooner"
           ],
           "metrics": {
-            "views": 101,
-            "retention": 20.7,
+            "views": 99,
+            "retention": 20.9,
             "engagement_rate": 0.0096,
-            "average_view_duration": 75.0,
-            "watch_minutes": 71.0,
+            "average_view_duration": 76.0,
+            "watch_minutes": 69.0,
+            "subscribers_gained": 0,
+            "subscriber_conversion_per_1k": 0.0
+          }
+        }
+      },
+      {
+        "id": "VDHe-HsDBFk",
+        "title": "Carrier flight deck drone launch: Royal Navy fires attack… | 19 December 2026, 19:29 UTC #Shorts",
+        "published_at": "2026-12-19T19:30:03Z",
+        "views": 88,
+        "likes": 1,
+        "comments": 0,
+        "duration_seconds": 46,
+        "format": "short",
+        "topic": "Other",
+        "url": "https://youtu.be/VDHe-HsDBFk",
+        "analytics_7d": {
+          "window_days": 6.2,
+          "views": 88,
+          "estimatedMinutesWatched": 9.0,
+          "averageViewDuration": 12.0,
+          "averageViewPercentage": 27.62,
+          "subscribersGained": 0,
+          "subscribersLost": 0,
+          "likes": 1,
+          "comments": 0,
+          "shares": 0
+        },
+        "analytics_28d": {
+          "window_days": 28,
+          "views": 88,
+          "estimatedMinutesWatched": 9.0,
+          "averageViewDuration": 12.0,
+          "averageViewPercentage": 27.62,
+          "likes": 1,
+          "comments": 0,
+          "shares": 0,
+          "subscribersGained": 0,
+          "subscribersLost": 0
+        },
+        "diagnosis": {
+          "why": [
+            "views reached 88, well above the 14 median"
+          ],
+          "try": [],
+          "metrics": {
+            "views": 88,
+            "retention": 27.6,
+            "engagement_rate": 0.0114,
+            "average_view_duration": 12.0,
+            "watch_minutes": 9.0,
+            "subscribers_gained": 0,
+            "subscriber_conversion_per_1k": 0.0
+          }
+        }
+      },
+      {
+        "id": "Z4yUSyThnqA",
+        "title": "UK news: M5 crash leaves two dead in Somerset as travel… | UK NOW | 22 December 2026, 04:12 UTC",
+        "published_at": "2026-12-22T04:13:39Z",
+        "views": 113,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 428,
+        "format": "landscape",
+        "topic": "Other",
+        "url": "https://youtu.be/Z4yUSyThnqA",
+        "analytics_7d": {
+          "window_days": 3.8,
+          "views": 73,
+          "estimatedMinutesWatched": 26.0,
+          "averageViewDuration": 32.0,
+          "averageViewPercentage": 7.7,
+          "subscribersGained": 0,
+          "subscribersLost": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        },
+        "analytics_28d": {
+          "window_days": 28,
+          "views": 81,
+          "estimatedMinutesWatched": 29.0,
+          "averageViewDuration": 31.0,
+          "averageViewPercentage": 7.48,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "subscribersGained": 0,
+          "subscribersLost": 0
+        },
+        "diagnosis": {
+          "why": [
+            "retention fell to 8% against a 26% median",
+            "views reached 81, well above the 14 median"
+          ],
+          "try": [
+            "cut the slow setup and pay off the opening promise sooner"
+          ],
+          "metrics": {
+            "views": 81,
+            "retention": 7.5,
+            "engagement_rate": 0.0,
+            "average_view_duration": 31.0,
+            "watch_minutes": 29.0,
             "subscribers_gained": 0,
             "subscriber_conversion_per_1k": 0.0
           }
@@ -289,6 +289,37 @@
       }
     ],
     "weakest_videos": [
+      {
+        "id": "Ov1qdV28JVE",
+        "title": "UK news: Murder inquiry in Birmingham as King Charles issues… | 25 December 2026, 16:38 UTC #Shorts",
+        "published_at": "2026-12-25T16:39:18Z",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 43,
+        "format": "short",
+        "topic": "Other",
+        "url": "https://youtu.be/Ov1qdV28JVE",
+        "analytics_7d": {},
+        "analytics_28d": {},
+        "diagnosis": {
+          "why": [
+            "no meaningful views were recorded in the analytics window"
+          ],
+          "try": [
+            "check the title, thumbnail and first two seconds before changing the format"
+          ],
+          "metrics": {
+            "views": 0,
+            "retention": 0.0,
+            "engagement_rate": 0.0,
+            "average_view_duration": 0.0,
+            "watch_minutes": 0.0,
+            "subscribers_gained": 0,
+            "subscriber_conversion_per_1k": 0.0
+          }
+        }
+      },
       {
         "id": "V3RFwgEdTB8",
         "title": "King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC #Shorts",
@@ -301,7 +332,7 @@
         "topic": "Other",
         "url": "https://youtu.be/V3RFwgEdTB8",
         "analytics_7d": {
-          "window_days": 3.8,
+          "window_days": 4.8,
           "views": 0,
           "estimatedMinutesWatched": 0.0,
           "averageViewDuration": 0.0,
@@ -315,7 +346,7 @@
         "analytics_28d": {},
         "diagnosis": {
           "why": [
-            "views reached 1, below the 12 median"
+            "views reached 1, below the 14 median"
           ],
           "try": [],
           "metrics": {
@@ -341,7 +372,7 @@
         "topic": "Other",
         "url": "https://youtu.be/OrdJV9tE2QU",
         "analytics_7d": {
-          "window_days": 3.8,
+          "window_days": 4.7,
           "views": 0,
           "estimatedMinutesWatched": 0.0,
           "averageViewDuration": 0.0,
@@ -355,7 +386,7 @@
         "analytics_28d": {},
         "diagnosis": {
           "why": [
-            "views reached 1, below the 12 median"
+            "views reached 1, below the 14 median"
           ],
           "try": [],
           "metrics": {
@@ -368,74 +399,34 @@
             "subscriber_conversion_per_1k": 0.0
           }
         }
-      },
-      {
-        "id": "PN7-hpHaEqE",
-        "title": "UK politics: Why Britain is blocking the UN Secretary… | 21 December 2026, 13:39 UTC #Shorts",
-        "published_at": "2026-12-21T13:39:31Z",
-        "views": 2,
-        "likes": 0,
-        "comments": 0,
-        "duration_seconds": 49,
-        "format": "short",
-        "topic": "Politics",
-        "url": "https://youtu.be/PN7-hpHaEqE",
-        "analytics_7d": {
-          "window_days": 3.5,
-          "views": 2,
-          "estimatedMinutesWatched": 0.0,
-          "averageViewDuration": 21.0,
-          "averageViewPercentage": 43.47,
-          "subscribersGained": 0,
-          "subscribersLost": 0,
-          "likes": 0,
-          "comments": 0,
-          "shares": 0
-        },
-        "analytics_28d": {},
-        "diagnosis": {
-          "why": [
-            "views reached 2, below the 12 median"
-          ],
-          "try": [],
-          "metrics": {
-            "views": 2,
-            "retention": 0.0,
-            "engagement_rate": 0.0,
-            "average_view_duration": 0.0,
-            "watch_minutes": 0.0,
-            "subscribers_gained": 0,
-            "subscriber_conversion_per_1k": 0.0
-          }
-        }
       }
     ],
     "performance_lessons": [
-      "“UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC ” worked because views reached 984, well above the 12 median.",
-      "“UK news today: TV licence fee cut for millions explained | 16 December 2026, 13:43 UTC #Sh” worked because retention held at 32% against a 28% median.",
-      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 12 median.",
-      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 12 median."
+      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 204% against a 26% median.",
+      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 26% median.",
+      "“UK news: Murder inquiry in Birmingham as King Charles issues… | 25 December 2026, 16:38 UT” underperformed because no meaningful views were recorded in the analytics window.",
+      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median."
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 1796,
-        "watch_minutes": 112.0
+        "views": 1813,
+        "watch_minutes": 114.0
       },
       {
         "source": "YT_SEARCH",
-        "views": 999,
-        "watch_minutes": 261.0
+        "views": 1072,
+        "watch_minutes": 274.0
       },
       {
         "source": "SUBSCRIBER",
-        "views": 137,
-        "watch_minutes": 28.0
+        "views": 150,
+        "watch_minutes": 30.0
       },
       {
         "source": "EXT_URL",
-        "views": 122,
-        "watch_minutes": 63.0
+        "views": 137,
+        "watch_minutes": 69.0
       },
       {
         "source": "YT_CHANNEL",
@@ -444,12 +435,12 @@
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 46,
-        "watch_minutes": 63.0
+        "views": 48,
+        "watch_minutes": 67.0
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 20,
+        "views": 21,
         "watch_minutes": 3.0
       },
       {
@@ -459,7 +450,7 @@
       },
       {
         "source": "NO_LINK_OTHER",
-        "views": 9,
+        "views": 10,
         "watch_minutes": 2.0
       },
       {
@@ -469,64 +460,64 @@
       }
     ],
     "format_mix": {
-      "short": 31,
-      "landscape": 19
+      "short": 32,
+      "landscape": 18
     },
-    "average_views": 49.7,
+    "average_views": 26.7,
     "recent_cohort": {
       "window_days": 14,
       "videos": 50,
       "basis": "mixed",
       "sample_sufficient": false,
       "confidence": "low",
-      "average_views": 46.3,
-      "median_views": 12.5,
+      "average_views": 24.2,
+      "median_views": 13.0,
       "previous_videos": 0,
       "previous_average_views": 0,
       "trend": "flat",
-      "average_retention": 23.7,
+      "average_retention": 25.7,
       "subscribers_gained": 0,
       "subscribers_lost": 0,
       "top_topics": [
         {
-          "name": "Weather",
-          "videos": 4,
-          "views": 1026,
-          "engagement": 0.001,
-          "retention": 125.9,
-          "average_views": 256.5,
-          "average_engagement": 0.0003,
-          "average_retention": 31.5
-        },
-        {
           "name": "Other",
-          "videos": 32,
-          "views": 1056,
-          "engagement": 0.05100000000000001,
-          "retention": 600.7,
-          "average_views": 33.0,
-          "average_engagement": 0.0016,
-          "average_retention": 18.8
+          "videos": 31,
+          "views": 880,
+          "engagement": 0.046400000000000004,
+          "retention": 481.3,
+          "average_views": 28.4,
+          "average_engagement": 0.0015,
+          "average_retention": 15.5
         },
         {
           "name": "Health",
           "videos": 5,
-          "views": 115,
+          "views": 122,
           "engagement": 0.0096,
-          "retention": 48.9,
-          "average_views": 23.0,
+          "retention": 49.2,
+          "average_views": 24.4,
           "average_engagement": 0.0019,
           "average_retention": 9.8
         },
         {
           "name": "Politics",
           "videos": 4,
-          "views": 74,
+          "views": 82,
           "engagement": 0.0,
-          "retention": 106.4,
-          "average_views": 18.5,
+          "retention": 105.2,
+          "average_views": 20.5,
           "average_engagement": 0.0,
-          "average_retention": 26.6
+          "average_retention": 26.3
+        },
+        {
+          "name": "Weather",
+          "videos": 5,
+          "views": 75,
+          "engagement": 0.0,
+          "retention": 131.60000000000002,
+          "average_views": 15.0,
+          "average_engagement": 0.0,
+          "average_retention": 26.3
         },
         {
           "name": "Economy",
@@ -541,65 +532,65 @@
         {
           "name": "Sport",
           "videos": 4,
-          "views": 30,
+          "views": 39,
           "engagement": 0.0,
           "retention": 46.8,
-          "average_views": 7.5,
+          "average_views": 9.8,
           "average_engagement": 0.0,
           "average_retention": 11.7
         }
       ],
       "formats": [
         {
-          "name": "short",
-          "videos": 31,
-          "views": 1861,
-          "engagement": 0.05200000000000001,
-          "retention": 818.1999999999999,
-          "average_views": 60.0,
-          "average_engagement": 0.0017,
-          "average_retention": 26.4
+          "name": "landscape",
+          "videos": 18,
+          "views": 485,
+          "engagement": 0.0096,
+          "retention": 99.0,
+          "average_views": 26.9,
+          "average_engagement": 0.0005,
+          "average_retention": 5.5
         },
         {
-          "name": "landscape",
-          "videos": 19,
-          "views": 453,
-          "engagement": 0.0096,
-          "retention": 110.50000000000001,
-          "average_views": 23.8,
-          "average_engagement": 0.0005,
-          "average_retention": 5.8
+          "name": "short",
+          "videos": 32,
+          "views": 726,
+          "engagement": 0.046400000000000004,
+          "retention": 715.1000000000001,
+          "average_views": 22.7,
+          "average_engagement": 0.0015,
+          "average_retention": 22.3
         }
       ],
       "title_patterns": [
         {
           "pattern": "number",
           "videos": 49,
-          "average_views": 47.0
+          "average_views": 24.4
         },
         {
           "pattern": "colon",
           "videos": 49,
-          "average_views": 47.0
+          "average_views": 24.4
         }
       ]
     },
     "video_scorecard": [
       {
-        "id": "9S-_jnWAWww",
-        "title": "UK news: Premier League mansion sale and NHS winter flu… | 24 December 2026, 16:28 UTC #Shorts",
-        "published_at": "2026-12-24T16:28:47Z",
+        "id": "Ov1qdV28JVE",
+        "title": "UK news: Murder inquiry in Birmingham as King Charles issues… | 25 December 2026, 16:38 UTC #Shorts",
+        "published_at": "2026-12-25T16:39:18Z",
         "age_days": 0.3,
         "format": "short",
-        "topic": "Sport",
+        "topic": "Other",
         "grade": "weak",
-        "views_per_day": 2.0,
-        "views": 2,
+        "views_per_day": 0.0,
+        "views": 0,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 2,
+        "comparison_views": 0,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -608,20 +599,20 @@
         "subscriber_conversion_per_1k": 0.0
       },
       {
-        "id": "OGqbpBJiS8Y",
-        "title": "UK news: £2.5bn London climate cost, £30bn takeover and NHS… | UK NOW | 24 December 2026, 16:28 UTC",
-        "published_at": "2026-12-24T16:28:47Z",
+        "id": "eE_TeXRtx-I",
+        "title": "UK news today: Murder investigation launched, record warm… | UK NOW | 25 December 2026, 16:38 UTC",
+        "published_at": "2026-12-25T16:39:09Z",
         "age_days": 0.3,
         "format": "landscape",
-        "topic": "Health",
+        "topic": "Other",
         "grade": "weak",
-        "views_per_day": 4.0,
-        "views": 4,
+        "views_per_day": 5.0,
+        "views": 5,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 4,
+        "comparison_views": 5,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -630,9 +621,9 @@
         "subscriber_conversion_per_1k": 0.0
       },
       {
-        "id": "n2ZFq__MWt0",
-        "title": "UK news: Economists warn of biggest real wage drop since Liz… | 24 December 2026, 09:58 UTC #Shorts",
-        "published_at": "2026-12-24T09:59:02Z",
+        "id": "iXA9Yuw0rB8",
+        "title": "UK news today: DWP 2027 pension rates, flu cases and England… | 25 December 2026, 10:01 UTC #Shorts",
+        "published_at": "2026-12-25T10:01:41Z",
         "age_days": 0.6,
         "format": "short",
         "topic": "Other",
@@ -652,20 +643,130 @@
         "subscriber_conversion_per_1k": 0.0
       },
       {
-        "id": "IXJSnRJ_rvo",
-        "title": "UK news: Drone restrictions declared over 150 defence sites… | UK NOW | 24 December 2026, 06:26 UTC",
-        "published_at": "2026-12-24T06:26:42Z",
-        "age_days": 0.8,
+        "id": "srFgbTuzXUs",
+        "title": "UK weather forecast: Met Office warns of wintry showers… | UK NOW | 25 December 2026, 06:24 UTC",
+        "published_at": "2026-12-25T06:24:56Z",
+        "age_days": 0.7,
         "format": "landscape",
-        "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 18.0,
-        "views": 18,
+        "topic": "Weather",
+        "grade": "weak",
+        "views_per_day": 2.0,
+        "views": 2,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 18,
+        "comparison_views": 2,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "8oMBo5YEriI",
+        "title": "UK weather forecast: Met Office warns of cold snap after… | 25 December 2026, 06:24 UTC #Shorts",
+        "published_at": "2026-12-25T06:24:49Z",
+        "age_days": 0.7,
+        "format": "short",
+        "topic": "Weather",
+        "grade": "steady",
+        "views_per_day": 19.0,
+        "views": 19,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 19,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "9S-_jnWAWww",
+        "title": "UK news: Premier League mansion sale and NHS winter flu… | 24 December 2026, 16:28 UTC #Shorts",
+        "published_at": "2026-12-24T16:28:47Z",
+        "age_days": 1.3,
+        "format": "short",
+        "topic": "Sport",
+        "grade": "steady",
+        "views_per_day": 6.2,
+        "views": 8,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 8,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "OGqbpBJiS8Y",
+        "title": "UK news: £2.5bn London climate cost, £30bn takeover and NHS… | UK NOW | 24 December 2026, 16:28 UTC",
+        "published_at": "2026-12-24T16:28:47Z",
+        "age_days": 1.3,
+        "format": "landscape",
+        "topic": "Health",
+        "grade": "steady",
+        "views_per_day": 6.2,
+        "views": 8,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 8,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "n2ZFq__MWt0",
+        "title": "UK news: Economists warn of biggest real wage drop since Liz… | 24 December 2026, 09:58 UTC #Shorts",
+        "published_at": "2026-12-24T09:59:02Z",
+        "age_days": 1.6,
+        "format": "short",
+        "topic": "Other",
+        "grade": "steady",
+        "views_per_day": 9.6,
+        "views": 15,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 15,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "IXJSnRJ_rvo",
+        "title": "UK news: Drone restrictions declared over 150 defence sites… | UK NOW | 24 December 2026, 06:26 UTC",
+        "published_at": "2026-12-24T06:26:42Z",
+        "age_days": 1.7,
+        "format": "landscape",
+        "topic": "Other",
+        "grade": "strong",
+        "views_per_day": 12.8,
+        "views": 22,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 22,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -677,17 +778,17 @@
         "id": "hNaoEzLItHg",
         "title": "Asda Tesco Christmas opening hours and UK drone ban explained | 24 December 2026, 06:26 UTC #Shorts",
         "published_at": "2026-12-24T06:26:26Z",
-        "age_days": 0.8,
+        "age_days": 1.7,
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 23.0,
-        "views": 23,
+        "views_per_day": 14.6,
+        "views": 25,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 23,
+        "comparison_views": 25,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -699,20 +800,20 @@
         "id": "2lkrWyCxTYg",
         "title": "UK News: Abuse victim's signal, stolen war medals and… | UK NOW | 23 December 2026, 17:14 UTC",
         "published_at": "2026-12-23T17:14:57Z",
-        "age_days": 1.3,
+        "age_days": 2.3,
         "format": "landscape",
         "topic": "Other",
         "grade": "steady",
-        "views_per_day": 9.2,
-        "views": 12,
+        "views_per_day": 6.2,
+        "views": 14,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 0,
-        "comparison_views": 12,
-        "watch_minutes": 0.0,
-        "average_view_duration": 0.0,
-        "average_view_percentage": 0.0,
+        "analytics_views": 10,
+        "comparison_views": 10,
+        "watch_minutes": 1.0,
+        "average_view_duration": 16.0,
+        "average_view_percentage": 4.8,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -721,20 +822,20 @@
         "id": "sGq7oebr8V8",
         "title": "UK News: Abuse victim's signal, stolen war medals and… | 23 December 2026, 17:14 UTC #Shorts",
         "published_at": "2026-12-23T17:14:53Z",
-        "age_days": 1.3,
+        "age_days": 2.3,
         "format": "short",
         "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 7.7,
-        "views": 10,
+        "grade": "strong",
+        "views_per_day": 5.3,
+        "views": 12,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 0,
-        "comparison_views": 10,
+        "analytics_views": 5,
+        "comparison_views": 5,
         "watch_minutes": 0.0,
-        "average_view_duration": 0.0,
-        "average_view_percentage": 0.0,
+        "average_view_duration": 21.0,
+        "average_view_percentage": 57.4,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -743,20 +844,20 @@
         "id": "VDLV41KkXFY",
         "title": "Prince Harry UK residence switch revealed | UK news explained | 23 December 2026, 13:49 UTC #Shorts",
         "published_at": "2026-12-23T13:50:06Z",
-        "age_days": 1.4,
+        "age_days": 2.4,
         "format": "short",
         "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 11.1,
+        "grade": "strong",
+        "views_per_day": 6.6,
         "views": 16,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 0,
-        "comparison_views": 16,
-        "watch_minutes": 0.0,
-        "average_view_duration": 0.0,
-        "average_view_percentage": 0.0,
+        "analytics_views": 14,
+        "comparison_views": 14,
+        "watch_minutes": 3.0,
+        "average_view_duration": 26.0,
+        "average_view_percentage": 50.5,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -765,20 +866,20 @@
         "id": "gJuuohx4N70",
         "title": "Record Christmas heat and science sector fears | UK NOW #Shorts",
         "published_at": "2026-12-22T18:51:59Z",
-        "age_days": 2.2,
+        "age_days": 3.2,
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 7.2,
+        "views_per_day": 5.0,
         "views": 16,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 11,
-        "comparison_views": 11,
-        "watch_minutes": 2.0,
-        "average_view_duration": 22.0,
-        "average_view_percentage": 47.9,
+        "analytics_views": 17,
+        "comparison_views": 17,
+        "watch_minutes": 3.0,
+        "average_view_duration": 24.0,
+        "average_view_percentage": 50.0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -787,11 +888,11 @@
         "id": "aaRaGnn6U4k",
         "title": "UK News: NHS Grampian abuse, supermarket veg row, and… | UK NOW | 22 December 2026, 17:10 UTC",
         "published_at": "2026-12-22T17:11:01Z",
-        "age_days": 2.3,
+        "age_days": 3.3,
         "format": "landscape",
         "topic": "Health",
         "grade": "weak",
-        "views_per_day": 1.7,
+        "views_per_day": 1.2,
         "views": 4,
         "likes": 0,
         "comments": 0,
@@ -809,17 +910,17 @@
         "id": "6FpakCPsvNY",
         "title": "UK News: NHS staff abuse, supermarket veg row, and motorway… | 22 December 2026, 17:10 UTC #Shorts",
         "published_at": "2026-12-22T17:10:59Z",
-        "age_days": 2.3,
+        "age_days": 3.3,
         "format": "short",
         "topic": "Health",
         "grade": "steady",
-        "views_per_day": 6.5,
+        "views_per_day": 4.6,
         "views": 15,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 11,
-        "comparison_views": 11,
+        "analytics_views": 16,
+        "comparison_views": 16,
         "watch_minutes": 0.0,
         "average_view_duration": 13.0,
         "average_view_percentage": 23.7,
@@ -831,20 +932,20 @@
         "id": "-i63OAk2KaY",
         "title": "UK Winter Weather Charts Snow Alert and HMRC Breach | UK NOW | 22 December 2026, 10:03 UTC #Shorts",
         "published_at": "2026-12-22T10:04:27Z",
-        "age_days": 2.6,
+        "age_days": 3.6,
         "format": "short",
         "topic": "Weather",
         "grade": "strong",
-        "views_per_day": 15.0,
+        "views_per_day": 10.9,
         "views": 39,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 27,
-        "comparison_views": 27,
-        "watch_minutes": 3.0,
-        "average_view_duration": 17.0,
-        "average_view_percentage": 36.5,
+        "analytics_views": 37,
+        "comparison_views": 37,
+        "watch_minutes": 4.0,
+        "average_view_duration": 15.0,
+        "average_view_percentage": 32.2,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -853,20 +954,20 @@
         "id": "guT5GFsQfto",
         "title": "UK News: Met Office Christmas heat warning and science… | 22 December 2026, 06:00 UTC #Shorts",
         "published_at": "2026-12-22T06:01:54Z",
-        "age_days": 2.8,
+        "age_days": 3.7,
         "format": "short",
         "topic": "Weather",
         "grade": "strong",
-        "views_per_day": 3.6,
+        "views_per_day": 2.7,
         "views": 10,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 5,
-        "comparison_views": 5,
-        "watch_minutes": 0.0,
-        "average_view_duration": 32.0,
-        "average_view_percentage": 67.4,
+        "analytics_views": 7,
+        "comparison_views": 7,
+        "watch_minutes": 1.0,
+        "average_view_duration": 37.0,
+        "average_view_percentage": 77.4,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -875,11 +976,11 @@
         "id": "Wr0EY5pDX4M",
         "title": "UK News: Met Office Christmas heat warning and science… | UK NOW | 22 December 2026, 06:00 UTC",
         "published_at": "2026-12-22T06:01:28Z",
-        "age_days": 2.8,
+        "age_days": 3.7,
         "format": "landscape",
         "topic": "Weather",
         "grade": "steady",
-        "views_per_day": 4.0,
+        "views_per_day": 2.9,
         "views": 11,
         "likes": 0,
         "comments": 0,
@@ -897,11 +998,11 @@
         "id": "nVLbiKl78r8",
         "title": "UK sport: Man City financial appeal ends as Premier League… | 22 December 2026, 05:19 UTC #Shorts",
         "published_at": "2026-12-22T05:20:47Z",
-        "age_days": 2.8,
+        "age_days": 3.8,
         "format": "short",
         "topic": "Sport",
-        "grade": "steady",
-        "views_per_day": 3.6,
+        "grade": "weak",
+        "views_per_day": 2.7,
         "views": 10,
         "likes": 0,
         "comments": 0,
@@ -914,116 +1015,6 @@
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "xqXso6k7VoE",
-        "title": "UK news: Life sentence in Joanne Young case and Man City… | UK NOW | 22 December 2026, 05:19 UTC",
-        "published_at": "2026-12-22T05:20:33Z",
-        "age_days": 2.8,
-        "format": "landscape",
-        "topic": "Sport",
-        "grade": "weak",
-        "views_per_day": 1.4,
-        "views": 4,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 5,
-        "comparison_views": 5,
-        "watch_minutes": 0.0,
-        "average_view_duration": 0.0,
-        "average_view_percentage": 0.0,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "pSx0ps048BE",
-        "title": "UK news: Fatal M5 crash, Darts prodigy win and dementia jab… | 22 December 2026, 04:48 UTC #Shorts",
-        "published_at": "2026-12-22T04:49:05Z",
-        "age_days": 2.8,
-        "format": "short",
-        "topic": "Sport",
-        "grade": "steady",
-        "views_per_day": 8.5,
-        "views": 24,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 18,
-        "comparison_views": 18,
-        "watch_minutes": 1.0,
-        "average_view_duration": 12.0,
-        "average_view_percentage": 25.7,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "oqiCINBtGCQ",
-        "title": "UK news today: Dementia jab breakthrough, M5 motorway crash… | UK NOW | 22 December 2026, 04:48 UTC",
-        "published_at": "2026-12-22T04:49:04Z",
-        "age_days": 2.8,
-        "format": "landscape",
-        "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 5.0,
-        "views": 14,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 11,
-        "comparison_views": 11,
-        "watch_minutes": 2.0,
-        "average_view_duration": 30.0,
-        "average_view_percentage": 8.3,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "xC0guFRlQrg",
-        "title": "UK news: M5 crash leaves two dead in Somerset | 22 December 2026, 04:12 UTC #Shorts",
-        "published_at": "2026-12-22T04:13:42Z",
-        "age_days": 2.8,
-        "format": "short",
-        "topic": "Other",
-        "grade": "strong",
-        "views_per_day": 24.6,
-        "views": 70,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 34,
-        "comparison_views": 34,
-        "watch_minutes": 7.0,
-        "average_view_duration": 18.0,
-        "average_view_percentage": 43.6,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "Z4yUSyThnqA",
-        "title": "UK news: M5 crash leaves two dead in Somerset as travel… | UK NOW | 22 December 2026, 04:12 UTC",
-        "published_at": "2026-12-22T04:13:39Z",
-        "age_days": 2.8,
-        "format": "landscape",
-        "topic": "Other",
-        "grade": "strong",
-        "views_per_day": 31.3,
-        "views": 89,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 53,
-        "comparison_views": 53,
-        "watch_minutes": 15.0,
-        "average_view_duration": 27.0,
-        "average_view_percentage": 6.5,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
       }
     ]
   },
@@ -1031,52 +1022,216 @@
     "top_topics": [
       {
         "topic": "Other",
-        "videos": 32,
-        "views": 1168
-      },
-      {
-        "topic": "Weather",
-        "videos": 4,
-        "views": 1044
+        "videos": 31,
+        "views": 970
       },
       {
         "topic": "Health",
         "videos": 5,
-        "views": 137
+        "views": 141
       },
       {
         "topic": "Politics",
         "videos": 4,
-        "views": 85
+        "views": 86
+      },
+      {
+        "topic": "Weather",
+        "videos": 5,
+        "views": 81
       },
       {
         "topic": "Sport",
         "videos": 4,
-        "views": 40
+        "views": 46
       }
     ],
+    "subscriber_growth": {
+      "total_subscribers_gained": 0,
+      "by_topic": [
+        {
+          "name": "Other",
+          "videos": 17,
+          "views": 364,
+          "subscribers_gained": 0,
+          "conversion_per_1k": 0.0,
+          "sample_sufficient": true
+        },
+        {
+          "name": "Health",
+          "videos": 3,
+          "views": 104,
+          "subscribers_gained": 0,
+          "conversion_per_1k": 0.0,
+          "sample_sufficient": true
+        },
+        {
+          "name": "Politics",
+          "videos": 4,
+          "views": 82,
+          "subscribers_gained": 0,
+          "conversion_per_1k": 0.0,
+          "sample_sufficient": false
+        },
+        {
+          "name": "Weather",
+          "videos": 3,
+          "views": 54,
+          "subscribers_gained": 0,
+          "conversion_per_1k": 0.0,
+          "sample_sufficient": false
+        },
+        {
+          "name": "Sport",
+          "videos": 3,
+          "views": 31,
+          "subscribers_gained": 0,
+          "conversion_per_1k": 0.0,
+          "sample_sufficient": false
+        }
+      ],
+      "by_format": [
+        {
+          "name": "short",
+          "videos": 19,
+          "views": 358,
+          "subscribers_gained": 0,
+          "conversion_per_1k": 0.0,
+          "sample_sufficient": true
+        },
+        {
+          "name": "landscape",
+          "videos": 11,
+          "views": 277,
+          "subscribers_gained": 0,
+          "conversion_per_1k": 0.0,
+          "sample_sufficient": true
+        }
+      ],
+      "best_topic": {
+        "name": "Health",
+        "videos": 3,
+        "views": 104,
+        "subscribers_gained": 0,
+        "conversion_per_1k": 0.0,
+        "sample_sufficient": true
+      },
+      "best_format": {
+        "name": "short",
+        "videos": 19,
+        "views": 358,
+        "subscribers_gained": 0,
+        "conversion_per_1k": 0.0,
+        "sample_sufficient": true
+      },
+      "sample_sufficient": true
+    },
     "analytics_available": true,
     "analytics_error": ""
   },
+  "subscriber_growth": {
+    "total_subscribers_gained": 0,
+    "by_topic": [
+      {
+        "name": "Other",
+        "videos": 17,
+        "views": 364,
+        "subscribers_gained": 0,
+        "conversion_per_1k": 0.0,
+        "sample_sufficient": true
+      },
+      {
+        "name": "Health",
+        "videos": 3,
+        "views": 104,
+        "subscribers_gained": 0,
+        "conversion_per_1k": 0.0,
+        "sample_sufficient": true
+      },
+      {
+        "name": "Politics",
+        "videos": 4,
+        "views": 82,
+        "subscribers_gained": 0,
+        "conversion_per_1k": 0.0,
+        "sample_sufficient": false
+      },
+      {
+        "name": "Weather",
+        "videos": 3,
+        "views": 54,
+        "subscribers_gained": 0,
+        "conversion_per_1k": 0.0,
+        "sample_sufficient": false
+      },
+      {
+        "name": "Sport",
+        "videos": 3,
+        "views": 31,
+        "subscribers_gained": 0,
+        "conversion_per_1k": 0.0,
+        "sample_sufficient": false
+      }
+    ],
+    "by_format": [
+      {
+        "name": "short",
+        "videos": 19,
+        "views": 358,
+        "subscribers_gained": 0,
+        "conversion_per_1k": 0.0,
+        "sample_sufficient": true
+      },
+      {
+        "name": "landscape",
+        "videos": 11,
+        "views": 277,
+        "subscribers_gained": 0,
+        "conversion_per_1k": 0.0,
+        "sample_sufficient": true
+      }
+    ],
+    "best_topic": {
+      "name": "Health",
+      "videos": 3,
+      "views": 104,
+      "subscribers_gained": 0,
+      "conversion_per_1k": 0.0,
+      "sample_sufficient": true
+    },
+    "best_format": {
+      "name": "short",
+      "videos": 19,
+      "views": 358,
+      "subscribers_gained": 0,
+      "conversion_per_1k": 0.0,
+      "sample_sufficient": true
+    },
+    "sample_sufficient": true
+  },
   "recommendations": [
-    "Most-viewed recent topic: Weather (1044 views). Keep a broad UK news mix and lead with the strongest story, whatever the topic.",
+    "Most-viewed recent topic: Health (141 views). Keep a broad UK news mix and lead with the strongest story, whatever the topic.",
     "Use Shorts as the discovery engine: lead with a 2-second true stake, then an open loop and a 45-55 second payoff. Do not make the Short a trailer for the long video.",
     "Comments are under-used. End every Short with one binary prediction question and pin the same question in the first comment.",
+    "Subscriber conversion is strongest on Health: 0.00 subscribers per 1,000 views across 3 videos. Use it as the lead only when it is genuinely the strongest story, and place one subscription ask after the payoff.",
+    "Subscriber conversion is strongest in short (0.00 per 1,000 views). Use that format as the discovery engine and point it to the daily briefing.",
     "The fastest YPP path is currently watch hours. Tighten the landscape bulletin to 7-9 minutes, put the strongest UK news story first and cut slow intros.",
-    "Recent data is not reliable enough to change strategy: 50 videos average 46 views. Keep the UK-news-first default and test one variable at a time until the 14-day cohort has at least 5 videos, 100 average views and first-7-day analytics for both windows.",
+    "Recent data is not reliable enough to change strategy: 50 videos average 24 views. Keep the UK-news-first default and test one variable at a time until the 14-day cohort has at least 5 videos, 100 average views and first-7-day analytics for both windows.",
     "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the person, place, team or stakes word, not the channel name.",
     "Title rule: front-load the person/place/team and the consequence in the first 40 characters; use a question only when the video answers it."
   ],
   "editorial_brief": {
-    "focus": "UK-news-first with sport as one part of the mix and a strong comment prompt",
+    "focus": "UK-news-first with subscriber growth as the primary goal, sport as one part of the mix and a strong comment prompt",
     "priority_topics": [
       "UK News",
-      "Weather",
       "Health",
       "Politics",
+      "Weather",
       "Sport"
     ],
     "search_terms": [
+      "shops open boxing day",
+      "aus vs nz",
       "UK news",
       "UK news today",
       "UK headlines",
@@ -1084,25 +1239,31 @@
       "UK news explained",
       "UK politics",
       "UK economy",
-      "UK sport",
-      "UK weather",
-      "Met Office"
+      "UK sport"
     ],
     "trend_queries": [
-      "christmas",
-      "denise richards",
-      "countdown to christmas",
-      "louis page",
-      "countdown",
-      "christmas 2026 eve",
-      "new york weather storm",
-      "glen hansard",
-      "inbetweeners",
-      "sam allardyce"
+      "shops open boxing day",
+      "aus vs nz"
     ],
-    "trend_news": [],
-    "trend_search_terms": [],
-    "trend_guidance": "Use a trend term only when it accurately describes the story. Put it naturally in the title, description and tags. Never keyword-stuff or attach unrelated trending terms.",
+    "trend_news": [
+      {
+        "term": "shops open boxing day",
+        "title": "Trinity Leeds New Years opening times confirmed - full list",
+        "source": "Yahoo Life UK",
+        "url": "https://uk.style.yahoo.com/trinity-leeds-years-opening-times-040000035.html"
+      },
+      {
+        "term": "aus vs nz",
+        "title": "Australia v New Zealand: third men’s cricket Test, day one – live",
+        "source": "The Guardian",
+        "url": "https://www.theguardian.com/sport/live/2026/dec/26/australia-v-new-zealand-third-test-boxing-day-one-cricket-mcg-live-updates"
+      }
+    ],
+    "trend_search_terms": [
+      "shops open boxing day",
+      "aus vs nz"
+    ],
+    "trend_guidance": "Use a trend term only when it accurately describes the story. Put it naturally in the title, description and tags. Never keyword-stuff or attach unrelated trending terms. X trends are search-demand signals, not a licence to invent a story.",
     "recent_trend": "flat",
     "recent_confidence": "low",
     "recent_sample_sufficient": false,
@@ -1120,11 +1281,22 @@
       "Sport-only framing of unrelated news"
     ],
     "performance_lessons": [
-      "“UK news: Met Office confirms record 2026 heat as insurance… | 17 December 2026, 09:04 UTC ” worked because views reached 984, well above the 12 median.",
-      "“UK news today: TV licence fee cut for millions explained | 16 December 2026, 13:43 UTC #Sh” worked because retention held at 32% against a 28% median.",
-      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 12 median.",
-      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 12 median."
-    ]
+      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 204% against a 26% median.",
+      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 26% median.",
+      "“UK news: Murder inquiry in Birmingham as King Charles issues… | 25 December 2026, 16:38 UT” underperformed because no meaningful views were recorded in the analytics window.",
+      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median."
+    ],
+    "subscriber_strategy": {
+      "primary_goal": "subscriber growth",
+      "reason": "One clear UK briefing every day, with the context that makes the headline make sense.",
+      "cta": "Subscribe to UK NOW for the daily UK briefing.",
+      "short_cta": "Follow UK NOW for the daily UK briefings.",
+      "rule": "Earn the subscription after the payoff: give one concrete reason to follow, make one ask, and do not repeat the request throughout the video.",
+      "content_rule": "Prefer a lead with a clear next step or unresolved consequence when it is genuinely the strongest story; it gives viewers a reason to return.",
+      "best_topic": "Health",
+      "best_format": "short",
+      "sample_sufficient": true
+    }
   },
   "upload_policy": {
     "privacy_status": "public",
@@ -1145,6 +1317,8 @@
   },
   "discovery": {
     "search_terms": [
+      "shops open boxing day",
+      "aus vs nz",
       "UK news",
       "UK news today",
       "UK headlines",
@@ -1153,16 +1327,14 @@
       "UK politics",
       "UK economy",
       "UK sport",
-      "UK weather",
-      "Met Office",
       "NHS news",
       "UK health",
       "Westminster",
       "UK government",
+      "UK weather",
+      "Met Office",
       "Premier League",
-      "football news",
-      "cricket news",
-      "rugby news"
+      "football news"
     ],
     "static_search_terms": [
       "UK news",
@@ -1173,306 +1345,534 @@
       "UK politics",
       "UK economy",
       "UK sport",
-      "UK weather",
-      "Met Office",
       "NHS news",
       "UK health",
       "Westminster",
       "UK government",
+      "UK weather",
+      "Met Office",
       "Premier League",
       "football news",
       "cricket news",
       "rugby news"
     ],
-    "trend_hashtags": [],
+    "trend_hashtags": [
+      "#ShopsOpenBoxingDay",
+      "#AusVsNz"
+    ],
     "hashtags": [
       "#UKNews",
       "#UKNOW",
       "#BritishNews",
-      "#Weather",
-      "#Health"
+      "#Health",
+      "#Politics"
     ],
-    "description_line": "UK NOW covers UK news, UK news today, UK headlines, British news and the stories behind them, with clear context and original narration.",
+    "description_line": "UK NOW covers shops open boxing day, aus vs nz, UK news, UK news today and the stories behind them, with clear context and original narration.",
     "title_guidance": "Put the strongest rankable search term or current GB trend in the first 40 characters of the landscape and Short titles, then add the consequence. Only use a trend when it accurately describes the story. Never keyword-stuff."
   },
   "promotion": {
-    "channel_cta": "Subscribe to UK NOW for a UK news briefing every day.",
+    "channel_cta": "Subscribe to UK NOW for the daily UK briefing.",
+    "subscriber_reason": "One clear UK briefing every day, with the context that makes the headline make sense.",
+    "short_cta": "Follow UK NOW for the daily UK briefings.",
     "description_intro": "UK NOW explains the UK stories that matter, with clear context and original narration.",
     "pinned_comment": "Which story should UK NOW follow next? Subscribe for the next UK news briefing.",
     "playlist_cta": "Watch every UK NOW edition in the daily playlist.",
     "channel_url": ""
   },
   "trend_brief": {
-    "generated_at": "2026-12-25T00:31:24.657946+00:00",
+    "generated_at": "2026-12-25T23:36:44.373968+00:00",
     "region": "GB",
-    "source": "Google Trends RSS",
+    "source": "Google Trends RSS + X Trends UK",
     "status": "ok",
     "queries": [
       {
-        "term": "christmas",
-        "traffic": "2000+",
-        "traffic_value": 2000,
-        "published_at": "Thu, 24 Dec 2026 16:10:00 -0800",
+        "term": "emma heming willis",
+        "traffic": "100+",
+        "traffic_value": 100,
+        "published_at": "Fri, 25 Dec 2026 15:10:00 -0800",
         "news": [
           {
-            "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
-            "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno",
+            "title": "Bruce Willis' wife calls for US dementia registry",
+            "url": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo",
             "source": "BBC",
             "snippet": ""
           },
           {
-            "title": "Putin says ceasefire between Russia and Ukraine 'generally being observed'",
-            "url": "https://news.sky.com/story/putin-says-ceasefire-between-russia-and-ukraine-generally-being-observed-13627326",
-            "source": "Sky News",
-            "snippet": ""
-          },
-          {
-            "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
-            "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
-            "source": "The Guardian",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "denise richards",
-        "traffic": "100+",
-        "traffic_value": 100,
-        "published_at": "Thu, 24 Dec 2026 16:00:00 -0800",
-        "news": [
-          {
-            "title": "Former Bond Girl Denise Richards Turns Heads in Black Lingerie Photos",
-            "url": "https://www.comingsoon.net/movies/news/2249243-denise-richards-black-lingerie-photos-bond-girl",
-            "source": "ComingSoon.net",
-            "snippet": ""
-          },
-          {
-            "title": "Denise Richards Researched Facelifts For Two Years, Was 'Terrified' She Won't Look Like Herself",
-            "url": "https://www.bollywoodshaadis.com/articles/denise-richards-admits-she-was-terrified-to-get-a-facelift-87967",
-            "source": "BollywoodShaadis",
-            "snippet": ""
-          },
-          {
-            "title": "Denise Richards Admits She Was ‘Terrified’ to Get a Facelift After Years of Avoiding Plastic Surgery: ‘It’s How I Make My Money’",
-            "url": "https://www.newsbreak.com/ok-magazine-561398/5088199826292-denise-richards-admits-she-was-terrified-to-get-a-facelift-after-years-of-avoiding-plastic-surgery-it-s-how-i-make-my-money",
-            "source": "NewsBreak: Local News & Alerts",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "countdown to christmas",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Thu, 24 Dec 2026 15:50:00 -0800",
-        "news": [
-          {
-            "title": "The Ursid meteor shower and cold moon offer one final celestial show of 2026",
-            "url": "https://www.cnn.com/2026/12/21/science/ursids-cold-moon-2026",
-            "source": "CNN",
-            "snippet": ""
-          },
-          {
-            "title": "The Ursid meteor shower peaks and a Christmas supermoon—don’t miss the last celestial shows of the year",
-            "url": "https://www.scientificamerican.com/article/the-ursid-meteor-shower-peaks-and-a-christmas-supermoon-dont-miss-the-last-celestial-shows-of-the-year/",
-            "source": "Scientific American",
-            "snippet": ""
-          },
-          {
-            "title": "Tonight the Moon Tries to Hide a Whole Planet, and Meteors Are Falling Behind It",
-            "url": "https://vocal.media/geeks/tonight-the-moon-tries-to-hide-a-whole-planet-and-meteors-are-falling-behind-it",
-            "source": "Vocal",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "louis page",
-        "traffic": "100+",
-        "traffic_value": 100,
-        "published_at": "Thu, 24 Dec 2026 15:50:00 -0800",
-        "news": [
-          {
-            "title": "Man Utd to sign off first January transfer with deal close for teenage sensation in Wilcox's parting gift to club",
-            "url": "https://www.teamtalk.com/manchester-united/louis-page-transfer-close-jason-wilcox-parting-gift-exclusive",
-            "source": "TEAMtalk",
-            "snippet": ""
-          },
-          {
-            "title": "Man Utd Set to Agree Deal for English Star to be Pochettino's First Signing",
-            "url": "https://www.givemesport.com/man-utd-set-to-agree-louis-page-transfer-leicester/",
-            "source": "GiveMeSport",
-            "snippet": ""
-          },
-          {
-            "title": "Man Utd ready to finalise first January signing with £12m deal 'close'",
-            "url": "https://www.sportbible.com/football/football-news/man-utd/man-utd-ready-to-finalise-first-january-signing-with-12m-deal-close-523218-20261224",
-            "source": "SPORTbible",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "countdown",
-        "traffic": "100+",
-        "traffic_value": 100,
-        "published_at": "Thu, 24 Dec 2026 15:50:00 -0800",
-        "news": [
-          {
-            "title": "Mikey Minden to join Coast-to-Coast Countdown to 2027",
-            "url": "https://www.wavy.com/nyecoasttocoast/mikey-minden-to-join-coast-to-coast-countdown-to-2027/",
-            "source": "WAVY.com",
-            "snippet": ""
-          },
-          {
-            "title": "New Year’s Eve Celebration Countdown to 2027, Area by Area",
-            "url": "https://ediblemontereybay.com/blog/new-years-eve-celebration-countdown-to-2027-area-by-area/",
-            "source": "Edible Monterey Bay",
-            "snippet": ""
-          },
-          {
-            "title": "Wrapping up the year, but looking forward to 2027",
-            "url": "https://www.therecorderonline.com/articles/wrapping-up-the-year-but-looking-forward-to-2027/",
-            "source": "The Recorder Online",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "christmas 2026 eve",
-        "traffic": "1000+",
-        "traffic_value": 1000,
-        "published_at": "Thu, 24 Dec 2026 15:50:00 -0800",
-        "news": [
-          {
-            "title": "Final and biggest supermoon of 2026 brightens night sky around the world",
-            "url": "https://www.bbc.co.uk/news/articles/c84gg2ew9rdgo",
-            "source": "BBC",
-            "snippet": ""
-          },
-          {
-            "title": "Supermoon and Christmas Eve: photos of the day – Thursday",
-            "url": "https://www.theguardian.com/news/gallery/2026/dec/24/supermoon-and-christmas-eve-photos-of-the-day-thursday",
-            "source": "The Guardian",
-            "snippet": ""
-          },
-          {
-            "title": "Christmas Eve supermoon: The closest full moon since 2018 rises tonight! Here's what to expect",
-            "url": "https://www.space.com/stargazing/christmas-eve-supermoon-the-closest-full-moon-since-2018-rises-tonight-heres-what-to-expect",
-            "source": "Space",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "new york weather storm",
-        "traffic": "2000+",
-        "traffic_value": 2000,
-        "published_at": "Thu, 24 Dec 2026 15:40:00 -0800",
-        "news": [
-          {
-            "title": "Thousands of US flights delayed by Christmas Eve storm",
-            "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o",
-            "source": "BBC",
-            "snippet": ""
-          },
-          {
-            "title": "Christmas storm brings snow and rain and threatens US holiday travelers",
-            "url": "https://www.theguardian.com/us-news/2026/dec/24/christmas-storm-us",
-            "source": "The Guardian",
-            "snippet": ""
-          },
-          {
-            "title": "Heavy rain and snow hit the eastern US during busy travel season | ITV News",
-            "url": "https://www.itv.com/news/2026-12-24/heavy-rain-and-snow-hit-the-eastern-us-during-busy-travel-season",
-            "source": "ITVX",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "glen hansard",
-        "traffic": "2000+",
-        "traffic_value": 2000,
-        "published_at": "Thu, 24 Dec 2026 15:40:00 -0800",
-        "news": [
-          {
-            "title": "Glen Hansard's legacy commemorated in annual Christmas busk",
-            "url": "https://www.bbc.co.uk/news/articles/ckwyy4d2d10zo",
-            "source": "BBC",
-            "snippet": ""
-          },
-          {
-            "title": "'Dig deep' - musicians on Christmas busk without Hansard",
-            "url": "https://www.rte.ie/news/ireland/2026/1224/1603961-christmas-eve-busk/",
-            "source": "RTE.ie",
-            "snippet": ""
-          },
-          {
-            "title": "A Sort of Christmas Homecoming",
-            "url": "https://www.u2.com/blogs/news/a-sort-of-christmas-homecoming",
-            "source": "U2.com",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "inbetweeners",
-        "traffic": "100+",
-        "traffic_value": 100,
-        "published_at": "Thu, 24 Dec 2026 15:40:00 -0800",
-        "news": [
-          {
-            "title": "The Inbetweeners star confirms return for new Netflix movie",
-            "url": "https://www.digitalspy.com/movies/a74746776/the-inbetweeners-movie-greg-davies-return-netflix/",
-            "source": "Digital Spy",
-            "snippet": ""
-          },
-          {
-            "title": "Greg Davies to return as Mr Gilbert in new Inbetweeners movie on Netflix",
-            "url": "https://www.independent.co.uk/arts-entertainment/films/news/greg-davies-the-inbetweeners-movie-netflix-mr-gilbert-b3105554.html",
+            "title": "Bruce Willis’ wife shares update on Die Hard star’s health ahead of Christmas",
+            "url": "https://www.independent.co.uk/arts-entertainment/films/news/bruce-willis-health-die-hard-dementia-b3108030.html",
             "source": "The Independent",
             "snippet": ""
           },
           {
-            "title": "Inbetweeners star confirms they will be in new film as fan favourite missing",
-            "url": "https://www.mirror.co.uk/3am/celebrity-news/inbetweeners-star-confirms-new-film-37993899",
-            "source": "The Mirror",
+            "title": "My husband Bruce Willis has FTD. We don't know who else does | Opinion",
+            "url": "https://www.usatoday.com/story/opinion/2026/12/22/bruce-willis-dementia-die-hard-christmas-movie/93296235007/",
+            "source": "USA Today",
             "snippet": ""
           }
         ]
       },
       {
-        "term": "sam allardyce",
+        "term": "la lakers",
         "traffic": "200+",
         "traffic_value": 200,
-        "published_at": "Thu, 24 Dec 2026 15:40:00 -0800",
+        "published_at": "Fri, 25 Dec 2026 15:10:00 -0800",
         "news": [
           {
-            "title": "Sam Allardyce hits back at Jamie Carragher: 'I would keep Man United up'",
-            "url": "https://www.espn.co.uk/football/story/_/id/50865777/sam-allardyce-jamie-carragher-man-united",
+            "title": "Luka Doncic shows his class with heartwarming gesture towards Lakers employees on Christmas",
+            "url": "https://www.marca.com/en/basketball/nba/los-angeles-lakers/2026/12/25/luka-doncic-shows-his-class-with-heartwarming-gesture-towards-lakers-employees-on-christmas.html",
+            "source": "MARCA",
+            "snippet": ""
+          },
+          {
+            "title": "Luka Doncic Reportedly Gives Lakers Arena Workers $100 Gift Cards Ahead of NBA Christmas Game",
+            "url": "https://bleacherreport.com/articles/25548947-luka-doncic-reportedly-gives-lakers-arena-workers-100-gift-cards-ahead-nba-christmas-game",
+            "source": "Bleacher Report",
+            "snippet": ""
+          },
+          {
+            "title": "Luka Claus Strikes Again: Luka Doncic Is Out For Christmas With A Bad Quad AND The Flu, And He STILL Got Presents For All The Lakers' Arena Workers",
+            "url": "https://www.barstoolsports.com/blog/3583172/luka-claus-strikes-again-luka-doncic-is-out-for-christmas-with-a-bad-quad-and",
+            "source": "Barstool Sports",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "shops open boxing day",
+        "traffic": "100+",
+        "traffic_value": 100,
+        "published_at": "Fri, 25 Dec 2026 15:10:00 -0800",
+        "news": [
+          {
+            "title": "Trinity Leeds New Years opening times confirmed - full list",
+            "url": "https://uk.style.yahoo.com/trinity-leeds-years-opening-times-040000035.html",
+            "source": "Yahoo Life UK",
+            "snippet": ""
+          },
+          {
+            "title": "Planning a Boxing Day trip in Leeds? Check shop, supermarket and DIY opening hours",
+            "url": "https://www.yorkshireeveningpost.co.uk/business/consumer/boxing-day-2026-opening-times-leeds-shops-supermarkets-returns-9504180",
+            "source": "Yorkshire Evening Post",
+            "snippet": ""
+          },
+          {
+            "title": "White Rose Shopping Centre opening times - Christmas week through to Boxing Day",
+            "url": "https://www.leeds-live.co.uk/best-in-leeds/whats-on-news/white-rose-opening-times-christmas-35027960",
+            "source": "Leeds Live",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "lea seydoux",
+        "traffic": "200+",
+        "traffic_value": 200,
+        "published_at": "Fri, 25 Dec 2026 15:00:00 -0800",
+        "news": [
+          {
+            "title": "Critique | Les Chroniques de Poulet Pou : nouvelles réflexions sur L'Inconnue d'Arthur Harari. C'est la vie",
+            "url": "https://movierama.fr/les-chroniques-de-poulet-pou-nouvelles-reflexions-sur-linconnue-darthur-harari-cest-la-vie/",
+            "source": "MovieRama",
+            "snippet": ""
+          },
+          {
+            "title": "Même avec un Oscar, il a galéré à financer son film avec Léa Seydoux",
+            "url": "https://geekslands.fr/meme-avec-un-oscar-il-a-galere-a-financer-son-film-avec-lea-seydoux/",
+            "source": "GeeksLands",
+            "snippet": ""
+          },
+          {
+            "title": "L’inconnue - Arthur Harari - test DVD",
+            "url": "https://www.avoir-alire.com/l-inconnue-arthur-harari-test-dvd",
+            "source": "aVoir-aLire.com",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "aus vs nz",
+        "traffic": "2000+",
+        "traffic_value": 2000,
+        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
+        "news": [
+          {
+            "title": "Australia v New Zealand: third men’s cricket Test, day one – live",
+            "url": "https://www.theguardian.com/sport/live/2026/dec/26/australia-v-new-zealand-third-test-boxing-day-one-cricket-mcg-live-updates",
+            "source": "The Guardian",
+            "snippet": ""
+          },
+          {
+            "title": "MCG could be a defining Test for New Zealand, and Australia",
+            "url": "https://www.cricinfo.com/story/aus-vs-nz-3rd-test-2026-27-mcg-could-be-a-defining-test-for-new-zealand-and-australia-1568204",
+            "source": "Cricinfo",
+            "snippet": ""
+          },
+          {
+            "title": "Live: Australia looks to respond against New Zealand as Boxing Day Test begins",
+            "url": "https://www.abc.net.au/news/2026-12-26/australia-vs-new-zealand-boxing-day-test-live-updates-day-one/107534586",
+            "source": "ABC News & Headlines – Australian Broadcasting Corporation",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "demi moore",
+        "traffic": "500+",
+        "traffic_value": 500,
+        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
+        "news": [
+          {
+            "title": "Rumer Willis Reveals How Her Daughter Inspires Her Christmas Gifts for Mom Demi Moore (Exclusive)",
+            "url": "https://people.com/rumer-willis-reveals-how-her-daughter-inspires-her-christmas-gifts-for-mom-demi-moore-exclusive-12387440",
+            "source": "People.com",
+            "snippet": ""
+          },
+          {
+            "title": "Rumer Willis reveals the magical Christmas tradition she wants to pass down from Bruce Willis and Demi Moore",
+            "url": "https://ew.com/rumer-willis-recalls-bruce-willis-demi-moore-christmas-tradition-12383585",
+            "source": "Entertainment Weekly",
+            "snippet": ""
+          },
+          {
+            "title": "Rumer Willis Hopes to Recreate Bruce Willis and Demi Moore’s Magical Christmas Tradition for Daughter Louetta",
+            "url": "https://www.yahoo.com/entertainment/celebrity/articles/rumer-willis-hopes-recreate-bruce-051931100.html",
+            "source": "Yahoo",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "kyle monangai injury",
+        "traffic": "200+",
+        "traffic_value": 200,
+        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
+        "news": [
+          {
+            "title": "Kyle Monangai injured when Zaire Franklin twists his leg after the play was over",
+            "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kyle-monangai-injured-when-zaire-franklin-twists-his-leg-after-the-play-was-over",
+            "source": "NBC Sports",
+            "snippet": ""
+          },
+          {
+            "title": "Bears' Cam Lewis Rips Zaire Franklin for 'Dirty S--t' After Kyle Monangai's Injury vs. Packers",
+            "url": "https://bleacherreport.com/articles/25548986-bears-cam-lewis-rips-zaire-franklin-dirty-s-t-after-kyle-monangais-injury-vs-packers",
+            "source": "Bleacher Report",
+            "snippet": ""
+          },
+          {
+            "title": "SHOCKING injury for Bengals star after ‘dirty play’",
+            "url": "https://www.codesports.com.au/more-sports/shocking-injury-for-bengals-star-after-dirty-play/video/d5f1872f40f184d548a2936a2aaaacd8",
+            "source": "CODE Sports",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "football transfer news man utd",
+        "traffic": "200+",
+        "traffic_value": 200,
+        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
+        "news": [
+          {
+            "title": "Football gossip: Vinicius Jr, Gittens, Diallo, Suarez, Page, Elliott",
+            "url": "https://www.bbc.co.uk/sport/football/articles/cr5yy34dxx78o",
+            "source": "BBC",
+            "snippet": ""
+          },
+          {
+            "title": "Transfer rumors, news: Arsenal eye Vinícius Júnior loan move",
+            "url": "https://www.espn.co.uk/football/story/_/id/50877559/transfer-rumors-news-arsenal-eye-vinicius-real-madrid",
             "source": "ESPN",
             "snippet": ""
           },
           {
-            "title": "Allardyce to Man United? Red Devils warned Pochettino could walk",
-            "url": "https://talksport.com/football/4787526/man-utd-sam-allardyce-relegation-mauricio-pochettino-quit/",
-            "source": "talkSPORT",
+            "title": "Arsenal mulling over new move for Vinicius Jr amid Real Madrid struggles",
+            "url": "https://www.thetimes.com/sport/football/article/arsenal-interest-vinicius-r3z60h83n",
+            "source": "The Times",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "raheem sterling",
+        "traffic": "200+",
+        "traffic_value": 200,
+        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
+        "news": []
+      },
+      {
+        "term": "hugh grant",
+        "traffic": "500+",
+        "traffic_value": 500,
+        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
+        "news": [
+          {
+            "title": "Richard Curtis on Love Actually woes – 'antsy' Hugh Grant and Colin Firth 'bite'",
+            "url": "https://www.mirror.co.uk/3am/celebrity-news/love-actually-richard-curtis-nightmare-38001381",
+            "source": "The Mirror",
             "snippet": ""
           },
           {
-            "title": "Pochettino ‘will walk away’ from Man Utd as Allardyce is tipped to take over",
-            "url": "https://www.football365.com/news/man-utd-pochettino-resigns-allardyce-takes-over",
-            "source": "Football365",
+            "title": "'Love Actually' Director Reveals He Wanted John Travolta In His Movie",
+            "url": "https://www.classichits.ie/news/showbiz/love-actually-john-travolta/",
+            "source": "Ireland's Classic Hits Radio",
+            "snippet": ""
+          },
+          {
+            "title": "Love Actually: The Story Behind Hugh Grant's Dance",
+            "url": "https://karlobag.eu/en/entertainment/richard-curtis-reveals-the-challenges-behind-love-actually-and-hugh-grant-s-famo-op7fp/",
+            "source": "KarloBag.eu",
             "snippet": ""
           }
         ]
       }
     ],
-    "news_queries": [],
+    "x_queries": [
+      {
+        "term": "Harry Potter",
+        "traffic": "251,646",
+        "traffic_value": 251646,
+        "published_at": "2026-12-25T23:36:44.373610+00:00"
+      },
+      {
+        "term": "Packers",
+        "traffic": "125,935",
+        "traffic_value": 125935,
+        "published_at": "2026-12-25T23:36:44.373664+00:00"
+      },
+      {
+        "term": "Bears",
+        "traffic": "115,364",
+        "traffic_value": 115364,
+        "published_at": "2026-12-25T23:36:44.373735+00:00"
+      },
+      {
+        "term": "Last Christmas",
+        "traffic": "104,563",
+        "traffic_value": 104563,
+        "published_at": "2026-12-25T23:36:44.373861+00:00"
+      },
+      {
+        "term": "Heat",
+        "traffic": "81,295",
+        "traffic_value": 81295,
+        "published_at": "2026-12-25T23:36:44.373788+00:00"
+      },
+      {
+        "term": "Christmas Dinner",
+        "traffic": "74,201",
+        "traffic_value": 74201,
+        "published_at": "2026-12-25T23:36:44.373848+00:00"
+      },
+      {
+        "term": "LeBron",
+        "traffic": "60,676",
+        "traffic_value": 60676,
+        "published_at": "2026-12-25T23:36:44.373740+00:00"
+      },
+      {
+        "term": "Finland",
+        "traffic": "59,063",
+        "traffic_value": 59063,
+        "published_at": "2026-12-25T23:36:44.373657+00:00"
+      },
+      {
+        "term": "Knicks",
+        "traffic": "55,198",
+        "traffic_value": 55198,
+        "published_at": "2026-12-25T23:36:44.373815+00:00"
+      },
+      {
+        "term": "Highly",
+        "traffic": "45,462",
+        "traffic_value": 45462,
+        "published_at": "2026-12-25T23:36:44.373810+00:00"
+      },
+      {
+        "term": "Snape",
+        "traffic": "44,213",
+        "traffic_value": 44213,
+        "published_at": "2026-12-25T23:36:44.373642+00:00"
+      },
+      {
+        "term": "Wemby",
+        "traffic": "42,369",
+        "traffic_value": 42369,
+        "published_at": "2026-12-25T23:36:44.373793+00:00"
+      },
+      {
+        "term": "Hazard",
+        "traffic": "42,356",
+        "traffic_value": 42356,
+        "published_at": "2026-12-25T23:36:44.373827+00:00"
+      },
+      {
+        "term": "George Michael",
+        "traffic": "39,302",
+        "traffic_value": 39302,
+        "published_at": "2026-12-25T23:36:44.373855+00:00"
+      },
+      {
+        "term": "Celtics",
+        "traffic": "35,213",
+        "traffic_value": 35213,
+        "published_at": "2026-12-25T23:36:44.373691+00:00"
+      },
+      {
+        "term": "Tatum",
+        "traffic": "32,938",
+        "traffic_value": 32938,
+        "published_at": "2026-12-25T23:36:44.373730+00:00"
+      },
+      {
+        "term": "Broncos",
+        "traffic": "31,010",
+        "traffic_value": 31010,
+        "published_at": "2026-12-25T23:36:44.373772+00:00"
+      },
+      {
+        "term": "Lego",
+        "traffic": "29,667",
+        "traffic_value": 29667,
+        "published_at": "2026-12-25T23:36:44.373883+00:00"
+      },
+      {
+        "term": "Maldives",
+        "traffic": "29,570",
+        "traffic_value": 29570,
+        "published_at": "2026-12-25T23:36:44.373703+00:00"
+      },
+      {
+        "term": "Finnish",
+        "traffic": "29,469",
+        "traffic_value": 29469,
+        "published_at": "2026-12-25T23:36:44.373776+00:00"
+      },
+      {
+        "term": "Cindy",
+        "traffic": "28,536",
+        "traffic_value": 28536,
+        "published_at": "2026-12-25T23:36:44.373686+00:00"
+      },
+      {
+        "term": "Mick",
+        "traffic": "26,838",
+        "traffic_value": 26838,
+        "published_at": "2026-12-25T23:36:44.373564+00:00"
+      },
+      {
+        "term": "Hermione",
+        "traffic": "24,350",
+        "traffic_value": 24350,
+        "published_at": "2026-12-25T23:36:44.373799+00:00"
+      },
+      {
+        "term": "Green Bay",
+        "traffic": "20,908",
+        "traffic_value": 20908,
+        "published_at": "2026-12-25T23:36:44.373760+00:00"
+      },
+      {
+        "term": "Jordan Love",
+        "traffic": "20,625",
+        "traffic_value": 20625,
+        "published_at": "2026-12-25T23:36:44.373725+00:00"
+      },
+      {
+        "term": "Cain",
+        "traffic": "19,788",
+        "traffic_value": 19788,
+        "published_at": "2026-12-25T23:36:44.373832+00:00"
+      },
+      {
+        "term": "JK Rowling",
+        "traffic": "17,382",
+        "traffic_value": 17382,
+        "published_at": "2026-12-25T23:36:44.373822+00:00"
+      },
+      {
+        "term": "Ronnie",
+        "traffic": "16,998",
+        "traffic_value": 16998,
+        "published_at": "2026-12-25T23:36:44.373805+00:00"
+      },
+      {
+        "term": "Hagrid",
+        "traffic": "16,374",
+        "traffic_value": 16374,
+        "published_at": "2026-12-25T23:36:44.373676+00:00"
+      },
+      {
+        "term": "Home Alone 2",
+        "traffic": "14,258",
+        "traffic_value": 14258,
+        "published_at": "2026-12-25T23:36:44.373877+00:00"
+      }
+    ],
+    "x_trends_count": 30,
+    "news_queries": [
+      {
+        "term": "shops open boxing day",
+        "traffic": "100+",
+        "traffic_value": 100,
+        "published_at": "Fri, 25 Dec 2026 15:10:00 -0800",
+        "news": [
+          {
+            "title": "Trinity Leeds New Years opening times confirmed - full list",
+            "url": "https://uk.style.yahoo.com/trinity-leeds-years-opening-times-040000035.html",
+            "source": "Yahoo Life UK",
+            "snippet": ""
+          },
+          {
+            "title": "Planning a Boxing Day trip in Leeds? Check shop, supermarket and DIY opening hours",
+            "url": "https://www.yorkshireeveningpost.co.uk/business/consumer/boxing-day-2026-opening-times-leeds-shops-supermarkets-returns-9504180",
+            "source": "Yorkshire Evening Post",
+            "snippet": ""
+          },
+          {
+            "title": "White Rose Shopping Centre opening times - Christmas week through to Boxing Day",
+            "url": "https://www.leeds-live.co.uk/best-in-leeds/whats-on-news/white-rose-opening-times-christmas-35027960",
+            "source": "Leeds Live",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "aus vs nz",
+        "traffic": "2000+",
+        "traffic_value": 2000,
+        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
+        "news": [
+          {
+            "title": "Australia v New Zealand: third men’s cricket Test, day one – live",
+            "url": "https://www.theguardian.com/sport/live/2026/dec/26/australia-v-new-zealand-third-test-boxing-day-one-cricket-mcg-live-updates",
+            "source": "The Guardian",
+            "snippet": ""
+          },
+          {
+            "title": "MCG could be a defining Test for New Zealand, and Australia",
+            "url": "https://www.cricinfo.com/story/aus-vs-nz-3rd-test-2026-27-mcg-could-be-a-defining-test-for-new-zealand-and-australia-1568204",
+            "source": "Cricinfo",
+            "snippet": ""
+          },
+          {
+            "title": "Live: Australia looks to respond against New Zealand as Boxing Day Test begins",
+            "url": "https://www.abc.net.au/news/2026-12-26/australia-vs-new-zealand-boxing-day-test-live-updates-day-one/107534586",
+            "source": "ABC News & Headlines – Australian Broadcasting Corporation",
+            "snippet": ""
+          }
+        ]
+      }
+    ],
     "matched_stories": [],
-    "recommended_search_terms": [],
-    "recommended_hashtags": [],
-    "guidance": "Use a trend term only when it accurately describes the story. Put it naturally in the title, description and tags. Never keyword-stuff or attach unrelated trending terms."
+    "recommended_search_terms": [
+      "shops open boxing day",
+      "aus vs nz"
+    ],
+    "recommended_hashtags": [
+      "#ShopsOpenBoxingDay",
+      "#AusVsNz"
+    ],
+    "guidance": "Use a trend term only when it accurately describes the story. Put it naturally in the title, description and tags. Never keyword-stuff or attach unrelated trending terms. X trends are search-demand signals, not a licence to invent a story."
   }
 }
