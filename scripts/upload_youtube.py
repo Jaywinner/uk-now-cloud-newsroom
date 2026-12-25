@@ -535,6 +535,9 @@ def build_metadata(
     if comment_question:
         lines += [comment_question, ""]
     channel_cta = str(promotion.get("channel_cta") or "").strip()
+    subscriber_reason = str(promotion.get("subscriber_reason") or "").strip()
+    if subscriber_reason and subscriber_reason.lower() not in channel_cta.lower():
+        channel_cta = f"{channel_cta} {subscriber_reason}".strip()
     lines += [
         channel_cta
         or "Follow UK NOW for the daily UK briefings. Which story should we follow next? Tell us in the comments."
