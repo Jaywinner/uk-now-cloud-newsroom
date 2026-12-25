@@ -1,5 +1,68 @@
 [
   {
+    "key": "bbc.co.uk/news/articles/cqy778zkn448o",
+    "url": "bbc.co.uk/news/articles/cqy778zkn448o",
+    "headline": "Wham's Last Christmas achieves historic number one milestone",
+    "run_id": "51812246518",
+    "created_at": "2026-12-25T16:38:52+00:00"
+  },
+  {
+    "key": "news.sky.com/story/murder-investigation-launched-after-two-men-attacked-on-christmas-eve-in-birmingham-13627381",
+    "url": "news.sky.com/story/murder-investigation-launched-after-two-men-attacked-on-christmas-eve-in-birmingham-13627381",
+    "headline": "Murder investigation launched after fatal Birmingham Christmas Eve stabbing",
+    "run_id": "51812246518",
+    "created_at": "2026-12-25T16:38:52+00:00"
+  },
+  {
+    "key": "independent.co.uk/news/uk/home-news/christmas-cancer-miracle-girl-home-b3097852.html",
+    "url": "independent.co.uk/news/uk/home-news/christmas-cancer-miracle-girl-home-b3097852.html",
+    "headline": "Eight-year-old leukaemia survivor celebrates first Christmas at home",
+    "run_id": "51812246518",
+    "created_at": "2026-12-25T16:38:52+00:00"
+  },
+  {
+    "key": "bbc.co.uk/weather/articles/cq74482xkpgzo",
+    "url": "bbc.co.uk/weather/articles/cq74482xkpgzo",
+    "headline": "UK registers mildest Christmas Day morning on record",
+    "run_id": "51812246518",
+    "created_at": "2026-12-25T16:38:52+00:00"
+  },
+  {
+    "key": "bbc.co.uk/news/articles/c9m2201g30l7o",
+    "url": "bbc.co.uk/news/articles/c9m2201g30l7o",
+    "headline": "King Charles warns against technology overshadowing humanity in Christmas message",
+    "run_id": "51812246518",
+    "created_at": "2026-12-25T16:38:52+00:00"
+  },
+  {
+    "key": "independent.co.uk/news/uk/politics/putin-war-andy-burnham-russia-ukraine-b3108366.html",
+    "url": "independent.co.uk/news/uk/politics/putin-war-andy-burnham-russia-ukraine-b3108366.html",
+    "headline": "Vladimir Putin directly responds to Andy Burnham over Ukraine stance",
+    "run_id": "51812246518",
+    "created_at": "2026-12-25T16:38:52+00:00"
+  },
+  {
+    "key": "bbc.co.uk/news/articles/c8lydd7l0z6go",
+    "url": "bbc.co.uk/news/articles/c8lydd7l0z6go",
+    "headline": "Celebrities unite behind campaign for end-of-life hospital companionship",
+    "run_id": "51812246518",
+    "created_at": "2026-12-25T16:38:52+00:00"
+  },
+  {
+    "key": "bbc.co.uk/news/articles/cmy00nllz017o",
+    "url": "bbc.co.uk/news/articles/cmy00nllz017o",
+    "headline": "Hundreds take part in traditional Christmas Day sea dips",
+    "run_id": "51812246518",
+    "created_at": "2026-12-25T16:38:52+00:00"
+  },
+  {
+    "key": "independent.co.uk/news/uk/home-news/kings-speech-2026-full-text-b3108417.html",
+    "url": "independent.co.uk/news/uk/home-news/kings-speech-2026-full-text-b3108417.html",
+    "headline": "King Charles delivers warning on tech in Christmas broadcast",
+    "run_id": "51812246518",
+    "created_at": "2026-12-25T16:38:52+00:00"
+  },
+  {
     "key": "independent.co.uk/news/uk/home-news/dwp-2027-benefits-pensions-universal-credit-pip-changes-b3108340.html",
     "url": "independent.co.uk/news/uk/home-news/dwp-2027-benefits-pensions-universal-credit-pip-changes-b3108340.html",
     "headline": "DWP confirms new 2027 payment rates for Universal Credit and pensions",
