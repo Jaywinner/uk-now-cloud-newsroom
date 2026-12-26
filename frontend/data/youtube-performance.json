@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T23:38:21.041957+00:00",
+  "generated_at": "2026-12-26T00:23:34.586502+00:00",
   "status": "ok",
   "error": "",
   "channel": {
@@ -48,7 +48,7 @@
         "id": "9qOoACERRRI",
         "title": "UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC #Shorts",
         "published_at": "2026-12-19T08:39:37Z",
-        "views": 156,
+        "views": 155,
         "likes": 1,
         "comments": 1,
         "duration_seconds": 56,
@@ -77,7 +77,7 @@
           "metrics": {
             "views": 148,
             "retention": 204.2,
-            "engagement_rate": 0.0128,
+            "engagement_rate": 0.0129,
             "average_view_duration": 114.0,
             "watch_minutes": 95.0,
             "subscribers_gained": 0,
@@ -290,37 +290,6 @@
     ],
     "weakest_videos": [
       {
-        "id": "Ov1qdV28JVE",
-        "title": "UK news: Murder inquiry in Birmingham as King Charles issues… | 25 December 2026, 16:38 UTC #Shorts",
-        "published_at": "2026-12-25T16:39:18Z",
-        "views": 0,
-        "likes": 0,
-        "comments": 0,
-        "duration_seconds": 43,
-        "format": "short",
-        "topic": "Other",
-        "url": "https://youtu.be/Ov1qdV28JVE",
-        "analytics_7d": {},
-        "analytics_28d": {},
-        "diagnosis": {
-          "why": [
-            "no meaningful views were recorded in the analytics window"
-          ],
-          "try": [
-            "check the title, thumbnail and first two seconds before changing the format"
-          ],
-          "metrics": {
-            "views": 0,
-            "retention": 0.0,
-            "engagement_rate": 0.0,
-            "average_view_duration": 0.0,
-            "watch_minutes": 0.0,
-            "subscribers_gained": 0,
-            "subscriber_conversion_per_1k": 0.0
-          }
-        }
-      },
-      {
         "id": "V3RFwgEdTB8",
         "title": "King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC #Shorts",
         "published_at": "2026-12-21T05:00:12Z",
@@ -372,7 +341,7 @@
         "topic": "Other",
         "url": "https://youtu.be/OrdJV9tE2QU",
         "analytics_7d": {
-          "window_days": 4.7,
+          "window_days": 4.8,
           "views": 0,
           "estimatedMinutesWatched": 0.0,
           "averageViewDuration": 0.0,
@@ -399,13 +368,53 @@
             "subscriber_conversion_per_1k": 0.0
           }
         }
+      },
+      {
+        "id": "PN7-hpHaEqE",
+        "title": "UK politics: Why Britain is blocking the UN Secretary… | 21 December 2026, 13:39 UTC #Shorts",
+        "published_at": "2026-12-21T13:39:31Z",
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "duration_seconds": 49,
+        "format": "short",
+        "topic": "Politics",
+        "url": "https://youtu.be/PN7-hpHaEqE",
+        "analytics_7d": {
+          "window_days": 4.4,
+          "views": 2,
+          "estimatedMinutesWatched": 0.0,
+          "averageViewDuration": 21.0,
+          "averageViewPercentage": 43.47,
+          "subscribersGained": 0,
+          "subscribersLost": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        },
+        "analytics_28d": {},
+        "diagnosis": {
+          "why": [
+            "views reached 2, below the 14 median"
+          ],
+          "try": [],
+          "metrics": {
+            "views": 2,
+            "retention": 0.0,
+            "engagement_rate": 0.0,
+            "average_view_duration": 0.0,
+            "watch_minutes": 0.0,
+            "subscribers_gained": 0,
+            "subscriber_conversion_per_1k": 0.0
+          }
+        }
       }
     ],
     "performance_lessons": [
       "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 204% against a 26% median.",
       "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 26% median.",
-      "“UK news: Murder inquiry in Birmingham as King Charles issues… | 25 December 2026, 16:38 UT” underperformed because no meaningful views were recorded in the analytics window.",
-      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median."
+      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median.",
+      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 14 median."
     ],
     "traffic_sources": [
       {
@@ -482,8 +491,8 @@
         {
           "name": "Other",
           "videos": 31,
-          "views": 880,
-          "engagement": 0.046400000000000004,
+          "views": 881,
+          "engagement": 0.04650000000000001,
           "retention": 481.3,
           "average_views": 28.4,
           "average_engagement": 0.0015,
@@ -554,8 +563,8 @@
         {
           "name": "short",
           "videos": 32,
-          "views": 726,
-          "engagement": 0.046400000000000004,
+          "views": 727,
+          "engagement": 0.04650000000000001,
           "retention": 715.1000000000001,
           "average_views": 22.7,
           "average_engagement": 0.0015,
@@ -584,13 +593,13 @@
         "format": "short",
         "topic": "Other",
         "grade": "weak",
-        "views_per_day": 0.0,
-        "views": 0,
+        "views_per_day": 2.0,
+        "views": 2,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 0,
+        "comparison_views": 2,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -694,7 +703,7 @@
         "format": "short",
         "topic": "Sport",
         "grade": "steady",
-        "views_per_day": 6.2,
+        "views_per_day": 6.0,
         "views": 8,
         "likes": 0,
         "comments": 0,
@@ -716,7 +725,7 @@
         "format": "landscape",
         "topic": "Health",
         "grade": "steady",
-        "views_per_day": 6.2,
+        "views_per_day": 6.0,
         "views": 8,
         "likes": 0,
         "comments": 0,
@@ -738,7 +747,7 @@
         "format": "short",
         "topic": "Other",
         "grade": "steady",
-        "views_per_day": 9.6,
+        "views_per_day": 9.4,
         "views": 15,
         "likes": 0,
         "comments": 0,
@@ -760,7 +769,7 @@
         "format": "landscape",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 12.8,
+        "views_per_day": 12.6,
         "views": 22,
         "likes": 0,
         "comments": 0,
@@ -782,7 +791,7 @@
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 14.6,
+        "views_per_day": 14.3,
         "views": 25,
         "likes": 0,
         "comments": 0,
@@ -804,7 +813,7 @@
         "format": "landscape",
         "topic": "Other",
         "grade": "steady",
-        "views_per_day": 6.2,
+        "views_per_day": 6.1,
         "views": 14,
         "likes": 0,
         "comments": 0,
@@ -826,7 +835,7 @@
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 5.3,
+        "views_per_day": 5.2,
         "views": 12,
         "likes": 0,
         "comments": 0,
@@ -914,7 +923,7 @@
         "format": "short",
         "topic": "Health",
         "grade": "steady",
-        "views_per_day": 4.6,
+        "views_per_day": 4.5,
         "views": 15,
         "likes": 0,
         "comments": 0,
@@ -936,7 +945,7 @@
         "format": "short",
         "topic": "Weather",
         "grade": "strong",
-        "views_per_day": 10.9,
+        "views_per_day": 10.8,
         "views": 39,
         "likes": 0,
         "comments": 0,
@@ -954,7 +963,7 @@
         "id": "guT5GFsQfto",
         "title": "UK News: Met Office Christmas heat warning and science… | 22 December 2026, 06:00 UTC #Shorts",
         "published_at": "2026-12-22T06:01:54Z",
-        "age_days": 3.7,
+        "age_days": 3.8,
         "format": "short",
         "topic": "Weather",
         "grade": "strong",
@@ -976,7 +985,7 @@
         "id": "Wr0EY5pDX4M",
         "title": "UK News: Met Office Christmas heat warning and science… | UK NOW | 22 December 2026, 06:00 UTC",
         "published_at": "2026-12-22T06:01:28Z",
-        "age_days": 3.7,
+        "age_days": 3.8,
         "format": "landscape",
         "topic": "Weather",
         "grade": "steady",
@@ -1002,7 +1011,7 @@
         "format": "short",
         "topic": "Sport",
         "grade": "weak",
-        "views_per_day": 2.7,
+        "views_per_day": 2.6,
         "views": 10,
         "likes": 0,
         "comments": 0,
@@ -1023,7 +1032,7 @@
       {
         "topic": "Other",
         "videos": 31,
-        "views": 970
+        "views": 971
       },
       {
         "topic": "Health",
@@ -1033,7 +1042,7 @@
       {
         "topic": "Politics",
         "videos": 4,
-        "views": 87
+        "views": 86
       },
       {
         "topic": "Weather",
@@ -1201,8 +1210,7 @@
       "Sport"
     ],
     "search_terms": [
-      "shops open boxing day",
-      "aus vs nz",
+      "boxing day snowfall regions uk",
       "UK news",
       "UK news today",
       "UK headlines",
@@ -1210,29 +1218,22 @@
       "UK news explained",
       "UK politics",
       "UK economy",
-      "UK sport"
+      "UK sport",
+      "NHS news"
     ],
     "trend_queries": [
-      "shops open boxing day",
-      "aus vs nz"
+      "boxing day snowfall regions uk"
     ],
     "trend_news": [
       {
-        "term": "shops open boxing day",
-        "title": "Trinity Leeds New Years opening times confirmed - full list",
-        "source": "Yahoo Life UK",
-        "url": "https://uk.style.yahoo.com/trinity-leeds-years-opening-times-040000035.html"
-      },
-      {
-        "term": "aus vs nz",
-        "title": "Australia v New Zealand: third men’s cricket Test, day one – live",
-        "source": "The Guardian",
-        "url": "https://www.theguardian.com/sport/live/2026/dec/26/australia-v-new-zealand-third-test-boxing-day-one-cricket-mcg-live-updates"
+        "term": "boxing day snowfall regions uk",
+        "title": "Met Office names 15 areas facing snow on Boxing Day - full list",
+        "source": "Daily Express",
+        "url": "https://www.express.co.uk/news/weather/2277003/met-office-names-15-areas-snow-boxing-day-full-list"
       }
     ],
     "trend_search_terms": [
-      "shops open boxing day",
-      "aus vs nz"
+      "boxing day snowfall regions uk"
     ],
     "trend_guidance": "Use a trend term only when it accurately describes the story. Put it naturally in the title, description and tags. Never keyword-stuff or attach unrelated trending terms. X trends are search-demand signals, not a licence to invent a story.",
     "recent_trend": "flat",
@@ -1254,8 +1255,8 @@
     "performance_lessons": [
       "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 204% against a 26% median.",
       "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 26% median.",
-      "“UK news: Murder inquiry in Birmingham as King Charles issues… | 25 December 2026, 16:38 UT” underperformed because no meaningful views were recorded in the analytics window.",
-      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median."
+      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median.",
+      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 14 median."
     ],
     "subscriber_strategy": {
       "primary_goal": "subscriber growth",
@@ -1288,8 +1289,7 @@
   },
   "discovery": {
     "search_terms": [
-      "shops open boxing day",
-      "aus vs nz",
+      "boxing day snowfall regions uk",
       "UK news",
       "UK news today",
       "UK headlines",
@@ -1305,7 +1305,8 @@
       "UK weather",
       "Met Office",
       "Premier League",
-      "football news"
+      "football news",
+      "cricket news"
     ],
     "static_search_terms": [
       "UK news",
@@ -1328,8 +1329,7 @@
       "rugby news"
     ],
     "trend_hashtags": [
-      "#ShopsOpenBoxingDay",
-      "#AusVsNz"
+      "#BoxingDaySnowfallRegionsUk"
     ],
     "hashtags": [
       "#UKNews",
@@ -1338,7 +1338,7 @@
       "#Health",
       "#Politics"
     ],
-    "description_line": "UK NOW covers shops open boxing day, aus vs nz, UK news, UK news today and the stories behind them, with clear context and original narration.",
+    "description_line": "UK NOW covers boxing day snowfall regions uk, UK news, UK news today, UK headlines and the stories behind them, with clear context and original narration.",
     "title_guidance": "Put the strongest rankable search term or current GB trend in the first 40 characters of the landscape and Short titles, then add the consequence. Only use a trend when it accurately describes the story. Never keyword-stuff."
   },
   "promotion": {
@@ -1351,11 +1351,245 @@
     "channel_url": ""
   },
   "trend_brief": {
-    "generated_at": "2026-12-25T23:38:15.695557+00:00",
+    "generated_at": "2026-12-26T00:23:28.327273+00:00",
     "region": "GB",
     "source": "Google Trends RSS + X Trends UK",
     "status": "ok",
     "queries": [
+      {
+        "term": "boxing day snowfall regions uk",
+        "traffic": "100+",
+        "traffic_value": 100,
+        "published_at": "Fri, 25 Dec 2026 16:00:00 -0800",
+        "news": [
+          {
+            "title": "Met Office names 15 areas facing snow on Boxing Day - full list",
+            "url": "https://www.express.co.uk/news/weather/2277003/met-office-names-15-areas-snow-boxing-day-full-list",
+            "source": "Daily Express",
+            "snippet": ""
+          },
+          {
+            "title": "Temperatures could break century-old record on Christmas Day",
+            "url": "https://news.sky.com/story/wet-and-windy-start-to-week-expected-while-christmas-day-somewhat-uncertain-met-office-says-13625970",
+            "source": "Sky News",
+            "snippet": ""
+          },
+          {
+            "title": "UK weather: Met Office ice warning as snow forecast for Christmas week",
+            "url": "https://www.bbc.co.uk/weather/articles/c60rrwgerpzno",
+            "source": "BBC",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "when do boxing day sales start",
+        "traffic": "100+",
+        "traffic_value": 100,
+        "published_at": "Fri, 25 Dec 2026 16:00:00 -0800",
+        "news": [
+          {
+            "title": "Boxing Day in Soho: Who's Open, Who's Cutting Prices, Who Never Does",
+            "url": "https://www.mneemo.com/blog/boxing-day-sales-2026-london-streetwear/",
+            "source": "MNEEMO",
+            "snippet": ""
+          },
+          {
+            "title": "UK supermarket Christmas Day opening hours: Tesco, Aldi, Sainsbury’s and more",
+            "url": "https://www.independent.co.uk/extras/indybest/christmasgifts/supermarket-uk-christmas-day-opening-times-asda-tesco-aldi-b3108328.html",
+            "source": "The Independent",
+            "snippet": ""
+          },
+          {
+            "title": "Boxing Day opening times for Aldi, Tesco, Sainsbury’s, Lidl and more",
+            "url": "https://www.express.co.uk/life-style/life/2272567/boxing-day-supermarket-opening-times-2026",
+            "source": "Daily Express",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "jake weatherald",
+        "traffic": "200+",
+        "traffic_value": 200,
+        "published_at": "Fri, 25 Dec 2026 15:50:00 -0800",
+        "news": [
+          {
+            "title": "Australia make four changes for Boxing Day Test with Pat Cummins back as captain",
+            "url": "https://www.theguardian.com/sport/2026/dec/25/australia-make-four-changes-for-boxing-day-test-with-pat-cummins-back-as-captain",
+            "source": "The Guardian",
+            "snippet": ""
+          },
+          {
+            "title": "Cummins, Hazlewood, Murphy in Australia XI for Boxing Day Test",
+            "url": "https://www.cricinfo.com/story/pat-cummins-josh-hazlewood-todd-murphy-in-australia-xi-for-boxing-day-test-1568269",
+            "source": "Cricinfo",
+            "snippet": ""
+          },
+          {
+            "title": "Australia vs New Zealand: Nathan Lyon overlooked despite hosts' injury crisis",
+            "url": "https://www.bbc.co.uk/sport/cricket/articles/c6lyylrkzxmgo",
+            "source": "BBC",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "ryan gosling",
+        "traffic": "200+",
+        "traffic_value": 200,
+        "published_at": "Fri, 25 Dec 2026 15:50:00 -0800",
+        "news": [
+          {
+            "title": "Ryan Gosling set to make MCU debut as Ghost Rider in Avengers: Secret Wars",
+            "url": "https://www.digitalspy.com/movies/a74785337/ryan-gosling-avengers-secret-wars/",
+            "source": "Digital Spy",
+            "snippet": ""
+          },
+          {
+            "title": "The first new Marvel hero in Avengers: Secret Wars has been revealed",
+            "url": "https://www.imdb.com/news/ni66164270/?ref_=int_nwr_1",
+            "source": "IMDb",
+            "snippet": ""
+          },
+          {
+            "title": "Russos React To Ryan Gosling’s Ghost Rider Debuting In Avengers: Secret Wars",
+            "url": "https://cosmicbook.news/russos-ghost-rider",
+            "source": "Cosmic Book News",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "jaylen brown",
+        "traffic": "100+",
+        "traffic_value": 100,
+        "published_at": "Fri, 25 Dec 2026 15:40:00 -0800",
+        "news": [
+          {
+            "title": "Jaylen Brown’s Anta Deal Adds to NBA Sneaker Shake-Up",
+            "url": "https://frontofficesports.com/article/jaylen-browns-anta-deal-adds-to-nba-sneaker-shake-up/",
+            "source": "Front Office Sports",
+            "snippet": ""
+          },
+          {
+            "title": "Mavs' Kyrie Irving Shares ANTA Executive Ranks With Jaylen Brown",
+            "url": "https://www.yardbarker.com/nba/articles/mavs_kyrie_irving_shares_anta_executive_ranks_with_jaylen_brown/s1_17810_44756866",
+            "source": "Yardbarker",
+            "snippet": ""
+          },
+          {
+            "title": "Jaylen Brown makes major new decision after his jab at Nike",
+            "url": "https://lindyssports.com/nba/philadelphia-76ers/jaylen-brown-anta-partnership-741-performance",
+            "source": "Lyndy's Sports Annuals",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "whoopi goldberg",
+        "traffic": "200+",
+        "traffic_value": 200,
+        "published_at": "Fri, 25 Dec 2026 15:30:00 -0800",
+        "news": [
+          {
+            "title": "Actress Jenifer Lewis Explains Getting Duped Out of $50K by Alleged Con Man",
+            "url": "https://www.tmz.com/2026/12/24/jenifer-lewis-duped-50k-con-man/",
+            "source": "TMZ",
+            "snippet": ""
+          },
+          {
+            "title": "Jenifer Lewis Reveals Why She Considered Marrying the Man Who Conned Her Out of $50,000",
+            "url": "https://www.yahoo.com/entertainment/celebrity/articles/jenifer-lewis-reveals-why-she-180042441.html",
+            "source": "Yahoo",
+            "snippet": ""
+          },
+          {
+            "title": "Jenifer Lewis reveals an ex scammed her out of $50K and talks new film with Whoopi Goldberg",
+            "url": "https://thegrio.com/2026/12/25/jenifer-lewis-50k-scam-women-like-us-movie/",
+            "source": "TheGrio",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "simon pegg",
+        "traffic": "100+",
+        "traffic_value": 100,
+        "published_at": "Fri, 25 Dec 2026 15:30:00 -0800",
+        "news": [
+          {
+            "title": "We’ve Been Getting Shaun of the Dead All Wrong, According to Simon Pegg",
+            "url": "https://comicbook.com/movies/news/weve-been-getting-shaun-of-the-dead-all-wrong-according-to-simon-pegg/",
+            "source": "ComicBook.com",
+            "snippet": ""
+          },
+          {
+            "title": "Simon Pegg Says Shaun of the Dead Satirizes Romantic Comedies",
+            "url": "https://cwibc.co.id/en/shaun-dead-romantic-comedy-satire",
+            "source": "cwibc.co.id",
+            "snippet": ""
+          },
+          {
+            "title": "Simon Pegg Reframes Shaun of the Dead as Romantic Comedy Satire",
+            "url": "https://beritajejaring.co.id/en/pegg-shaun-dead-romantic-comedy",
+            "source": "BeritaJejaring.co.id",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "dar e nijaat episode 41",
+        "traffic": "100+",
+        "traffic_value": 100,
+        "published_at": "Fri, 25 Dec 2026 15:30:00 -0800",
+        "news": [
+          {
+            "title": "Dar-e-Nijaat: Why were new episodes delayed and when will the Pakistani drama's finale air?",
+            "url": "https://gulfnews.com/entertainment/pakistani-cinema/dar-e-nijaat-why-were-new-episodes-delayed-and-when-will-the-pakistani-dramas-finale-air-1.500788196",
+            "source": "Gulf News",
+            "snippet": ""
+          },
+          {
+            "title": "Dar-e-Nijaat reaches Europe as film secures Belgian cinema release",
+            "url": "https://thecurrent.pk/dar-e-nijaat-reaches-europe-as-film-secures-belgian-cinema-release/",
+            "source": "The Current",
+            "snippet": ""
+          },
+          {
+            "title": "Dar-e-Nijaat finale: CineStar lists Rs800 tickets in Sargodha",
+            "url": "https://www.urdupoint.com/showbiz/en/showbiz-updates/dar-e-nijaat-finale-cinestar-sargodha-january-1-rs800-tickets.html",
+            "source": "UrduPoint",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "lakers vs 76ers match player stats",
+        "traffic": "200+",
+        "traffic_value": 200,
+        "published_at": "Fri, 25 Dec 2026 15:10:00 -0800",
+        "news": [
+          {
+            "title": "76ers vs. Lakers (25 Dec, 2026) Live Score",
+            "url": "https://www.espn.co.uk/nba/game/_/gameId/401909099",
+            "source": "ESPN",
+            "snippet": ""
+          },
+          {
+            "title": "Game balls",
+            "url": "https://www.bigblueview.com/post/CnPSGO_6w2J2",
+            "source": "Big Blue View",
+            "snippet": ""
+          },
+          {
+            "title": "Uberlândia 1-1 URT (23 Dec, 2026) Final Score",
+            "url": "https://africa.espn.com/football/match/_/gameId/401939382/urt-uberlandia",
+            "source": "ESPN",
+            "snippet": ""
+          }
+        ]
+      },
       {
         "term": "emma heming willis",
         "traffic": "100+",
@@ -1381,221 +1615,6 @@
             "snippet": ""
           }
         ]
-      },
-      {
-        "term": "la lakers",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Fri, 25 Dec 2026 15:10:00 -0800",
-        "news": [
-          {
-            "title": "Luka Doncic shows his class with heartwarming gesture towards Lakers employees on Christmas",
-            "url": "https://www.marca.com/en/basketball/nba/los-angeles-lakers/2026/12/25/luka-doncic-shows-his-class-with-heartwarming-gesture-towards-lakers-employees-on-christmas.html",
-            "source": "MARCA",
-            "snippet": ""
-          },
-          {
-            "title": "Luka Doncic Reportedly Gives Lakers Arena Workers $100 Gift Cards Ahead of NBA Christmas Game",
-            "url": "https://bleacherreport.com/articles/25548947-luka-doncic-reportedly-gives-lakers-arena-workers-100-gift-cards-ahead-nba-christmas-game",
-            "source": "Bleacher Report",
-            "snippet": ""
-          },
-          {
-            "title": "Luka Claus Strikes Again: Luka Doncic Is Out For Christmas With A Bad Quad AND The Flu, And He STILL Got Presents For All The Lakers' Arena Workers",
-            "url": "https://www.barstoolsports.com/blog/3583172/luka-claus-strikes-again-luka-doncic-is-out-for-christmas-with-a-bad-quad-and",
-            "source": "Barstool Sports",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "shops open boxing day",
-        "traffic": "100+",
-        "traffic_value": 100,
-        "published_at": "Fri, 25 Dec 2026 15:10:00 -0800",
-        "news": [
-          {
-            "title": "Trinity Leeds New Years opening times confirmed - full list",
-            "url": "https://uk.style.yahoo.com/trinity-leeds-years-opening-times-040000035.html",
-            "source": "Yahoo Life UK",
-            "snippet": ""
-          },
-          {
-            "title": "Planning a Boxing Day trip in Leeds? Check shop, supermarket and DIY opening hours",
-            "url": "https://www.yorkshireeveningpost.co.uk/business/consumer/boxing-day-2026-opening-times-leeds-shops-supermarkets-returns-9504180",
-            "source": "Yorkshire Evening Post",
-            "snippet": ""
-          },
-          {
-            "title": "White Rose Shopping Centre opening times - Christmas week through to Boxing Day",
-            "url": "https://www.leeds-live.co.uk/best-in-leeds/whats-on-news/white-rose-opening-times-christmas-35027960",
-            "source": "Leeds Live",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "lea seydoux",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Fri, 25 Dec 2026 15:00:00 -0800",
-        "news": [
-          {
-            "title": "Critique | Les Chroniques de Poulet Pou : nouvelles réflexions sur L'Inconnue d'Arthur Harari. C'est la vie",
-            "url": "https://movierama.fr/les-chroniques-de-poulet-pou-nouvelles-reflexions-sur-linconnue-darthur-harari-cest-la-vie/",
-            "source": "MovieRama",
-            "snippet": ""
-          },
-          {
-            "title": "Même avec un Oscar, il a galéré à financer son film avec Léa Seydoux",
-            "url": "https://geekslands.fr/meme-avec-un-oscar-il-a-galere-a-financer-son-film-avec-lea-seydoux/",
-            "source": "GeeksLands",
-            "snippet": ""
-          },
-          {
-            "title": "L’inconnue - Arthur Harari - test DVD",
-            "url": "https://www.avoir-alire.com/l-inconnue-arthur-harari-test-dvd",
-            "source": "aVoir-aLire.com",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "aus vs nz",
-        "traffic": "2000+",
-        "traffic_value": 2000,
-        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
-        "news": [
-          {
-            "title": "Australia v New Zealand: third men’s cricket Test, day one – live",
-            "url": "https://www.theguardian.com/sport/live/2026/dec/26/australia-v-new-zealand-third-test-boxing-day-one-cricket-mcg-live-updates",
-            "source": "The Guardian",
-            "snippet": ""
-          },
-          {
-            "title": "MCG could be a defining Test for New Zealand, and Australia",
-            "url": "https://www.cricinfo.com/story/aus-vs-nz-3rd-test-2026-27-mcg-could-be-a-defining-test-for-new-zealand-and-australia-1568204",
-            "source": "Cricinfo",
-            "snippet": ""
-          },
-          {
-            "title": "Live: Australia looks to respond against New Zealand as Boxing Day Test begins",
-            "url": "https://www.abc.net.au/news/2026-12-26/australia-vs-new-zealand-boxing-day-test-live-updates-day-one/107534586",
-            "source": "ABC News & Headlines – Australian Broadcasting Corporation",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "demi moore",
-        "traffic": "500+",
-        "traffic_value": 500,
-        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
-        "news": [
-          {
-            "title": "Rumer Willis Reveals How Her Daughter Inspires Her Christmas Gifts for Mom Demi Moore (Exclusive)",
-            "url": "https://people.com/rumer-willis-reveals-how-her-daughter-inspires-her-christmas-gifts-for-mom-demi-moore-exclusive-12387440",
-            "source": "People.com",
-            "snippet": ""
-          },
-          {
-            "title": "Rumer Willis reveals the magical Christmas tradition she wants to pass down from Bruce Willis and Demi Moore",
-            "url": "https://ew.com/rumer-willis-recalls-bruce-willis-demi-moore-christmas-tradition-12383585",
-            "source": "Entertainment Weekly",
-            "snippet": ""
-          },
-          {
-            "title": "Rumer Willis Hopes to Recreate Bruce Willis and Demi Moore’s Magical Christmas Tradition for Daughter Louetta",
-            "url": "https://www.yahoo.com/entertainment/celebrity/articles/rumer-willis-hopes-recreate-bruce-051931100.html",
-            "source": "Yahoo",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "kyle monangai injury",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
-        "news": [
-          {
-            "title": "Kyle Monangai injured when Zaire Franklin twists his leg after the play was over",
-            "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/kyle-monangai-injured-when-zaire-franklin-twists-his-leg-after-the-play-was-over",
-            "source": "NBC Sports",
-            "snippet": ""
-          },
-          {
-            "title": "Bears' Cam Lewis Rips Zaire Franklin for 'Dirty S--t' After Kyle Monangai's Injury vs. Packers",
-            "url": "https://bleacherreport.com/articles/25548986-bears-cam-lewis-rips-zaire-franklin-dirty-s-t-after-kyle-monangais-injury-vs-packers",
-            "source": "Bleacher Report",
-            "snippet": ""
-          },
-          {
-            "title": "SHOCKING injury for Bengals star after ‘dirty play’",
-            "url": "https://www.codesports.com.au/more-sports/shocking-injury-for-bengals-star-after-dirty-play/video/d5f1872f40f184d548a2936a2aaaacd8",
-            "source": "CODE Sports",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "football transfer news man utd",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
-        "news": [
-          {
-            "title": "Football gossip: Vinicius Jr, Gittens, Diallo, Suarez, Page, Elliott",
-            "url": "https://www.bbc.co.uk/sport/football/articles/cr5yy34dxx78o",
-            "source": "BBC",
-            "snippet": ""
-          },
-          {
-            "title": "Transfer rumors, news: Arsenal eye Vinícius Júnior loan move",
-            "url": "https://www.espn.co.uk/football/story/_/id/50877559/transfer-rumors-news-arsenal-eye-vinicius-real-madrid",
-            "source": "ESPN",
-            "snippet": ""
-          },
-          {
-            "title": "Arsenal mulling over new move for Vinicius Jr amid Real Madrid struggles",
-            "url": "https://www.thetimes.com/sport/football/article/arsenal-interest-vinicius-r3z60h83n",
-            "source": "The Times",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "raheem sterling",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
-        "news": []
-      },
-      {
-        "term": "hugh grant",
-        "traffic": "500+",
-        "traffic_value": 500,
-        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
-        "news": [
-          {
-            "title": "Richard Curtis on Love Actually woes – 'antsy' Hugh Grant and Colin Firth 'bite'",
-            "url": "https://www.mirror.co.uk/3am/celebrity-news/love-actually-richard-curtis-nightmare-38001381",
-            "source": "The Mirror",
-            "snippet": ""
-          },
-          {
-            "title": "'Love Actually' Director Reveals He Wanted John Travolta In His Movie",
-            "url": "https://www.classichits.ie/news/showbiz/love-actually-john-travolta/",
-            "source": "Ireland's Classic Hits Radio",
-            "snippet": ""
-          },
-          {
-            "title": "Love Actually: The Story Behind Hugh Grant's Dance",
-            "url": "https://karlobag.eu/en/entertainment/richard-curtis-reveals-the-challenges-behind-love-actually-and-hugh-grant-s-famo-op7fp/",
-            "source": "KarloBag.eu",
-            "snippet": ""
-          }
-        ]
       }
     ],
     "x_queries": [
@@ -1603,233 +1622,207 @@
         "term": "Harry Potter",
         "traffic": "251,646",
         "traffic_value": 251646,
-        "published_at": "2026-12-25T23:38:15.695150+00:00"
+        "published_at": "2026-12-26T00:23:28.326672+00:00"
       },
       {
         "term": "Packers",
         "traffic": "125,935",
         "traffic_value": 125935,
-        "published_at": "2026-12-25T23:38:15.695212+00:00"
+        "published_at": "2026-12-26T00:23:28.326754+00:00"
       },
       {
         "term": "Bears",
         "traffic": "115,364",
         "traffic_value": 115364,
-        "published_at": "2026-12-25T23:38:15.695300+00:00"
+        "published_at": "2026-12-26T00:23:28.326875+00:00"
       },
       {
         "term": "Last Christmas",
         "traffic": "104,563",
         "traffic_value": 104563,
-        "published_at": "2026-12-25T23:38:15.695447+00:00"
+        "published_at": "2026-12-26T00:23:28.327146+00:00"
       },
       {
         "term": "Heat",
         "traffic": "81,295",
         "traffic_value": 81295,
-        "published_at": "2026-12-25T23:38:15.695361+00:00"
+        "published_at": "2026-12-26T00:23:28.327024+00:00"
       },
       {
         "term": "Christmas Dinner",
         "traffic": "74,201",
         "traffic_value": 74201,
-        "published_at": "2026-12-25T23:38:15.695432+00:00"
+        "published_at": "2026-12-26T00:23:28.327124+00:00"
       },
       {
         "term": "LeBron",
         "traffic": "60,676",
         "traffic_value": 60676,
-        "published_at": "2026-12-25T23:38:15.695306+00:00"
+        "published_at": "2026-12-26T00:23:28.326884+00:00"
       },
       {
         "term": "Finland",
         "traffic": "59,063",
         "traffic_value": 59063,
-        "published_at": "2026-12-25T23:38:15.695205+00:00"
+        "published_at": "2026-12-26T00:23:28.326744+00:00"
       },
       {
         "term": "Knicks",
         "traffic": "55,198",
         "traffic_value": 55198,
-        "published_at": "2026-12-25T23:38:15.695393+00:00"
+        "published_at": "2026-12-26T00:23:28.327069+00:00"
       },
       {
         "term": "Highly",
         "traffic": "45,462",
         "traffic_value": 45462,
-        "published_at": "2026-12-25T23:38:15.695387+00:00"
+        "published_at": "2026-12-26T00:23:28.327061+00:00"
       },
       {
         "term": "Snape",
         "traffic": "44,213",
         "traffic_value": 44213,
-        "published_at": "2026-12-25T23:38:15.695186+00:00"
+        "published_at": "2026-12-26T00:23:28.326720+00:00"
       },
       {
         "term": "Wemby",
         "traffic": "42,369",
         "traffic_value": 42369,
-        "published_at": "2026-12-25T23:38:15.695367+00:00"
+        "published_at": "2026-12-26T00:23:28.327034+00:00"
       },
       {
         "term": "Hazard",
         "traffic": "42,356",
         "traffic_value": 42356,
-        "published_at": "2026-12-25T23:38:15.695406+00:00"
+        "published_at": "2026-12-26T00:23:28.327087+00:00"
       },
       {
         "term": "George Michael",
         "traffic": "39,302",
         "traffic_value": 39302,
-        "published_at": "2026-12-25T23:38:15.695440+00:00"
+        "published_at": "2026-12-26T00:23:28.327135+00:00"
       },
       {
         "term": "Celtics",
         "traffic": "35,213",
         "traffic_value": 35213,
-        "published_at": "2026-12-25T23:38:15.695247+00:00"
+        "published_at": "2026-12-26T00:23:28.326802+00:00"
       },
       {
         "term": "Tatum",
         "traffic": "32,938",
         "traffic_value": 32938,
-        "published_at": "2026-12-25T23:38:15.695293+00:00"
+        "published_at": "2026-12-26T00:23:28.326865+00:00"
       },
       {
         "term": "Broncos",
         "traffic": "31,010",
         "traffic_value": 31010,
-        "published_at": "2026-12-25T23:38:15.695341+00:00"
+        "published_at": "2026-12-26T00:23:28.326996+00:00"
       },
       {
         "term": "Lego",
         "traffic": "29,667",
         "traffic_value": 29667,
-        "published_at": "2026-12-25T23:38:15.695475+00:00"
+        "published_at": "2026-12-26T00:23:28.327182+00:00"
       },
       {
         "term": "Maldives",
         "traffic": "29,570",
         "traffic_value": 29570,
-        "published_at": "2026-12-25T23:38:15.695260+00:00"
+        "published_at": "2026-12-26T00:23:28.326819+00:00"
       },
       {
         "term": "Finnish",
         "traffic": "29,469",
         "traffic_value": 29469,
-        "published_at": "2026-12-25T23:38:15.695348+00:00"
+        "published_at": "2026-12-26T00:23:28.327005+00:00"
       },
       {
         "term": "Cindy",
         "traffic": "28,536",
         "traffic_value": 28536,
-        "published_at": "2026-12-25T23:38:15.695241+00:00"
+        "published_at": "2026-12-26T00:23:28.326793+00:00"
       },
       {
         "term": "Mick",
         "traffic": "26,838",
         "traffic_value": 26838,
-        "published_at": "2026-12-25T23:38:15.695098+00:00"
+        "published_at": "2026-12-26T00:23:28.326619+00:00"
       },
       {
         "term": "Hermione",
         "traffic": "24,350",
         "traffic_value": 24350,
-        "published_at": "2026-12-25T23:38:15.695374+00:00"
+        "published_at": "2026-12-26T00:23:28.327043+00:00"
       },
       {
         "term": "Green Bay",
         "traffic": "20,908",
         "traffic_value": 20908,
-        "published_at": "2026-12-25T23:38:15.695328+00:00"
+        "published_at": "2026-12-26T00:23:28.326973+00:00"
       },
       {
         "term": "Jordan Love",
         "traffic": "20,625",
         "traffic_value": 20625,
-        "published_at": "2026-12-25T23:38:15.695286+00:00"
+        "published_at": "2026-12-26T00:23:28.326855+00:00"
       },
       {
         "term": "Cain",
         "traffic": "19,788",
         "traffic_value": 19788,
-        "published_at": "2026-12-25T23:38:15.695412+00:00"
+        "published_at": "2026-12-26T00:23:28.327095+00:00"
       },
       {
         "term": "JK Rowling",
         "traffic": "17,382",
         "traffic_value": 17382,
-        "published_at": "2026-12-25T23:38:15.695400+00:00"
+        "published_at": "2026-12-26T00:23:28.327079+00:00"
       },
       {
         "term": "Ronnie",
         "traffic": "16,998",
         "traffic_value": 16998,
-        "published_at": "2026-12-25T23:38:15.695381+00:00"
+        "published_at": "2026-12-26T00:23:28.327052+00:00"
       },
       {
         "term": "Hagrid",
         "traffic": "16,374",
         "traffic_value": 16374,
-        "published_at": "2026-12-25T23:38:15.695227+00:00"
+        "published_at": "2026-12-26T00:23:28.326775+00:00"
       },
       {
         "term": "Home Alone 2",
         "traffic": "14,258",
         "traffic_value": 14258,
-        "published_at": "2026-12-25T23:38:15.695468+00:00"
+        "published_at": "2026-12-26T00:23:28.327174+00:00"
       }
     ],
     "x_trends_count": 30,
     "news_queries": [
       {
-        "term": "shops open boxing day",
+        "term": "boxing day snowfall regions uk",
         "traffic": "100+",
         "traffic_value": 100,
-        "published_at": "Fri, 25 Dec 2026 15:10:00 -0800",
+        "published_at": "Fri, 25 Dec 2026 16:00:00 -0800",
         "news": [
           {
-            "title": "Trinity Leeds New Years opening times confirmed - full list",
-            "url": "https://uk.style.yahoo.com/trinity-leeds-years-opening-times-040000035.html",
-            "source": "Yahoo Life UK",
+            "title": "Met Office names 15 areas facing snow on Boxing Day - full list",
+            "url": "https://www.express.co.uk/news/weather/2277003/met-office-names-15-areas-snow-boxing-day-full-list",
+            "source": "Daily Express",
             "snippet": ""
           },
           {
-            "title": "Planning a Boxing Day trip in Leeds? Check shop, supermarket and DIY opening hours",
-            "url": "https://www.yorkshireeveningpost.co.uk/business/consumer/boxing-day-2026-opening-times-leeds-shops-supermarkets-returns-9504180",
-            "source": "Yorkshire Evening Post",
+            "title": "Temperatures could break century-old record on Christmas Day",
+            "url": "https://news.sky.com/story/wet-and-windy-start-to-week-expected-while-christmas-day-somewhat-uncertain-met-office-says-13625970",
+            "source": "Sky News",
             "snippet": ""
           },
           {
-            "title": "White Rose Shopping Centre opening times - Christmas week through to Boxing Day",
-            "url": "https://www.leeds-live.co.uk/best-in-leeds/whats-on-news/white-rose-opening-times-christmas-35027960",
-            "source": "Leeds Live",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "aus vs nz",
-        "traffic": "2000+",
-        "traffic_value": 2000,
-        "published_at": "Fri, 25 Dec 2026 14:40:00 -0800",
-        "news": [
-          {
-            "title": "Australia v New Zealand: third men’s cricket Test, day one – live",
-            "url": "https://www.theguardian.com/sport/live/2026/dec/26/australia-v-new-zealand-third-test-boxing-day-one-cricket-mcg-live-updates",
-            "source": "The Guardian",
-            "snippet": ""
-          },
-          {
-            "title": "MCG could be a defining Test for New Zealand, and Australia",
-            "url": "https://www.cricinfo.com/story/aus-vs-nz-3rd-test-2026-27-mcg-could-be-a-defining-test-for-new-zealand-and-australia-1568204",
-            "source": "Cricinfo",
-            "snippet": ""
-          },
-          {
-            "title": "Live: Australia looks to respond against New Zealand as Boxing Day Test begins",
-            "url": "https://www.abc.net.au/news/2026-12-26/australia-vs-new-zealand-boxing-day-test-live-updates-day-one/107534586",
-            "source": "ABC News & Headlines – Australian Broadcasting Corporation",
+            "title": "UK weather: Met Office ice warning as snow forecast for Christmas week",
+            "url": "https://www.bbc.co.uk/weather/articles/c60rrwgerpzno",
+            "source": "BBC",
             "snippet": ""
           }
         ]
@@ -1837,12 +1830,10 @@
     ],
     "matched_stories": [],
     "recommended_search_terms": [
-      "shops open boxing day",
-      "aus vs nz"
+      "boxing day snowfall regions uk"
     ],
     "recommended_hashtags": [
-      "#ShopsOpenBoxingDay",
-      "#AusVsNz"
+      "#BoxingDaySnowfallRegionsUk"
     ],
     "guidance": "Use a trend term only when it accurately describes the story. Put it naturally in the title, description and tags. Never keyword-stuff or attach unrelated trending terms. X trends are search-demand signals, not a licence to invent a story."
   }

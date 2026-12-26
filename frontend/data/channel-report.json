@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T23:38:21.738284+00:00",
+  "generated_at": "2026-12-26T00:23:35.230030+00:00",
   "status": "action_needed",
   "channel": {
     "title": "UK NOW",
@@ -48,7 +48,7 @@
         "topic": "Other",
         "views": 148,
         "retention": 204.2,
-        "engagement_rate": 0.0128,
+        "engagement_rate": 0.0129,
         "why": [
           "retention held at 204% against a 26% median",
           "views reached 148, well above the 14 median"
@@ -106,22 +106,6 @@
     ],
     "weakest_videos": [
       {
-        "id": "Ov1qdV28JVE",
-        "title": "UK news: Murder inquiry in Birmingham as King Charles issues… | 25 December 2026, 16:38 UTC #Shorts",
-        "url": "https://youtu.be/Ov1qdV28JVE",
-        "format": "short",
-        "topic": "Other",
-        "views": 0,
-        "retention": 0.0,
-        "engagement_rate": 0.0,
-        "why": [
-          "no meaningful views were recorded in the analytics window"
-        ],
-        "try": [
-          "check the title, thumbnail and first two seconds before changing the format"
-        ]
-      },
-      {
         "id": "V3RFwgEdTB8",
         "title": "King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC #Shorts",
         "url": "https://youtu.be/V3RFwgEdTB8",
@@ -148,13 +132,27 @@
           "views reached 1, below the 14 median"
         ],
         "try": []
+      },
+      {
+        "id": "PN7-hpHaEqE",
+        "title": "UK politics: Why Britain is blocking the UN Secretary… | 21 December 2026, 13:39 UTC #Shorts",
+        "url": "https://youtu.be/PN7-hpHaEqE",
+        "format": "short",
+        "topic": "Politics",
+        "views": 2,
+        "retention": 0.0,
+        "engagement_rate": 0.0,
+        "why": [
+          "views reached 2, below the 14 median"
+        ],
+        "try": []
       }
     ],
     "lessons": [
       "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 204% against a 26% median.",
       "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 26% median.",
-      "“UK news: Murder inquiry in Birmingham as King Charles issues… | 25 December 2026, 16:38 UT” underperformed because no meaningful views were recorded in the analytics window.",
-      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median."
+      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median.",
+      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 14 median."
     ],
     "traffic_sources": [
       {
@@ -226,8 +224,8 @@
         {
           "name": "Other",
           "videos": 31,
-          "views": 880,
-          "engagement": 0.046400000000000004,
+          "views": 881,
+          "engagement": 0.04650000000000001,
           "retention": 481.3,
           "average_views": 28.4,
           "average_engagement": 0.0015,
@@ -298,8 +296,8 @@
         {
           "name": "short",
           "videos": 32,
-          "views": 726,
-          "engagement": 0.046400000000000004,
+          "views": 727,
+          "engagement": 0.04650000000000001,
           "retention": 715.1000000000001,
           "average_views": 22.7,
           "average_engagement": 0.0015,
