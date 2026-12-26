@@ -1,43 +1,75 @@
 [
   {
-    "id": "9b8d17b3b2e8abd880f7928d",
-    "title": "The King’s Speech: Read Charles’s 2026 Christmas message in full",
+    "id": "32c022fc557fa207f3e5a5c7",
+    "title": "Queen Camilla misses royal’s Sandringham service as she recovers from flu",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/kings-speech-2026-full-text-b3108417.html",
-    "published_at": "Fri, 25 Dec 2026 15:34:23 GMT",
+    "url": "https://www.independent.co.uk/news/uk/home-news/queen-camilla-flu-royals-sandringham-service-b3108365.html",
+    "published_at": "Fri, 25 Dec 2026 23:03:13 GMT",
     "category": "UK News"
   },
   {
-    "id": "6945124ab65f2eb95f9eef6b",
-    "title": "Wham's Last Christmas makes history as the 75th Christmas number one",
+    "id": "654dc1c6039918a11532b80d",
+    "title": "UK statement in support of Finland",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/statement-in-support-of-finland",
+    "published_at": "2026-12-25T16:41:00+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "069c7e1625db2e960dfb78ce",
+    "title": "UK player wins EuroMillions £44.8m Christmas Day jackpot",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cqy778zkn448o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 25 Dec 2026 15:19:36 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cqvggmdy33ryo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Sat, 26 Dec 2026 00:07:34 GMT",
     "category": "UK News"
   },
   {
-    "id": "76813f16604d3b42b740a11f",
-    "title": "Man stabbed to death on Christmas Eve",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/murder-investigation-launched-after-two-men-attacked-on-christmas-eve-in-birmingham-13627381",
-    "published_at": "Fri, 25 Dec 2026 13:12:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "8f838fcc0648434e41164ef4",
-    "title": "‘We have no words:’ Eight-year-old girl celebrates ‘miracle’ Christmas at home after beating leukaemia",
+    "id": "29980b17ee83706bd381541b",
+    "title": "Labour MPs fear government will drop manifesto pledge to ban trail hunting",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/christmas-cancer-miracle-girl-home-b3097852.html",
-    "published_at": "Fri, 25 Dec 2026 15:09:47 GMT",
+    "url": "https://www.independent.co.uk/news/uk/politics/boxing-day-hunt-labour-burnham-b3108476.html",
+    "published_at": "Sat, 26 Dec 2026 00:01:38 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "e2fb88f15fbc5a71d6a0a4b9",
+    "title": "Strictly Come Dancing crowns its Christmas champions",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cqn4ekpk9kk1o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 25 Dec 2026 18:38:38 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "2d050ee359474e5d1e44b3a6",
+    "title": "Burnham must reverse Brexit if he wants to remain as PM, top pollster warns",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/burnham-brexit-curtice-polling-2027-eu-labour-b3105707.html",
+    "published_at": "Fri, 25 Dec 2026 21:33:05 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "09ab1c20c1a1b5be95707c6d",
+    "title": "Millions of people set to benefit from new National River Walks",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/millions-of-people-set-to-benefit-from-new-national-river-walks",
+    "published_at": "2026-12-26T00:01:04+00:00",
+    "category": "Politics"
+  },
+  {
+    "id": "df042f7cb9af466888e9018b",
+    "title": "Man in serious condition after Christmas Eve crash",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cwddd644v17do?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 25 Dec 2026 12:41:35 GMT",
     "category": "Health"
   },
   {
-    "id": "f02c2b94c2552cc657c974d4",
-    "title": "UK records its mildest Christmas Day morning on record",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/weather/articles/cq74482xkpgzo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 25 Dec 2026 10:48:04 GMT",
-    "category": "Weather"
+    "id": "2a62c2f24088b225e2fb3d61",
+    "title": "NFL: Allen heroics help Bills end Broncos record on Christmas Day",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/nfl/news/12040/13627425/nfl-buffalo-bills-end-denver-broncos-record-to-take-control-of-no-1-seed-after-josh-allens-late-touchdown-pass-to-dj-moore",
+    "published_at": "Sat, 26 Dec 2026 01:14:00 GMT",
+    "category": "Sport"
   },
   {
     "id": "3fd864abd5fd4bc3e8fb3818",
@@ -48,14 +80,6 @@
     "category": "Weather"
   },
   {
-    "id": "f95962a3363038fc6941a4cf",
-    "title": "Technology must never eclipse light of humanity, King says in Christmas broadcast",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c9m2201g30l7o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 25 Dec 2026 15:33:54 GMT",
-    "category": "UK News"
-  },
-  {
     "id": "c825288ef1624854e83b3789",
     "title": "When England's players held a Christmas panto",
     "source": "BBC Sport",
@@ -64,36 +88,20 @@
     "category": "Sport"
   },
   {
-    "id": "3a73f689337b44d1c65d5424",
-    "title": "Vladimir Putin directly responds to Andy Burnham’s Ukraine stance",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/putin-war-andy-burnham-russia-ukraine-b3108366.html",
-    "published_at": "Fri, 25 Dec 2026 11:36:56 GMT",
-    "category": "Politics"
-  },
-  {
     "id": "df50e2b72a6622eba3f40477",
-    "title": "Our story about an act of kindness went global last Christmas - we hope it inspired others",
+    "title": "Couple who let a stranger in at Christmas hope their story has inspired others",
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/cmkgvg97471xo?at_medium=RSS&at_campaign=rss",
     "published_at": "Fri, 25 Dec 2026 08:31:12 GMT",
     "category": "UK News"
   },
   {
-    "id": "997aa2a3af2c7a3418a161a3",
-    "title": "Stars back appeal so no-one dies alone in hospital",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c8lydd7l0z6go?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 25 Dec 2026 08:10:26 GMT",
-    "category": "Health"
-  },
-  {
-    "id": "40a66d9adee0352811681457",
-    "title": "Hundreds brave wintery waters for Christmas Day dips",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmy00nllz017o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 25 Dec 2026 12:21:04 GMT",
-    "category": "UK News"
+    "id": "d5e7c2423cd185b2e6ec7244",
+    "title": "Papers: Man Utd eye Balogun deal with Palace's Mateta 'very open' to joining",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/football/news/12040/13627396/man-utd-want-to-reunite-mauricio-pochettino-and-folarin-balogun-with-crystal-palace-star-jean-philippe-mateta-very-open-to-joining-paper-talk",
+    "published_at": "Fri, 25 Dec 2026 16:35:00 GMT",
+    "category": "Sport"
   },
   {
     "id": "ca4c6e5cffa546199f9b2560",
@@ -101,6 +109,30 @@
     "source": "BBC News",
     "url": "https://www.bbc.co.uk/news/articles/crgjj73p2pvvo?at_medium=RSS&at_campaign=rss",
     "published_at": "Fri, 25 Dec 2026 12:09:34 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "ccad834b7a64aca578cde89d",
+    "title": "Evicted brothers face first Christmas apart in 55 years",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c85y1zp6lgl6o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 25 Dec 2026 05:35:45 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "c4ef279418bfdfde277aeb7e",
+    "title": "'Huge uptick' in scams to come as cyber attacks could get worse, experts say",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/huge-uptick-in-scam-emails-to-come-as-wave-of-cyberattacks-could-get-worse-experts-say-13626377",
+    "published_at": "Sat, 26 Dec 2026 00:01:00 +0000",
+    "category": "Technology"
+  },
+  {
+    "id": "cc79eddd05a71457a09f2254",
+    "title": "Flu and COVID rates falling but much higher than Christmas last year",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/flu-and-covid-rates-falling-but-much-higher-than-christmas-last-year-13627174",
+    "published_at": "Thu, 24 Dec 2026 10:09:00 +0000",
     "category": "UK News"
   },
   {
@@ -112,12 +144,20 @@
     "category": "Sport"
   },
   {
-    "id": "32c022fc557fa207f3e5a5c7",
-    "title": "Queen Camilla misses royal’s Sandringham service as she recovers from flu",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/queen-camilla-flu-royals-sandringham-service-b3108365.html",
-    "published_at": "Fri, 25 Dec 2026 12:04:43 GMT",
-    "category": "UK News"
+    "id": "da1fa4d9766d42f13e097eae",
+    "title": "Name every team who has played in the Premier League",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/c80jgdvdpnvo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Mon, 02 Mar 2026 08:12:04 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "2070867b13ee8ef73574013a",
+    "title": "Yellow warning of rain affecting Dumfries, Galloway, Lothian & Borders",
+    "source": "Met Office",
+    "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2026-12-26&id=13d03e05-cfad-487c-9fd9-6937ef6fe918&referrer=rss",
+    "published_at": "",
+    "category": "Weather"
   },
   {
     "id": "2e533250d821bc539fd9da0d",
@@ -126,6 +166,14 @@
     "url": "https://www.independent.co.uk/news/uk/home-news/electric-jaguar-fire-karen-west-harrogate-b3108379.html",
     "published_at": "Fri, 25 Dec 2026 11:17:19 GMT",
     "category": "UK News"
+  },
+  {
+    "id": "48968c28a4c7f3a9610513b7",
+    "title": "Bears beat Packers to clinch NFL playoff spot on Christmas Day",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/nfl/news/12040/13627423/nfl-chicago-bears-beat-green-bay-packers-on-christmas-day-to-clinch-playoff-spot-after-dandre-swift-double",
+    "published_at": "Fri, 25 Dec 2026 23:00:00 GMT",
+    "category": "Sport"
   },
   {
     "id": "dc62125ba36b5cb6ca6e00dd",
@@ -160,6 +208,30 @@
     "category": "Technology"
   },
   {
+    "id": "c98a4e8b6b0e6b67dc9737a4",
+    "title": "Man, 18, dies after being hit by police car",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c9zrr70p0dxvo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Thu, 24 Dec 2026 20:20:43 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "c8341f65c200b56811a84397",
+    "title": "Former defence secretary says he was summoned to appear in a Russian court on terrorism charges",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/sir-ben-wallace-says-he-was-summoned-to-appear-in-a-russian-court-today-on-terrorism-charges-13627177",
+    "published_at": "Thu, 24 Dec 2026 07:18:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "54765f9472dfe4420ebb3488",
+    "title": "'Anti-drone zones' declared for more than 150 UK defence sites",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/anti-drone-zones-declared-for-more-than-150-uk-military-locations-13627064",
+    "published_at": "Thu, 24 Dec 2026 00:01:00 +0000",
+    "category": "UK News"
+  },
+  {
     "id": "c5cce7be2a201bd17dcb0924",
     "title": "Archer 'up for the challenge' of new bowling role",
     "source": "Sky Sports",
@@ -184,123 +256,11 @@
     "category": "Sport"
   },
   {
-    "id": "cc79eddd05a71457a09f2254",
-    "title": "Flu and COVID rates falling but much higher than Christmas last year",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/flu-and-covid-rates-falling-but-much-higher-than-christmas-last-year-13627174",
-    "published_at": "Thu, 24 Dec 2026 10:09:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "c98a4e8b6b0e6b67dc9737a4",
-    "title": "Man, 18, dies after being hit by police car",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c9zrr70p0dxvo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 24 Dec 2026 20:20:43 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "da1fa4d9766d42f13e097eae",
-    "title": "Name every team who has played in the Premier League",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/c80jgdvdpnvo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 02 Mar 2026 08:12:04 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "716fd2aae2d9bee58daf8316",
-    "title": "Price, Clayton, Aspinall... why the exodus of star names at the Worlds?",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/darts/news/12040/13627180/world-darts-championship-sky-sports-pundit-mark-webster-on-luke-littler-and-luke-humphries-and-he-explains-the-mass-exodus-of-star-names",
-    "published_at": "Thu, 24 Dec 2026 13:00:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "2070867b13ee8ef73574013a",
-    "title": "Yellow warning of rain affecting Dumfries, Galloway, Lothian & Borders",
-    "source": "Met Office",
-    "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2026-12-26&id=13d03e05-cfad-487c-9fd9-6937ef6fe918&referrer=rss",
-    "published_at": "",
-    "category": "Weather"
-  },
-  {
-    "id": "9e8a13c56a0ec6c3138f863d",
-    "title": "Burnham hits back at Milei in Christmas message for Falklands: ‘Your islands will remain British’",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/javier-milei-donald-trump-falklands-argentina-uk-b3108124.html",
-    "published_at": "Thu, 24 Dec 2026 21:46:14 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "00a34adf65e636cdb6d1188c",
-    "title": "Man arrested after teenager found with fatal stab wounds after car accident",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmd66vw04228o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 24 Dec 2026 16:28:41 GMT",
-    "category": "Health"
-  },
-  {
-    "id": "73ccb632b0dc3dc473cd370c",
-    "title": "Medal thieves are scum of the earth, MP Carns says",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c63rrxpgqpnro?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 24 Dec 2026 12:32:28 GMT",
-    "category": "Politics"
-  },
-  {
-    "id": "c8341f65c200b56811a84397",
-    "title": "Former defence secretary says he was summoned to appear in a Russian court on terrorism charges",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/sir-ben-wallace-says-he-was-summoned-to-appear-in-a-russian-court-today-on-terrorism-charges-13627177",
-    "published_at": "Thu, 24 Dec 2026 07:18:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "54765f9472dfe4420ebb3488",
-    "title": "'Anti-drone zones' declared for more than 150 UK defence sites",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/anti-drone-zones-declared-for-more-than-150-uk-military-locations-13627064",
-    "published_at": "Thu, 24 Dec 2026 00:01:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "575ca06d74e6358bfedbce36",
-    "title": "Mother of Henry Nowak murderer denied deportation appeal",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/mother-of-henry-nowak-murderer-denied-deportation-appeal-13627116",
-    "published_at": "Wed, 23 Dec 2026 15:59:00 +0000",
-    "category": "UK News"
-  },
-  {
     "id": "985c9abfd7d751327d8fbd11",
     "title": "Sinckler eligible for England at 2027 World Cup after joining Saracens",
     "source": "Sky Sports",
     "url": "https://www.skysports.com/rugby-union/news/12040/13627319/england-rugby-union-kyle-sinckler-eligible-for-2027-world-cup-after-joining-saracens-from-french-club-toulon",
     "published_at": "Thu, 24 Dec 2026 17:25:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "fecde1e7fe1ffb35e938fbfc",
-    "title": "Man arrested over fatal stabbing of teenager after car crash in southeast London",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/crime/greenwich-stabbing-london-arrest-b3108305.html",
-    "published_at": "Thu, 24 Dec 2026 23:01:39 GMT",
-    "category": "Local"
-  },
-  {
-    "id": "c9bb420267db6ff2bfefbf34",
-    "title": "Disciplined England target statement series win to end year of chaos",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/cricket/news/12040/13626927/england-enter-boxing-day-test-match-against-south-africa-eyeing-series-victory-after-year-of-complete-convulsion",
-    "published_at": "Thu, 24 Dec 2026 17:00:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "caa4ebcebb6c784011aedf43",
-    "title": "Ipswich fail to reach agreement with England's Barry as new head coach",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/news/12040/13627258/ipswich-head-coach-anthony-barry-talks-break-down-as-tractor-boys-seek-gary-oneil-successor",
-    "published_at": "Thu, 24 Dec 2026 11:55:00 GMT",
     "category": "Sport"
   },
   {
@@ -376,14 +336,6 @@
     "category": "Politics"
   },
   {
-    "id": "a0dfc56d2b190d963751fd30",
-    "title": "Forensic Science Regulator newsletter: number 8",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/publications/forensic-science-regulator-newsletter-number-8",
-    "published_at": "2026-12-23T16:21:54+00:00",
-    "category": "UK News"
-  },
-  {
     "id": "f107b68996e50f3d2d8543d0",
     "title": "Foreign direct investment, contributions to UK trade: 2023",
     "source": "ONS",
@@ -440,27 +392,27 @@
     "category": "UK News"
   },
   {
-    "id": "75110584f2b54b4c77c88589",
-    "title": "Archbishop to warn world ‘teeters precariously on brink of disaster’ in Christmas message",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/archbishop-stephen-cottrell-york-christmas-message-ai-b3108108.html",
-    "published_at": "Fri, 25 Dec 2026 00:01:30 GMT",
-    "category": "Technology"
+    "id": "9602bfc3e04f44ceddcb850c",
+    "title": "Very mild Christmas Day gives way to heavy rain and possible flooding",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/very-mild-christmas-day-gives-way-to-heavy-rain-and-possible-flooding-13627433",
+    "published_at": "Sat, 26 Dec 2026 03:22:00 +0000",
+    "category": "Sport"
   },
   {
-    "id": "db4ba427f2a9f6d23205b5c7",
-    "title": "Kate shares heartfelt Christmas message on need for human connection ‘never greater’",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/princess-kate-christmas-message-human-connection-b3108285.html",
-    "published_at": "Thu, 24 Dec 2026 21:45:51 GMT",
-    "category": "Local"
+    "id": "6a186312f5649401d37ce67f",
+    "title": "Paul knocked out by Doumbe before announcing KSI fight",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/boxing/news/12040/13627335/jake-paul-knocked-out-by-cedric-doumbe-before-revealing-fight-with-ksi-in-chaotic-announcement",
+    "published_at": "Thu, 24 Dec 2026 06:01:00 GMT",
+    "category": "Sport"
   },
   {
-    "id": "2b70abbfdb34b9b53db26f7a",
-    "title": "The 26 best sports photos of 2026 - and the stories behind them",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/articles/cq0k667pn4lmo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 25 Dec 2026 08:35:33 GMT",
+    "id": "7cee766c54d77e862f99893a",
+    "title": "Highlights: Jake Paul suffers HUGE KO loss on return to the ring!",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/watch/video/13627357/highlights-jake-paul-suffers-huge-ko-loss-on-return-to-the-ring",
+    "published_at": "Fri, 25 Dec 2026 09:28:00 GMT",
     "category": "Sport"
   },
   {
@@ -472,27 +424,11 @@
     "category": "Local"
   },
   {
-    "id": "79ef3b75b3e88d357f6f284f",
-    "title": "Texans sink Eagles in final seconds on Christmas Eve",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/nfl/news/12040/13627344/houston-texans-beat-philadelphia-eagles-after-marvin-harrison-jr-touchdown-in-final-seconds-on-christmas-eve",
-    "published_at": "Fri, 25 Dec 2026 06:40:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "7d6b19b252146b1130502582",
-    "title": "66 goals in 10 games - the most remarkable day in English football history?",
+    "id": "c08bc4eb6d6bceead5ee6818",
+    "title": "Paul knocked out before farcical KSI confrontation",
     "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cm4gny51z92yo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 25 Dec 2026 12:02:24 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "e22f7e0ae7891c9c18187860",
-    "title": "Britain's Cameron beats Mayer to retain world titles",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/boxing/news/12040/13627332/chantelle-cameron-beats-mikaela-mayer-on-jake-paul-vs-cedric-doumbe-card-to-retain-wbo-and-wba-super-welterweight-world-titles",
-    "published_at": "Fri, 25 Dec 2026 06:00:00 GMT",
+    "url": "https://www.bbc.co.uk/sport/boxing/articles/cq4gg74kz9eyo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Thu, 24 Dec 2026 23:52:31 GMT",
     "category": "Sport"
   },
   {
@@ -512,43 +448,35 @@
     "category": "Local"
   },
   {
-    "id": "b6ce931df16c6ea1998c538c",
-    "title": "This resolution ensures AUSSOM can continue its vital role supporting the Somali security forces to counter Al-Shabaab: UK Explanation of Vote at the UN Security Council",
+    "id": "334739f7cbe10198b7dfc29d",
+    "title": "Unlicensed gambling firms to be kicked out of sport in time for the 2027/28 football season",
     "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/speeches/this-resolution-ensures-aussom-can-continue-its-vital-role-supporting-the-somali-security-forces-to-counter-al-shabaab-uk-explanation-of-vote-at-the-u",
-    "published_at": "2026-12-23T16:10:23+00:00",
-    "category": "Local"
+    "url": "https://www.gov.uk/government/news/unlicensed-gambling-firms-to-be-kicked-out-of-sport-in-time-for-the-202728-football-season",
+    "published_at": "2026-12-26T00:01:04+00:00",
+    "category": "Sport"
   },
   {
-    "id": "7cee766c54d77e862f99893a",
-    "title": "Highlights: Jake Paul suffers HUGE KO loss on return to the ring!",
+    "id": "2b70abbfdb34b9b53db26f7a",
+    "title": "The 26 best sports photos of 2026 - and the stories behind them",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/articles/cq0k667pn4lmo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 25 Dec 2026 08:35:33 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "79ef3b75b3e88d357f6f284f",
+    "title": "Texans sink Eagles in final seconds on Christmas Eve",
     "source": "Sky Sports",
-    "url": "https://www.skysports.com/watch/video/13627357/highlights-jake-paul-suffers-huge-ko-loss-on-return-to-the-ring",
-    "published_at": "Fri, 25 Dec 2026 09:28:00 GMT",
+    "url": "https://www.skysports.com/nfl/news/12040/13627344/houston-texans-beat-philadelphia-eagles-after-marvin-harrison-jr-touchdown-in-final-seconds-on-christmas-eve",
+    "published_at": "Fri, 25 Dec 2026 06:40:00 GMT",
     "category": "Sport"
   },
   {
-    "id": "60dab584f65fad106cd2d184",
-    "title": "BBC Sport's big cricket quiz of the year",
+    "id": "7d6b19b252146b1130502582",
+    "title": "66 goals in 10 games - the most remarkable day in English football history?",
     "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/cricket/articles/cmx22k71ngggo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 25 Dec 2026 08:25:35 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "624ddded9250bc15c9028ab5",
-    "title": "What is it like to play sport on Christmas Day?",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/articles/cqrmm2m1422jo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 25 Dec 2026 08:13:50 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "c08bc4eb6d6bceead5ee6818",
-    "title": "Paul knocked out before farcical KSI confrontation",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/boxing/articles/cq4gg74kz9eyo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 24 Dec 2026 23:52:31 GMT",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cm4gny51z92yo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 25 Dec 2026 12:02:24 GMT",
     "category": "Sport"
   },
   {
@@ -576,27 +504,27 @@
     "category": "Sport"
   },
   {
-    "id": "6a186312f5649401d37ce67f",
-    "title": "Paul knocked out by Doumbe before announcing KSI fight",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/boxing/news/12040/13627335/jake-paul-knocked-out-by-cedric-doumbe-before-revealing-fight-with-ksi-in-chaotic-announcement",
-    "published_at": "Thu, 24 Dec 2026 06:01:00 GMT",
+    "id": "29d9ad28b2f0f0eebe5f9176",
+    "title": "Who am I? Plus today's other quizzes",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/crlyy454l2dlo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Thu, 24 Dec 2026 06:22:07 GMT",
     "category": "Sport"
   },
   {
-    "id": "58f6b15d6a92213aac519177",
-    "title": "Who was 2026's biggest sporting superstar?",
+    "id": "e22f7e0ae7891c9c18187860",
+    "title": "Britain's Cameron beats Mayer to retain world titles",
     "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/story-telling/12040/13625408/luke-littler-rory-mcilroy-alexia-putellas-harry-kane-the-sporting-superstars-of-2026",
-    "published_at": "Thu, 24 Dec 2026 12:00:00 GMT",
+    "url": "https://www.skysports.com/boxing/news/12040/13627332/chantelle-cameron-beats-mikaela-mayer-on-jake-paul-vs-cedric-doumbe-card-to-retain-wbo-and-wba-super-welterweight-world-titles",
+    "published_at": "Fri, 25 Dec 2026 06:00:00 GMT",
     "category": "Sport"
   },
   {
-    "id": "86ae31aa122e41bd8099b588",
-    "title": "Draper to skip Australian Open as comeback delayed",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/tennis/news/12040/13627322/jack-draper-british-tennis-player-to-miss-australian-open-as-comeback-from-arm-injury-delayed",
-    "published_at": "Thu, 24 Dec 2026 18:38:00 GMT",
+    "id": "60dab584f65fad106cd2d184",
+    "title": "BBC Sport's big cricket quiz of the year",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/cricket/articles/cmx22k71ngggo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 25 Dec 2026 08:25:35 GMT",
     "category": "Sport"
   },
   {
@@ -629,6 +557,22 @@
     "source": "BBC Sport",
     "url": "https://www.bbc.co.uk/sport/formula1/articles/c7094g8p4wwo?at_medium=RSS&at_campaign=rss",
     "published_at": "Wed, 01 Apr 2026 07:56:34 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "5f22b517e9b049c5341208e3",
+    "title": "2026 NFL playoff standings: Bears secure playoff berth",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/nfl/news/12040/13623739/2026nfl-playoff-picture-afc-nfc-seedings-schedule-uk-times-and-how-to-watch-on-road-to-super-bowl-lxi-at-sofi-stadium-in-inglewood-california",
+    "published_at": "Tue, 22 Dec 2026 06:00:00 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "86ae31aa122e41bd8099b588",
+    "title": "Draper to skip Australian Open as comeback delayed",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/tennis/news/12040/13627322/jack-draper-british-tennis-player-to-miss-australian-open-as-comeback-from-arm-injury-delayed",
+    "published_at": "Thu, 24 Dec 2026 18:38:00 GMT",
     "category": "Sport"
   }
 ]
