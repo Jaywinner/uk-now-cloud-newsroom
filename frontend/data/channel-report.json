@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-26T00:23:35.230030+00:00",
+  "generated_at": "2026-12-26T23:52:21.035476+00:00",
   "status": "action_needed",
   "channel": {
     "title": "UK NOW",
     "subscribers": 5,
-    "views": 3421,
-    "videos": 82
+    "views": 3518,
+    "videos": 87
   },
   "monetisation": {
     "subscribers": 5,
-    "watch_hours_12m": 9.9,
-    "shorts_views_90d": 2632,
+    "watch_hours_12m": 10.4,
+    "shorts_views_90d": 2697,
     "thresholds": {
       "subscribers": 1000,
       "watch_hours_12m": 4000,
@@ -19,10 +19,10 @@
     "paths": {
       "watch_hours": {
         "label": "1,000 subscribers + 4,000 public watch hours (12 months)",
-        "progress": 0.0025,
+        "progress": 0.0026,
         "gap": {
           "subscribers": 995,
-          "watch_hours": 3990.1
+          "watch_hours": 3989.6
         }
       },
       "shorts_views": {
@@ -30,12 +30,12 @@
         "progress": 0.0003,
         "gap": {
           "subscribers": 995,
-          "shorts_views": 9997368
+          "shorts_views": 9997303
         }
       }
     },
     "best_path": "watch_hours",
-    "progress": 0.0025,
+    "progress": 0.0026,
     "eligible": false
   },
   "performance": {
@@ -46,12 +46,12 @@
         "url": "https://youtu.be/9qOoACERRRI",
         "format": "short",
         "topic": "Other",
-        "views": 148,
-        "retention": 204.2,
-        "engagement_rate": 0.0129,
+        "views": 155,
+        "retention": 184.2,
+        "engagement_rate": 0.0123,
         "why": [
-          "retention held at 204% against a 26% median",
-          "views reached 148, well above the 14 median"
+          "retention held at 184% against a 22% median",
+          "views reached 155, well above the 14 median"
         ],
         "try": []
       },
@@ -61,12 +61,12 @@
         "url": "https://youtu.be/W679R039iRg",
         "format": "landscape",
         "topic": "Other",
-        "views": 132,
-        "retention": 15.2,
+        "views": 140,
+        "retention": 15.1,
         "engagement_rate": 0.0,
         "why": [
-          "retention fell to 15% against a 26% median",
-          "views reached 132, well above the 14 median"
+          "retention fell to 15% against a 22% median",
+          "views reached 140, well above the 14 median"
         ],
         "try": [
           "cut the slow setup and pay off the opening promise sooner"
@@ -78,16 +78,13 @@
         "url": "https://youtu.be/Qw2IcouOa_A",
         "format": "landscape",
         "topic": "Health",
-        "views": 99,
-        "retention": 20.9,
+        "views": 104,
+        "retention": 21.6,
         "engagement_rate": 0.0096,
         "why": [
-          "retention fell to 21% against a 26% median",
-          "views reached 99, well above the 14 median"
+          "views reached 104, well above the 14 median"
         ],
-        "try": [
-          "cut the slow setup and pay off the opening promise sooner"
-        ]
+        "try": []
       },
       {
         "id": "VDHe-HsDBFk",
@@ -99,6 +96,7 @@
         "retention": 27.6,
         "engagement_rate": 0.0114,
         "why": [
+          "retention held at 28% against a 22% median",
           "views reached 88, well above the 14 median"
         ],
         "try": []
@@ -149,56 +147,56 @@
       }
     ],
     "lessons": [
-      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 204% against a 26% median.",
-      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 26% median.",
+      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 184% against a 22% median.",
+      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 22% median.",
       "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median.",
       "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 14 median."
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 1813,
-        "watch_minutes": 114.0
+        "views": 1821,
+        "watch_minutes": 115.0
       },
       {
         "source": "YT_SEARCH",
-        "views": 1072,
-        "watch_minutes": 274.0
+        "views": 1145,
+        "watch_minutes": 289.0
       },
       {
         "source": "SUBSCRIBER",
-        "views": 150,
-        "watch_minutes": 30.0
+        "views": 166,
+        "watch_minutes": 32.0
       },
       {
         "source": "EXT_URL",
-        "views": 137,
-        "watch_minutes": 69.0
+        "views": 153,
+        "watch_minutes": 76.0
       },
       {
         "source": "YT_CHANNEL",
-        "views": 53,
-        "watch_minutes": 21.0
+        "views": 54,
+        "watch_minutes": 22.0
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 48,
-        "watch_minutes": 67.0
+        "views": 50,
+        "watch_minutes": 69.0
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 21,
+        "views": 22,
+        "watch_minutes": 3.0
+      },
+      {
+        "source": "NO_LINK_OTHER",
+        "views": 13,
         "watch_minutes": 3.0
       },
       {
         "source": "NOTIFICATION",
-        "views": 11,
+        "views": 12,
         "watch_minutes": 4.0
-      },
-      {
-        "source": "NO_LINK_OTHER",
-        "views": 10,
-        "watch_minutes": 2.0
       },
       {
         "source": "PLAYLIST",
@@ -212,8 +210,8 @@
       "basis": "mixed",
       "sample_sufficient": false,
       "confidence": "low",
-      "average_views": 24.2,
-      "median_views": 13.0,
+      "average_views": 24.8,
+      "median_views": 12.5,
       "previous_videos": 0,
       "previous_average_views": 0,
       "trend": "flat",
@@ -223,97 +221,87 @@
       "top_topics": [
         {
           "name": "Other",
-          "videos": 31,
-          "views": 881,
-          "engagement": 0.04650000000000001,
-          "retention": 481.3,
+          "videos": 32,
+          "views": 908,
+          "engagement": 0.0459,
+          "retention": 420.20000000000005,
           "average_views": 28.4,
-          "average_engagement": 0.0015,
-          "average_retention": 15.5
+          "average_engagement": 0.0014,
+          "average_retention": 13.1
         },
         {
           "name": "Health",
           "videos": 5,
-          "views": 122,
+          "views": 123,
           "engagement": 0.0096,
-          "retention": 49.2,
-          "average_views": 24.4,
+          "retention": 91.6,
+          "average_views": 24.6,
           "average_engagement": 0.0019,
-          "average_retention": 9.8
+          "average_retention": 18.3
         },
         {
           "name": "Politics",
           "videos": 4,
-          "views": 82,
+          "views": 88,
           "engagement": 0.0,
-          "retention": 105.2,
-          "average_views": 20.5,
+          "retention": 102.4,
+          "average_views": 22.0,
           "average_engagement": 0.0,
-          "average_retention": 26.3
+          "average_retention": 25.6
         },
         {
           "name": "Weather",
           "videos": 5,
-          "views": 75,
+          "views": 86,
           "engagement": 0.0,
           "retention": 131.60000000000002,
-          "average_views": 15.0,
+          "average_views": 17.2,
           "average_engagement": 0.0,
           "average_retention": 26.3
         },
         {
-          "name": "Economy",
-          "videos": 1,
-          "views": 13,
-          "engagement": 0.0,
-          "retention": 0.0,
-          "average_views": 13.0,
-          "average_engagement": 0.0,
-          "average_retention": 0.0
-        },
-        {
           "name": "Sport",
           "videos": 4,
-          "views": 39,
+          "views": 34,
           "engagement": 0.0,
-          "retention": 46.8,
-          "average_views": 9.8,
+          "retention": 86.4,
+          "average_views": 8.5,
           "average_engagement": 0.0,
-          "average_retention": 11.7
+          "average_retention": 21.6
         }
       ],
       "formats": [
         {
           "name": "landscape",
           "videos": 18,
-          "views": 485,
+          "views": 520,
           "engagement": 0.0096,
-          "retention": 99.0,
-          "average_views": 26.9,
+          "retention": 133.7,
+          "average_views": 28.9,
           "average_engagement": 0.0005,
-          "average_retention": 5.5
+          "average_retention": 7.4
         },
         {
           "name": "short",
           "videos": 32,
-          "views": 727,
-          "engagement": 0.04650000000000001,
-          "retention": 715.1000000000001,
-          "average_views": 22.7,
-          "average_engagement": 0.0015,
-          "average_retention": 22.3
+          "views": 719,
+          "engagement": 0.0459,
+          "retention": 698.4999999999999,
+          "average_views": 22.5,
+          "average_engagement": 0.0014,
+          "average_retention": 21.8
         }
       ],
       "title_patterns": [
         {
           "pattern": "number",
           "videos": 49,
-          "average_views": 24.4
+          "average_views": 25.0
         },
         {
           "pattern": "colon",
           "videos": 49,
-          "average_views": 24.4
+          "average_views": 25.0
         }
       ]
     }
