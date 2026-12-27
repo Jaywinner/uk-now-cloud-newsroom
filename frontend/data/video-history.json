@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-52090461926",
+    "title": "UK Rail Disruption Triggers Widespread Travel Warnings · Short · 27 December 2026, 09:56 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2026-12-27T09:56:52+00:00",
+    "youtube_url": "https://youtu.be/UOQz2oaV6cU",
+    "youtube_id": "UOQz2oaV6cU",
+    "youtube_title": "UK train disruption causes travel chaos as rail services axed | 27 December 2026, 09:56 UTC #Shorts",
+    "youtube_privacy": "public",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "",
+    "youtube_playlist_title": "",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-52090461926.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-vertical-52090461926.mp4"
+  },
+  {
     "id": "uk-now-landscape-51968004684",
     "title": "UK News Explainer: Police Investigate Double Murderer Simon Levy Over New Claims · Landscape · 26 December 2026, 15:55 UTC",
     "format": "landscape",
