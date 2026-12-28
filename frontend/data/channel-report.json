@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-26T23:52:21.035476+00:00",
+  "generated_at": "2026-12-28T00:07:15.861808+00:00",
   "status": "action_needed",
   "channel": {
     "title": "UK NOW",
     "subscribers": 5,
-    "views": 3518,
-    "videos": 87
+    "views": 3631,
+    "videos": 89
   },
   "monetisation": {
     "subscribers": 5,
-    "watch_hours_12m": 10.4,
-    "shorts_views_90d": 2697,
+    "watch_hours_12m": 10.6,
+    "shorts_views_90d": 2746,
     "thresholds": {
       "subscribers": 1000,
       "watch_hours_12m": 4000,
@@ -19,10 +19,10 @@
     "paths": {
       "watch_hours": {
         "label": "1,000 subscribers + 4,000 public watch hours (12 months)",
-        "progress": 0.0026,
+        "progress": 0.0027,
         "gap": {
           "subscribers": 995,
-          "watch_hours": 3989.6
+          "watch_hours": 3989.4
         }
       },
       "shorts_views": {
@@ -30,12 +30,12 @@
         "progress": 0.0003,
         "gap": {
           "subscribers": 995,
-          "shorts_views": 9997303
+          "shorts_views": 9997254
         }
       }
     },
     "best_path": "watch_hours",
-    "progress": 0.0026,
+    "progress": 0.0027,
     "eligible": false
   },
   "performance": {
@@ -46,12 +46,12 @@
         "url": "https://youtu.be/9qOoACERRRI",
         "format": "short",
         "topic": "Other",
-        "views": 155,
-        "retention": 184.2,
-        "engagement_rate": 0.0123,
+        "views": 158,
+        "retention": 178.2,
+        "engagement_rate": 0.0122,
         "why": [
-          "retention held at 184% against a 22% median",
-          "views reached 155, well above the 14 median"
+          "retention held at 178% against a 30% median",
+          "views reached 158, well above the 15 median"
         ],
         "try": []
       },
@@ -61,12 +61,12 @@
         "url": "https://youtu.be/W679R039iRg",
         "format": "landscape",
         "topic": "Other",
-        "views": 140,
-        "retention": 15.1,
+        "views": 141,
+        "retention": 14.9,
         "engagement_rate": 0.0,
         "why": [
-          "retention fell to 15% against a 22% median",
-          "views reached 140, well above the 14 median"
+          "retention fell to 15% against a 30% median",
+          "views reached 141, well above the 15 median"
         ],
         "try": [
           "cut the slow setup and pay off the opening promise sooner"
@@ -80,26 +80,31 @@
         "topic": "Health",
         "views": 104,
         "retention": 21.6,
-        "engagement_rate": 0.0096,
+        "engagement_rate": 0.0095,
         "why": [
-          "views reached 104, well above the 14 median"
+          "retention fell to 22% against a 30% median",
+          "views reached 104, well above the 15 median"
         ],
-        "try": []
+        "try": [
+          "cut the slow setup and pay off the opening promise sooner"
+        ]
       },
       {
-        "id": "VDHe-HsDBFk",
-        "title": "Carrier flight deck drone launch: Royal Navy fires attack… | 19 December 2026, 19:29 UTC #Shorts",
-        "url": "https://youtu.be/VDHe-HsDBFk",
-        "format": "short",
+        "id": "Z4yUSyThnqA",
+        "title": "UK news: M5 crash leaves two dead in Somerset as travel… | UK NOW | 22 December 2026, 04:12 UTC",
+        "url": "https://youtu.be/Z4yUSyThnqA",
+        "format": "landscape",
         "topic": "Other",
-        "views": 88,
-        "retention": 27.6,
-        "engagement_rate": 0.0114,
+        "views": 113,
+        "retention": 7.5,
+        "engagement_rate": 0.0,
         "why": [
-          "retention held at 28% against a 22% median",
-          "views reached 88, well above the 14 median"
+          "retention fell to 8% against a 30% median",
+          "views reached 113, well above the 15 median"
         ],
-        "try": []
+        "try": [
+          "cut the slow setup and pay off the opening promise sooner"
+        ]
       }
     ],
     "weakest_videos": [
@@ -113,7 +118,7 @@
         "retention": 0.0,
         "engagement_rate": 0.0,
         "why": [
-          "views reached 1, below the 14 median"
+          "views reached 1, below the 15 median"
         ],
         "try": []
       },
@@ -127,7 +132,7 @@
         "retention": 0.0,
         "engagement_rate": 0.0,
         "why": [
-          "views reached 1, below the 14 median"
+          "views reached 1, below the 15 median"
         ],
         "try": []
       },
@@ -141,36 +146,36 @@
         "retention": 0.0,
         "engagement_rate": 0.0,
         "why": [
-          "views reached 2, below the 14 median"
+          "views reached 2, below the 15 median"
         ],
         "try": []
       }
     ],
     "lessons": [
-      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 184% against a 22% median.",
-      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 22% median.",
-      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median.",
-      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 14 median."
+      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 178% against a 30% median.",
+      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 30% median.",
+      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 15 median.",
+      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 15 median."
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 1821,
+        "views": 1833,
         "watch_minutes": 115.0
       },
       {
         "source": "YT_SEARCH",
-        "views": 1145,
-        "watch_minutes": 289.0
+        "views": 1212,
+        "watch_minutes": 298.0
       },
       {
         "source": "SUBSCRIBER",
-        "views": 166,
-        "watch_minutes": 32.0
+        "views": 185,
+        "watch_minutes": 36.0
       },
       {
         "source": "EXT_URL",
-        "views": 153,
+        "views": 154,
         "watch_minutes": 76.0
       },
       {
@@ -181,7 +186,7 @@
       {
         "source": "RELATED_VIDEO",
         "views": 50,
-        "watch_minutes": 69.0
+        "watch_minutes": 67.0
       },
       {
         "source": "YT_OTHER_PAGE",
@@ -210,62 +215,62 @@
       "basis": "mixed",
       "sample_sufficient": false,
       "confidence": "low",
-      "average_views": 24.8,
-      "median_views": 12.5,
+      "average_views": 26.7,
+      "median_views": 14.5,
       "previous_videos": 0,
       "previous_average_views": 0,
       "trend": "flat",
-      "average_retention": 25.7,
+      "average_retention": 31.4,
       "subscribers_gained": 0,
       "subscribers_lost": 0,
       "top_topics": [
         {
-          "name": "Other",
-          "videos": 32,
-          "views": 908,
-          "engagement": 0.0459,
-          "retention": 420.20000000000005,
-          "average_views": 28.4,
-          "average_engagement": 0.0014,
-          "average_retention": 13.1
+          "name": "Health",
+          "videos": 4,
+          "views": 133,
+          "engagement": 0.0095,
+          "retention": 62.60000000000001,
+          "average_views": 33.2,
+          "average_engagement": 0.0024,
+          "average_retention": 15.7
         },
         {
-          "name": "Health",
-          "videos": 5,
-          "views": 123,
-          "engagement": 0.0096,
-          "retention": 91.6,
-          "average_views": 24.6,
-          "average_engagement": 0.0019,
-          "average_retention": 18.3
+          "name": "Other",
+          "videos": 33,
+          "views": 998,
+          "engagement": 0.0456,
+          "retention": 548.1999999999999,
+          "average_views": 30.2,
+          "average_engagement": 0.0014,
+          "average_retention": 16.6
         },
         {
           "name": "Politics",
           "videos": 4,
-          "views": 88,
+          "views": 90,
           "engagement": 0.0,
-          "retention": 102.4,
-          "average_views": 22.0,
+          "retention": 43.5,
+          "average_views": 22.5,
           "average_engagement": 0.0,
-          "average_retention": 25.6
+          "average_retention": 10.9
         },
         {
           "name": "Weather",
           "videos": 5,
-          "views": 86,
+          "views": 76,
           "engagement": 0.0,
-          "retention": 131.60000000000002,
-          "average_views": 17.2,
+          "retention": 171.10000000000002,
+          "average_views": 15.2,
           "average_engagement": 0.0,
-          "average_retention": 26.3
+          "average_retention": 34.2
         },
         {
           "name": "Sport",
           "videos": 4,
-          "views": 34,
+          "views": 37,
           "engagement": 0.0,
           "retention": 86.4,
-          "average_views": 8.5,
+          "average_views": 9.2,
           "average_engagement": 0.0,
           "average_retention": 21.6
         }
@@ -273,35 +278,35 @@
       "formats": [
         {
           "name": "landscape",
-          "videos": 18,
-          "views": 520,
-          "engagement": 0.0096,
-          "retention": 133.7,
-          "average_views": 28.9,
+          "videos": 19,
+          "views": 629,
+          "engagement": 0.0095,
+          "retention": 99.6,
+          "average_views": 33.1,
           "average_engagement": 0.0005,
-          "average_retention": 7.4
+          "average_retention": 5.2
         },
         {
           "name": "short",
-          "videos": 32,
-          "views": 719,
-          "engagement": 0.0459,
-          "retention": 698.4999999999999,
-          "average_views": 22.5,
-          "average_engagement": 0.0014,
-          "average_retention": 21.8
+          "videos": 31,
+          "views": 705,
+          "engagement": 0.0456,
+          "retention": 812.1999999999998,
+          "average_views": 22.7,
+          "average_engagement": 0.0015,
+          "average_retention": 26.2
         }
       ],
       "title_patterns": [
         {
           "pattern": "number",
           "videos": 49,
-          "average_views": 25.0
+          "average_views": 26.9
         },
         {
           "pattern": "colon",
           "videos": 49,
-          "average_views": 25.0
+          "average_views": 26.9
         }
       ]
     }
