@@ -1,99 +1,275 @@
 [
   {
-    "id": "ead17b3a15577e108914cd4b",
-    "title": "Foreign Secretary Ed Miliband says UK Government cannot support Trump’s Cuba strike",
+    "id": "7e0ddda35b7d17ff210ab2df",
+    "title": "Woman Loses Brother's Ashes in Otter at MSP Airport",
+    "source": "Hoodline",
+    "url": "https://hoodline.com/2026/12/michigan-woman-loses-brother-s-ashes-in-stuffed-otter-at-msp-airport-layover/",
+    "published_at": "2026-12-29T15:32:52.000Z",
+    "category": "Sport"
+  },
+  {
+    "id": "389721d839b040d6b6cd15e5",
+    "title": "World Darts Championship LIVE! Bunting beats Barney after Chisnall, Crabtree win",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/darts/live-blog/12040/13627295/world-darts-championship-live-latest-scores-highlights-with-michael-van-gerwen-beau-greaves-and-luke-littler-in-action-at-alexandra-palace",
+    "published_at": "Tue, 29 Dec 2026 15:30:00 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "486d7d99c8a33db89eadb632",
+    "title": "Snow and ice warnings for parts of UK as colder weather set to arrive",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/weather/articles/cwe88v2qr2y5o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 16:09:29 GMT",
+    "category": "Weather"
+  },
+  {
+    "id": "614721040f36357e5bc9c2cd",
+    "title": "EXCLUSIVE | David Bedingham’s 182 vs England: The Crash And Why He Chose Test Cricket Over SA20",
+    "source": "Times Now",
+    "url": "https://www.timesnownews.com/sports/cricket/exclusive-david-bedinghams-182-vs-england-the-crash-and-why-he-chose-test-cricket-over-sa20-article-156738090",
+    "published_at": "2026-12-29T20:56:51+05:30",
+    "category": "Sport"
+  },
+  {
+    "id": "aaa3d7e63bd17094169b0221",
+    "title": "Great British Energy solar panels cut bills for NHS",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/great-british-energy-solar-panels-cut-bills-for-nhs",
+    "published_at": "2026-12-29T11:51:51+00:00",
+    "category": "Health"
+  },
+  {
+    "id": "e7a6316f9c4968170cd325db",
+    "title": "'England batting weak and awful - but Fleming will have serious words'",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/cricket/news/12040/13628361/nasser-hussain-says-england-batting-awful-in-second-test-defeat-to-south-africa-but-confident-stephen-fleming-will-have-serious-words",
+    "published_at": "Tue, 29 Dec 2026 15:45:00 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "ac762ec7982d8ee9b79ae787",
+    "title": "Fleming: Brook uncomfortable to watch at times and must trust instinct",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/cricket/news/12040/13628348/stephen-fleming-urges-smart-harry-brook-to-trust-instincts-but-admits-england-batter-can-be-uncomfortable-to-watch",
+    "published_at": "Tue, 29 Dec 2026 14:42:00 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "2a55ca047d97f80d1e1c0991",
+    "title": "Fleming 'learning a lot' from 'different' Brook",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/cricket/articles/cvgll0125xnxo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 14:35:57 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "15d617f0b92d95d972a1dc49",
+    "title": "England crumble to huge defeat in second Test",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/cricket/articles/cq2dd4551l01o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 13:15:53 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "6e2d2e0310acd67dffe54e66",
+    "title": "A collective top-order disappointment - SA-England player ratings",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/cricket/articles/cjzxxk2y4gx7o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 13:06:40 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "2992aec2667e3e04864a30f7",
+    "title": "Pogba urges legends to stop 'killing' Man Utd in media",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/c3lyyd8g4v44o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 11:39:58 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "505843ba601633098dc551f3",
+    "title": "Mayfair club closed over drugs and spiking fears",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmqlldq25kn4o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 16:18:10 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "9f685f2ddb61a5573c46700e",
+    "title": "Over-65s projected to outnumber children for first time in UK history",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/cuba-uk-reaction-ed-miliband-trump-b3109434.html",
-    "published_at": "Tue, 29 Dec 2026 09:47:01 GMT",
+    "url": "https://www.independent.co.uk/news/uk/home-news/uk-aging-population-projections-2027-b3109676.html",
+    "published_at": "Tue, 29 Dec 2026 16:14:41 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "c1831b58fe3f91c03ebda66e",
+    "title": "Forrest: Celtic have proven 'dig deep' qualities for title race",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/football/news/12040/13628364/james-forrest-celtic-have-proven-dig-in-deep-qualities-for-scottish-premiership-title-race",
+    "published_at": "Tue, 29 Dec 2026 15:13:00 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "5fae0425f4835a8eb5ad5fb6",
+    "title": "Warning over energy price hike as spend on switching off UK wind farms hits record high",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/wind-farms-generation-ofgem-neso-energy-b3103041.html",
+    "published_at": "Tue, 29 Dec 2026 14:36:27 GMT",
+    "category": "Weather"
+  },
+  {
+    "id": "5bbedd7247b96f14705f4dcf",
+    "title": "Harry Potter series reaches 46.8m global viewers, Skydance says",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 11:27:13 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "6e8cdcf9ee66972bf051fc0b",
+    "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/c90kkgz05eg3o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 14:17:07 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "ed209ca551b1ae0c0dc14595",
+    "title": "BBC faces probe over claims £9m cuts could breach Welsh language standards",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cxg55y535y61o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 11:00:35 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "696ad47df451b270c123af88",
+    "title": "Discount retailer Poundstretcher on brink of administration",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 16:18:28 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "112ad80bda237504e8171b96",
+    "title": "Tribute to dad stabbed outside home on Christmas Day",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/crd6653ew5eno?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 16:06:35 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "c96e4b1cc0f199a2dddd9ca9",
+    "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 15:51:58 GMT",
     "category": "Politics"
   },
   {
-    "id": "d28414fb3c3ac19f2dc57aba",
-    "title": "'All over them like a RASH' - England lose top three in 25 mins!",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/watch/video/13628274/england-lose-top-three-in-25-mins-all-over-them-like-a-rash",
-    "published_at": "Tue, 29 Dec 2026 09:30:00 GMT",
-    "category": "Sport"
+    "id": "37909ecbe7aab9dd986ff948",
+    "title": "Government drafts in advisers as outsourcer Capita readies cash call",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/government-drafts-in-advisors-as-outsourcer-capita-readies-cash-call-13628276",
+    "published_at": "Tue, 29 Dec 2026 09:38:00 +0000",
+    "category": "Politics"
   },
   {
-    "id": "061408b2cc524b1da083bcc7",
-    "title": "Britons urged to look out for heart attack and cardiac arrest symptoms amid seasonal surge",
-    "source": "The Guardian",
-    "url": "https://www.theguardian.com/society/2026/dec/29/nhs-heart-attack-cardiac-arrest-symptoms-seasonal-surge",
-    "published_at": "2026-12-29T06:00:42.000Z",
+    "id": "e46391165bc6a980038396e6",
+    "title": "Woman allegedly murdered on Christmas Day named - as family pays tribute",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/woman-allegedly-murdered-on-christmas-day-named-as-family-pays-tribute-13628365",
+    "published_at": "Tue, 29 Dec 2026 15:21:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "eb2787e52b225d96a71cc2d8",
+    "title": "Co-op ram-raid gang sentenced for shop attacks",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cm4gg0k7pkd4o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 15:14:44 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "7b508376aa8380f865485578",
+    "title": "Extra blankets for patients as hospital heating fails on Christmas Day",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmvgg1pxe84no?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 14:37:26 GMT",
     "category": "Health"
   },
   {
-    "id": "30a84789abdcf8094ef6e5f7",
-    "title": "Transfer news LIVE: Arsenal Nusa breakthrough; Haaland clause; Man Utd striker deal",
-    "source": "The Standard",
-    "url": "https://www.standard.co.uk/sport/football/transfer-news-live-arsenal-fc-man-utd-chelsea-liverpool-nusa-haaland-fernandez-b1310010.html?page=6",
-    "published_at": "2026-12-29T10:26:30.000Z",
-    "category": "Sport"
-  },
-  {
-    "id": "2246983302dc08d8f7fcca25",
-    "title": "Van Veen 'just didn't perform' in shock defeat to resilient Gurney",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/darts/news/12040/13628096/world-darts-championship-mark-webster-says-gian-van-veen-just-didnt-perform-in-surprise-defeat-to-daryl-gurney",
-    "published_at": "Tue, 29 Dec 2026 07:00:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "456e6cc0a55aec8329a4fdc9",
-    "title": "Youth, exits and a left-side issue - Arsenal's transfer dilemmas",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cqvggey73kp7o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 29 Dec 2026 06:53:11 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "8d7b83e6279389e8827e9424",
-    "title": "As hate crimes reach record high in Northern Ireland, Belfast is fighting back",
+    "id": "32ee5d419eb5a06fb6d2e284",
+    "title": "All you need to know about the new smoking law coming in to play on Friday",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/belfast-race-riots-hate-crimes-peak-b3098955.html",
-    "published_at": "Tue, 29 Dec 2026 09:20:33 GMT",
+    "url": "https://www.independent.co.uk/news/uk/home-news/uk-new-smoking-law-january-age-b3109497.html",
+    "published_at": "Tue, 29 Dec 2026 10:51:03 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "be4633cdb9c3c8938d73cb2a",
+    "title": "Aluko likely to lead Ipswich in next two games",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/c8lyyzkwv29do?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 16:42:39 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "68cda4c05d6fc7992d087214",
+    "title": "Man killed in Christmas Day stabbing was ‘trying to keep the peace’, family say",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/crime/david-edwards-death-stabbing-aycliffe-co-durham-b3109691.html",
+    "published_at": "Tue, 29 Dec 2026 16:35:30 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "62d7e78af87b77493ebdb2af",
+    "title": "Labour MP makes ‘apocalypse app’ as he urges Britons to stockpile",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/darren-jones-stockpiling-app-labour-mp-b3109633.html",
+    "published_at": "Tue, 29 Dec 2026 16:23:06 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "62f9cf46fae6788947b36f9b",
+    "title": "UK government refuses to back Trump’s Cuba strikes as international backlash grows",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/politics/cuba-miliband-burnham-trump-uk-b3109499.html",
+    "published_at": "Tue, 29 Dec 2026 15:54:05 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "0e2019d5b9e8a40df2f8a5a4",
+    "title": "Appeal for women sexually assaulted in Canary Wharf",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmx22epywlv9o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 12:49:24 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "302b4c61e50b6ba64f4e1801",
+    "title": "All the pension rule changes coming in 2027",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/pension-changes-2027-state-db-credit-uk-b3109470.html",
+    "published_at": "Tue, 29 Dec 2026 15:25:06 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "5f45d1e242835d19f2bab163",
+    "title": "Man dies in west Belfast house fire",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c6j44nxg4gd8o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 16:43:13 GMT",
     "category": "Local"
   },
   {
-    "id": "c0d4f42c77eaa27fb57dba99",
-    "title": "Gurney stuns Van Veen in huge shock at World Championship",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/darts/news/12040/13628094/world-darts-championship-daryl-gurney-stuns-gian-van-veen-as-luke-humphries-and-ross-smith-win-in-third-round",
-    "published_at": "Mon, 28 Dec 2026 23:00:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "afc8f32a802cdd4347f59f0b",
-    "title": "Coroner’s warning as number of people hit by trains looking at their phones rises",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/jaiden-shehata-level-crossing-deaths-b3109468.html",
-    "published_at": "Tue, 29 Dec 2026 09:42:03 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "7af4cdf0cbd995fc7cb3d120",
-    "title": "Desperate search launched after British woman, 25, disappears in LA",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/search-danielle-weightman-missing-la-b3109441.html",
-    "published_at": "Tue, 29 Dec 2026 09:36:28 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "4e293ee9ba63755ae6fe202c",
-    "title": "Twixmas heart attack warning as NHS sees New Year’s eve spike",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/heart-attack-signs-symptoms-christmas-b3109405.html",
-    "published_at": "Tue, 29 Dec 2026 07:25:03 GMT",
+    "id": "c02abbb6fcefc1426e4d5b4a",
+    "title": "UKHSA cold-health alerts winter 2026/27",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
+    "published_at": "2026-12-29T13:32:45+00:00",
     "category": "Health"
-  },
-  {
-    "id": "5ec57b178507669a61aefc14",
-    "title": "How to watch every midweek PL game on Sky Sports this week",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/news/12040/13628095/premier-league-watch-every-game-of-midweek-matchweek-18-festive-fixtures-on-sky-sports-and-stream-with-no-contract-on-now",
-    "published_at": "Tue, 29 Dec 2026 07:00:00 GMT",
-    "category": "Sport"
   },
   {
     "id": "736f4cb6d7ef1410f9a7f944",
@@ -104,28 +280,60 @@
     "category": "Health"
   },
   {
-    "id": "8e59cf971dac176bc15b95fe",
-    "title": "Firefighters tackle blaze in derelict hotel",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/creddlygvpvxo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 29 Dec 2026 09:12:47 GMT",
-    "category": "UK News"
+    "id": "e306282f1a85a88671fa2eca",
+    "title": "Chelsea latest: Joao Pedro avoids serious knee injury",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/football/live-blog/12040/13025497/chelsea-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+    "published_at": "Tue, 29 Dec 2026 12:19:00 GMT",
+    "category": "Sport"
   },
   {
-    "id": "cc2c5656632a01c9e4ea0fde",
-    "title": "More than 1m pensioners missing out on DWP payment worth £5,959",
+    "id": "619ef4248a9e7e6c21c1e705",
+    "title": "Full list of Lloyds, Barclays and Santander bank branch closures as 19 set to shut",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/dwp-benefits-pension-attendance-allowance-martin-lewis-b3109387.html",
-    "published_at": "Tue, 29 Dec 2026 05:35:33 GMT",
+    "url": "https://www.independent.co.uk/news/uk/home-news/uk-bank-closures-list-barclays-lloyds-january-b3109520.html",
+    "published_at": "Tue, 29 Dec 2026 11:03:25 GMT",
     "category": "UK News"
   },
   {
-    "id": "063ddae897b74bd912dd4576",
-    "title": "Man charged with Christmas Day stabbing murder",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmzxxkwnzdxro?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 29 Dec 2026 08:19:48 GMT",
+    "id": "dfc708e0ffceb912ec1d740e",
+    "title": "Expert shares the signs of subsidence – and what to do if your home is affected",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/subsidence-house-cracks-signs-causes-what-is-b3109491.html",
+    "published_at": "Tue, 29 Dec 2026 10:53:11 GMT",
     "category": "UK News"
+  },
+  {
+    "id": "4c6d84c848d7d7da5e10af62",
+    "title": "Civil Service Pension Recovery Plan Updates",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/publications/civil-service-pension-recovery-plan-updates",
+    "published_at": "2026-12-29T10:34:13+00:00",
+    "category": "UK News"
+  },
+  {
+    "id": "da24fb633bd31ff4b4fb5349",
+    "title": "Everton latest: LaLiga striker added to shortlist for January",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/football/live-blog/12040/13279303/everton-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "published_at": "Tue, 29 Dec 2026 10:23:00 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "d1cd38d2b602ec238497ad20",
+    "title": "Konate on Liverpool exit and wanting to become best in the world",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/c9vggeynkmn2o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 10:11:39 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "8d7b83e6279389e8827e9424",
+    "title": "As hate crimes reach record high in Northern Ireland, Belfast is fighting back",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/belfast-race-riots-hate-crimes-peak-b3098955.html",
+    "published_at": "Tue, 29 Dec 2026 15:40:56 GMT",
+    "category": "Local"
   },
   {
     "id": "62e3cc07d884ae66d36bf3b4",
@@ -133,46 +341,6 @@
     "source": "Sky News",
     "url": "https://news.sky.com/story/iran-war-adds-more-than-13bn-to-uk-petrol-and-diesel-bills-13628239",
     "published_at": "Tue, 29 Dec 2026 06:35:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "0ed4e7287360fd28430153b0",
-    "title": "Billionaire branded ‘feudal’ in row over plans for staff homes on country estate",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/chris-rokos-billionaire-plans-wiltshire-b3109331.html",
-    "published_at": "Tue, 29 Dec 2026 06:33:05 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "dbd2c37ddbbf821a28a570bf",
-    "title": "Senior teacher sacked after suggesting he should salute the vice principal everyday",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/osman-amin-capital-city-college-group-b3109454.html",
-    "published_at": "Tue, 29 Dec 2026 09:13:17 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "0841767a73cb6b0bda3ef541",
-    "title": "Bournemouth latest: Rose calls for 'energy' ahead of Palace",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/live-blog/12040/13279286/bournemouth-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
-    "published_at": "Tue, 29 Dec 2026 09:10:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "7f073f7f5317c859e2086d77",
-    "title": "Your financial reset plan for 2027: From budgeting to investing",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/money/personal-finances-planning-budgeting-saving-investing-2027-b3101127.html",
-    "published_at": "Tue, 29 Dec 2026 09:08:41 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "d60b158af68525f0ebc7c25b",
-    "title": "Popular Martin Lewis-backed 1p savings challenge returns with 2027 rule change",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/monzo-1p-savings-challenge-2027-martin-lewis-b3108084.html",
-    "published_at": "Tue, 29 Dec 2026 09:02:55 GMT",
     "category": "UK News"
   },
   {
@@ -184,20 +352,12 @@
     "category": "Politics"
   },
   {
-    "id": "cde89c91dc870e0efd1218df",
-    "title": "Brook out and England four down after being set 409 target LIVE!",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/cricket/live-blog/12040/13628240/south-africa-vs-england-second-test-day-four-live-latest-cricket-score-updates-video-and-analysis-as-joe-roots-side-play-at-centurion",
-    "published_at": "Tue, 29 Dec 2026 07:40:00 GMT",
+    "id": "456e6cc0a55aec8329a4fdc9",
+    "title": "Youth, exits and a left-side issue - Arsenal's transfer dilemmas",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cqvggey73kp7o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 06:53:11 GMT",
     "category": "Sport"
-  },
-  {
-    "id": "e003c9a863c7f1cc61d3a689",
-    "title": "Argos buyer lines up £500m borrowing warchest",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/argos-buyer-lines-up-500m-borrowing-warchest-13627454",
-    "published_at": "Sat, 26 Dec 2026 08:12:00 +0000",
-    "category": "UK News"
   },
   {
     "id": "6064eb885d13503141a6f64b",
@@ -208,20 +368,20 @@
     "category": "Politics"
   },
   {
-    "id": "85551914c632cf1dde12910e",
-    "title": "UK snow mapped: Where it is expected to snow as temperatures plunge before New Year",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/snow-forecast-uk-met-office-map-weather-new-year-b3109388.html",
-    "published_at": "Tue, 29 Dec 2026 05:42:48 GMT",
-    "category": "Weather"
+    "id": "73de80719e8a60d52b575a00",
+    "title": "The United Kingdom is concerned by developments in Cuba: UK statement at the UN Security Council",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/speeches/the-united-kingdom-is-concerned-by-developments-in-cuba-uk-statement-at-the-un-security-council",
+    "published_at": "2026-12-29T16:25:42+00:00",
+    "category": "Local"
   },
   {
-    "id": "605ac3e4b231fcc90554f2f1",
-    "title": "Balance of payments, UK: July to September 2026 time series",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/balanceofpaymentsukjulytoseptember2026timeseries",
-    "published_at": "Tue, 22 Dec 2026 07:00:00 +0000",
-    "category": "UK News"
+    "id": "563d96ddb59682fd8485b86c",
+    "title": "Smokehouse continues dream season for Snowden and Sheehan",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/racing/news/12040/13628375/newbury-smokehouse-continues-dream-season-for-jamie-snowden-and-gavin-sheehan",
+    "published_at": "Tue, 29 Dec 2026 16:11:00 GMT",
+    "category": "Sport"
   },
   {
     "id": "af557740486641d60ea113d2",
@@ -232,92 +392,28 @@
     "category": "Technology"
   },
   {
-    "id": "03e96a3ae0f6a323af231cbf",
-    "title": "Everton owners at heart of crisis - but Moyes must also take blame",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/c6jrr8v1y9e5o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 28 Dec 2026 19:25:37 GMT",
-    "category": "Sport"
+    "id": "8d5885198fe6033240ca2b96",
+    "title": "Thousands of jobs at risk as Poundstretcher to appoint administrators",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/poundstretcher-administration-jobs-bust-tesco-b3109546.html",
+    "published_at": "Tue, 29 Dec 2026 13:06:24 GMT",
+    "category": "Economy"
   },
   {
-    "id": "e364e05bf7f078b17f804f23",
-    "title": "Man arrested after woman found dead in Dulwich",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c6ewwkd04rq4o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 29 Dec 2026 09:33:47 GMT",
+    "id": "586caea1350e56fa2d97a276",
+    "title": "Man arrested over murder of woman in Dulwich",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/man-arrested-over-murder-of-woman-in-south-londons-dulwich-13628269",
+    "published_at": "Tue, 29 Dec 2026 09:15:00 +0000",
     "category": "Local"
   },
   {
-    "id": "77c40f1b4970af135c5b7c29",
-    "title": "Forest latest: Glasner warns Forest after Man Utd performance",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/live-blog/12040/13279316/nottingham-forest-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
-    "published_at": "Mon, 28 Dec 2026 17:45:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "11fb6f8863350bd2af7c1d4f",
-    "title": "New 2027 rates for Universal Credit, state pension and PIP shared by DWP",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/dwp-payments-benefits-pensions-universal-credit-pip-2027-b3109386.html",
-    "published_at": "Tue, 29 Dec 2026 05:31:06 GMT",
+    "id": "61ad3edccd3a7cb958d41141",
+    "title": "Thousands wrap up their tax returns over Christmas",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/thousands-wrap-up-their-tax-returns-over-christmas",
+    "published_at": "2026-12-29T10:59:15+00:00",
     "category": "Economy"
-  },
-  {
-    "id": "64f04935bc0575eb180ec5b0",
-    "title": "Sir Tony Robinson to join EastEnders for special appearance",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c65yyv74y2vqo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 28 Dec 2026 20:00:02 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "7cc9039f20151cd739949af4",
-    "title": "Thousands of jobs at risk as Poundstretcher ‘nearing administration’",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/poundstretcher-administration-jobs-bust-tesco-b3109442.html",
-    "published_at": "Tue, 29 Dec 2026 08:49:15 GMT",
-    "category": "Economy"
-  },
-  {
-    "id": "aabc2adedeb3f6718deb5b02",
-    "title": "Liverpool & Chelsea eye Carreras - Tuesday's gossip",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cmq88kj9pgk3o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 28 Dec 2026 20:08:37 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "5f22b517e9b049c5341208e3",
-    "title": "2026 NFL playoff picture: Panthers above Giants in NFC",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/nfl/news/12040/13623739/2026nfl-playoff-picture-afc-nfc-seedings-schedule-uk-times-and-how-to-watch-on-road-to-super-bowl-lxi-at-sofi-stadium-in-inglewood-california",
-    "published_at": "Tue, 29 Dec 2026 08:00:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "c4ef279418bfdfde277aeb7e",
-    "title": "'Huge uptick' in scams to come as cyber attacks could get worse, experts say",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/huge-uptick-in-scam-emails-to-come-as-wave-of-cyberattacks-could-get-worse-experts-say-13626377",
-    "published_at": "Sat, 26 Dec 2026 00:01:00 +0000",
-    "category": "Technology"
-  },
-  {
-    "id": "6def4f81cde9723796e34d5a",
-    "title": "Sunderland great Kerr dies aged 79",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/sport/football/articles/c3j448758708o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 28 Dec 2026 15:41:22 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "e80d5eb20d88594ebe3cc165",
-    "title": "Festive football continues - all EFL games live tonight!",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/news/12040/13623781/christmas-and-new-year-football-live-on-sky-sports-premier-league-plus-all-108-efl-matches-from-three-festive-rounds",
-    "published_at": "Mon, 14 Dec 2026 14:11:00 GMT",
-    "category": "Sport"
   },
   {
     "id": "999d6753378a77bf734e93e0",
@@ -328,8 +424,16 @@
     "category": "Weather"
   },
   {
+    "id": "a3d42e7fd7704afdc767beb1",
+    "title": "Warnings millions of UK TVs could stop working in 2038",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/tv-warning-bug-2038-dtt-b3109484.html",
+    "published_at": "Tue, 29 Dec 2026 10:33:33 GMT",
+    "category": "Technology"
+  },
+  {
     "id": "7f21d8e1a0cecf242771a7f3",
-    "title": "What's the forecast leading up to New Year's Eve?",
+    "title": "Temperatures to drop as New Year approaches - with yellow snow warnings for some",
     "source": "Sky News",
     "url": "https://news.sky.com/story/uk-weather-whats-the-forecast-leading-up-to-new-years-eve-13628041",
     "published_at": "Mon, 28 Dec 2026 10:20:00 +0000",
@@ -352,27 +456,35 @@
     "category": "UK News"
   },
   {
-    "id": "e1afa332e27e92d604efc0a3",
-    "title": "World Darts Championship: Littler, Greaves headline Tuesday's R4 action",
+    "id": "e003c9a863c7f1cc61d3a689",
+    "title": "Argos buyer lines up £500m borrowing warchest",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/argos-buyer-lines-up-500m-borrowing-warchest-13627454",
+    "published_at": "Sat, 26 Dec 2026 08:12:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "dc62125ba36b5cb6ca6e00dd",
+    "title": "Aston Villa latest: Emery 'expects even more' from Manzambi and Jackson",
     "source": "Sky Sports",
-    "url": "https://www.skysports.com/darts/news/12040/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title",
-    "published_at": "Mon, 28 Dec 2026 12:00:00 GMT",
+    "url": "https://www.skysports.com/football/live-blog/12040/13025491/aston-villa-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+    "published_at": "Mon, 28 Dec 2026 08:00:00 GMT",
     "category": "Sport"
   },
   {
-    "id": "eebd5600fb90ade2a0cf4fa8",
-    "title": "Former fetish club site could reopen as church",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c6kgg0r1gg5vo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 28 Dec 2026 19:53:59 GMT",
-    "category": "Local"
+    "id": "37a370d261bc43f9466ff1b1",
+    "title": "Spurs latest: Tottenham in talks to appoint second sporting director",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/football/live-blog/12040/13025489/tottenham-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
+    "published_at": "Sat, 26 Dec 2026 08:28:00 GMT",
+    "category": "Sport"
   },
   {
-    "id": "97951f139e3899bae929db94",
-    "title": "Sunderland latest: Le Bris confident over Isidor return",
+    "id": "f508eaf83e4e67807563a328",
+    "title": "Fulham latest: I am right man to turn things around, insists Arbeloa",
     "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/live-blog/12040/13375102/sunderland-transfer-news-rumours-and-gossip-live-updates-and-latest-on-deals-signings-loans-and-contracts",
-    "published_at": "Fri, 25 Dec 2026 09:28:00 GMT",
+    "url": "https://www.skysports.com/football/live-blog/12040/13279313/fulham-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "published_at": "Mon, 28 Dec 2026 12:00:00 GMT",
     "category": "Sport"
   },
   {
@@ -408,38 +520,6 @@
     "category": "UK News"
   },
   {
-    "id": "83b69f6109b436812d097227",
-    "title": "Rough Sleeping Programme: Factsheet and Mythbuster",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/rough-sleeping-programme-factsheet-and-mythbuster",
-    "published_at": "2026-12-24T10:16:49+00:00",
-    "category": "Politics"
-  },
-  {
-    "id": "b9b3ff398dca8e4c3a1c9954",
-    "title": "Environment Agency investigations net £1.3 million for river work",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/environment-agency-investigations-net-13-million-for-river-work",
-    "published_at": "2026-12-24T09:59:35+00:00",
-    "category": "UK News"
-  },
-  {
-    "id": "70f7bd1bd05eb4249a3306cd",
-    "title": "Joint statement on the holiday ceasefires in Ukraine: 24 December 2026",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/joint-statement-on-the-holiday-ceasefires-in-ukraine-24-december-2026",
-    "published_at": "2026-12-24T08:25:27+00:00",
-    "category": "Politics"
-  },
-  {
-    "id": "50c4765167cabfa71c201e48",
-    "title": "PM Andy Burnham's Christmas Message 2026",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/pm-andy-burnhams-christmas-message-2026",
-    "published_at": "2026-12-24T00:01:01+00:00",
-    "category": "Politics"
-  },
-  {
     "id": "f107b68996e50f3d2d8543d0",
     "title": "Foreign direct investment, contributions to UK trade: 2023",
     "source": "ONS",
@@ -472,6 +552,14 @@
     "category": "Politics"
   },
   {
+    "id": "605ac3e4b231fcc90554f2f1",
+    "title": "Balance of payments, UK: July to September 2026 time series",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/balanceofpaymentsukjulytoseptember2026timeseries",
+    "published_at": "Tue, 22 Dec 2026 07:00:00 +0000",
+    "category": "UK News"
+  },
+  {
     "id": "321beea508a8e967557c2dee",
     "title": "Public sector finances, UK: November 2026 time series",
     "source": "ONS",
@@ -488,11 +576,11 @@
     "category": "UK News"
   },
   {
-    "id": "01c2b1fd3b0ea046a4de419e",
-    "title": "Alcaraz upset by Musetti as Djokovic takes down Zverev at Six Kings Slam",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/tennis/news/12040/13628194/six-kings-slam-carlos-alcaraz-upset-by-lorenzo-musetti-as-novak-djokovic-takes-down-alexander-zverev",
-    "published_at": "Mon, 28 Dec 2026 22:15:00 GMT",
+    "id": "9350e0715bda690d37a69f61",
+    "title": "Balogun World Cup ban row backfired on USA - Pochettino",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/c3dxx25428v0o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 14:00:33 GMT",
     "category": "Sport"
   },
   {
@@ -504,11 +592,11 @@
     "category": "Economy"
   },
   {
-    "id": "97e57eb51beccfd4f322301d",
-    "title": "From dream debut to Vegas heartbreak - Lindblad's first F1 season",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/formula1/articles/c9y7rrpyyzlmo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 29 Dec 2026 08:59:30 GMT",
+    "id": "324728244e0a7d4e072dfc31",
+    "title": "Wrexham vs Blackburn team news LIVE!",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/football/wrexham-vs-blackburn-rovers/live/560785",
+    "published_at": "Tue, 29 Dec 2026 16:30:00 GMT",
     "category": "Sport"
   },
   {
@@ -520,43 +608,35 @@
     "category": "Sport"
   },
   {
-    "id": "0bf100953b583412de6ff65d",
-    "title": "Who am I? Plus today's other quizzes",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cw8dd91qg11ro?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 29 Dec 2026 06:35:48 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "9d3f7a9ec32bb38df38b779d",
-    "title": "Smith leads Australia fightback against New Zealand to set up tense final day",
+    "id": "5dbaf755c0862909cd6fb726",
+    "title": "Balogun controversy had negative impact on USA's World Cup, admits Pochettino",
     "source": "Sky Sports",
-    "url": "https://www.skysports.com/cricket/news/12040/13628263/australia-battle-into-third-test-lead-over-new-zealand-as-steve-smith-makes-unbeaten-half-century-on-day-four",
-    "published_at": "Tue, 29 Dec 2026 09:00:00 GMT",
+    "url": "https://www.skysports.com/football/live-blog/12040/12507208/football-latest-news-gossip",
+    "published_at": "Tue, 29 Dec 2026 14:00:00 GMT",
     "category": "Sport"
   },
   {
-    "id": "c8682498090becf723abe51c",
-    "title": "The amateur goalkeepers with millions of online fans",
+    "id": "3a0b58c9d009d7f0aa3cc61a",
+    "title": "Well-known English cricket figure linked to spiking and sexual assault allegations",
     "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cm4gn9xpngz9o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 29 Dec 2026 07:32:00 GMT",
+    "url": "https://www.bbc.co.uk/sport/cricket/articles/cwvgge0d2jvpo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 13:57:24 GMT",
     "category": "Sport"
   },
   {
-    "id": "7c3b25551b7aa0f6fcf7f456",
-    "title": "Gibbs stars as Lions beat Giants to set up Bears showdown",
+    "id": "bd2652c2210b82d999a3f186",
+    "title": "Man arrested for murder after ‘lovely’ lawn tennis club chairwoman found dead",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/crime/dulwich-murder-investigation-tennis-chair-b3109668.html",
+    "published_at": "Tue, 29 Dec 2026 16:15:15 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "219397dfa9c95e4e32a5fcf0",
+    "title": "Key Red Bull duo sign long-term contract extensions",
     "source": "Sky Sports",
-    "url": "https://www.skysports.com/nfl/news/12040/13628245/nfl-jahmyr-gibbs-stars-as-detroit-lions-beat-new-york-giants-17-10-to-set-up-nfc-north-showdown-against-chicago-bears",
-    "published_at": "Tue, 29 Dec 2026 07:30:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "3d19ce7b6f873ad5353a61ac",
-    "title": "The Welshman trying to improve world's second-worst team",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/ck240vvmr5dpo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Tue, 29 Dec 2026 04:45:25 GMT",
+    "url": "https://www.skysports.com/f1/live-blog/12040/12466779/f1-news-rumours-and-gossip-formula-1-latest-updates-on-teams-driver-transfer-market-and-contracts",
+    "published_at": "Tue, 29 Dec 2026 12:00:00 GMT",
     "category": "Sport"
   },
   {
@@ -568,51 +648,43 @@
     "category": "Technology"
   },
   {
-    "id": "23c2cf1785fc8505a0d1e85e",
-    "title": "McParland hat-trick helps Northampton past Quins",
+    "id": "07c1de7b3b146dca48fbceda",
+    "title": "Misfiring Bath, a Bristol bolter and restart skullduggery - Prem talking points",
     "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/rugby-union/articles/ckpqqlrnwdjgo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 28 Dec 2026 19:47:10 GMT",
+    "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cjr442zwnqw6o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 10:34:07 GMT",
     "category": "Sport"
   },
   {
-    "id": "dc017395ff22dc6a60d3201c",
-    "title": "O'Sullivan beaten in thrilling British Seniors Open final",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/snooker/news/12040/13628201/ronnie-osullivan-beaten-by-joe-perry-in-thrilling-british-seniors-open-snooker-final",
-    "published_at": "Mon, 28 Dec 2026 23:20:00 GMT",
+    "id": "20d34246a1bcc238adca8c8f",
+    "title": "Australian rules player Impey dies in boat accident",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/articles/c64gg0rjjzjzo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 09:48:37 GMT",
     "category": "Sport"
   },
   {
-    "id": "334efa263ae1b3c570a61504",
-    "title": "Scoring 1,000 goals would top winning Ballon d'Or - Ronaldo",
+    "id": "c8682498090becf723abe51c",
+    "title": "The amateur goalkeepers with millions of online fans",
     "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/c8kggyk2q14do?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 28 Dec 2026 17:40:29 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "a05dd9d9ffee97a0ffcbc92b",
-    "title": "The athlete who made history 11 seconds too late",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 28 Dec 2026 11:14:28 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "a4a7a2e214a7c61c04f1c15c",
-    "title": "Paul considering retirement after defeat by Doumbe",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/boxing/articles/cv0llzdjnlz5o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Mon, 28 Dec 2026 16:05:27 GMT",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cm4gn9xpngz9o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Tue, 29 Dec 2026 07:32:00 GMT",
     "category": "Sport"
   },
   {
     "id": "999c4c9e729dbb5c9899454c",
-    "title": "Smith keeps Australia afloat against New Zealand - third Test scorecard",
+    "title": "Smith keeps Australia afloat against NZ - third Test scorecard",
     "source": "BBC Sport",
     "url": "https://www.bbc.co.uk/sport/cricket/scorecard/e-237191?at_medium=RSS&at_campaign=rss",
     "published_at": "Fri, 25 Dec 2026 00:00:00 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "55fb76199f29e796cd2b6bb7",
+    "title": "Coventry latest: Lampard aiming to address squad balance in January",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/football/live-blog/12040/13541482/coventry-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+    "published_at": "Wed, 23 Dec 2026 15:00:00 GMT",
     "category": "Sport"
   },
   {
