@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28T00:07:15.739343+00:00",
+  "generated_at": "2026-12-29T03:08:49.658431+00:00",
   "analysis_version": 2,
   "status": "ok",
   "reply_error": "",
-  "comments_checked": 2,
-  "replies_posted": 0,
+  "comments_checked": 3,
+  "replies_posted": 1,
   "replies_pending": 0,
   "needs_human": [
     {
@@ -53,6 +53,28 @@
     }
   ],
   "comments": [
+    {
+      "channel_replied": false,
+      "comment_id": "UgwkvQN_wmu8kGuDUOh4AaABAg",
+      "video_id": "OwI59eDghXk",
+      "video_title": "",
+      "author": "@danielq250",
+      "text": "AI slop",
+      "published_at": "2026-12-28T10:07:52Z",
+      "like_count": 0,
+      "url": "https://www.youtube.com/watch?v=OwI59eDghXk&lc=UgwkvQN_wmu8kGuDUOh4AaABAg",
+      "sentiment": "neutral",
+      "intent": "neutral",
+      "why": "They are reacting to the story without a clear question or claim.",
+      "reply": "Thanks for watching. What should UK NOW cover next?",
+      "needs_human": false,
+      "human_reason": "",
+      "analysis_version": 2,
+      "replied": true,
+      "reply_text": "Thanks for watching. What should UK NOW cover next?",
+      "reply_id": "UgwkvQN_wmu8kGuDUOh4AaABAg.AexkyYqntHKAez_oDpq0q_",
+      "ready_to_reply": false
+    },
     {
       "channel_replied": false,
       "comment_id": "UgyYw26-QevOYUC0L2d4AaABAg",

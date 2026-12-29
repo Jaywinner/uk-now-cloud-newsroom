@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-28T00:07:15.163558+00:00",
+  "generated_at": "2026-12-29T03:07:48.349235+00:00",
   "status": "ok",
   "error": "",
   "channel": {
     "id": "UCus55O2Fh6OaOPJyFk3HavA",
     "title": "UK NOW",
     "subscribers": 5,
-    "views": 3631,
-    "videos": 89,
+    "views": 4043,
+    "videos": 97,
     "uploads_playlist": "UUus55O2Fh6OaOPJyFk3HavA"
   },
   "monetisation": {
     "subscribers": 5,
-    "watch_hours_12m": 10.6,
-    "shorts_views_90d": 2746,
+    "watch_hours_12m": 11.2,
+    "shorts_views_90d": 2807,
     "thresholds": {
       "subscribers": 1000,
       "watch_hours_12m": 4000,
@@ -22,10 +22,10 @@
     "paths": {
       "watch_hours": {
         "label": "1,000 subscribers + 4,000 public watch hours (12 months)",
-        "progress": 0.0027,
+        "progress": 0.0028,
         "gap": {
           "subscribers": 995,
-          "watch_hours": 3989.4
+          "watch_hours": 3988.8
         }
       },
       "shorts_views": {
@@ -33,96 +33,95 @@
         "progress": 0.0003,
         "gap": {
           "subscribers": 995,
-          "shorts_views": 9997254
+          "shorts_views": 9997193
         }
       }
     },
     "best_path": "watch_hours",
-    "progress": 0.0027,
+    "progress": 0.0028,
     "eligible": false
   },
   "performance": {
     "videos_checked": 50,
     "best_videos": [
       {
-        "id": "9qOoACERRRI",
-        "title": "UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC #Shorts",
-        "published_at": "2026-12-19T08:39:37Z",
-        "views": 164,
-        "likes": 1,
+        "id": "OwI59eDghXk",
+        "title": "UK news: M40 police crash investigation, Falklands oil row… | UK NOW | 27 December 2026, 16:10 UTC",
+        "published_at": "2026-12-27T16:11:35Z",
+        "views": 204,
+        "likes": 0,
         "comments": 1,
-        "duration_seconds": 56,
-        "format": "short",
+        "duration_seconds": 350,
+        "format": "landscape",
         "topic": "Other",
-        "url": "https://youtu.be/9qOoACERRRI",
+        "url": "https://youtu.be/OwI59eDghXk",
         "analytics_7d": {},
-        "analytics_28d": {
-          "window_days": 28,
-          "views": 158,
-          "estimatedMinutesWatched": 96.0,
-          "averageViewDuration": 99.0,
-          "averageViewPercentage": 178.19,
-          "likes": 1,
-          "comments": 1,
-          "shares": 1,
-          "subscribersGained": 0,
-          "subscribersLost": 0
-        },
+        "analytics_28d": {},
         "diagnosis": {
           "why": [
-            "retention held at 178% against a 30% median",
-            "views reached 158, well above the 15 median"
+            "views reached 204, well above the 14 median"
           ],
           "try": [],
           "metrics": {
-            "views": 158,
-            "retention": 178.2,
-            "engagement_rate": 0.0122,
-            "average_view_duration": 99.0,
-            "watch_minutes": 96.0,
+            "views": 204,
+            "retention": 0.0,
+            "engagement_rate": 0.0049,
+            "average_view_duration": 0.0,
+            "watch_minutes": 0.0,
             "subscribers_gained": 0,
             "subscriber_conversion_per_1k": 0.0
           }
         }
       },
       {
-        "id": "W679R039iRg",
-        "title": "UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, 08:39 UTC",
-        "published_at": "2026-12-19T08:39:39Z",
-        "views": 145,
+        "id": "Z4yUSyThnqA",
+        "title": "UK news: M5 crash leaves two dead in Somerset as travel… | UK NOW | 22 December 2026, 04:12 UTC",
+        "published_at": "2026-12-22T04:13:39Z",
+        "views": 121,
         "likes": 0,
         "comments": 0,
-        "duration_seconds": 394,
+        "duration_seconds": 428,
         "format": "landscape",
         "topic": "Other",
-        "url": "https://youtu.be/W679R039iRg",
-        "analytics_7d": {},
+        "url": "https://youtu.be/Z4yUSyThnqA",
+        "analytics_7d": {
+          "window_days": 7.0,
+          "views": 107,
+          "estimatedMinutesWatched": 33.0,
+          "averageViewDuration": 32.0,
+          "averageViewPercentage": 7.670000000000001,
+          "subscribersGained": 0,
+          "subscribersLost": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0
+        },
         "analytics_28d": {
           "window_days": 28,
-          "views": 141,
-          "estimatedMinutesWatched": 55.0,
-          "averageViewDuration": 58.0,
-          "averageViewPercentage": 14.859999999999998,
+          "views": 115,
+          "estimatedMinutesWatched": 36.0,
+          "averageViewDuration": 32.0,
+          "averageViewPercentage": 7.5,
           "likes": 0,
-          "comments": 1,
-          "shares": 1,
+          "comments": 0,
+          "shares": 0,
           "subscribersGained": 0,
           "subscribersLost": 0
         },
         "diagnosis": {
           "why": [
-            "retention fell to 15% against a 30% median",
-            "views reached 141, well above the 15 median"
+            "retention fell to 8% against a 24% median",
+            "views reached 115, well above the 14 median"
           ],
           "try": [
             "cut the slow setup and pay off the opening promise sooner"
           ],
           "metrics": {
-            "views": 141,
-            "retention": 14.9,
+            "views": 115,
+            "retention": 7.5,
             "engagement_rate": 0.0,
-            "average_view_duration": 58.0,
-            "watch_minutes": 55.0,
+            "average_view_duration": 32.0,
+            "watch_minutes": 36.0,
             "subscribers_gained": 0,
             "subscriber_conversion_per_1k": 0.0
           }
@@ -132,7 +131,7 @@
         "id": "Qw2IcouOa_A",
         "title": "UK News Today: No 10 Warns Over King Charles, NHS Organ… | UK NOW | 21 December 2026, 04:59 UTC",
         "published_at": "2026-12-21T04:59:55Z",
-        "views": 105,
+        "views": 106,
         "likes": 1,
         "comments": 0,
         "duration_seconds": 366,
@@ -154,16 +153,13 @@
         },
         "diagnosis": {
           "why": [
-            "retention fell to 22% against a 30% median",
-            "views reached 104, well above the 15 median"
+            "views reached 104, well above the 14 median"
           ],
-          "try": [
-            "cut the slow setup and pay off the opening promise sooner"
-          ],
+          "try": [],
           "metrics": {
             "views": 104,
             "retention": 21.6,
-            "engagement_rate": 0.0095,
+            "engagement_rate": 0.0094,
             "average_view_duration": 79.0,
             "watch_minutes": 71.0,
             "subscribers_gained": 0,
@@ -172,22 +168,22 @@
         }
       },
       {
-        "id": "Z4yUSyThnqA",
-        "title": "UK news: M5 crash leaves two dead in Somerset as travel… | UK NOW | 22 December 2026, 04:12 UTC",
-        "published_at": "2026-12-22T04:13:39Z",
-        "views": 117,
+        "id": "xC0guFRlQrg",
+        "title": "UK news: M5 crash leaves two dead in Somerset | 22 December 2026, 04:12 UTC #Shorts",
+        "published_at": "2026-12-22T04:13:42Z",
+        "views": 78,
         "likes": 0,
         "comments": 0,
-        "duration_seconds": 428,
-        "format": "landscape",
+        "duration_seconds": 42,
+        "format": "short",
         "topic": "Other",
-        "url": "https://youtu.be/Z4yUSyThnqA",
+        "url": "https://youtu.be/xC0guFRlQrg",
         "analytics_7d": {
-          "window_days": 5.8,
-          "views": 105,
-          "estimatedMinutesWatched": 32.0,
-          "averageViewDuration": 33.0,
-          "averageViewPercentage": 7.719999999999999,
+          "window_days": 7.0,
+          "views": 61,
+          "estimatedMinutesWatched": 10.0,
+          "averageViewDuration": 16.0,
+          "averageViewPercentage": 38.83,
           "subscribersGained": 0,
           "subscribersLost": 0,
           "likes": 0,
@@ -196,10 +192,10 @@
         },
         "analytics_28d": {
           "window_days": 28,
-          "views": 113,
-          "estimatedMinutesWatched": 35.0,
-          "averageViewDuration": 32.0,
-          "averageViewPercentage": 7.539999999999999,
+          "views": 76,
+          "estimatedMinutesWatched": 14.0,
+          "averageViewDuration": 18.0,
+          "averageViewPercentage": 44.62,
           "likes": 0,
           "comments": 0,
           "shares": 0,
@@ -208,58 +204,45 @@
         },
         "diagnosis": {
           "why": [
-            "retention fell to 8% against a 30% median",
-            "views reached 113, well above the 15 median"
+            "retention held at 45% against a 24% median",
+            "views reached 76, well above the 14 median"
           ],
-          "try": [
-            "cut the slow setup and pay off the opening promise sooner"
-          ],
+          "try": [],
           "metrics": {
-            "views": 113,
-            "retention": 7.5,
+            "views": 76,
+            "retention": 44.6,
             "engagement_rate": 0.0,
-            "average_view_duration": 32.0,
-            "watch_minutes": 35.0,
+            "average_view_duration": 18.0,
+            "watch_minutes": 14.0,
             "subscribers_gained": 0,
             "subscriber_conversion_per_1k": 0.0
           }
         }
       },
       {
-        "id": "VDHe-HsDBFk",
-        "title": "Carrier flight deck drone launch: Royal Navy fires attack… | 19 December 2026, 19:29 UTC #Shorts",
-        "published_at": "2026-12-19T19:30:03Z",
-        "views": 89,
-        "likes": 1,
+        "id": "2BMW1_NU7RE",
+        "title": "UK news: Nottingham Forest bid £20m for Leif Davis and M40… | 27 December 2026, 16:10 UTC #Shorts",
+        "published_at": "2026-12-27T16:11:35Z",
+        "views": 43,
+        "likes": 0,
         "comments": 0,
         "duration_seconds": 46,
         "format": "short",
         "topic": "Other",
-        "url": "https://youtu.be/VDHe-HsDBFk",
+        "url": "https://youtu.be/2BMW1_NU7RE",
         "analytics_7d": {},
-        "analytics_28d": {
-          "window_days": 28,
-          "views": 88,
-          "estimatedMinutesWatched": 9.0,
-          "averageViewDuration": 12.0,
-          "averageViewPercentage": 27.62,
-          "likes": 1,
-          "comments": 0,
-          "shares": 0,
-          "subscribersGained": 0,
-          "subscribersLost": 0
-        },
+        "analytics_28d": {},
         "diagnosis": {
           "why": [
-            "views reached 88, well above the 15 median"
+            "views reached 43, well above the 14 median"
           ],
           "try": [],
           "metrics": {
-            "views": 88,
-            "retention": 27.6,
-            "engagement_rate": 0.0112,
-            "average_view_duration": 12.0,
-            "watch_minutes": 9.0,
+            "views": 43,
+            "retention": 0.0,
+            "engagement_rate": 0.0,
+            "average_view_duration": 0.0,
+            "watch_minutes": 0.0,
             "subscribers_gained": 0,
             "subscriber_conversion_per_1k": 0.0
           }
@@ -282,7 +265,7 @@
         "analytics_28d": {},
         "diagnosis": {
           "why": [
-            "views reached 1, below the 15 median"
+            "views reached 1, below the 14 median"
           ],
           "try": [],
           "metrics": {
@@ -311,7 +294,7 @@
         "analytics_28d": {},
         "diagnosis": {
           "why": [
-            "views reached 1, below the 15 median"
+            "views reached 1, below the 14 median"
           ],
           "try": [],
           "metrics": {
@@ -326,36 +309,27 @@
         }
       },
       {
-        "id": "PN7-hpHaEqE",
-        "title": "UK politics: Why Britain is blocking the UN Secretary… | 21 December 2026, 13:39 UTC #Shorts",
-        "published_at": "2026-12-21T13:39:31Z",
-        "views": 2,
+        "id": "ewGt_SrlJSU",
+        "title": "UK News Today: Jeremy Corbyn addresses London crowd… | UK NOW | 29 December 2026, 00:22 UTC",
+        "published_at": "2026-12-29T00:22:55Z",
+        "views": 1,
         "likes": 0,
         "comments": 0,
-        "duration_seconds": 49,
+        "duration_seconds": 131,
         "format": "short",
-        "topic": "Politics",
-        "url": "https://youtu.be/PN7-hpHaEqE",
-        "analytics_7d": {
-          "window_days": 6.4,
-          "views": 2,
-          "estimatedMinutesWatched": 0.0,
-          "averageViewDuration": 21.0,
-          "averageViewPercentage": 43.47,
-          "subscribersGained": 0,
-          "subscribersLost": 0,
-          "likes": 0,
-          "comments": 0,
-          "shares": 0
-        },
+        "topic": "Other",
+        "url": "https://youtu.be/ewGt_SrlJSU",
+        "analytics_7d": {},
         "analytics_28d": {},
         "diagnosis": {
           "why": [
-            "views reached 2, below the 15 median"
+            "views reached 1, below the 14 median"
           ],
-          "try": [],
+          "try": [
+            "tighten the Short to 40-55 seconds"
+          ],
           "metrics": {
-            "views": 2,
+            "views": 1,
             "retention": 0.0,
             "engagement_rate": 0.0,
             "average_view_duration": 0.0,
@@ -367,41 +341,41 @@
       }
     ],
     "performance_lessons": [
-      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 178% against a 30% median.",
-      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 30% median.",
-      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 15 median.",
-      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 15 median."
+      "“UK news: M40 police crash investigation, Falklands oil row… | UK NOW | 27 December 2026, 1” worked because views reached 204, well above the 14 median.",
+      "“UK news: M5 crash leaves two dead in Somerset as travel… | UK NOW | 22 December 2026, 04:1” worked because retention fell to 8% against a 24% median.",
+      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median.",
+      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 14 median."
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 1833,
-        "watch_minutes": 115.0
+        "views": 1845,
+        "watch_minutes": 116.0
       },
       {
         "source": "YT_SEARCH",
-        "views": 1212,
-        "watch_minutes": 298.0
+        "views": 1298,
+        "watch_minutes": 326.0
       },
       {
         "source": "SUBSCRIBER",
-        "views": 185,
-        "watch_minutes": 36.0
+        "views": 198,
+        "watch_minutes": 37.0
       },
       {
         "source": "EXT_URL",
-        "views": 154,
+        "views": 155,
         "watch_minutes": 76.0
+      },
+      {
+        "source": "RELATED_VIDEO",
+        "views": 57,
+        "watch_minutes": 77.0
       },
       {
         "source": "YT_CHANNEL",
         "views": 54,
         "watch_minutes": 22.0
-      },
-      {
-        "source": "RELATED_VIDEO",
-        "views": 50,
-        "watch_minutes": 67.0
       },
       {
         "source": "YT_OTHER_PAGE",
@@ -410,7 +384,7 @@
       },
       {
         "source": "NO_LINK_OTHER",
-        "views": 13,
+        "views": 12,
         "watch_minutes": 3.0
       },
       {
@@ -425,127 +399,281 @@
       }
     ],
     "format_mix": {
-      "short": 31,
-      "landscape": 19
+      "short": 32,
+      "landscape": 18
     },
-    "average_views": 29.1,
+    "average_views": 24.5,
     "recent_cohort": {
       "window_days": 14,
       "videos": 50,
       "basis": "mixed",
       "sample_sufficient": false,
       "confidence": "low",
-      "average_views": 26.7,
-      "median_views": 14.5,
+      "average_views": 21.2,
+      "median_views": 10.0,
       "previous_videos": 0,
       "previous_average_views": 0,
       "trend": "flat",
-      "average_retention": 31.4,
+      "average_retention": 32.1,
       "subscribers_gained": 0,
       "subscribers_lost": 0,
       "top_topics": [
         {
           "name": "Health",
           "videos": 4,
-          "views": 133,
-          "engagement": 0.0095,
+          "views": 134,
+          "engagement": 0.0094,
           "retention": 62.60000000000001,
-          "average_views": 33.2,
+          "average_views": 33.5,
           "average_engagement": 0.0024,
           "average_retention": 15.7
         },
         {
           "name": "Other",
           "videos": 33,
-          "views": 998,
-          "engagement": 0.0456,
-          "retention": 548.1999999999999,
-          "average_views": 30.2,
-          "average_engagement": 0.0014,
-          "average_retention": 16.6
+          "views": 718,
+          "engagement": 0.0049,
+          "retention": 659.6999999999999,
+          "average_views": 21.8,
+          "average_engagement": 0.0001,
+          "average_retention": 20.0
         },
         {
           "name": "Politics",
-          "videos": 4,
-          "views": 90,
+          "videos": 3,
+          "views": 63,
           "engagement": 0.0,
-          "retention": 43.5,
-          "average_views": 22.5,
+          "retention": 0.0,
+          "average_views": 21.0,
           "average_engagement": 0.0,
-          "average_retention": 10.9
+          "average_retention": 0.0
         },
         {
           "name": "Weather",
           "videos": 5,
-          "views": 76,
+          "views": 84,
           "engagement": 0.0,
-          "retention": 171.10000000000002,
-          "average_views": 15.2,
+          "retention": 163.60000000000002,
+          "average_views": 16.8,
           "average_engagement": 0.0,
-          "average_retention": 34.2
+          "average_retention": 32.7
         },
         {
           "name": "Sport",
-          "videos": 4,
-          "views": 37,
+          "videos": 5,
+          "views": 62,
           "engagement": 0.0,
           "retention": 86.4,
-          "average_views": 9.2,
+          "average_views": 12.4,
           "average_engagement": 0.0,
-          "average_retention": 21.6
+          "average_retention": 17.3
         }
       ],
       "formats": [
         {
           "name": "landscape",
-          "videos": 19,
-          "views": 629,
-          "engagement": 0.0095,
-          "retention": 99.6,
-          "average_views": 33.1,
-          "average_engagement": 0.0005,
-          "average_retention": 5.2
+          "videos": 18,
+          "views": 606,
+          "engagement": 0.0143,
+          "retention": 139.0,
+          "average_views": 33.7,
+          "average_engagement": 0.0008,
+          "average_retention": 7.7
         },
         {
           "name": "short",
-          "videos": 31,
-          "views": 705,
-          "engagement": 0.0456,
-          "retention": 812.1999999999998,
-          "average_views": 22.7,
-          "average_engagement": 0.0015,
-          "average_retention": 26.2
+          "videos": 32,
+          "views": 455,
+          "engagement": 0.0,
+          "retention": 833.3000000000001,
+          "average_views": 14.2,
+          "average_engagement": 0.0,
+          "average_retention": 26.0
         }
       ],
       "title_patterns": [
         {
           "pattern": "number",
           "videos": 49,
-          "average_views": 26.9
+          "average_views": 21.3
         },
         {
           "pattern": "colon",
           "videos": 49,
-          "average_views": 26.9
+          "average_views": 21.3
         }
       ]
     },
     "video_scorecard": [
       {
-        "id": "2BMW1_NU7RE",
-        "title": "UK news: Nottingham Forest bid £20m for Leif Davis and M40… | 27 December 2026, 16:10 UTC #Shorts",
-        "published_at": "2026-12-27T16:11:35Z",
-        "age_days": 0.3,
+        "id": "jE4cC0x9jvI",
+        "title": "Jeremy Corbyn addresses London crowd gathering to protest… | 29 December 2026, 00:22 UTC #Shorts",
+        "published_at": "2026-12-29T00:23:07Z",
+        "age_days": 0.1,
         "format": "short",
         "topic": "Other",
-        "grade": "strong",
-        "views_per_day": 23.0,
-        "views": 23,
+        "grade": "weak",
+        "views_per_day": 2.0,
+        "views": 2,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 23,
+        "comparison_views": 2,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "ewGt_SrlJSU",
+        "title": "UK News Today: Jeremy Corbyn addresses London crowd… | UK NOW | 29 December 2026, 00:22 UTC",
+        "published_at": "2026-12-29T00:22:55Z",
+        "age_days": 0.1,
+        "format": "short",
+        "topic": "Other",
+        "grade": "weak",
+        "views_per_day": 1.0,
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 1,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "KeQV6AxY2QM",
+        "title": "UK news: US strike on Cuba sparks warning as Gatwick flight… | 28 December 2026, 20:16 UTC #Shorts",
+        "published_at": "2026-12-28T20:16:43Z",
+        "age_days": 0.3,
+        "format": "short",
+        "topic": "Other",
+        "grade": "weak",
+        "views_per_day": 3.0,
+        "views": 3,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 3,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "RQ8whvATIgQ",
+        "title": "UK news: US strike on Cuba sparks warning as Gen Z face… | UK NOW | 28 December 2026, 20:16 UTC",
+        "published_at": "2026-12-28T20:16:42Z",
+        "age_days": 0.3,
+        "format": "landscape",
+        "topic": "Other",
+        "grade": "weak",
+        "views_per_day": 2.0,
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 2,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "jYciZZmC2hU",
+        "title": "UK news explained: Social media ban coming for under-16s on… | 28 December 2026, 10:57 UTC #Shorts",
+        "published_at": "2026-12-28T10:57:52Z",
+        "age_days": 0.7,
+        "format": "short",
+        "topic": "Other",
+        "grade": "steady",
+        "views_per_day": 8.0,
+        "views": 8,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 8,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "VnsNHp0bfm8",
+        "title": "UK sport: Beau Greaves makes historic PDC World Darts… | 28 December 2026, 06:20 UTC #Shorts",
+        "published_at": "2026-12-28T06:21:34Z",
+        "age_days": 0.9,
+        "format": "short",
+        "topic": "Sport",
+        "grade": "strong",
+        "views_per_day": 25.0,
+        "views": 25,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 25,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "q3HBxnlwtRk",
+        "title": "UK news: Public sector workers cannot afford pay cuts as… | UK NOW | 28 December 2026, 06:20 UTC",
+        "published_at": "2026-12-28T06:21:16Z",
+        "age_days": 0.9,
+        "format": "landscape",
+        "topic": "Other",
+        "grade": "steady",
+        "views_per_day": 7.0,
+        "views": 7,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 7,
+        "watch_minutes": 0.0,
+        "average_view_duration": 0.0,
+        "average_view_percentage": 0.0,
+        "subscribers_gained": 0,
+        "subscribers_lost": 0,
+        "subscriber_conversion_per_1k": 0.0
+      },
+      {
+        "id": "2BMW1_NU7RE",
+        "title": "UK news: Nottingham Forest bid £20m for Leif Davis and M40… | 27 December 2026, 16:10 UTC #Shorts",
+        "published_at": "2026-12-27T16:11:35Z",
+        "age_days": 1.5,
+        "format": "short",
+        "topic": "Other",
+        "grade": "strong",
+        "views_per_day": 29.5,
+        "views": 43,
+        "likes": 0,
+        "comments": 0,
+        "engagement_rate": 0.0,
+        "analytics_views": 0,
+        "comparison_views": 43,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -557,17 +685,17 @@
         "id": "OwI59eDghXk",
         "title": "UK news: M40 police crash investigation, Falklands oil row… | UK NOW | 27 December 2026, 16:10 UTC",
         "published_at": "2026-12-27T16:11:35Z",
-        "age_days": 0.3,
+        "age_days": 1.5,
         "format": "landscape",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 68.0,
-        "views": 68,
+        "views_per_day": 140.1,
+        "views": 204,
         "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
+        "comments": 1,
+        "engagement_rate": 0.0049,
         "analytics_views": 0,
-        "comparison_views": 68,
+        "comparison_views": 204,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -579,17 +707,17 @@
         "id": "UOQz2oaV6cU",
         "title": "UK train disruption causes travel chaos as rail services axed | 27 December 2026, 09:56 UTC #Shorts",
         "published_at": "2026-12-27T09:57:32Z",
-        "age_days": 0.6,
+        "age_days": 1.7,
         "format": "short",
         "topic": "Other",
         "grade": "steady",
-        "views_per_day": 9.0,
-        "views": 9,
+        "views_per_day": 7.0,
+        "views": 12,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
         "analytics_views": 0,
-        "comparison_views": 9,
+        "comparison_views": 12,
         "watch_minutes": 0.0,
         "average_view_duration": 0.0,
         "average_view_percentage": 0.0,
@@ -601,20 +729,20 @@
         "id": "93iWL5UDgLI",
         "title": "Simon Levy Police Investigation: Nine New Claims Against… | 26 December 2026, 15:54 UTC #Shorts",
         "published_at": "2026-12-26T15:55:38Z",
-        "age_days": 1.3,
+        "age_days": 2.5,
         "format": "short",
         "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 10.4,
-        "views": 14,
+        "grade": "strong",
+        "views_per_day": 7.3,
+        "views": 18,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 0,
-        "comparison_views": 14,
-        "watch_minutes": 0.0,
-        "average_view_duration": 0.0,
-        "average_view_percentage": 0.0,
+        "analytics_views": 10,
+        "comparison_views": 10,
+        "watch_minutes": 3.0,
+        "average_view_duration": 36.0,
+        "average_view_percentage": 72.2,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -623,20 +751,20 @@
         "id": "j7roPW8PMKQ",
         "title": "Simon Levy Investigation: Police Examine New Assault Claims… | UK NOW | 26 December 2026, 15:54 UTC",
         "published_at": "2026-12-26T15:55:35Z",
-        "age_days": 1.3,
+        "age_days": 2.5,
         "format": "landscape",
         "topic": "Other",
         "grade": "steady",
-        "views_per_day": 15.7,
-        "views": 21,
+        "views_per_day": 17.4,
+        "views": 43,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 0,
-        "comparison_views": 21,
+        "analytics_views": 7,
+        "comparison_views": 7,
         "watch_minutes": 0.0,
-        "average_view_duration": 0.0,
-        "average_view_percentage": 0.0,
+        "average_view_duration": 11.0,
+        "average_view_percentage": 3.4,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -645,20 +773,20 @@
         "id": "E3Kz7Op_Eko",
         "title": "Princess Kate at Sandringham Christmas service | UK news… | 26 December 2026, 09:33 UTC #Shorts",
         "published_at": "2026-12-26T09:33:51Z",
-        "age_days": 1.6,
+        "age_days": 2.7,
         "format": "short",
         "topic": "Other",
-        "grade": "weak",
-        "views_per_day": 3.1,
-        "views": 5,
+        "grade": "steady",
+        "views_per_day": 2.2,
+        "views": 6,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 0,
+        "analytics_views": 5,
         "comparison_views": 5,
         "watch_minutes": 0.0,
-        "average_view_duration": 0.0,
-        "average_view_percentage": 0.0,
+        "average_view_duration": 16.0,
+        "average_view_percentage": 32.5,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -667,20 +795,20 @@
         "id": "Cg8Tn9FSJ7A",
         "title": "UK news: Sandringham royal service missed by Queen Camilla… | UK NOW | 26 December 2026, 06:30 UTC",
         "published_at": "2026-12-26T06:31:07Z",
-        "age_days": 1.7,
+        "age_days": 2.9,
         "format": "landscape",
         "topic": "Other",
         "grade": "steady",
-        "views_per_day": 7.5,
-        "views": 13,
+        "views_per_day": 6.6,
+        "views": 19,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 0,
-        "comparison_views": 13,
-        "watch_minutes": 0.0,
-        "average_view_duration": 0.0,
-        "average_view_percentage": 0.0,
+        "analytics_views": 9,
+        "comparison_views": 9,
+        "watch_minutes": 6.0,
+        "average_view_duration": 100.0,
+        "average_view_percentage": 27.9,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -689,20 +817,20 @@
         "id": "p9iKY-P2U2M",
         "title": "UK news: Sandringham royal update as Queen Camilla misses… | 26 December 2026, 06:30 UTC #Shorts",
         "published_at": "2026-12-26T06:30:53Z",
-        "age_days": 1.7,
+        "age_days": 2.9,
         "format": "short",
         "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 12.1,
-        "views": 21,
+        "grade": "strong",
+        "views_per_day": 7.7,
+        "views": 22,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 0,
-        "comparison_views": 21,
-        "watch_minutes": 0.0,
-        "average_view_duration": 0.0,
-        "average_view_percentage": 0.0,
+        "analytics_views": 18,
+        "comparison_views": 18,
+        "watch_minutes": 4.0,
+        "average_view_duration": 47.0,
+        "average_view_percentage": 99.2,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -711,20 +839,20 @@
         "id": "Ov1qdV28JVE",
         "title": "UK news: Murder inquiry in Birmingham as King Charles issues… | 25 December 2026, 16:38 UTC #Shorts",
         "published_at": "2026-12-25T16:39:18Z",
-        "age_days": 2.3,
+        "age_days": 3.4,
         "format": "short",
         "topic": "Other",
         "grade": "strong",
-        "views_per_day": 3.5,
+        "views_per_day": 2.3,
         "views": 8,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 5,
-        "comparison_views": 5,
-        "watch_minutes": 0.0,
-        "average_view_duration": 38.0,
-        "average_view_percentage": 89.7,
+        "analytics_views": 8,
+        "comparison_views": 8,
+        "watch_minutes": 1.0,
+        "average_view_duration": 37.0,
+        "average_view_percentage": 86.9,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -733,20 +861,20 @@
         "id": "eE_TeXRtx-I",
         "title": "UK news today: Murder investigation launched, record warm… | UK NOW | 25 December 2026, 16:38 UTC",
         "published_at": "2026-12-25T16:39:09Z",
-        "age_days": 2.3,
+        "age_days": 3.4,
         "format": "landscape",
         "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 17.3,
-        "views": 40,
+        "grade": "strong",
+        "views_per_day": 18.9,
+        "views": 65,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 11,
-        "comparison_views": 11,
-        "watch_minutes": 2.0,
-        "average_view_duration": 21.0,
-        "average_view_percentage": 6.8,
+        "analytics_views": 38,
+        "comparison_views": 38,
+        "watch_minutes": 21.0,
+        "average_view_duration": 65.0,
+        "average_view_percentage": 20.7,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -755,20 +883,20 @@
         "id": "iXA9Yuw0rB8",
         "title": "UK news today: DWP 2027 pension rates, flu cases and England… | 25 December 2026, 10:01 UTC #Shorts",
         "published_at": "2026-12-25T10:01:41Z",
-        "age_days": 2.6,
+        "age_days": 3.7,
         "format": "short",
         "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 7.0,
-        "views": 18,
+        "grade": "strong",
+        "views_per_day": 5.4,
+        "views": 20,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 15,
-        "comparison_views": 15,
+        "analytics_views": 18,
+        "comparison_views": 18,
         "watch_minutes": 1.0,
         "average_view_duration": 13.0,
-        "average_view_percentage": 31.8,
+        "average_view_percentage": 32.9,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -777,11 +905,11 @@
         "id": "srFgbTuzXUs",
         "title": "UK weather forecast: Met Office warns of wintry showers… | UK NOW | 25 December 2026, 06:24 UTC",
         "published_at": "2026-12-25T06:24:56Z",
-        "age_days": 2.7,
+        "age_days": 3.9,
         "format": "landscape",
         "topic": "Weather",
         "grade": "weak",
-        "views_per_day": 1.1,
+        "views_per_day": 0.8,
         "views": 3,
         "likes": 0,
         "comments": 0,
@@ -799,174 +927,20 @@
         "id": "8oMBo5YEriI",
         "title": "UK weather forecast: Met Office warns of cold snap after… | 25 December 2026, 06:24 UTC #Shorts",
         "published_at": "2026-12-25T06:24:49Z",
-        "age_days": 2.7,
+        "age_days": 3.9,
         "format": "short",
         "topic": "Weather",
         "grade": "strong",
-        "views_per_day": 11.0,
-        "views": 30,
+        "views_per_day": 8.3,
+        "views": 32,
         "likes": 0,
         "comments": 0,
         "engagement_rate": 0.0,
-        "analytics_views": 18,
-        "comparison_views": 18,
+        "analytics_views": 24,
+        "comparison_views": 24,
         "watch_minutes": 1.0,
-        "average_view_duration": 19.0,
-        "average_view_percentage": 39.5,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "9S-_jnWAWww",
-        "title": "UK news: Premier League mansion sale and NHS winter flu… | 24 December 2026, 16:28 UTC #Shorts",
-        "published_at": "2026-12-24T16:28:47Z",
-        "age_days": 3.3,
-        "format": "short",
-        "topic": "Sport",
-        "grade": "strong",
-        "views_per_day": 2.4,
-        "views": 8,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 8,
-        "comparison_views": 8,
-        "watch_minutes": 0.0,
-        "average_view_duration": 19.0,
-        "average_view_percentage": 39.6,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "OGqbpBJiS8Y",
-        "title": "UK news: £2.5bn London climate cost, £30bn takeover and NHS… | UK NOW | 24 December 2026, 16:28 UTC",
-        "published_at": "2026-12-24T16:28:47Z",
-        "age_days": 3.3,
-        "format": "landscape",
-        "topic": "Health",
-        "grade": "steady",
-        "views_per_day": 2.7,
-        "views": 9,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 8,
-        "comparison_views": 8,
-        "watch_minutes": 6.0,
-        "average_view_duration": 116.0,
-        "average_view_percentage": 33.2,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "n2ZFq__MWt0",
-        "title": "UK news: Economists warn of biggest real wage drop since Liz… | 24 December 2026, 09:58 UTC #Shorts",
-        "published_at": "2026-12-24T09:59:02Z",
-        "age_days": 3.6,
-        "format": "short",
-        "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 4.2,
-        "views": 15,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 15,
-        "comparison_views": 15,
-        "watch_minutes": 0.0,
-        "average_view_duration": 8.0,
-        "average_view_percentage": 18.2,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "IXJSnRJ_rvo",
-        "title": "UK news: Drone restrictions declared over 150 defence sites… | UK NOW | 24 December 2026, 06:26 UTC",
-        "published_at": "2026-12-24T06:26:42Z",
-        "age_days": 3.7,
-        "format": "landscape",
-        "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 6.7,
-        "views": 25,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 20,
-        "comparison_views": 20,
-        "watch_minutes": 2.0,
-        "average_view_duration": 19.0,
-        "average_view_percentage": 5.2,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "hNaoEzLItHg",
-        "title": "Asda Tesco Christmas opening hours and UK drone ban explained | 24 December 2026, 06:26 UTC #Shorts",
-        "published_at": "2026-12-24T06:26:26Z",
-        "age_days": 3.7,
-        "format": "short",
-        "topic": "Other",
-        "grade": "strong",
-        "views_per_day": 7.8,
-        "views": 29,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 17,
-        "comparison_views": 17,
-        "watch_minutes": 3.0,
-        "average_view_duration": 21.0,
-        "average_view_percentage": 43.1,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "2lkrWyCxTYg",
-        "title": "UK News: Abuse victim's signal, stolen war medals and… | UK NOW | 23 December 2026, 17:14 UTC",
-        "published_at": "2026-12-23T17:14:57Z",
-        "age_days": 4.3,
-        "format": "landscape",
-        "topic": "Other",
-        "grade": "steady",
-        "views_per_day": 4.0,
-        "views": 17,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 14,
-        "comparison_views": 14,
-        "watch_minutes": 2.0,
         "average_view_duration": 15.0,
-        "average_view_percentage": 4.6,
-        "subscribers_gained": 0,
-        "subscribers_lost": 0,
-        "subscriber_conversion_per_1k": 0.0
-      },
-      {
-        "id": "sGq7oebr8V8",
-        "title": "UK News: Abuse victim's signal, stolen war medals and… | 23 December 2026, 17:14 UTC #Shorts",
-        "published_at": "2026-12-23T17:14:53Z",
-        "age_days": 4.3,
-        "format": "short",
-        "topic": "Other",
-        "grade": "strong",
-        "views_per_day": 2.8,
-        "views": 12,
-        "likes": 0,
-        "comments": 0,
-        "engagement_rate": 0.0,
-        "analytics_views": 12,
-        "comparison_views": 12,
-        "watch_minutes": 0.0,
-        "average_view_duration": 21.0,
-        "average_view_percentage": 57.4,
+        "average_view_percentage": 32.0,
         "subscribers_gained": 0,
         "subscribers_lost": 0,
         "subscriber_conversion_per_1k": 0.0
@@ -978,27 +952,27 @@
       {
         "topic": "Other",
         "videos": 33,
-        "views": 1088
+        "views": 857
       },
       {
         "topic": "Health",
         "videos": 4,
-        "views": 134
+        "views": 135
       },
       {
         "topic": "Weather",
         "videos": 5,
-        "views": 96
-      },
-      {
-        "topic": "Politics",
-        "videos": 4,
-        "views": 90
+        "views": 98
       },
       {
         "topic": "Sport",
-        "videos": 4,
-        "views": 46
+        "videos": 5,
+        "views": 72
+      },
+      {
+        "topic": "Politics",
+        "videos": 3,
+        "views": 63
       }
     ],
     "subscriber_growth": {
@@ -1006,8 +980,8 @@
       "by_topic": [
         {
           "name": "Other",
-          "videos": 17,
-          "views": 343,
+          "videos": 18,
+          "views": 408,
           "subscribers_gained": 0,
           "conversion_per_1k": 0.0,
           "sample_sufficient": true
@@ -1015,7 +989,7 @@
         {
           "name": "Weather",
           "videos": 5,
-          "views": 76,
+          "views": 84,
           "subscribers_gained": 0,
           "conversion_per_1k": 0.0,
           "sample_sufficient": false
@@ -1035,29 +1009,21 @@
           "subscribers_gained": 0,
           "conversion_per_1k": 0.0,
           "sample_sufficient": false
-        },
-        {
-          "name": "Politics",
-          "videos": 1,
-          "views": 2,
-          "subscribers_gained": 0,
-          "conversion_per_1k": 0.0,
-          "sample_sufficient": false
         }
       ],
       "by_format": [
         {
           "name": "short",
-          "videos": 19,
-          "views": 289,
+          "videos": 18,
+          "views": 322,
           "subscribers_gained": 0,
           "conversion_per_1k": 0.0,
           "sample_sufficient": true
         },
         {
           "name": "landscape",
-          "videos": 11,
-          "views": 197,
+          "videos": 12,
+          "views": 235,
           "subscribers_gained": 0,
           "conversion_per_1k": 0.0,
           "sample_sufficient": true
@@ -1075,8 +1041,8 @@
     "by_topic": [
       {
         "name": "Other",
-        "videos": 17,
-        "views": 343,
+        "videos": 18,
+        "views": 408,
         "subscribers_gained": 0,
         "conversion_per_1k": 0.0,
         "sample_sufficient": true
@@ -1084,7 +1050,7 @@
       {
         "name": "Weather",
         "videos": 5,
-        "views": 76,
+        "views": 84,
         "subscribers_gained": 0,
         "conversion_per_1k": 0.0,
         "sample_sufficient": false
@@ -1104,29 +1070,21 @@
         "subscribers_gained": 0,
         "conversion_per_1k": 0.0,
         "sample_sufficient": false
-      },
-      {
-        "name": "Politics",
-        "videos": 1,
-        "views": 2,
-        "subscribers_gained": 0,
-        "conversion_per_1k": 0.0,
-        "sample_sufficient": false
       }
     ],
     "by_format": [
       {
         "name": "short",
-        "videos": 19,
-        "views": 289,
+        "videos": 18,
+        "views": 322,
         "subscribers_gained": 0,
         "conversion_per_1k": 0.0,
         "sample_sufficient": true
       },
       {
         "name": "landscape",
-        "videos": 11,
-        "views": 197,
+        "videos": 12,
+        "views": 235,
         "subscribers_gained": 0,
         "conversion_per_1k": 0.0,
         "sample_sufficient": true
@@ -1137,12 +1095,12 @@
     "sample_sufficient": false
   },
   "recommendations": [
-    "Most-viewed recent topic: Health (134 views). Keep a broad UK news mix and lead with the strongest story, whatever the topic.",
+    "Most-viewed recent topic: Health (135 views). Keep a broad UK news mix and lead with the strongest story, whatever the topic.",
     "Use Shorts as the discovery engine: lead with a 2-second true stake, then an open loop and a 45-55 second payoff. Do not make the Short a trailer for the long video.",
     "Comments are under-used. End every Short with one binary prediction question and pin the same question in the first comment.",
     "Views are not turning into subscribers in the measured sample. Every video needs one concrete reason to follow, delivered after the payoff, plus one ask; do not add repeated begging or a second competing call to action.",
     "The fastest YPP path is currently watch hours. Tighten the landscape bulletin to 7-9 minutes, put the strongest UK news story first and cut slow intros.",
-    "Recent data is not reliable enough to change strategy: 50 videos average 27 views. Keep the UK-news-first default and test one variable at a time until the 14-day cohort has at least 5 videos, 100 average views and first-7-day analytics for both windows.",
+    "Recent data is not reliable enough to change strategy: 50 videos average 21 views. Keep the UK-news-first default and test one variable at a time until the 14-day cohort has at least 5 videos, 100 average views and first-7-day analytics for both windows.",
     "Thumbnail rule: 2-4 words, one yellow keyword, one red badge. For Shorts use the person, place, team or stakes word, not the channel name.",
     "Title rule: front-load the person/place/team and the consequence in the first 40 characters; use a question only when the video answers it."
   ],
@@ -1156,7 +1114,6 @@
       "Sport"
     ],
     "search_terms": [
-      "scott williams darts player",
       "UK news",
       "UK news today",
       "UK headlines",
@@ -1165,22 +1122,23 @@
       "UK politics",
       "UK economy",
       "UK sport",
-      "NHS news"
+      "NHS news",
+      "UK health"
     ],
     "trend_queries": [
-      "scott williams darts player"
+      "suns vs warriors",
+      "dwp payments",
+      "white",
+      "jake weatherald",
+      "lions vs giants",
+      "celtics vs cavaliers",
+      "raptors vs pelicans",
+      "roma",
+      "russian missile finland",
+      "snooker results"
     ],
-    "trend_news": [
-      {
-        "term": "scott williams darts player",
-        "title": "Luke Littler's opponent suffered 'penis injury' trying new sport away from darts",
-        "source": "AOL.co.uk",
-        "url": "https://www.aol.co.uk/articles/luke-littlers-opponent-suffered-penis-070000000.html"
-      }
-    ],
-    "trend_search_terms": [
-      "scott williams darts player"
-    ],
+    "trend_news": [],
+    "trend_search_terms": [],
     "trend_guidance": "Use a trend term only when it accurately describes the story. Put it naturally in the title, description and tags. Never keyword-stuff or attach unrelated trending terms. X trends are search-demand signals, not a licence to invent a story.",
     "recent_trend": "flat",
     "recent_confidence": "low",
@@ -1199,10 +1157,10 @@
       "Sport-only framing of unrelated news"
     ],
     "performance_lessons": [
-      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | 19 December 2026, 08:39 UTC” worked because retention held at 178% against a 30% median.",
-      "“UK news: Cambridge Chancellor Lord Chris Smith investigated… | UK NOW | 19 December 2026, ” worked because retention fell to 15% against a 30% median.",
-      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 15 median.",
-      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 15 median."
+      "“UK news: M40 police crash investigation, Falklands oil row… | UK NOW | 27 December 2026, 1” worked because views reached 204, well above the 14 median.",
+      "“UK news: M5 crash leaves two dead in Somerset as travel… | UK NOW | 22 December 2026, 04:1” worked because retention fell to 8% against a 24% median.",
+      "“King Charles Christmas Speech Location & No 10 Warning | UK… | 21 December 2026, 04:59 UTC” underperformed because views reached 1, below the 14 median.",
+      "“Sentences handed down in 13-year abuse case | 21 December 2026, 06:01 UTC #Shorts” underperformed because views reached 1, below the 14 median."
     ],
     "subscriber_strategy": {
       "primary_goal": "subscriber growth",
@@ -1235,7 +1193,6 @@
   },
   "discovery": {
     "search_terms": [
-      "scott williams darts player",
       "UK news",
       "UK news today",
       "UK headlines",
@@ -1248,11 +1205,12 @@
       "UK health",
       "UK weather",
       "Met Office",
-      "Westminster",
-      "UK government",
       "Premier League",
       "football news",
-      "cricket news"
+      "cricket news",
+      "rugby news",
+      "F1 news",
+      "Westminster"
     ],
     "static_search_terms": [
       "UK news",
@@ -1267,16 +1225,14 @@
       "UK health",
       "UK weather",
       "Met Office",
-      "Westminster",
-      "UK government",
       "Premier League",
       "football news",
       "cricket news",
-      "rugby news"
+      "rugby news",
+      "F1 news",
+      "Westminster"
     ],
-    "trend_hashtags": [
-      "#ScottWilliamsDartsPlayer"
-    ],
+    "trend_hashtags": [],
     "hashtags": [
       "#UKNews",
       "#UKNOW",
@@ -1284,7 +1240,7 @@
       "#Health",
       "#Weather"
     ],
-    "description_line": "UK NOW covers scott williams darts player, UK news, UK news today, UK headlines and the stories behind them, with clear context and original narration.",
+    "description_line": "UK NOW covers UK news, UK news today, UK headlines, British news and the stories behind them, with clear context and original narration.",
     "title_guidance": "Put the strongest rankable search term or current GB trend in the first 40 characters of the landscape and Short titles, then add the consequence. Only use a trend when it accurately describes the story. Never keyword-stuff."
   },
   "promotion": {
@@ -1297,267 +1253,267 @@
     "channel_url": ""
   },
   "trend_brief": {
-    "generated_at": "2026-12-28T00:07:08.419260+00:00",
+    "generated_at": "2026-12-29T03:07:42.656339+00:00",
     "region": "GB",
     "source": "Google Trends RSS + X Trends UK",
     "status": "ok",
     "queries": [
       {
-        "term": "chiefs",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Sun, 27 Dec 2026 15:40:00 -0800",
-        "news": [
-          {
-            "title": "NFL Week 16 live scores and updates: Latest from today’s games with Chiefs in control vs. 49ers - The Athletic",
-            "url": "https://www.nytimes.com/athletic/live-blogs/nfl-week-16-scores-live-updates-standings-playoff-picture/mrHNB3fmsHzB/",
-            "source": "The New York Times",
-            "snippet": ""
-          },
-          {
-            "title": "How Patrick Mahomes became the Chiefs' best retriever, and why teammates love it",
-            "url": "https://www.espn.co.uk/nfl/story/_/id/50838948/mahomes-milestone-td-footballs-chiefs-teammates",
-            "source": "ESPN",
-            "snippet": ""
-          },
-          {
-            "title": "TOUCHDOWN! Rashee Rice Runs Patrick Mahomes' 25th Touchdown pass of 2026 Into the End Zone",
-            "url": "https://www.chiefs.com/video/touchdown-rashee-rice-runs-patrick-mahomes-25th-touchdown-pass-of-2026-into-the-end-zone",
-            "source": "Kansas City Chiefs",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "emily blunt",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Sun, 27 Dec 2026 15:40:00 -0800",
-        "news": [
-          {
-            "title": "Josh Brolin Prepares Sicario 3 and Celebrates Daughter Chapel",
-            "url": "https://cwibc.co.id/en/josh-brolin-sicario-family-news",
-            "source": "cwibc.co.id",
-            "snippet": ""
-          },
-          {
-            "title": "Josh Brolin pens b’day wish for daughter, says he is ‘smitten and proud’ of her",
-            "url": "https://ianslive.in/josh-brolin-pens-bday-wish-for-daughter-says-he-is-smitten-and-proud-of-her--20261226103854",
-            "source": "IANS LIVE",
-            "snippet": ""
-          },
-          {
-            "title": "Josh Brolin Set to Return for Sicario 3 as He Celebrates Daughter Chapel",
-            "url": "https://gadget.qoo10.co.id/en/news/josh-brolin-set-to-return-for-sicario-3/",
-            "source": "gadget.qoo10.co.id",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "magic vs bucks",
-        "traffic": "100+",
-        "traffic_value": 100,
-        "published_at": "Sun, 27 Dec 2026 15:40:00 -0800",
-        "news": [
-          {
-            "title": "Milwaukee Bucks vs Orlando Magic Prediction, Picks & Odds | NBA Sunday",
-            "url": "https://www.sportsgambler.com/betting-tips/basketball/milwaukee-bucks-vs-orlando-magic-prediction-odds-6020039/",
-            "source": "Sportsgambler",
-            "snippet": ""
-          },
-          {
-            "title": "Orlando Magic vs. Milwaukee Bucks: Game Preview",
-            "url": "https://orlandomagic.com/news/orlando-magic-milwaukee-bucks-game-preview-injury-report-20261227",
-            "source": "NBA.com",
-            "snippet": ""
-          },
-          {
-            "title": "Porter & Richardson's status for Magic-Bucks: Injuries, Odds, How to Watch & Starters",
-            "url": "https://www.si.com/nba/magic/onsi/porter-richardson-s-status-for-magic-bucks-injuries-odds-how-to-watch-starters-01mawmcw233q",
-            "source": "Sports Illustrated",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "the good the bad and the ugly",
-        "traffic": "1000+",
-        "traffic_value": 1000,
-        "published_at": "Sun, 27 Dec 2026 15:20:00 -0800",
-        "news": [
-          {
-            "title": "Scott Eastwood Speaks Out After Father Clint Eastwood’s Death, Says “Family Can Feel” the “Love and Support”",
-            "url": "https://www.hollywoodreporter.com/movies/movie-news/scott-eastwood-pays-tribute-father-clint-eastwood-death-1236782815/",
-            "source": "The Hollywood Reporter",
-            "snippet": ""
-          },
-          {
-            "title": "2 big things we're watching in the stock market in the week ahead",
-            "url": "https://www.cnbc.com/investingclub/2026/12/27/2-big-things-were-watching-in-the-stock-market-in-the-week-ahead.html",
-            "source": "CNBC",
-            "snippet": ""
-          },
-          {
-            "title": "The quaint California enclave where Clint Eastwood served as mayor",
-            "url": "https://www.theguardian.com/us-news/2026/dec/24/clint-eastwood-carmel-california-mayor",
-            "source": "The Guardian",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "iranian embassy siege",
+        "term": "suns vs warriors",
         "traffic": "500+",
         "traffic_value": 500,
-        "published_at": "Sun, 27 Dec 2026 15:20:00 -0800",
+        "published_at": "Mon, 28 Dec 2026 17:50:00 -0800",
         "news": [
           {
-            "title": "SAS hero who led Iranian embassy siege rescue dies",
-            "url": "https://www.telegraph.co.uk/news/2026/12/27/sas-hero-who-led-iranian-embassy-siege-rescue-dies/",
-            "source": "The Telegraph",
-            "snippet": ""
-          },
-          {
-            "title": "Lieutenant Colonel Hector Gullan obituary: hero of Iran embassy siege",
-            "url": "https://www.thetimes.com/uk/obituaries/article/hector-gullan-obituary-sas-iranian-embassy-siege-0f8brwwwj",
-            "source": "The Times",
-            "snippet": ""
-          },
-          {
-            "title": "Ballymena-born SAS officer who led storming of Iranian embassy dies aged 79",
-            "url": "https://www.belfasttelegraph.co.uk/news/northern-ireland/ballymena-born-sas-officer-who-led-storming-of-iranian-embassy-dies-aged-79/a/166769698.html",
-            "source": "Belfast Telegraph",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "heat vs hornets",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Sun, 27 Dec 2026 15:20:00 -0800",
-        "news": [
-          {
-            "title": "Charlotte Hornets vs Miami Heat Prediction, Picks & Odds | NBA Sunday",
-            "url": "https://www.sportsgambler.com/betting-tips/basketball/charlotte-hornets-vs-miami-heat-prediction-odds-6020038/",
+            "title": "Golden State Warriors vs Phoenix Suns Prediction, Picks & Odds | NBA Monday",
+            "url": "https://www.sportsgambler.com/betting-tips/basketball/golden-state-warriors-vs-phoenix-suns-prediction-odds-6020027/",
             "source": "Sportsgambler",
             "snippet": ""
           },
           {
-            "title": "Naz Reid Out Dec. 27 Against Heat Due To Patellar Injury",
-            "url": "https://www.fanduel.com/research/nba/player-news/injuries/naz-reid-out-december-27-2026-against-heat-patellar",
-            "source": "FanDuel",
+            "title": "Golden State plays Phoenix for conference showdown",
+            "url": "https://abcnews.com/Sports/wireStory/golden-state-plays-phoenix-conference-showdown-139204900",
+            "source": "ABC News - Breaking News, Latest News and Videos",
             "snippet": ""
           },
           {
-            "title": "Heat Coach Spoelstra Demands Physicality After Two Blowout Losses",
-            "url": "https://sports.yahoo.com/nba/articles/heat-coach-spoelstra-demands-physicality-190600322.html",
+            "title": "Devin Booker Leads Suns vs. Shorthanded Warriors",
+            "url": "https://sports.yahoo.com/general/videos/devin-booker-leads-suns-vs-185312756.html",
             "source": "Yahoo Sports",
             "snippet": ""
           }
         ]
       },
       {
-        "term": "martin keown",
-        "traffic": "100+",
-        "traffic_value": 100,
-        "published_at": "Sun, 27 Dec 2026 15:20:00 -0800",
+        "term": "dwp payments",
+        "traffic": "2000+",
+        "traffic_value": 2000,
+        "published_at": "Mon, 28 Dec 2026 17:40:00 -0800",
         "news": [
           {
-            "title": "“We should have won. With technology in this day and age, that’s a goal” Martin Keown on how his big moment for England for ruined",
-            "url": "https://www.fourfourtwo.com/person/player/we-should-have-won-with-technology-in-this-day-and-age-thats-a-goal-martin-keown-on-how-his-big-moment-for-england-for-ruined",
-            "source": "FourFourTwo",
+            "title": "More than 1m pensioners missing out on DWP payment worth £5,959",
+            "url": "https://www.independent.co.uk/news/uk/home-news/dwp-benefits-attendance-allowance-pension-claim-b3109055.html",
+            "source": "The Independent",
             "snippet": ""
           },
           {
-            "title": "Keown Recalls Disallowed Goal in England Finland Draw",
-            "url": "https://cwibc.co.id/en/keown-england-finland-disallowed-goal",
+            "title": "Martin Lewis’s MSE urges pensioners to apply after 1m miss out on £6,000 DWP grant",
+            "url": "https://www.express.co.uk/finance/personalfinance/2277577/martin-lewis-mse-pensioners-apply-dwp-grant",
+            "source": "Daily Express",
+            "snippet": ""
+          },
+          {
+            "title": "Brits aged over 66 could be due £5,959 a year from DWP - no means testing",
+            "url": "https://www.aol.co.uk/articles/brits-aged-over-66-could-114300000.html",
+            "source": "AOL.co.uk",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "white",
+        "traffic": "200+",
+        "traffic_value": 200,
+        "published_at": "Mon, 28 Dec 2026 17:30:00 -0800",
+        "news": [
+          {
+            "title": "Racism in the countryside causes PTSD symptoms, study claims",
+            "url": "https://www.thetimes.com/uk/environment/article/rural-racism-ptsd-symptoms-l2p3xphj6",
+            "source": "The Times",
+            "snippet": ""
+          },
+          {
+            "title": "Countryside is so white that ethnic minorities ‘can suffer PTSD’",
+            "url": "https://www.telegraph.co.uk/news/2026/12/28/countryside-white-ethnic-minorities-suffer-ptsd/",
+            "source": "The Telegraph",
+            "snippet": ""
+          },
+          {
+            "title": "Ethnic minorities 'suffer PTSD-like symptoms due to hostility from rural white people'",
+            "url": "https://www.express.co.uk/news/uk/2277579/ethnic-minorities-suffer-ptsd-symptoms-countryside",
+            "source": "Daily Express",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "jake weatherald",
+        "traffic": "100+",
+        "traffic_value": 100,
+        "published_at": "Mon, 28 Dec 2026 17:20:00 -0800",
+        "news": [
+          {
+            "title": "‘Nervous’: Aussie’s career hits crossroads",
+            "url": "https://www.theaustralian.com.au/sport/cricket/jake-weatherald-test-career-in-doubt-after-australian-opening-crisis-deepens-at-mcg/news-story/7a56329c0b546e543010d1acc2f434b7",
+            "source": "The Australian",
+            "snippet": ""
+          },
+          {
+            "title": "Weatherald in the gun for Sydney Test after ‘rash’ shot",
+            "url": "https://www.indailysa.com.au/news/just-in/2026/12/29/weatherald-in-the-gun-for-sydney-test-after-rash-shot",
+            "source": "InDaily South Australia",
+            "snippet": ""
+          },
+          {
+            "title": "Weatherald Faces Sydney Test Selection Battle After Melbourne Failure",
+            "url": "https://cwibc.co.id/en/weatherald-sydney-selection-battle",
+            "source": "cwibc.co.id",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "lions vs giants",
+        "traffic": "1000+",
+        "traffic_value": 1000,
+        "published_at": "Mon, 28 Dec 2026 16:50:00 -0800",
+        "news": [
+          {
+            "title": "How to watch Giants vs. Lions: TV channel and streaming options for December 28",
+            "url": "https://www.nytimes.com/athletic/7894652/2026/12/28/giants-vs-lions-stream-how-to-watch-dec-28/",
+            "source": "The New York Times",
+            "snippet": ""
+          },
+          {
+            "title": "Week 16 NFL betting promos: Get almost $4,000 in bonuses from betting apps, sportsbooks for Lions-Giants, MNF",
+            "url": "https://www.cbssports.com/betting/news/week-16-nfl-betting-promos-get-almost-4000-in-bonuses-from-betting-apps-sportsbooks-for-lions-giants-mnf/",
+            "source": "CBS Sports",
+            "snippet": ""
+          },
+          {
+            "title": "Week 16 DraftKings Monday Night Football Showdown Lineup: Jahmyr Gibbs is Worth the Price",
+            "url": "https://www.si.com/onsi/fantasy/news/week-16-draftkings-monday-night-football-showdown-lineup-jahmyr-gibbs-is-worth-the-price",
+            "source": "Sports Illustrated",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "celtics vs cavaliers",
+        "traffic": "500+",
+        "traffic_value": 500,
+        "published_at": "Mon, 28 Dec 2026 16:50:00 -0800",
+        "news": [
+          {
+            "title": "Cleveland Cavaliers (14-17) at Boston Celtics (23-8) Game #32 12/28/26",
+            "url": "https://www.celticsblog.com/boston-celtics-game-previews/153311/cleveland-cavaliers-14-17-at-boston-celtics-23-8-game-32-12-28-26",
+            "source": "CelticsBlog",
+            "snippet": ""
+          },
+          {
+            "title": "LIVE: Hottest Teams in the East Collide as Celtics Host Cavs",
+            "url": "https://bvmsports.com/2026/12/28/live-hottest-teams-in-the-east-collide-as-celtics-host-cavs/",
+            "source": "BVM Sports",
+            "snippet": ""
+          },
+          {
+            "title": "Boston Celtics vs. Cleveland Cavaliers - 1st Quarter Highlights",
+            "url": "https://www.nba.com/watch/video/boston-celtics-vs-cleveland-cavaliers-1st-quarter-highlights-3?plsrc=nba&collection=paul-george",
+            "source": "NBA.com",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "raptors vs pelicans",
+        "traffic": "200+",
+        "traffic_value": 200,
+        "published_at": "Mon, 28 Dec 2026 16:40:00 -0800",
+        "news": [
+          {
+            "title": "New Orleans Pelicans vs Toronto Raptors Prediction, Picks & Odds | NBA Monday",
+            "url": "https://www.sportsgambler.com/betting-tips/basketball/new-orleans-pelicans-vs-toronto-raptors-prediction-odds-6020029/",
+            "source": "Sportsgambler",
+            "snippet": ""
+          },
+          {
+            "title": "✦ 𝗕𝗔𝗦𝗞𝗘𝗧𝗕𝗔𝗟𝗟 𝗟𝗜𝗩𝗘 ✦ Raptors vs Pelicans",
+            "url": "https://www.enterprise-journal.com/node/569564",
+            "source": "The Enterprise Journal",
+            "snippet": ""
+          },
+          {
+            "title": "Jamahl Mosley | Pelicans vs. Raptors Pregame Interview 12/28/26",
+            "url": "https://www.nba.com/pelicans/videos/jamahl-mosley-pelicans-vs-raptors-pregame-interview-12-28-26",
+            "source": "NBA.com",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "roma",
+        "traffic": "1000+",
+        "traffic_value": 1000,
+        "published_at": "Mon, 28 Dec 2026 16:10:00 -0800",
+        "news": [
+          {
+            "title": "Matías Soulé Needs to Break His Six-Month Curse at Roma",
+            "url": "https://www.chiesaditotti.com/roma-player-analysis/44819/matias-soule-needs-to-break-his-six-month-curse-at-roma",
+            "source": "Chiesa Di Totti",
+            "snippet": ""
+          },
+          {
+            "title": "Unai Emery says Alejandro Garnacho has asked to leave Aston Villa",
+            "url": "https://www.nytimes.com/athletic/7889321/2026/12/26/alejandro-garnacho-villa-emery/",
+            "source": "The New York Times",
+            "snippet": ""
+          },
+          {
+            "title": "Alejandro Garnacho: Unai Emery says Argentina forward wants to leave Aston Villa in January",
+            "url": "https://www.bbc.com/sport/football/articles/ckx22vxv7l0xo",
+            "source": "BBC",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "russian missile finland",
+        "traffic": "1000+",
+        "traffic_value": 1000,
+        "published_at": "Mon, 28 Dec 2026 15:50:00 -0800",
+        "news": [
+          {
+            "title": "Putin admits Russian cruise missile entered Finnish airspace",
+            "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po",
+            "source": "BBC",
+            "snippet": ""
+          },
+          {
+            "title": "Ukraine war briefing: Putin admits Russian missile entered Finland in ‘unintentional incident’",
+            "url": "https://www.theguardian.com/world/2026/dec/29/ukraine-war-briefing-putin-apology-cruise-missile-finland",
+            "source": "The Guardian",
+            "snippet": ""
+          },
+          {
+            "title": "Putin apologises to Finnish president for rogue missile launch",
+            "url": "https://www.telegraph.co.uk/world-news/2026/12/28/putin-apologises-to-finnish-president-for-rogue-missile/",
+            "source": "The Telegraph",
+            "snippet": ""
+          }
+        ]
+      },
+      {
+        "term": "snooker results",
+        "traffic": "100+",
+        "traffic_value": 100,
+        "published_at": "Mon, 28 Dec 2026 15:20:00 -0800",
+        "news": [
+          {
+            "title": "O'Sullivan motivated by Woods in bid to end trophy drought",
+            "url": "https://www.tntsports.co.uk/snooker/masters/2027/ronnie-osullivan-tiger-woods-end-trophy-drought_sto23367627/story.shtml",
+            "source": "TNT Sports",
+            "snippet": ""
+          },
+          {
+            "title": "O'Sullivan Draws Inspiration From Tiger Woods to End Trophy Drought",
+            "url": "https://cwibc.co.id/en/osullivan-tiger-woods-trophy-drought",
             "source": "cwibc.co.id",
             "snippet": ""
           },
           {
-            "title": "Martin Keown on how his big moment for England for ruined • BCE Football News",
-            "url": "https://b-c-e.us/news/soccer/article.php?id=martin-keown-on-how-his-big-moment-for-england-for-ruined",
-            "source": "b-c-e.us",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "scott williams darts player",
-        "traffic": "100+",
-        "traffic_value": 100,
-        "published_at": "Sun, 27 Dec 2026 15:10:00 -0800",
-        "news": [
-          {
-            "title": "Luke Littler's opponent suffered 'penis injury' trying new sport away from darts",
-            "url": "https://www.aol.co.uk/articles/luke-littlers-opponent-suffered-penis-070000000.html",
-            "source": "AOL.co.uk",
-            "snippet": ""
-          },
-          {
-            "title": "Scott Williams Recalls Curling Injury Before Facing Luke Littler",
-            "url": "https://beritajejaring.co.id/en/williams-curling-injury-littler",
-            "source": "BeritaJejaring.co.id",
-            "snippet": ""
-          },
-          {
-            "title": "Luke Littler's opponent suffered penis injury before World Darts Championship match-up",
-            "url": "https://www.dailystar.co.uk/sport/darts/luke-littler-scott-williams-darts-38016698",
-            "source": "Daily Star",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "oli mcburnie la liga",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Sun, 27 Dec 2026 15:00:00 -0800",
-        "news": [
-          {
-            "title": "“I thought I was moving to mainland Spain, I didn’t realise I was basically moving to Africa” Oli McBurnie on his La Liga experience with Las Palmas",
-            "url": "https://www.fourfourtwo.com/person/player/i-thought-i-was-moving-to-mainland-spain-i-didnt-realise-i-was-basically-moving-to-africa-oli-mcburnie-on-his-la-liga-experience-with-las-palmas",
-            "source": "FourFourTwo",
-            "snippet": ""
-          },
-          {
-            "title": "'Was basically Africa' - Oli McBurnie reveals shock at where he ended up playing during year-long stint in LaLiga",
-            "url": "https://www.thesun.co.uk/sport/41526754/oli-mcburnie-shock-laliga-stint-las-palmas-hull/",
-            "source": "The Sun",
-            "snippet": ""
-          },
-          {
-            "title": "'I didn't realise I was basically moving to Africa' - Hull City striker Oli McBurnie recalls Las Palmas spell and 'astronomical' Premier League jump",
-            "url": "https://www.goal.com/en-gb/news/basically-moving-africa-hull-city-oli-mcburnie-las-palmas-astronomical-premier-league-jump/bltf558beceb2715174",
-            "source": "Goal.com",
-            "snippet": ""
-          }
-        ]
-      },
-      {
-        "term": "j. k. rowling",
-        "traffic": "200+",
-        "traffic_value": 200,
-        "published_at": "Sun, 27 Dec 2026 15:00:00 -0800",
-        "news": [
-          {
-            "title": "How to Get Through ‘Harry Potter’ Season as Someone Boycotting the Show",
-            "url": "https://www.them.us/entertainment/tv-and-movies/harry-potter-boycott-guide",
-            "source": "Them",
-            "snippet": ""
-          },
-          {
-            "title": "J.K. Rowling Praises Paapa Essiedu for ‘Perfectly’ Embodying Severus Snape and Defends His ‘Harry Potter’ Casting: I Only ‘Created the Character… but What Do I Know?’",
-            "url": "https://variety.com/2026/tv/news/j-k-rowling-praises-pappa-essiedu-snape-harry-potter-1236984567/",
-            "source": "Variety",
-            "snippet": ""
-          },
-          {
-            "title": "‘There is no ethical consumption of Harry Potter’: fans divided over new HBO show",
-            "url": "https://observer.co.uk/news/national/article/there-is-no-ethical-consumption-of-harry-potter-fans-divided-over-new-hbo-show",
-            "source": "The Observer",
+            "title": "How To Watch The 2026 BetGoodwin British Seniors Snooker Open",
+            "url": "https://www.seniorssnooker.com/how-to-watch-the-2026-betgoodwin-british-seniors-snooker-open/",
+            "source": "World Seniors Snooker",
             "snippet": ""
           }
         ]
@@ -1565,222 +1521,191 @@
     ],
     "x_queries": [
       {
-        "term": "Arsenal",
-        "traffic": "193,337",
-        "traffic_value": 193337,
-        "published_at": "2026-12-28T00:07:08.418724+00:00"
+        "term": "Cuba",
+        "traffic": "7,007,474",
+        "traffic_value": 7007474,
+        "published_at": "2026-12-29T03:07:42.655963+00:00"
       },
       {
-        "term": "Palace",
-        "traffic": "101,431",
-        "traffic_value": 101431,
-        "published_at": "2026-12-28T00:07:08.418749+00:00"
+        "term": "America",
+        "traffic": "860,083",
+        "traffic_value": 860083,
+        "published_at": "2026-12-29T03:07:42.656017+00:00"
+      },
+      {
+        "term": "Epstein",
+        "traffic": "620,217",
+        "traffic_value": 620217,
+        "published_at": "2026-12-29T03:07:42.656023+00:00"
+      },
+      {
+        "term": "The US",
+        "traffic": "547,420",
+        "traffic_value": 547420,
+        "published_at": "2026-12-29T03:07:42.656052+00:00"
+      },
+      {
+        "term": "Venezuela",
+        "traffic": "475,909",
+        "traffic_value": 475909,
+        "published_at": "2026-12-29T03:07:42.656061+00:00"
+      },
+      {
+        "term": "China",
+        "traffic": "450,644",
+        "traffic_value": 450644,
+        "published_at": "2026-12-29T03:07:42.656095+00:00"
+      },
+      {
+        "term": "Havana",
+        "traffic": "433,337",
+        "traffic_value": 433337,
+        "published_at": "2026-12-29T03:07:42.656038+00:00"
+      },
+      {
+        "term": "Rubio",
+        "traffic": "397,388",
+        "traffic_value": 397388,
+        "published_at": "2026-12-29T03:07:42.656159+00:00"
+      },
+      {
+        "term": "Castro",
+        "traffic": "349,017",
+        "traffic_value": 349017,
+        "published_at": "2026-12-29T03:07:42.656105+00:00"
+      },
+      {
+        "term": "Miami",
+        "traffic": "342,426",
+        "traffic_value": 342426,
+        "published_at": "2026-12-29T03:07:42.656243+00:00"
+      },
+      {
+        "term": "Communist",
+        "traffic": "328,322",
+        "traffic_value": 328322,
+        "published_at": "2026-12-29T03:07:42.656078+00:00"
+      },
+      {
+        "term": "Harry Potter",
+        "traffic": "278,539",
+        "traffic_value": 278539,
+        "published_at": "2026-12-29T03:07:42.656205+00:00"
+      },
+      {
+        "term": "Florida",
+        "traffic": "217,791",
+        "traffic_value": 217791,
+        "published_at": "2026-12-29T03:07:42.656121+00:00"
+      },
+      {
+        "term": "lana",
+        "traffic": "152,572",
+        "traffic_value": 152572,
+        "published_at": "2026-12-29T03:07:42.656189+00:00"
+      },
+      {
+        "term": "International Law",
+        "traffic": "137,401",
+        "traffic_value": 137401,
+        "published_at": "2026-12-29T03:07:42.656184+00:00"
+      },
+      {
+        "term": "Arsenal",
+        "traffic": "129,504",
+        "traffic_value": 129504,
+        "published_at": "2026-12-29T03:07:42.656131+00:00"
+      },
+      {
+        "term": "Taiwan",
+        "traffic": "95,848",
+        "traffic_value": 95848,
+        "published_at": "2026-12-29T03:07:42.656100+00:00"
+      },
+      {
+        "term": "ethel",
+        "traffic": "88,643",
+        "traffic_value": 88643,
+        "published_at": "2026-12-29T03:07:42.656194+00:00"
+      },
+      {
+        "term": "Cobalt",
+        "traffic": "62,251",
+        "traffic_value": 62251,
+        "published_at": "2026-12-29T03:07:42.656173+00:00"
+      },
+      {
+        "term": "Commie",
+        "traffic": "57,547",
+        "traffic_value": 57547,
+        "published_at": "2026-12-29T03:07:42.656230+00:00"
       },
       {
         "term": "Forest",
-        "traffic": "92,976",
-        "traffic_value": 92976,
-        "published_at": "2026-12-28T00:07:08.418976+00:00"
+        "traffic": "53,633",
+        "traffic_value": 53633,
+        "published_at": "2026-12-29T03:07:42.656215+00:00"
       },
       {
-        "term": "Rice",
-        "traffic": "92,162",
-        "traffic_value": 92162,
-        "published_at": "2026-12-28T00:07:08.418941+00:00"
+        "term": "Iraq",
+        "traffic": "48,505",
+        "traffic_value": 48505,
+        "published_at": "2026-12-29T03:07:42.656220+00:00"
       },
       {
-        "term": "Rashford",
-        "traffic": "73,341",
-        "traffic_value": 73341,
-        "published_at": "2026-12-28T00:07:08.419060+00:00"
+        "term": "Olamide",
+        "traffic": "43,915",
+        "traffic_value": 43915,
+        "published_at": "2026-12-29T03:07:42.656259+00:00"
       },
       {
-        "term": "Jets",
-        "traffic": "71,751",
-        "traffic_value": 71751,
-        "published_at": "2026-12-28T00:07:08.419085+00:00"
+        "term": "Arteta",
+        "traffic": "42,228",
+        "traffic_value": 42228,
+        "published_at": "2026-12-29T03:07:42.656073+00:00"
       },
       {
-        "term": "Chiefs",
-        "traffic": "52,848",
-        "traffic_value": 52848,
-        "published_at": "2026-12-28T00:07:08.418874+00:00"
+        "term": "Seth",
+        "traffic": "34,515",
+        "traffic_value": 34515,
+        "published_at": "2026-12-29T03:07:42.656144+00:00"
       },
       {
-        "term": "Ravens",
-        "traffic": "43,640",
-        "traffic_value": 43640,
-        "published_at": "2026-12-28T00:07:08.419026+00:00"
+        "term": "Havertz",
+        "traffic": "27,430",
+        "traffic_value": 27430,
+        "published_at": "2026-12-29T03:07:42.656111+00:00"
       },
       {
-        "term": "Saka",
-        "traffic": "32,208",
-        "traffic_value": 32208,
-        "published_at": "2026-12-28T00:07:08.418922+00:00"
-      },
-      {
-        "term": "49ers",
-        "traffic": "29,802",
-        "traffic_value": 29802,
-        "published_at": "2026-12-28T00:07:08.419008+00:00"
+        "term": "WWERaw",
+        "traffic": "17,205",
+        "traffic_value": 17205,
+        "published_at": "2026-12-29T03:07:42.656010+00:00"
       },
       {
         "term": "Merino",
-        "traffic": "28,128",
-        "traffic_value": 28128,
-        "published_at": "2026-12-28T00:07:08.418689+00:00"
+        "traffic": "16,796",
+        "traffic_value": 16796,
+        "published_at": "2026-12-29T03:07:42.656067+00:00"
       },
       {
-        "term": "Mount",
-        "traffic": "27,267",
-        "traffic_value": 27267,
-        "published_at": "2026-12-28T00:07:08.419017+00:00"
+        "term": "Nobel Peace Prize",
+        "traffic": "13,738",
+        "traffic_value": 13738,
+        "published_at": "2026-12-29T03:07:42.656250+00:00"
       },
       {
-        "term": "Saliba",
-        "traffic": "18,478",
-        "traffic_value": 18478,
-        "published_at": "2026-12-28T00:07:08.418857+00:00"
-      },
-      {
-        "term": "Mahomes",
-        "traffic": "18,183",
-        "traffic_value": 18183,
-        "published_at": "2026-12-28T00:07:08.419052+00:00"
-      },
-      {
-        "term": "Pats",
-        "traffic": "16,520",
-        "traffic_value": 16520,
-        "published_at": "2026-12-28T00:07:08.419124+00:00"
-      },
-      {
-        "term": "Dowman",
-        "traffic": "15,667",
-        "traffic_value": 15667,
-        "published_at": "2026-12-28T00:07:08.418839+00:00"
-      },
-      {
-        "term": "Gyokeres",
-        "traffic": "15,112",
-        "traffic_value": 15112,
-        "published_at": "2026-12-28T00:07:08.418830+00:00"
-      },
-      {
-        "term": "Madueke",
-        "traffic": "13,225",
-        "traffic_value": 13225,
-        "published_at": "2026-12-28T00:07:08.418760+00:00"
-      },
-      {
-        "term": "Myles",
-        "traffic": "12,295",
-        "traffic_value": 12295,
-        "published_at": "2026-12-28T00:07:08.419142+00:00"
-      },
-      {
-        "term": "Handball",
-        "traffic": "11,273",
-        "traffic_value": 11273,
-        "published_at": "2026-12-28T00:07:08.419035+00:00"
-      },
-      {
-        "term": "Odegaard",
-        "traffic": "10,982",
-        "traffic_value": 10982,
-        "published_at": "2026-12-28T00:07:08.418802+00:00"
-      },
-      {
-        "term": "Alan Smith",
-        "traffic": "",
-        "traffic_value": 0,
-        "published_at": "2026-12-28T00:07:08.418895+00:00"
-      },
-      {
-        "term": "ataleoftwocities",
-        "traffic": "",
-        "traffic_value": 0,
-        "published_at": "2026-12-28T00:07:08.418931+00:00"
-      },
-      {
-        "term": "Beau Greaves",
-        "traffic": "",
-        "traffic_value": 0,
-        "published_at": "2026-12-28T00:07:08.418650+00:00"
-      },
-      {
-        "term": "Berta",
-        "traffic": "",
-        "traffic_value": 0,
-        "published_at": "2026-12-28T00:07:08.418999+00:00"
-      },
-      {
-        "term": "Bruno G",
-        "traffic": "",
-        "traffic_value": 0,
-        "published_at": "2026-12-28T00:07:08.419093+00:00"
-      },
-      {
-        "term": "Calafiori",
-        "traffic": "",
-        "traffic_value": 0,
-        "published_at": "2026-12-28T00:07:08.419150+00:00"
-      },
-      {
-        "term": "CPFC",
-        "traffic": "",
-        "traffic_value": 0,
-        "published_at": "2026-12-28T00:07:08.418848+00:00"
-      },
-      {
-        "term": "CRYARS",
-        "traffic": "",
-        "traffic_value": 0,
-        "published_at": "2026-12-28T00:07:08.418811+00:00"
-      },
-      {
-        "term": "Disasi",
-        "traffic": "",
-        "traffic_value": 0,
-        "published_at": "2026-12-28T00:07:08.418992+00:00"
+        "term": "PTSD",
+        "traffic": "10,525",
+        "traffic_value": 10525,
+        "published_at": "2026-12-29T03:07:42.656139+00:00"
       }
     ],
     "x_trends_count": 30,
-    "news_queries": [
-      {
-        "term": "scott williams darts player",
-        "traffic": "100+",
-        "traffic_value": 100,
-        "published_at": "Sun, 27 Dec 2026 15:10:00 -0800",
-        "news": [
-          {
-            "title": "Luke Littler's opponent suffered 'penis injury' trying new sport away from darts",
-            "url": "https://www.aol.co.uk/articles/luke-littlers-opponent-suffered-penis-070000000.html",
-            "source": "AOL.co.uk",
-            "snippet": ""
-          },
-          {
-            "title": "Scott Williams Recalls Curling Injury Before Facing Luke Littler",
-            "url": "https://beritajejaring.co.id/en/williams-curling-injury-littler",
-            "source": "BeritaJejaring.co.id",
-            "snippet": ""
-          },
-          {
-            "title": "Luke Littler's opponent suffered penis injury before World Darts Championship match-up",
-            "url": "https://www.dailystar.co.uk/sport/darts/luke-littler-scott-williams-darts-38016698",
-            "source": "Daily Star",
-            "snippet": ""
-          }
-        ]
-      }
-    ],
+    "news_queries": [],
     "matched_stories": [],
-    "recommended_search_terms": [
-      "scott williams darts player"
-    ],
-    "recommended_hashtags": [
-      "#ScottWilliamsDartsPlayer"
-    ],
+    "recommended_search_terms": [],
+    "recommended_hashtags": [],
     "guidance": "Use a trend term only when it accurately describes the story. Put it naturally in the title, description and tags. Never keyword-stuff or attach unrelated trending terms. X trends are search-demand signals, not a licence to invent a story."
   }
 }
