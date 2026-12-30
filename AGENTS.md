@@ -35,7 +35,7 @@ python3 -m http.server 12000 --directory frontend
 cd remotion && npm install
 npm run studio
 npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
-npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --video-bitrate=12M --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
+npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --scale=1.5 --video-bitrate=24M --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
 npx remotion still src/index.jsx UKNowThumbnailLandscape out/uk-now-thumbnail-landscape.jpg --props=../output/landscape-props.json --image-format=jpeg --jpeg-quality=92
 npx remotion still src/index.jsx UKNowShortCover out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
 
@@ -51,6 +51,7 @@ python scripts/generate_narration.py
 - `remotion/src/news.jsx` `VerticalIntro`, `VerticalStory` and `VerticalOutro` are the fixed vertical Short template. Only the text values change per story; do not alter the layout, margins, component order or CTA structure for individual videos.
 - `pipeline/run.py` owns `VERTICAL_TEMPLATE`, `vertical_card_row()` and `assert_vertical_contract()`. `build_vertical()` must fail if a generated Short is missing a headline, detail point, why-it-matters line, source, category, intro or daily CTA.
 - `scripts/test_pipeline_vertical.py::VerticalTemplateLockTests` locks the template contract and the Remotion wiring. Run the Python test suite after any vertical change.
+- Render the Short at `--scale=1.5` (1620x2880) from the 1080x1920 composition. A native 1080x1920 render makes YouTube serve only a soft 1080p stream; the 1440p ladder keeps the type readable.
 
 ## Conventions
 
