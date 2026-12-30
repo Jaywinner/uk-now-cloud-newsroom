@@ -258,6 +258,10 @@ python scripts/generate_narration.py
   cannot prove watch hours. The `YouTube growth agent` workflow runs at 20:30
   UTC and commits the two JSON files to `main`. Missing secrets are a clean
   skip; do not make production depend on the analytics call.
+- The Short intro shows `short_headline`, the first clip's real headline, and
+  never appends a reaction word such as "Awkward". The spoken `short_hook` and
+  `short_intro` rephrase that headline instead of reading it back; keep them on
+  the lead clip and do not introduce a story that is absent from `short_clips`.
 - `scripts/generate_narration.py` includes each segment's text and duration in
   `narration-timings-*.json` so the Remotion scenes stay in sync with the voice,
   including vertical Shorts whose stories differ from the landscape script.
