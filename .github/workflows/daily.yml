@@ -226,7 +226,7 @@ jobs:
         working-directory: remotion
         run: |
           mkdir -p out
-          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
+          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --video-bitrate=12M --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
       - name: Render landscape thumbnail
         if: ${{ !inputs.upload_video_url && needs.prepare.outputs.landscape == 'true' }}
         working-directory: remotion

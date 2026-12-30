@@ -160,60 +160,6 @@ function PaperTexture() {
   );
 }
 
-function VerticalPaperFooter({ script }) {
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: 58,
-        right: 58,
-        bottom: 44,
-        height: 104,
-        borderTop: "1px solid rgba(12,23,52,0.16)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 20,
-      }}
-    >
-      <div>
-        <div
-          style={{
-            color: "rgba(12,23,52,0.42)",
-            fontFamily: serifFamily,
-            fontSize: 28,
-            lineHeight: 0.9,
-          }}
-        >
-          UK NOW
-        </div>
-        <div
-          style={{
-            marginTop: 7,
-            color: "rgba(12,23,52,0.42)",
-            fontSize: 9,
-            fontWeight: 800,
-            letterSpacing: 2.4,
-          }}
-        >
-          THE BRIEFING · {editionDate(script)}
-        </div>
-      </div>
-      <div
-        style={{
-          color: "rgba(12,23,52,0.38)",
-          fontSize: 9,
-          fontWeight: 800,
-          letterSpacing: 2.2,
-          textAlign: "right",
-        }}
-      >
-        BRITAIN, INFORMED.
-      </div>
-    </div>
-  );
-}
-
 function VerticalMasthead({ script, frame, compact = false }) {
   const enter = spring({
     frame: frame + 1,
@@ -225,7 +171,7 @@ function VerticalMasthead({ script, frame, compact = false }) {
       <div
         style={{
           position: "absolute",
-          top: compact ? 46 : 58,
+          top: compact ? 68 : 78,
           left: 58,
           right: 58,
           display: "flex",
@@ -235,7 +181,7 @@ function VerticalMasthead({ script, frame, compact = false }) {
           transform: revealTransform(enter, 8),
         }}
       >
-        <BrandMark size={compact ? 42 : 50} />
+        <BrandMark size={compact ? 46 : 54} />
         <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
           <div
             style={{
@@ -243,7 +189,7 @@ function VerticalMasthead({ script, frame, compact = false }) {
               alignItems: "baseline",
               gap: 6,
               color: ink,
-              fontSize: compact ? 19 : 22,
+              fontSize: compact ? 21 : 24,
               fontWeight: 900,
               letterSpacing: 1.2,
               lineHeight: 1,
@@ -254,9 +200,9 @@ function VerticalMasthead({ script, frame, compact = false }) {
           </div>
           <div
             style={{
-              fontSize: compact ? 9 : 10,
+              fontSize: compact ? 18 : 20,
               fontWeight: 800,
-              letterSpacing: 2.8,
+              letterSpacing: 2.2,
               color: inkMuted,
             }}
           >
@@ -274,9 +220,9 @@ function VerticalMasthead({ script, frame, compact = false }) {
         >
           <span
             style={{
-              fontSize: compact ? 10 : 11,
+              fontSize: compact ? 18 : 22,
               fontWeight: 800,
-              letterSpacing: 2.1,
+              letterSpacing: 1.6,
               color: inkSoft,
             }}
           >
@@ -284,9 +230,9 @@ function VerticalMasthead({ script, frame, compact = false }) {
           </span>
           <span
             style={{
-              fontSize: compact ? 9 : 10,
+              fontSize: compact ? 17 : 20,
               fontWeight: 800,
-              letterSpacing: 2.4,
+              letterSpacing: 1.9,
               color: brandRed,
             }}
           >
@@ -297,7 +243,7 @@ function VerticalMasthead({ script, frame, compact = false }) {
       <div
         style={{
           position: "absolute",
-          top: compact ? 116 : 132,
+          top: compact ? 138 : 152,
           left: 58,
           right: 58,
           height: 1,
@@ -355,7 +301,6 @@ function VerticalPaperStage({ script, frame, children, compact = false, accent =
         ) : null}
         <VerticalMasthead script={script} frame={frame} compact={compact} />
         {children}
-        <VerticalPaperFooter script={script} />
         <div
           style={{
             position: "absolute",
@@ -419,8 +364,8 @@ export function PaperVerticalIntro({ script }) {
           position: "absolute",
           left: 97,
           right: 97,
-          top: 250,
-          bottom: 250,
+          top: 180,
+          bottom: 430,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -447,9 +392,9 @@ export function PaperVerticalIntro({ script }) {
           />
           <span
             style={{
-              fontSize: 12,
+              fontSize: 22,
               fontWeight: 900,
-              letterSpacing: 3.1,
+              letterSpacing: 2.8,
               color: brandRed,
             }}
           >
@@ -500,9 +445,9 @@ export function PaperVerticalIntro({ script }) {
               marginTop: 28,
               maxWidth: 790,
               color: inkSoft,
-              fontSize: 30,
+              fontSize: 36,
               fontWeight: 500,
-              lineHeight: 1.4,
+              lineHeight: 1.36,
               opacity: clamp01(
                 spring({ frame: frame - 8, fps, config: { damping: 24 } }),
               ),
@@ -519,9 +464,9 @@ export function PaperVerticalIntro({ script }) {
             alignItems: "center",
             gap: 14,
             color: brandRedDeep,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: 900,
-            letterSpacing: 2.6,
+            letterSpacing: 2.4,
           }}
         >
           <span style={{ width: 46, height: 3, background: brandRed }} />
@@ -571,8 +516,8 @@ export function PaperVerticalStory({ story, index, total, duration }) {
           position: "absolute",
           left: 97,
           right: 97,
-          top: 180,
-          bottom: 210,
+          top: 190,
+          bottom: 380,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -615,19 +560,19 @@ export function PaperVerticalStory({ story, index, total, duration }) {
         >
           <span
             style={{
-              padding: "8px 13px",
+              padding: "10px 16px",
               borderRadius: 999,
               background: accent,
               color: paperLight,
-              fontSize: 12,
+              fontSize: 24,
               fontWeight: 900,
-              letterSpacing: 1.4,
+              letterSpacing: 1.3,
               textTransform: "uppercase",
             }}
           >
             {category}
           </span>
-          <span style={{ fontSize: 12, color: inkMuted, letterSpacing: 2.1, fontWeight: 800 }}>
+          <span style={{ fontSize: 20, color: inkSoft, letterSpacing: 1.7, fontWeight: 800 }}>
             REPORT {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
         </div>
@@ -689,9 +634,9 @@ export function PaperVerticalStory({ story, index, total, duration }) {
           >
             <div
               style={{
-                fontSize: 11,
+                fontSize: 22,
                 color: accent,
-                letterSpacing: 3,
+                letterSpacing: 2.5,
                 fontWeight: 900,
               }}
             >
@@ -701,9 +646,9 @@ export function PaperVerticalStory({ story, index, total, duration }) {
               style={{
                 marginTop: 10,
                 color: inkSoft,
-                fontSize: 32,
+                fontSize: 36,
                 fontWeight: 500,
-                lineHeight: 1.43,
+                lineHeight: 1.38,
               }}
             >
               {detail}
@@ -714,8 +659,8 @@ export function PaperVerticalStory({ story, index, total, duration }) {
         <div
           style={{
             marginTop: 34,
-            color: inkMuted,
-            fontSize: 17,
+            color: inkSoft,
+            fontSize: 24,
             fontWeight: 700,
             letterSpacing: 0.6,
             opacity: clamp01(detailReveal),
@@ -748,8 +693,8 @@ export function PaperVerticalOutro({ script }) {
           position: "absolute",
           left: 97,
           right: 97,
-          top: 250,
-          bottom: 250,
+          top: 190,
+          bottom: 430,
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
@@ -759,9 +704,9 @@ export function PaperVerticalOutro({ script }) {
       >
         <div
           style={{
-            fontSize: 12,
+            fontSize: 22,
             color: brandRed,
-            letterSpacing: 3.4,
+            letterSpacing: 2.8,
             fontWeight: 900,
             opacity: clamp01(enter),
             transform: revealTransform(enter, 10),
@@ -787,9 +732,9 @@ export function PaperVerticalOutro({ script }) {
           style={{
             maxWidth: 820,
             color: inkSoft,
-            fontSize: 34,
+            fontSize: 36,
             fontWeight: 500,
-            lineHeight: 1.38,
+            lineHeight: 1.36,
             textWrap: "balance",
             opacity: clamp01(
               spring({ frame: frame - 8, fps, config: { damping: 24 } }),
@@ -827,9 +772,9 @@ export function PaperVerticalOutro({ script }) {
           </div>
           <div
             style={{
-              fontSize: 15,
+              fontSize: 22,
               color: brandRedDeep,
-              letterSpacing: 2.2,
+              letterSpacing: 2.0,
               fontWeight: 900,
             }}
           >
@@ -841,10 +786,10 @@ export function PaperVerticalOutro({ script }) {
             style={{
               marginTop: 12,
               maxWidth: 820,
-              color: inkMuted,
-              fontSize: 17,
+              color: inkSoft,
+              fontSize: 24,
               fontWeight: 600,
-              lineHeight: 1.45,
+              lineHeight: 1.38,
             }}
           >
             SOURCES · {sources.join(" · ").toUpperCase()}
@@ -923,15 +868,15 @@ export function ShortCoverVertical({ script }) {
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <BrandMark size={58} />
           <div>
-            <div style={{ fontSize: 28, fontWeight: 900, letterSpacing: 2 }}>
+            <div style={{ fontSize: 32, fontWeight: 900, letterSpacing: 2 }}>
               UK <span style={{ color: brandRed }}>NOW</span>
             </div>
             <div
               style={{
                 marginTop: 3,
-                fontSize: 10,
+                fontSize: 18,
                 fontWeight: 900,
-                letterSpacing: 3,
+                letterSpacing: 2.6,
                 color: inkMuted,
               }}
             >
@@ -940,13 +885,13 @@ export function ShortCoverVertical({ script }) {
           </div>
         </div>
         <div style={{ textAlign: "right" }}>
-          <div style={{ fontSize: 14, fontWeight: 900, letterSpacing: 1.4 }}>{date}</div>
+          <div style={{ fontSize: 20, fontWeight: 900, letterSpacing: 1.2 }}>{date}</div>
           <div
             style={{
               marginTop: 4,
-              fontSize: 10,
+              fontSize: 18,
               fontWeight: 900,
-              letterSpacing: 3,
+              letterSpacing: 2.6,
               color: brandRedDeep,
             }}
           >
@@ -984,8 +929,8 @@ export function ShortCoverVertical({ script }) {
             background: brandRed,
             color: paperLight,
             borderRadius: 999,
-            padding: "11px 18px",
-            fontSize: 12,
+            padding: "13px 20px",
+            fontSize: 22,
             fontWeight: 900,
             letterSpacing: 2.2,
           }}
@@ -996,9 +941,9 @@ export function ShortCoverVertical({ script }) {
           style={{
             marginTop: 18,
             color: brandRedDeep,
-            fontSize: 12,
+            fontSize: 22,
             fontWeight: 900,
-            letterSpacing: 3,
+            letterSpacing: 2.6,
           }}
         >
           {category}
@@ -1020,7 +965,7 @@ export function ShortCoverVertical({ script }) {
               key={`${word}-${index}`}
               style={{
                 display: "inline-block",
-                marginRight: 16,
+                marginRight: 26,
                 color: index === accentIndex ? brandRed : ink,
               }}
             >
@@ -1054,9 +999,9 @@ export function ShortCoverVertical({ script }) {
           <div
             style={{
               color: brandRedDeep,
-              fontSize: 12,
+              fontSize: 22,
               fontWeight: 900,
-              letterSpacing: 2.6,
+              letterSpacing: 2.3,
             }}
           >
             {stories.length || 1} {stories.length === 1 ? "STORY" : "STORIES"} · 60 SECONDS
@@ -1076,15 +1021,15 @@ export function ShortCoverVertical({ script }) {
           justifyContent: "space-between",
         }}
       >
-        <div style={{ fontFamily: serifFamily, fontSize: 30, color: "rgba(12,23,52,0.55)" }}>
+        <div style={{ fontFamily: serifFamily, fontSize: 34, color: "rgba(12,23,52,0.55)" }}>
           UK NOW
         </div>
         <div
           style={{
-            fontSize: 9,
+            fontSize: 18,
             fontWeight: 900,
-            letterSpacing: 2.6,
-            color: "rgba(12,23,52,0.42)",
+            letterSpacing: 2.2,
+            color: "rgba(12,23,52,0.55)",
           }}
         >
           BRITAIN, INFORMED.
