@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-52729325829",
+    "title": "Merseyside Police Appeal: Search for Simon Paul · Short · 30 December 2026, 10:28 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2026-12-30T10:28:28+00:00",
+    "youtube_url": "https://youtu.be/8n3L-_0toAY",
+    "youtube_id": "8n3L-_0toAY",
+    "youtube_title": "UK news: Merseyside police appeal simon paul missing in… | 30 December 2026, 10:28 UTC #Shorts",
+    "youtube_privacy": "public",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLF0_6CPlti3s",
+    "youtube_playlist_title": "UK NOW Daily | 30 December 2026",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-52729325829.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-vertical-52729325829.mp4"
+  },
+  {
     "id": "uk-now-landscape-52691183595",
     "title": "UK news: Single parents face £7,800 cost shortfall as Met Office issues snow warnings · Landscape · 30 December 2026, 06:33 UTC",
     "format": "landscape",
