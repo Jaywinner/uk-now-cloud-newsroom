@@ -1,13 +1,5 @@
 [
   {
-    "id": "651418e5085be8f661e6fc15",
-    "title": "Exclusive: Chelsea in talks to sign Arsenal target after bids rejected",
-    "source": "London Evening Standard",
-    "url": "https://www.standard.co.uk/sport/football/chelsea-fc-transfer-news-mo-missanga-arsenal-b1310639.html",
-    "published_at": "2026-12-30T13:16:57.000Z",
-    "category": "Sport"
-  },
-  {
     "id": "414da61f243255c76ba6d06f",
     "title": "World Darts Championship 2027 LIVE: Daryl Gurney vs Gary Anderson - scores, results & updates",
     "source": "BBC",
@@ -16,27 +8,27 @@
     "category": "Sport"
   },
   {
-    "id": "b1792e383bd0e4521c1e8846",
-    "title": "How Trump’s strikes on Cuba could affect Britons’ bills",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/cuba-donald-trump-energy-prices-uk-cost-of-living-b3110000.html",
-    "published_at": "Wed, 30 Dec 2026 15:56:46 GMT",
-    "category": "UK News"
+    "id": "1744821002aca6c857c20f52",
+    "title": "RB Leipzig set new conditions for Arsenal to sign Antonio Nusa in January",
+    "source": "Metro.co.uk",
+    "url": "https://metro.co.uk/2026/12/30/rb-leipzig-set-new-conditions-arsenal-sign-antonio-nusa-january-transfer-window-29866937/",
+    "published_at": "2026-12-30T13:50:25+0000",
+    "category": "Sport"
   },
   {
-    "id": "d200525ed8da608787e56cec",
-    "title": "The year in Trump’s immigration crackdown: Record arrests, fatal shootings",
-    "source": "NBC News",
-    "url": "https://www.nbcnews.com/news/us-news/us-immigration-data-2026-ice-trump-border-patrol-rcna612654",
-    "published_at": "2026-12-30T10:15:00.000Z",
-    "category": "UK News"
+    "id": "f07d0fa31990a7e0341a924d",
+    "title": "\"Standing up for Wales\": Welsh Secretary Stephen Kinnock looks ahead to 2027",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/standing-up-for-wales-welsh-secretary-stephen-kinnock-looks-ahead-to-2027",
+    "published_at": "2026-12-30T15:38:29+00:00",
+    "category": "Politics"
   },
   {
-    "id": "00b77797768d5cfcc21817c2",
+    "id": "681199fccce9f3e8c655fea2",
     "title": "Tottenham 1-1 Brighton: player ratings to the theme of football Hams",
-    "source": "Cartilage Free Captain",
-    "url": "https://cartilagefreecaptain.sbnation.com/tottenham-hotspur-analysis/75684/tottenham-1-1-brighton-player-ratings-to-the-theme-of-football-hams",
-    "published_at": "2026-12-30T15:26:30+00:00",
+    "source": "Yahoo Sports",
+    "url": "https://sports.yahoo.com/soccer/articles/tottenham-1-1-brighton-player-152630360.html",
+    "published_at": "2026-12-30T15:26:30Z",
     "category": "Sport"
   },
   {
@@ -53,6 +45,14 @@
     "source": "BBC Sport",
     "url": "https://www.bbc.co.uk/sport/football/articles/c6kggzr7kxk9o?at_medium=RSS&at_campaign=rss",
     "published_at": "Wed, 30 Dec 2026 11:15:08 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "c1522fdf943851bbd7c66775",
+    "title": "'An opportunity missed' - Van Gerwen must decide what he wants from darts",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/darts/news/12040/13628597/michael-van-gerwen-must-decide-what-he-wants-after-shock-world-darts-championship-exit-to-ryan-joyce",
+    "published_at": "Wed, 30 Dec 2026 11:05:00 GMT",
     "category": "Sport"
   },
   {
@@ -192,6 +192,14 @@
     "category": "UK News"
   },
   {
+    "id": "c6e1e6345c20e03322d6ced5",
+    "title": "EuroMillions player won £44m jackpot on Christmas Day but hasn’t claimed prize",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/national-lottery-euromillions-jackpot-christmas-day-b3110195.html",
+    "published_at": "Wed, 30 Dec 2026 15:46:33 GMT",
+    "category": "UK News"
+  },
+  {
     "id": "25cb9fa9576da106fdbc2490",
     "title": "Deportation review hearing for mother of Henry Nowak killer",
     "source": "BBC News",
@@ -205,22 +213,6 @@
     "source": "GOV.UK",
     "url": "https://www.gov.uk/government/news/uk-government-position-on-us-strikes-on-cuba-29-december",
     "published_at": "2026-12-29T21:45:00+00:00",
-    "category": "Politics"
-  },
-  {
-    "id": "c6e1e6345c20e03322d6ced5",
-    "title": "EuroMillions player won £44m jackpot on Christmas Day but hasn’t claimed prize",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/national-lottery-euromillions-jackpot-christmas-day-b3110195.html",
-    "published_at": "Wed, 30 Dec 2026 15:46:33 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "f07d0fa31990a7e0341a924d",
-    "title": "\"Standing up for Wales\": Welsh Secretary Stephen Kinnock looks ahead to 2027",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/standing-up-for-wales-welsh-secretary-stephen-kinnock-looks-ahead-to-2027",
-    "published_at": "2026-12-30T15:38:29+00:00",
     "category": "Politics"
   },
   {
@@ -296,20 +288,20 @@
     "category": "UK News"
   },
   {
-    "id": "c02abbb6fcefc1426e4d5b4a",
-    "title": "UKHSA cold-health alerts winter 2026/27",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
-    "published_at": "2026-12-30T12:30:50+00:00",
-    "category": "Health"
-  },
-  {
     "id": "f558070b837d33e73fd3c8f7",
     "title": "England to consider batting Root at No 3 in Cape Town Test",
     "source": "Sky Sports",
     "url": "https://www.skysports.com/cricket/news/12040/13628625/england-could-move-joe-root-to-no-3-for-deciding-test-match-vs-south-africa-with-harry-brook-jumping-up-to-no-4",
     "published_at": "Wed, 30 Dec 2026 12:30:00 GMT",
     "category": "Sport"
+  },
+  {
+    "id": "c02abbb6fcefc1426e4d5b4a",
+    "title": "UKHSA cold-health alerts winter 2026/27",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
+    "published_at": "2026-12-30T12:30:50+00:00",
+    "category": "Health"
   },
   {
     "id": "16f2dc32c9856479e7393930",
@@ -342,14 +334,6 @@
     "url": "https://www.bbc.co.uk/news/articles/cky887z36686o?at_medium=RSS&at_campaign=rss",
     "published_at": "Wed, 30 Dec 2026 08:27:38 GMT",
     "category": "UK News"
-  },
-  {
-    "id": "c1522fdf943851bbd7c66775",
-    "title": "'An opportunity missed' - Van Gerwen must decide what he wants from darts",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/darts/news/12040/13628597/michael-van-gerwen-must-decide-what-he-wants-after-shock-world-darts-championship-exit-to-ryan-joyce",
-    "published_at": "Wed, 30 Dec 2026 11:05:00 GMT",
-    "category": "Sport"
   },
   {
     "id": "83afa10c66ae364af8da14e1",
@@ -672,20 +656,20 @@
     "category": "Sport"
   },
   {
-    "id": "5dcae6cbcd8db1d74e0812ce",
-    "title": "Scot Prem: Under-fire Mackay sacked as Hibs reveal January transfer plans",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/live-blog/12040/13176154/scottish-premiership-news-transfers-rumours-gossip-and-more",
-    "published_at": "Wed, 30 Dec 2026 10:45:00 GMT",
-    "category": "Sport"
-  },
-  {
     "id": "61ad3edccd3a7cb958d41141",
     "title": "Thousands wrap up their tax returns over Christmas",
     "source": "GOV.UK",
     "url": "https://www.gov.uk/government/news/thousands-wrap-up-their-tax-returns-over-christmas",
     "published_at": "2026-12-29T10:59:15+00:00",
     "category": "Economy"
+  },
+  {
+    "id": "5dcae6cbcd8db1d74e0812ce",
+    "title": "Scot Prem: Under-fire Mackay sacked as Hibs reveal January transfer plans",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/football/live-blog/12040/13176154/scottish-premiership-news-transfers-rumours-gossip-and-more",
+    "published_at": "Wed, 30 Dec 2026 10:45:00 GMT",
+    "category": "Sport"
   },
   {
     "id": "6602440cfc351f184c08a4a4",
