@@ -428,7 +428,7 @@ def video_diagnosis(video, baseline):
         why.append("no meaningful views were recorded in the analytics window")
         try_next.append("check the title, thumbnail and first two seconds before changing the format")
     if fmt == "short" and duration > 60:
-        try_next.append("tighten the Short to 40-55 seconds")
+        try_next.append("tighten the Short to under 60 seconds")
     if fmt == "landscape" and duration > 540:
         try_next.append("cut the landscape bulletin below nine minutes")
     if not why:

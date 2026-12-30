@@ -137,36 +137,46 @@ class VerticalTemplateLockTests(unittest.TestCase):
         self.assertIn("daily", vertical["outro"].lower())
 
     def test_remotion_vertical_components_are_wired_to_the_locked_layout(self):
-        source = (ROOT / "remotion/src/news.jsx").read_text()
-        for marker in (
-            "function VerticalIntro",
-            "function VerticalStory",
-            "function VerticalOutro",
-            "REPORT ",
-            "left: 97",
-            "right: 97",
-            "THAT'S THE BRIEFING",
-            "Your turn.",
-            "FOR DAILY UK BRIEFINGS",
-        ):
-            self.assertIn(marker, source)
+        source = (ROOT / "remotion/src/short-v2.jsx").read_text()
         intro = source[
-            source.index("function VerticalIntro") : source.index("function storyCue")
+            source.index("export function PaperVerticalIntro") :
+            source.index("export function PaperVerticalStory")
         ]
-        vertical_story = source[
-            source.index("function VerticalStory") : source.index("function VerticalOutro")
+        story = source[
+            source.index("export function PaperVerticalStory") :
+            source.index("export function PaperVerticalOutro")
         ]
-        outro = source[
-            source.index("function VerticalOutro") : source.index("function Intro")
-        ]
+        outro = source[source.index("export function PaperVerticalOutro") :]
+        self.assertIn("THE 60-SECOND BRIEFING", intro)
+        self.assertIn("short_headline", intro)
         self.assertIn("left: 97", intro)
         self.assertIn("right: 97", intro)
-        self.assertIn("left: 97", vertical_story)
-        self.assertIn("right: 97", vertical_story)
-        self.assertIn("NEXT", vertical_story)
-        self.assertIn("VerticalRail", vertical_story)
-        self.assertIn("left: 140", outro)
-        self.assertIn("right: 140", outro)
+        self.assertNotIn("IN THIS BRIEFING", intro)
+        self.assertNotIn("PaperBottomBand", intro)
+        self.assertNotIn("VerticalRail", intro)
+        self.assertIn("REPORT ", story)
+        self.assertIn("left: 97", story)
+        self.assertIn("right: 97", story)
+        self.assertIn("SOURCE ·", story)
+        self.assertIn("image_url", story)
+        self.assertIn("accentFor(story)", story)
+        self.assertNotIn("UP NEXT", story)
+        self.assertNotIn("PaperBottomBand", story)
+        self.assertNotIn("VerticalRail", story)
+        self.assertIn("Your turn.", outro)
+        self.assertIn("FOLLOW UK NOW", outro)
+        self.assertIn("FOR DAILY UK BRIEFINGS", outro)
+        self.assertNotIn("PaperBottomBand", outro)
+        self.assertNotIn("VerticalRail", outro)
+
+    def test_vertical_render_uses_native_1080_by_1920(self):
+        source = (ROOT / ".github/workflows/daily.yml").read_text()
+        package = (ROOT / "remotion/package.json").read_text()
+        self.assertIn("--video-bitrate=12M", source)
+        self.assertNotIn("--scale=1.5", source)
+        self.assertNotIn("--scale=1.5", package)
+        self.assertIn('"uk-now-vertical.mp4": (1080, 1920)', source)
+        self.assertIn('size != "1080x1920"', source)
 
 
 class PageImageTests(unittest.TestCase):
@@ -301,12 +311,60 @@ class VerticalScriptTests(unittest.TestCase):
     def test_vertical_uses_short_intro_not_landscape_intro(self):
         script = normalise_script(self.script, self.stories)
         vertical = build_vertical(script)
-        self.assertEqual(vertical["intro"], self.script["short_intro"])
         self.assertEqual(vertical["outro"], self.script["short_outro"])
         self.assertEqual(vertical["short_title"], self.script["short_title"])
         self.assertNotEqual(vertical["intro"], self.script["intro"])
+        self.assertNotIn("First: Top story", vertical["intro"])
+        self.assertIn("Three stories in under a minute", vertical["intro"])
         self.assertEqual(vertical["thumbnail_badge"], "Politics")
         self.assertEqual(vertical["comment_question"], "Which story matters most to you? Tell us below.")
+
+    def test_short_hook_opens_the_intro_without_reading_the_headline_again(self):
+        script = {
+            **self.script,
+            "short_hook": "Britain just picked a fight over the UN's top job.",
+            "short_intro": (
+                "Three stories in under a minute. "
+                "First: Three UK stories to know. Top story."
+            ),
+        }
+        vertical = build_vertical(normalise_script(script, self.stories))
+        self.assertTrue(vertical["intro"].startswith(script["short_hook"]))
+        self.assertNotIn("First:", vertical["intro"])
+        self.assertEqual(vertical["intro_context"], "Three stories in under a minute.")
+
+    def test_short_hook_drops_standalone_reaction_words(self):
+        script = {
+            **self.script,
+            "short_hook": "Britain just picked a fight over the UN's top job. Awkward.",
+        }
+        vertical = build_vertical(normalise_script(script, self.stories))
+        self.assertEqual(
+            vertical["short_hook"],
+            "Britain just picked a fight over the UN's top job.",
+        )
+        self.assertNotIn("Awkward", vertical["intro"])
+
+    def test_short_intro_screen_headline_comes_from_the_first_clip(self):
+        script = normalise_script(self.script, self.stories)
+        vertical = build_vertical(script)
+        self.assertEqual(vertical["short_headline"], vertical["stories"][0]["headline"])
+
+    def test_short_hook_does_not_repeat_itself_in_the_context(self):
+        script = {
+            **self.script,
+            "short_hook": "Britain just picked a fight over the UN's top job.",
+            "short_intro": (
+                "Britain just picked a fight over the UN's top job. "
+                "The vote is now a five-power row."
+            ),
+        }
+        vertical = build_vertical(normalise_script(script, self.stories))
+        self.assertEqual(
+            vertical["intro"],
+            "Britain just picked a fight over the UN's top job. "
+            "The vote is now a five-power row.",
+        )
 
     def test_repeated_short_intro_sentences_are_compacted(self):
         script = {
@@ -317,10 +375,8 @@ class VerticalScriptTests(unittest.TestCase):
             ),
         }
         vertical = build_vertical(normalise_script(script, self.stories))
-        self.assertEqual(
-            vertical["intro"],
-            "Two people died in a major crash on the M5 today.",
-        )
+        self.assertNotIn("Two people died on the M5.", vertical["intro"])
+        self.assertIn("Two people died in a major crash on the M5 today.", vertical["intro"])
 
     def test_vertical_falls_back_to_top_headline(self):
         script = {
