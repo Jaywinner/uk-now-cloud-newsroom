@@ -1,7 +1,8 @@
 import React from "react";
 import {registerRoot, Composition, staticFile} from "remotion";
 import {getAudioDurationInSeconds} from "@remotion/media-utils";
-import {ShortCover, Thumbnail, UKNews} from "./news";
+import {Thumbnail, UKNews} from "./news";
+import {ShortCoverVertical} from "./short-v2";
 import {getTimeline} from "./timeline";
 
 const FPS = 30;
@@ -99,11 +100,11 @@ const Root = () => (
     />
     <Composition
       id="UKNowShortCover"
-      component={ShortCover}
+      component={ShortCoverVertical}
       durationInFrames={1}
       fps={FPS}
-      width={1280}
-      height={720}
+      width={1080}
+      height={1920}
       defaultProps={{
         script: {
           title: "UK NOW News Brief",

@@ -199,6 +199,7 @@ jobs:
           UKNOW_RESEARCH_FROM: ${{ inputs.research_from }}
           UKNOW_RESEARCH_TO: ${{ inputs.research_to }}
           UKNOW_RESEARCH_STORIES: ${{ inputs.research_stories }}
+          USE_RSS_IMAGES: ${{ vars.USE_RSS_IMAGES || 'false' }}
         run: python pipeline/run.py
       - name: Generate narration with natural TTS
         if: ${{ !inputs.upload_video_url }}
@@ -225,7 +226,7 @@ jobs:
         working-directory: remotion
         run: |
           mkdir -p out
-          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --scale=1.5 --video-bitrate=24M --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
+          npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
       - name: Render landscape thumbnail
         if: ${{ !inputs.upload_video_url && needs.prepare.outputs.landscape == 'true' }}
         working-directory: remotion
@@ -248,8 +249,8 @@ jobs:
               capture_output=True, text=True,
           )
           size = probe.stdout.strip().replace(",", "x")
-          if probe.returncode or size != "1280x720":
-              sys.exit(f"Short cover is {size or 'missing'}; expected 1280x720")
+          if probe.returncode or size != "1080x1920":
+              sys.exit(f"Short cover is {size or 'missing'}; expected 1080x1920")
           print(f"{path}: {size}")
           PY
       - name: Validate rendered videos with FFmpeg
@@ -264,7 +265,7 @@ jobs:
 
           expected = {
               "uk-now-landscape.mp4": (1920, 1080),
-              "uk-now-vertical.mp4": (1620, 2880),
+              "uk-now-vertical.mp4": (1080, 1920),
           }
           files = sorted(glob.glob("remotion/out/uk-now-*.mp4"))
           if not files:

@@ -35,7 +35,7 @@ python3 -m http.server 12000 --directory frontend
 cd remotion && npm install
 npm run studio
 npx remotion render src/index.jsx UKNowLandscape out/uk-now-landscape.mp4 --props=../output/landscape-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
-npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --scale=1.5 --video-bitrate=24M --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
+npx remotion render src/index.jsx UKNowVertical out/uk-now-vertical.mp4 --props=../output/vertical-props.json --crf=14 --x264-preset=slow --audio-bitrate=320k --jpeg-quality=100 --pixel-format=yuv420p --color-space=bt709
 npx remotion still src/index.jsx UKNowThumbnailLandscape out/uk-now-thumbnail-landscape.jpg --props=../output/landscape-props.json --image-format=jpeg --jpeg-quality=92
 npx remotion still src/index.jsx UKNowShortCover out/uk-now-thumbnail-vertical.jpg --props=../output/vertical-props.json --image-format=jpeg --jpeg-quality=92
 
@@ -317,9 +317,11 @@ python scripts/generate_narration.py
   `#e11d2e`, blue `#2f6bff`, white), animated gradients, orbs, a grid, original
   category visuals, kinetic headlines, a ticker, a waveform, a landscape progress
   bar and animated visual intro/outro cards. The vertical composition is
-  full-bleed and omits the top header and progress chrome; its content is anchored
-  to the lower safe area above YouTube's Shorts controls. Stories show 2-3 key points or a
-  why-it-matters line. RSS images are optional and off by default; the
+  paper-style and omits the top header, briefing list, next-story tease, action
+  rail, progress chrome and giant chapter numbers. Its content stays inside the
+  Shorts safe area. Each chapter shows one headline, one factual detail and one
+  source line, tinted with a category accent. RSS images are optional and off by
+  default; when enabled, the chapter shows one focused image above the text. The
   `AI-ASSISTED` label stays visible.
 - `gemini_script` asks for an 8-story, 7-9 minute UK-news-first landscape
   bulletin with points and a why-it-matters line, plus 3 short vertical
@@ -329,12 +331,13 @@ python scripts/generate_narration.py
   sport stories unless the focus explicitly asks for sport. The fallback uses 10
   headlines plus RSS summaries, keeps a broad UK news mix and compacts them for
   the Short; the Gemini path is the long-form path.
-- The production workflow renders landscape at CRF 14 and vertical at 1620x2880
-  with a 24 Mbps target, using the slow x264 preset, 320 kbps audio,
-  quality-100 intermediate frames and BT.709 colour metadata. The bundled Inter variable font is loaded with
-  `delayRender` so text is not rasterised with a fallback face. The `latest`
-  release keeps the current two MP4s; the `archive` release keeps every edition
-  up to 500 assets.
+- The production workflow renders landscape at 1280x720 and vertical at native
+  1080x1920, both with CRF 14, the slow x264 preset, 320 kbps audio, quality-100
+  intermediate frames and BT.709 colour metadata. Do not add `--scale` to the
+  vertical render: the old 1620x2880 master was downscaled by YouTube and made
+  text look soft. The bundled Inter variable font is loaded with `delayRender`
+  so text is not rasterised with a fallback face. The `latest` release keeps the
+  current two MP4s; the `archive` release keeps every edition up to 500 assets.
 - Without `GEMINI_API_KEY`, the script can use `fallback_script` in
   `pipeline/run.py`, but narration requires Gemini TTS. The 8-10 minute
   long-form needs Gemini.

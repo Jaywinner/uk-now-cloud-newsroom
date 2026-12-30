@@ -1247,7 +1247,7 @@ def normalise_script(script, stories, research=False, specific=False):
     clip_rows = [s for s in (normalise_story(x) for x in script.get("short_clips", []) or []) if s]
     if clip_rows:
         clip_rows = [
-            {**row, "narration": first_sentences(row["narration"], 45, ellipsis=".")}
+            {**row, "narration": first_sentences(row["narration"], 40, ellipsis=".")}
             for row in clip_rows
         ]
     else:
@@ -1747,17 +1747,17 @@ Write original British English copy. Do not quote or closely paraphrase the supp
 Write for a real person scrolling on a phone, not a press release. Use short, clear sentences, mostly 8-18 words, one idea per sentence. Open with stakes, tension or a concrete detail. Avoid a slow welcome, "today", "according to", or a generic channel ident. Attribute naturally once. No exclamation marks, no fake urgency, no invented conflict, no clickbait.
 The first two seconds of every Short must stop the scroll with a specific, true hook. Then create an open loop: state the question, tension or consequence, and pay it off later in the Short. Use pattern interrupts every 2-3 seconds: a number, a name, a contrast, a short pause, a visual change. Keep the language speakable and the pacing tight.
 For each story include points (2-3 short factual bullets, max 18 words each) and why_it_matters (one punchy sentence, max 30 words).
-Also create a 40-55 second vertical Short for YouTube Shorts with this structure: 0-2s scroll-stopping hook, 2-6s stakes/context, 6-35s the payoff with 2-3 concrete details, 35-45s the consequence or unresolved question, 45-55s a specific comment prompt and follow ask. The Short must work without sound through on-screen text.
+Also create a 50-60 second vertical Short for YouTube Shorts with this structure: 0-2s scroll-stopping hook, 2-7s stakes/context, 7-48s the payoff with 3 concrete details, 48-55s the consequence or unresolved question, 55-60s a specific comment prompt and follow ask. Do not pad: use the extra time for specific facts, not repeated lines. The Short must work without sound through on-screen text.
 short_title: max 55 characters, accurate, specific and curiosity-driven, no clickbait, no emojis.
 hook: one spoken sentence, 6-10 words, for the first 3 seconds of the landscape video. Lead with the most consequential fact or concrete stakes. No greeting.
-short_hook: one spoken sentence, 4-8 words, for the first 2 seconds of the Short. Use a specific stake, surprise or question. It must be true and understandable with no prior context.
+short_hook: one spoken sentence, 5-12 words, for the first 2 seconds of the Short. Make it a wry, cheeky or quietly provocative cold open: dry British humour, a sharp contrast or a smirking observation is welcome, but it must stay true to the lead story. No fake claim, no insult, no clickbait. It must work with no prior context and must not repeat the short_title or the first clip headline word-for-word.
 short_youtube_title: max 85 characters. Front-load the strongest UK search keyword, person, place or team and the stakes. Use a curiosity gap only if the video pays it off. No emojis, no all-caps, no "you won't believe". Do not repeat "UK NOW".
 youtube_title: max 90 characters for the landscape video. Same rules, but broader.
 thumbnail_text: 2-4 words, max 28 characters, concrete and high-contrast for mobile. Put the most clickable word last. No misleading claim, no emojis.
 short_thumbnail_text: 2-4 words, max 28 characters, made for the 9:16 Short thumbnail. Use a person, place, team or stakes word.
 thumbnail_badge: 1-3 words, max 18 characters, e.g. "TITLE RACE", "RELEGATION", "RECORD", "NHS CRISIS".
-short_intro: 10-16 words (4-6 seconds), open with the strongest fact and promise what comes next. Do not open with a slow welcome or channel ident. Do not repeat the same fact in consecutive sentences.
-short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 9-12 seconds each (22-32 words). Use the stories with the highest engagement_score in the supplied list, strongest first; do not choose a lower-scoring story when a higher-scoring one fits the Short. Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category.
+short_intro: 10-18 words (4-6 seconds) of context after the hook. Add the stake, the person or the consequence; do not repeat the short_hook, the short_title or the first clip headline. Do not open with a slow welcome or channel ident. If the hook already carries the fact, use this line to explain why it matters instead of restating it.
+short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 12-15 seconds each (32-38 words). Use the stories with the highest engagement_score in the supplied list, strongest first; do not choose a lower-scoring story when a higher-scoring one fits the Short. Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category. The first clip narration must move the story forward; do not restate the short_hook or read the headline back to the viewer.
 short_outro: 7-11 words (3-4 seconds), ask one specific comment question and include the exact follow line "Follow UK NOW for the daily UK briefings." No false urgency. If possible, loop back to the opening hook.
 outro: 15-25 seconds for the landscape bulletin. Give one concrete reason to subscribe, include the exact line "Subscribe to UK NOW for the daily UK briefing.", and end on the strongest unresolved question or consequence. Do not use a generic sign-off or repeat the subscribe ask.
 comment_question: one specific question, max 90 characters, that is easy to answer and invites a real opinion or prediction. Lead with the consequence or priority angle for UK news; when sport is the story, a team/player/result angle is fine. It must be answerable from the selected stories; never introduce a topic, policy, number or event that is not in them. Do not ask "What do you think?".
@@ -1933,6 +1933,37 @@ def _dedupe_repeated_sentences(value):
     return " ".join(kept)
 
 
+def _is_echo(left, right):
+    a = _copy_words(left)
+    b = _copy_words(right)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 3:
+        return False
+    shared = len(a & b)
+    return shared * 5 >= 3 * min(len(a), len(b))
+
+
+def _clean_short_intro(value, hook, title, headline):
+    sentences = [
+        part.strip()
+        for part in re.split(r"(?<=[.!?])\s+", str(value or "").strip())
+        if part.strip()
+    ]
+    kept = []
+    for sentence in sentences:
+        sentence = re.sub(r"^first[:\s]+", "", sentence, flags=re.I).strip()
+        if not sentence:
+            continue
+        if any(_is_echo(sentence, compare) for compare in (hook, title, headline)):
+            continue
+        if sentence not in kept:
+            kept.append(sentence)
+    return _dedupe_repeated_sentences(" ".join(kept))
+
+
 def _comment_question_fits(question, clips):
     asked = _copy_words(question)
     covered = set()
@@ -1990,9 +2021,22 @@ def build_vertical(script):
     outro = as_text(script.get("short_outro")) or fallback_outro
     if "follow uk now" not in outro.lower():
         outro = fallback_outro
-    intro = _dedupe_repeated_sentences(
-        script.get("short_intro") or f"Three stories in under a minute. First: {top}."
+    short_title = as_text(script.get("short_title")) or top
+    hook = (
+        as_text(script.get("short_hook"))
+        or as_text(script.get("hook"))
+        or short_title
+        or top
     )
+    if hook and hook[-1] not in ".!?":
+        hook = f"{hook}."
+    context = _clean_short_intro(
+        script.get("short_intro") or f"Three stories in under a minute. First: {top}.",
+        hook,
+        short_title,
+        top,
+    )
+    intro = " ".join(part for part in (hook, context) if part).strip()
     comment_question = script.get("comment_question") or (
         "Which research topic should we cover next?"
         if research
@@ -2007,9 +2051,13 @@ def build_vertical(script):
     vertical = {
         "template": VERTICAL_TEMPLATE,
         "title": script["title"],
-        "short_title": script.get("short_title") or top,
+        "short_title": short_title,
+        "short_hook": hook,
+        "short_intro": context,
+        "short_outro": outro,
         "intro": intro,
-        "hook": script.get("short_hook") or script.get("hook") or top,
+        "intro_context": context,
+        "hook": hook,
         "youtube_title": script.get("short_youtube_title")
         or script.get("youtube_title")
         or "",
