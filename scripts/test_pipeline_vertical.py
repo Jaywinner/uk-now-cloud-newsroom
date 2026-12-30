@@ -169,13 +169,11 @@ class VerticalTemplateLockTests(unittest.TestCase):
         self.assertNotIn("PaperBottomBand", outro)
         self.assertNotIn("VerticalRail", outro)
 
-    def test_vertical_render_uses_native_1080_by_1920(self):
+    def test_vertical_render_uses_1440p_for_youtube(self):
         source = (ROOT / ".github/workflows/daily.yml").read_text()
-        package = (ROOT / "remotion/package.json").read_text()
-        self.assertIn("--video-bitrate=12M", source)
-        self.assertNotIn("--scale=1.5", source)
-        self.assertNotIn("--scale=1.5", package)
-        self.assertIn('"uk-now-vertical.mp4": (1080, 1920)', source)
+        self.assertIn("--scale=1.5", source)
+        self.assertIn("--video-bitrate=24M", source)
+        self.assertIn('"uk-now-vertical.mp4": (1620, 2880)', source)
         self.assertIn('size != "1080x1920"', source)
 
 
