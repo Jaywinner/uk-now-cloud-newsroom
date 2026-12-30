@@ -336,14 +336,14 @@ python scripts/generate_narration.py
   sport stories unless the focus explicitly asks for sport. The fallback uses 10
   headlines plus RSS summaries, keeps a broad UK news mix and compacts them for
   the Short; the Gemini path is the long-form path.
-- The production workflow renders landscape at 1280x720 and vertical at native
-  1080x1920; the vertical uses a 12 Mbps cap and the landscape uses CRF 14, both
-  with the slow x264 preset, 320 kbps audio, quality-100
-  intermediate frames and BT.709 colour metadata. Do not add `--scale` to the
-  vertical render: the old 1620x2880 master was downscaled by YouTube and made
-  text look soft. The bundled Inter variable font is loaded with `delayRender`
-  so text is not rasterised with a fallback face. The `latest` release keeps the
-  current two MP4s; the `archive` release keeps every edition up to 500 assets.
+- The production workflow renders landscape at 1920x1080 with CRF 14 and vertical
+  at 1620x2880 via `--scale=1.5` with a 24 Mbps target, both with the slow x264
+  preset, 320 kbps audio, quality-100 intermediate frames and BT.709 colour
+  metadata. Do not remove `--scale=1.5` from the vertical render: a native
+  1080x1920 source makes YouTube serve only a soft 1080p stream. The bundled
+  Inter variable font is loaded with `delayRender` so text is not rasterised
+  with a fallback face. The `latest` release keeps the current two MP4s; the
+  `archive` release keeps every edition up to 500 assets.
 - Without `GEMINI_API_KEY`, the script can use `fallback_script` in
   `pipeline/run.py`, but narration requires Gemini TTS. The 8-10 minute
   long-form needs Gemini.

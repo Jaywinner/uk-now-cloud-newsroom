@@ -171,8 +171,11 @@ class VerticalTemplateLockTests(unittest.TestCase):
 
     def test_vertical_render_uses_1440p_for_youtube(self):
         source = (ROOT / ".github/workflows/daily.yml").read_text()
+        package = (ROOT / "remotion/package.json").read_text()
         self.assertIn("--scale=1.5", source)
         self.assertIn("--video-bitrate=24M", source)
+        self.assertIn("--scale=1.5", package)
+        self.assertIn("--video-bitrate=24M", package)
         self.assertIn('"uk-now-vertical.mp4": (1620, 2880)', source)
         self.assertIn('size != "1080x1920"', source)
 
