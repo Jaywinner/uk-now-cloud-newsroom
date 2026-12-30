@@ -148,6 +148,7 @@ class VerticalTemplateLockTests(unittest.TestCase):
         ]
         outro = source[source.index("export function PaperVerticalOutro") :]
         self.assertIn("THE 60-SECOND BRIEFING", intro)
+        self.assertIn("short_headline", intro)
         self.assertIn("left: 97", intro)
         self.assertIn("right: 97", intro)
         self.assertNotIn("IN THIS BRIEFING", intro)
@@ -331,6 +332,23 @@ class VerticalScriptTests(unittest.TestCase):
         self.assertTrue(vertical["intro"].startswith(script["short_hook"]))
         self.assertNotIn("First:", vertical["intro"])
         self.assertEqual(vertical["intro_context"], "Three stories in under a minute.")
+
+    def test_short_hook_drops_standalone_reaction_words(self):
+        script = {
+            **self.script,
+            "short_hook": "Britain just picked a fight over the UN's top job. Awkward.",
+        }
+        vertical = build_vertical(normalise_script(script, self.stories))
+        self.assertEqual(
+            vertical["short_hook"],
+            "Britain just picked a fight over the UN's top job.",
+        )
+        self.assertNotIn("Awkward", vertical["intro"])
+
+    def test_short_intro_screen_headline_comes_from_the_first_clip(self):
+        script = normalise_script(self.script, self.stories)
+        vertical = build_vertical(script)
+        self.assertEqual(vertical["short_headline"], vertical["stories"][0]["headline"])
 
     def test_short_hook_does_not_repeat_itself_in_the_context(self):
         script = {

@@ -105,10 +105,13 @@ function introContext(script) {
   const context = String(script?.intro_context || script?.short_intro || "")
     .replace(/\s+/g, " ")
     .trim();
-  const hook = String(
+  const spoken = String(
     script?.short_hook || script?.hook || script?.short_title || "",
   ).trim();
-  if (!context || isEcho(context, hook)) return "";
+  const headline = String(
+    script?.short_headline || script?.short_title || "",
+  ).trim();
+  if (!context || isEcho(context, spoken) || isEcho(context, headline)) return "";
   return context;
 }
 
@@ -340,18 +343,17 @@ export function PaperVerticalIntro({ script }) {
   const { fps } = useVideoConfig();
   const stories = Array.isArray(script.stories) ? script.stories : [];
   const top = stories[0] || {};
-  const hook = String(
-    script.short_hook ||
-      script.hook ||
-      script.short_title ||
+  const headline = String(
+    script.short_headline ||
       top.headline ||
+      script.short_title ||
       script.title ||
       "UK NOW Daily News",
   )
     .replace(/\s+/g, " ")
     .trim();
   const context = introContext(script);
-  const words = hook.split(/\s+/).filter(Boolean);
+  const words = headline.split(/\s+/).filter(Boolean);
   const hookSize = words.length > 18 ? 70 : words.length > 14 ? 80 : words.length > 10 ? 92 : 108;
   const enter = spring({ frame: frame + 1, fps, config: { damping: 22, mass: 0.8 } });
   const rule = spring({ frame: frame + 2, fps, config: { damping: 24, mass: 0.7 } });

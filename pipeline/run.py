@@ -1138,6 +1138,20 @@ def thumbnail_text_for(script, stories=None):
     return " ".join(words[:5])[:42].strip()
 
 
+HOOK_INTERJECTIONS = {
+    "awkward", "ouch", "yikes", "wow", "really", "seriously", "honestly",
+    "yep", "nope", "right", "well", "okay", "fine", "tough", "brutal",
+    "embarrassing", "bizarre", "wild", "mad", "blimey", "crikey", "yikes",
+}
+
+
+def strip_hook_interjections(value):
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", str(value or "").strip()) if part.strip()]
+    while sentences and re.sub(r"[^a-z]", "", sentences[-1].lower()) in HOOK_INTERJECTIONS:
+        sentences.pop()
+    return " ".join(sentences)
+
+
 def hook_for(story):
     headline = (story.get("headline") or story.get("title") or "UK NOW Daily News").strip()
     return headline.rstrip(".!?") + "."
@@ -1750,13 +1764,13 @@ For each story include points (2-3 short factual bullets, max 18 words each) and
 Also create a 50-60 second vertical Short for YouTube Shorts with this structure: 0-2s scroll-stopping hook, 2-7s stakes/context, 7-48s the payoff with 3 concrete details, 48-55s the consequence or unresolved question, 55-60s a specific comment prompt and follow ask. Do not pad: use the extra time for specific facts, not repeated lines. The Short must work without sound through on-screen text.
 short_title: max 55 characters, accurate, specific and curiosity-driven, no clickbait, no emojis.
 hook: one spoken sentence, 6-10 words, for the first 3 seconds of the landscape video. Lead with the most consequential fact or concrete stakes. No greeting.
-short_hook: one spoken sentence, 5-12 words, for the first 2 seconds of the Short. Make it a wry, cheeky or quietly provocative cold open: dry British humour, a sharp contrast or a smirking observation is welcome, but it must stay true to the lead story. No fake claim, no insult, no clickbait. It must work with no prior context and must not repeat the short_title or the first clip headline word-for-word.
+short_hook: one spoken sentence, 6-14 words, for the first 2 seconds of the Short. Rephrase the lead story in a dry, understated British tone; it must work with no prior context and must not copy the short_title, short_headline or first clip headline word-for-word. Do not append a one-word reaction or emotion tag such as "Awkward", "Ouch", "Yikes" or "Wow". No fake claim, no insult, no clickbait.
 short_youtube_title: max 85 characters. Front-load the strongest UK search keyword, person, place or team and the stakes. Use a curiosity gap only if the video pays it off. No emojis, no all-caps, no "you won't believe". Do not repeat "UK NOW".
 youtube_title: max 90 characters for the landscape video. Same rules, but broader.
 thumbnail_text: 2-4 words, max 28 characters, concrete and high-contrast for mobile. Put the most clickable word last. No misleading claim, no emojis.
 short_thumbnail_text: 2-4 words, max 28 characters, made for the 9:16 Short thumbnail. Use a person, place, team or stakes word.
 thumbnail_badge: 1-3 words, max 18 characters, e.g. "TITLE RACE", "RELEGATION", "RECORD", "NHS CRISIS".
-short_intro: 10-18 words (4-6 seconds) of context after the hook. Add the stake, the person or the consequence; do not repeat the short_hook, the short_title or the first clip headline. Do not open with a slow welcome or channel ident. If the hook already carries the fact, use this line to explain why it matters instead of restating it.
+short_intro: 10-18 words (4-6 seconds) of context after the hook. Add the stake, the person or the consequence; do not repeat the short_hook, the short_title or the first clip headline. The voice should explain or advance the on-screen headline, never read it back verbatim. Do not open with a slow welcome or channel ident.
 short_clips: {clip_count} vertical summar{'y' if clip_count == 1 else 'ies'} of 12-15 seconds each (32-38 words). Use the stories with the highest engagement_score in the supplied list, strongest first; do not choose a lower-scoring story when a higher-scoring one fits the Short. Each needs headline, narration, points (1 short factual detail, max 14 words), why_it_matters (max 18 words), source_url, source_name and category. The first clip narration must move the story forward; do not restate the short_hook or read the headline back to the viewer.
 short_outro: 7-11 words (3-4 seconds), ask one specific comment question and include the exact follow line "Follow UK NOW for the daily UK briefings." No false urgency. If possible, loop back to the opening hook.
 outro: 15-25 seconds for the landscape bulletin. Give one concrete reason to subscribe, include the exact line "Subscribe to UK NOW for the daily UK briefing.", and end on the strongest unresolved question or consequence. Do not use a generic sign-off or repeat the subscribe ask.
@@ -1957,6 +1971,8 @@ def _clean_short_intro(value, hook, title, headline):
         sentence = re.sub(r"^first[:\s]+", "", sentence, flags=re.I).strip()
         if not sentence:
             continue
+        if re.sub(r"[^a-z]", "", sentence.lower()) in HOOK_INTERJECTIONS:
+            continue
         if any(_is_echo(sentence, compare) for compare in (hook, title, headline)):
             continue
         if sentence not in kept:
@@ -2028,6 +2044,7 @@ def build_vertical(script):
         or short_title
         or top
     )
+    hook = strip_hook_interjections(hook)
     if hook and hook[-1] not in ".!?":
         hook = f"{hook}."
     context = _clean_short_intro(
@@ -2052,6 +2069,7 @@ def build_vertical(script):
         "template": VERTICAL_TEMPLATE,
         "title": script["title"],
         "short_title": short_title,
+        "short_headline": top,
         "short_hook": hook,
         "short_intro": context,
         "short_outro": outro,
