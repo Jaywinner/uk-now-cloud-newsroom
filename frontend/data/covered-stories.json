@@ -1,5 +1,26 @@
 [
   {
+    "key": "bbc.co.uk/news/articles/c9vgg7l80jjdo",
+    "url": "bbc.co.uk/news/articles/c9vgg7l80jjdo",
+    "headline": "Storm Eric brings snow and strong wind warnings for parts of UK",
+    "run_id": "53127026040",
+    "created_at": "2027-01-01T10:53:07+00:00"
+  },
+  {
+    "key": "express.co.uk/sport/horseracing/2278343/storm-eric-itv-cheltenham-racing-cancelled",
+    "url": "express.co.uk/sport/horseracing/2278343/storm-eric-itv-cheltenham-racing-cancelled",
+    "headline": "ITV make announcement as Cheltenham races cancelled after Storm Eric hammers UK",
+    "run_id": "53127026040",
+    "created_at": "2027-01-01T10:53:07+00:00"
+  },
+  {
+    "key": "independent.co.uk/news/uk/home-news/storm-eric-uk-weather-map-snow-warning-met-office-b3111001.html",
+    "url": "independent.co.uk/news/uk/home-news/storm-eric-uk-weather-map-snow-warning-met-office-b3111001.html",
+    "headline": "Storm Eric mapped: Where snow and 80mph winds are likely to hit UK on New Year’s Day",
+    "run_id": "53127026040",
+    "created_at": "2027-01-01T10:53:07+00:00"
+  },
+  {
     "key": "bbc.co.uk/sport/football/articles/c65yygw78387o",
     "url": "bbc.co.uk/sport/football/articles/c65yygw78387o",
     "headline": "Arsenal set to rival Chelsea for Alex Scott transfer",

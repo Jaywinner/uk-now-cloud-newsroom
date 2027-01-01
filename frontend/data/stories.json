@@ -1,67 +1,99 @@
 [
   {
-    "id": "ba7cf52c5a7ee8e1fa28fdc8",
-    "title": "Child killer Mary Bell has died",
+    "id": "19b5a6ab3344eea7aadf95c6",
+    "title": "Storm Eric brings snow and strong wind warnings for parts of UK",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c5wyy0elmz9yo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 21:54:34 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "a7300c891dedfe89bbdce795",
-    "title": "Arsenal to rival Chelsea for Scott - Friday's gossip",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/c65yygw78387o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 20:39:11 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "da0fc77c4e518ff175acb768",
-    "title": "Murder investigation launched after triple stabbing in Slough",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/murder-investigation-launched-after-triple-stabbing-in-slough-13629016",
-    "published_at": "Fri, 01 Jan 2027 05:34:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "b0c010e981ad50eeed5bb7c2",
-    "title": "As New Year honours are awarded, the celebrities who have rejected gongs – and why",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/new-year-honours-celebrities-rejected-b3110735.html",
-    "published_at": "Thu, 31 Dec 2026 18:55:07 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "fac91f5aa81c7d9d41b2a86d",
-    "title": "Mary Bell, who killed two young boys when she was aged 10, dies",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/child-killer-mary-bell-dies-13628851",
-    "published_at": "Thu, 31 Dec 2026 09:44:00 +0000",
-    "category": "UK News"
-  },
-  {
-    "id": "5c56454dd20fdbb4d36b2c55",
-    "title": "Vegetables are now half as nutritious than 60 years ago. Experts have worked out why",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/vegetables-carrots-nutrition-soil-quality-b3110939.html",
-    "published_at": "Fri, 01 Jan 2027 05:54:23 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "a1cd1a8ea702fd82360a7a33",
-    "title": "Energy price cap jumps 26% - and may not fall for some time yet",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/energy-price-cap-jumps-26-and-may-not-fall-for-some-time-yet-13628978",
-    "published_at": "Fri, 01 Jan 2027 02:30:00 +0000",
+    "url": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 10:15:18 GMT",
     "category": "Weather"
   },
   {
-    "id": "19211e4554a6ba1d2b645723",
-    "title": "SNP minister proposed Celtic and Rangers",
-    "source": "The National",
-    "url": "https://www.thenational.scot/news/26856421.snp-minister-proposed-celtic-rangers-all-star-team/",
-    "published_at": "2027-01-01T05:00:00Z",
+    "id": "10cef8b233bc9fcc95166e89",
+    "title": "ITV make announcement as Cheltenham races cancelled after Storm Eric hammers UK",
+    "source": "Express.co.uk",
+    "url": "https://www.express.co.uk/sport/horseracing/2278343/Storm-Eric-ITV-Cheltenham-racing-cancelled",
+    "published_at": "2027-01-01T10:28:00+00:00",
+    "category": "Weather"
+  },
+  {
+    "id": "35c90e5e137d76a8e68a5e27",
+    "title": "Storm Eric mapped: Where snow and 80mph winds are likely to hit UK on New Year’s Day",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/storm-eric-uk-weather-map-snow-warning-met-office-b3111001.html",
+    "published_at": "Fri, 01 Jan 2027 10:23:53 GMT",
+    "category": "Weather"
+  },
+  {
+    "id": "10f42fdb200d556be31e1ed1",
+    "title": "Storm Eric to bring heavy rain and snow on New Year’s Day amid weather warnings",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/weather-forecast-uk-met-office-storm-eric-b3110975.html",
+    "published_at": "Fri, 01 Jan 2027 08:58:00 GMT",
+    "category": "Weather"
+  },
+  {
+    "id": "b7a58d86aee2b2f79116fb95",
+    "title": "Liverpool hopes of Lamine Camara deal hit as Monaco confirm transfer latest",
+    "source": "The Standard",
+    "url": "https://www.standard.co.uk/sport/football/liverpool-fc-lamine-camara-transfer-latest-b1310831.html",
+    "published_at": "2027-01-01T09:08:50.000Z",
+    "category": "Sport"
+  },
+  {
+    "id": "03972ce32940c75e96e4b5d3",
+    "title": "Labour approves ‘historic’ 18% pay deal for GWR train drivers",
+    "source": "thetimes.com",
+    "url": "https://www.thetimes.com/uk/transport/article/gwr-aslef-pay-deal-railways-train-wq60jd2pk",
+    "published_at": "2027-01-01T09:54:08+00:00",
     "category": "Politics"
+  },
+  {
+    "id": "fa10530a2487fcda516852e0",
+    "title": "US war in Iran to blame for falling visitor numbers to Stonehenge, says English Heritage",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/stonehenge-visitor-numbers-english-heritage-b3106430.html",
+    "published_at": "Fri, 01 Jan 2027 09:20:25 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "534b5fd381b71bd305758186",
+    "title": "Landmark tobacco law now in force which bans smoking for entire generation",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/tobacco-law-smoking-ban-uk-age-cigarettes-vapes-b3110978.html",
+    "published_at": "Fri, 01 Jan 2027 09:05:42 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "ebeeb29385b154b70671da39",
+    "title": "The adventure of an unlikely GB team before the padel boom",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/tennis/articles/cm4ggd1pexdno?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 07:38:37 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "7fabe2e319d9a6f8dc7dd1f7",
+    "title": "Alarming survey shows huge number of British drivers don’t use speedometers",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/driving-uk-speeding-speedometer-aa-b3110698.html",
+    "published_at": "Fri, 01 Jan 2027 07:03:20 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "595db5dbd2741fedeaf7ef63",
+    "title": "Wildcats found thriving in English countryside for first time in a century",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/wildcats-uk-english-countryside-somerset-b3110944.html",
+    "published_at": "Fri, 01 Jan 2027 06:49:01 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "cf38c42d9f596266044a9ca6",
+    "title": "Energy bills rise for millions as price cap jumps by 26%",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 09:24:42 GMT",
+    "category": "Weather"
   },
   {
     "id": "fedd4327cfcba0e04614c8cb",
@@ -72,51 +104,107 @@
     "category": "Sport"
   },
   {
-    "id": "51294224b75a669a94cdc4a8",
-    "title": "UK mobile and landline calls will now be free in BT phone boxes",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/uk-mobile-and-landline-calls-will-now-be-free-in-bt-phone-boxes-13629012",
-    "published_at": "Fri, 01 Jan 2027 04:34:00 +0000",
+    "id": "a383aae7e6b31d22c4abf875",
+    "title": "Support to give millions breathing space comes into force",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/support-to-give-millions-breathing-space-comes-into-force",
+    "published_at": "2027-01-01T10:22:54+00:00",
     "category": "UK News"
   },
   {
-    "id": "8cd6d113dcad1645a277e68b",
-    "title": "Obese toddlers getting hospital care at highest level in a decade",
+    "id": "07413bf23268fee0afec01e4",
+    "title": "Premium Bonds prize checker: When is January’s NS&I draw and have I won?",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/premium-bonds-checker-ns-and-i-january-2027-b3110996.html",
+    "published_at": "Fri, 01 Jan 2027 10:23:15 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "40bcf53f5297efb4557d3f25",
+    "title": "Woman has to wear stoma bag after developing E. coli following Egypt holiday",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmzxv22ky815o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 07:05:31 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "59ef3e01ef95ac00edbc3dfb",
+    "title": "England face Ireland, France and Italy in World Cup warm-ups",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cmdxxkl1kkwlo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 10:00:07 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "06c7c2390e04ccf65b310ce2",
+    "title": "English hospitals treated more than 1,000 toddlers for obesity in 2026",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/child-obesity-england-nhs-hospitals-toddlers-uk-b3110986.html",
+    "published_at": "Fri, 01 Jan 2027 09:50:22 GMT",
+    "category": "Health"
+  },
+  {
+    "id": "17f6b6e08b733e259e43cb1e",
+    "title": "Two arrested after man dies in Slough triple stabbing",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cm4gg7g9n3v7o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 06:39:10 GMT",
+    "category": "Health"
+  },
+  {
+    "id": "4bc3c4348d3c4d24bfb1511a",
+    "title": "Sutton's predictions v singer-songwriter & Spurs fan Nippa",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cmx22eqvyr2do?at_medium=RSS&at_campaign=rss",
+    "published_at": "Thu, 31 Dec 2026 15:32:45 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "f76debbd6d3153bcfd0e275b",
+    "title": "A lost industry and passion knitted together on an island",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cw7vv5q3qg9lo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 06:08:51 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "2d6de65cf6f1f3ebca557f73",
+    "title": "Popular Martin Lewis-backed 1p savings challenge returns with 2027 rule change",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/monzo-saving-challenge-2027-martin-lewis-b3110973.html",
+    "published_at": "Fri, 01 Jan 2027 08:53:46 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "9d1e9da4fdcd995167cc1688",
+    "title": "Which striker is top priority? FPL gameweek 19 dilemmas",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cknvv58z779mo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 08:50:27 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "9eb4d0e8a87b6764c7cf9732",
+    "title": "New Year revellers see in 2027 with fireworks, drinking and parties across UK",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/new-year-london-fireworks-2027-b3110945.html",
+    "published_at": "Fri, 01 Jan 2027 07:03:58 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "3630826029549adadf05e6ad",
+    "title": "Obese toddlers getting hospital care at highest level this decade",
     "source": "Sky News",
-    "url": "https://news.sky.com/story/obese-toddlers-getting-hospital-care-at-highest-level-in-a-decade-13629011",
+    "url": "https://news.sky.com/story/obese-toddlers-getting-hospital-care-at-highest-level-this-decade-13629011",
     "published_at": "Fri, 01 Jan 2027 03:42:00 +0000",
     "category": "Health"
   },
   {
-    "id": "4af73b3430f86cb586c4ce7e",
-    "title": "Historic day in fight against harms of smoking",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking",
-    "published_at": "2027-01-01T00:01:08+00:00",
-    "category": "UK News"
-  },
-  {
-    "id": "7fabe2e319d9a6f8dc7dd1f7",
-    "title": "Alarming survey shows huge number of British drivers don’t use speedometers",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/driving-uk-speeding-speedometer-aa-b3110698.html",
-    "published_at": "Fri, 01 Jan 2027 00:01:32 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "8fc3ee4d02b7a29a210a1a1f",
-    "title": "Morrisons set to close 36 stores across UK in 2027— Full list of locations",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/morrisons-uk-january-store-closures-list-locations-b3110938.html",
-    "published_at": "Fri, 01 Jan 2027 05:52:14 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "597b047417b386c0ee55a54b",
-    "title": "All the pension rule changes coming in 2027",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/pension-changes-2027-credit-inheritance-tax-b3110937.html",
-    "published_at": "Fri, 01 Jan 2027 05:50:10 GMT",
+    "id": "c62fbc4db6b463c4d186a072",
+    "title": "Poker player, pilot and part-time wrestler among new Traitors contestants",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cxlyyqglyr4jo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 02:07:11 GMT",
     "category": "UK News"
   },
   {
@@ -128,20 +216,20 @@
     "category": "UK News"
   },
   {
-    "id": "645497a1e0a6e055d92b4e9a",
-    "title": "Storm Eric mapped: Where snow and 80mph winds are likely to hit UK on New Year’s Day",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/uk-weather-storm-eric-map-snow-warning-met-office-b3110495.html",
-    "published_at": "Thu, 31 Dec 2026 22:39:09 GMT",
-    "category": "Weather"
+    "id": "7ca42fbd709a47e4ea574ee6",
+    "title": "'Not acceptable' - Carra critical of Liverpool despite comeback at Villa",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/football/news/12040/13628842/liverpool-come-from-behind-to-win-at-aston-villa-but-jamie-carragher-still-concerned-about-andoni-iraolas-side",
+    "published_at": "Thu, 31 Dec 2026 09:10:00 GMT",
+    "category": "Sport"
   },
   {
-    "id": "c0586ab29d3dc93366a9c738",
-    "title": "Landmark tobacco law now in force which bans smoking for entire generation",
+    "id": "5cc047c14ceffbd3e1f48696",
+    "title": "New 2027 rates for Universal Credit, state pension and PIP shared by DWP",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/smoking-ban-uk-age-cigarettes-b3110715.html",
-    "published_at": "Thu, 31 Dec 2026 22:30:37 GMT",
-    "category": "UK News"
+    "url": "https://www.independent.co.uk/news/uk/home-news/dwp-payments-benefits-pensions-pip-universal-credit-2027-b3110992.html",
+    "published_at": "Fri, 01 Jan 2027 09:59:12 GMT",
+    "category": "Economy"
   },
   {
     "id": "7c8b238591528d958cd84954",
@@ -152,44 +240,12 @@
     "category": "UK News"
   },
   {
-    "id": "7ca42fbd709a47e4ea574ee6",
-    "title": "'Not acceptable' - Carra critical of Liverpool despite comeback at Villa",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/news/12040/13628842/liverpool-come-from-behind-to-win-at-aston-villa-but-jamie-carragher-still-concerned-about-andoni-iraolas-side",
-    "published_at": "Thu, 31 Dec 2026 09:10:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "cf38c42d9f596266044a9ca6",
-    "title": "Energy bills rise for millions as new price cap kicks in",
+    "id": "09cd5a3f829a0eda92c98c40",
+    "title": "Watch: Fireworks, drones and bell tolling at new year celebrations across the world",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 01 Jan 2027 00:03:35 GMT",
+    "url": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Thu, 31 Dec 2026 22:01:34 GMT",
     "category": "UK News"
-  },
-  {
-    "id": "288d95cbb431dabc5d739410",
-    "title": "New Year revellers see in 2027 with fireworks, drinking and parties across UK",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/new-year-2027-uk-london-edinburgh-b3110858.html",
-    "published_at": "Fri, 01 Jan 2027 01:52:56 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "0ff3ace08571b0503e5f2202",
-    "title": "Worker who endured ‘humiliating’ toilet break rule awarded £10,000",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/worker-toilet-break-rule-southampton-court-b3110782.html",
-    "published_at": "Thu, 31 Dec 2026 19:17:40 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "cf63601c713ca9a2b6b246d3",
-    "title": "Burnham vows to continue cost of living support in New Year’s message as Britons face soaring energy bills",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/politics/burnham-badenoch-farage-new-year-b3110727.html",
-    "published_at": "Fri, 01 Jan 2027 00:14:06 GMT",
-    "category": "Politics"
   },
   {
     "id": "64414786a26a42fff15afcc0",
@@ -216,44 +272,12 @@
     "category": "UK News"
   },
   {
-    "id": "0070e096092ee3b0253b8671",
-    "title": "Longest winning streak for FTSE 100 since 1989 - but can it last?",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/longest-winning-streak-for-ftse-100-since-1989-but-can-it-last-13628935",
-    "published_at": "Thu, 31 Dec 2026 14:17:00 +0000",
-    "category": "UK News"
-  },
-  {
     "id": "f7c5202098dcadfdabcca5a0",
     "title": "Stokes urges England to react after 'disastrous' South Africa collapse",
     "source": "Sky Sports",
     "url": "https://www.skysports.com/cricket/news/12040/13628917/ben-stokes-urges-england-to-bounce-back-after-disastrous-south-africa-collapse-and-reflects-on-lack-of-accountability-in-own-captaincy",
     "published_at": "Thu, 31 Dec 2026 17:00:00 GMT",
     "category": "Sport"
-  },
-  {
-    "id": "0dfd391c5b63c5d85d577741",
-    "title": "Peppercorn grinder sold at TK Maxx recalled over ‘toxic seed’ fears",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/peppercorn-grinder-recall-tk-maxx-homesense-b3110861.html",
-    "published_at": "Thu, 31 Dec 2026 22:01:53 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "1144d6a05aed9b2d1f523147",
-    "title": "Teen dead and eight hurt after car crashes with bus",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cw4gg93z1dvmo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 18:24:35 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "e584c10e0f7f933390f6fc98",
-    "title": "Lifelong smoking ban for under-18s starts in UK",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Fri, 01 Jan 2027 00:03:29 GMT",
-    "category": "Politics"
   },
   {
     "id": "f1b8834deff2296bf8b35890",
@@ -264,68 +288,44 @@
     "category": "Technology"
   },
   {
-    "id": "381644c4819dbadb654cd133",
-    "title": "Everton to open talks with Espanyol striker Fernandez",
+    "id": "0bc7296ec2da5494a9f7020f",
+    "title": "The surprise contenders in Europe's top leagues",
     "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/ckm225d7mn31o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 20:03:49 GMT",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cw200zp08yl3o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 09:50:10 GMT",
     "category": "Sport"
   },
   {
-    "id": "a3023d75828d083c9e798ff1",
-    "title": "UK woman trafficked to Epstein ranch, New Mexico investigation alleges",
+    "id": "e584c10e0f7f933390f6fc98",
+    "title": "Lifelong smoking ban for under-18s starts in UK",
     "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c39ww88kpjpro?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 10:11:44 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 00:03:29 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "e4ee914a10f7c5559fa29770",
+    "title": "UK households face energy bill pain as 26% price cap hike comes into effect",
+    "source": "The Independent",
+    "url": "https://www.independent.co.uk/news/uk/home-news/ofgem-energy-price-cap-increase-uk-january-b3110957.html",
+    "published_at": "Fri, 01 Jan 2027 08:20:49 GMT",
+    "category": "Politics"
+  },
+  {
+    "id": "bee508d6d32822a4b8265c78",
+    "title": "Murder arrest after man stabbed to death - as victim named",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/murder-investigation-after-man-stabbed-to-death-in-london-13628604",
+    "published_at": "Wed, 30 Dec 2026 10:20:00 +0000",
     "category": "UK News"
   },
   {
-    "id": "aa54e5e413ac0164c9d32937",
-    "title": "Warning households face £1,100 increase in cost of living in 2027 as energy bills jump",
+    "id": "4c762cef5ce921aaf1abc359",
+    "title": "New ‘stealth tax’ set to add 20p to every soft drink in 2027",
     "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/energy-price-cap-rise-2027-b3110857.html",
-    "published_at": "Fri, 01 Jan 2027 01:08:26 GMT",
+    "url": "https://www.independent.co.uk/news/uk/home-news/deposit-return-scheme-2027-stealth-tax-drinks-b3110940.html",
+    "published_at": "Fri, 01 Jan 2027 06:00:32 GMT",
     "category": "Economy"
-  },
-  {
-    "id": "130dd7893b6878985485de3c",
-    "title": "Family pay tribute to 'fearless' mother found dead in Dulwich home",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cqvggpd251g3o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 15:45:42 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "7f1e08b8c22d0446431b50c4",
-    "title": "Google Maps waterfall joke got 'a bit out of hand'",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/c3j44n4r9v7jo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 15:08:20 GMT",
-    "category": "Technology"
-  },
-  {
-    "id": "1ffc6d8102b59fadd685d0f0",
-    "title": "The UK regions that could ‘outperform’ as experts issue verdicts on 2027 housing market expectations",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/housing-market-expectations-uk-2027-b3110769.html",
-    "published_at": "Fri, 01 Jan 2027 00:01:24 GMT",
-    "category": "Economy"
-  },
-  {
-    "id": "b868849fc7f768e45a2b84f3",
-    "title": "Teenager dies after car crashes into bus",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/teenager-death-dudley-car-bus-crash-b3110584.html",
-    "published_at": "Thu, 31 Dec 2026 18:00:43 GMT",
-    "category": "UK News"
-  },
-  {
-    "id": "2223ae801a28d5081027f735",
-    "title": "Everton aiming to have new owners by summer 2027",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/c6pwwzjvd2ddo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 17:01:59 GMT",
-    "category": "Sport"
   },
   {
     "id": "da24fb633bd31ff4b4fb5349",
@@ -344,22 +344,6 @@
     "category": "Sport"
   },
   {
-    "id": "4bc3c4348d3c4d24bfb1511a",
-    "title": "Sutton's predictions v singer-songwriter & Spurs fan Nippa",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cmx22eqvyr2do?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 15:32:45 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "0ea77d47264d4f2a20e14d54",
-    "title": "England's record-breaking coastal path facing rerouting in battle with sea",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cmkggw51egl3o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 00:10:50 GMT",
-    "category": "UK News"
-  },
-  {
     "id": "7c48927ca439b8ba86cb52b8",
     "title": "How to submit applications and complaints to the CAC",
     "source": "GOV.UK",
@@ -368,12 +352,20 @@
     "category": "UK News"
   },
   {
-    "id": "441f12229519721d20070d68",
-    "title": "Why wide-open draw will create surprise World Championship finalist",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/darts/news/12040/13628631/world-darts-championship-gary-anderson-ross-smith-alan-soutar-and-ryan-joyce-vying-for-place-in-the-final",
-    "published_at": "Thu, 31 Dec 2026 08:10:00 GMT",
-    "category": "Sport"
+    "id": "d34f1ba8a77fbbd31aa360c9",
+    "title": "Quarterly economic commentary: July to September 2026",
+    "source": "ONS",
+    "url": "https://www.ons.gov.uk/releases/quarterlyeconomiccommentaryjulytoseptember2026",
+    "published_at": "Tue, 22 Dec 2026 09:30:00 +0000",
+    "category": "Politics"
+  },
+  {
+    "id": "f641bfcefba14cd60640d05a",
+    "title": "Yellow warning of snow affecting South West England",
+    "source": "Met Office",
+    "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2027-01-01&id=8f832427-d54c-4678-ac42-d46468e98122&referrer=rss",
+    "published_at": "",
+    "category": "Weather"
   },
   {
     "id": "800f711a82dab0877ef8e0d1",
@@ -384,35 +376,51 @@
     "category": "Sport"
   },
   {
+    "id": "4933d6bb6b8d76801e055797",
+    "title": "Watch: Beaches covered by thousands of seals in pupping season",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/videos/cr1559ddwk52o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Sat, 26 Dec 2026 13:59:17 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "fcab4ff3e34d837bf46232e9",
+    "title": "Watch: Thousands gather on beaches for festive swims",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/videos/cmz77qnp82rdo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Sat, 26 Dec 2026 14:02:08 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "3e5297bdaef03f32269c2716",
+    "title": "Watch: The King's Christmas message in full",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/videos/cmjrr240nz4wo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 25 Dec 2026 15:10:04 GMT",
+    "category": "UK News"
+  },
+  {
+    "id": "e8e2ce98303161d977efa087",
+    "title": "Lawyer allegedly murdered by her son 'helped countless women flee the violence of men'",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/family-of-tennis-club-chair-found-dead-in-her-home-say-she-helped-countless-women-flee-the-violence-of-men-13628574",
+    "published_at": "Wed, 30 Dec 2026 06:37:00 +0000",
+    "category": "UK News"
+  },
+  {
+    "id": "1f2e6846f228cc76a5dda288",
+    "title": "Epstein 'trafficked woman from Britain to New Mexico ranch', new report claims",
+    "source": "Sky News",
+    "url": "https://news.sky.com/story/epstein-trafficked-woman-from-britain-to-new-mexico-ranch-new-report-claims-13628863",
+    "published_at": "Thu, 31 Dec 2026 10:11:00 +0000",
+    "category": "UK News"
+  },
+  {
     "id": "8b1cd77e87bb8390dffb2172",
     "title": "2026 wraps with the lowest small boat arrivals in 6 years",
     "source": "GOV.UK",
     "url": "https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years",
     "published_at": "2026-12-31T13:33:16+00:00",
-    "category": "UK News"
-  },
-  {
-    "id": "a6a0c76b148e1e2c65e9729c",
-    "title": "Championship transfer window - your club-by-club guide",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cwr77rxdmkd0o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 12:49:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "91861a93d36700b0ea7aab8f",
-    "title": "Tribe could have lost some sight in right eye without Christmas operation",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/cricket/articles/cjzxx150rrpwo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 06:23:35 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "b2b321e149bd31de83c3c514",
-    "title": "Household energy bills forecast to fall in spring - but by just 1%",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cr1eegddg6ewo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 09:21:59 GMT",
     "category": "UK News"
   },
   {
@@ -424,30 +432,6 @@
     "category": "Health"
   },
   {
-    "id": "4c5d48bfffe4c3d2588a92c3",
-    "title": "Revealed: Britain’s housing shame as councils fail to use powers to seize empty properties",
-    "source": "The Independent",
-    "url": "https://www.independent.co.uk/news/uk/home-news/empty-homes-angela-rayner-labour-b3102565.html",
-    "published_at": "Thu, 31 Dec 2026 18:06:31 GMT",
-    "category": "Economy"
-  },
-  {
-    "id": "0fb416be1d199b2b5ec8dcb3",
-    "title": "Douglas Alexander: 2027 Will Deliver for Scotland",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/douglas-alexander-2027-will-deliver-for-scotland",
-    "published_at": "2026-12-31T00:01:04+00:00",
-    "category": "Local"
-  },
-  {
-    "id": "f641bfcefba14cd60640d05a",
-    "title": "Yellow warning of snow affecting South West England",
-    "source": "Met Office",
-    "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2027-01-01&id=8f832427-d54c-4678-ac42-d46468e98122&referrer=rss",
-    "published_at": "",
-    "category": "Weather"
-  },
-  {
     "id": "7c8403bcce02f91f8d436837",
     "title": "Professor Francis Livens honoured with CBE by His Majesty the King",
     "source": "GOV.UK",
@@ -456,43 +440,11 @@
     "category": "UK News"
   },
   {
-    "id": "f41592f691d3989ec705b929",
-    "title": "Maguire penalty award at Arsenal was incorrect - panel",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cjlyyzd6nl5lo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 10:02:13 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "262f74e7bd8c57d22c0419a6",
-    "title": "Woman caught smuggling £400,000 worth of cannabis from Thailand to UK",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cm4gg75y3nw9o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 18:56:13 GMT",
-    "category": "Local"
-  },
-  {
-    "id": "6a64979f3081267e4b6d7f45",
-    "title": "Rangers vs Celtic: Manager thoughts, RefCam, key stats, score predictor & more!",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/football/news/12040/13627098/rangers-vs-celtic-predict-the-score-as-old-firm-meet-in-scottish-premiership-for-the-first-time-in-2027",
-    "published_at": "Thu, 31 Dec 2026 15:30:00 GMT",
-    "category": "Sport"
-  },
-  {
     "id": "249a41522eba5ea9b70f5e64",
     "title": "Marine Management Organisation Chief Executive awarded MBE in King's New Year Honours",
     "source": "GOV.UK",
     "url": "https://www.gov.uk/government/news/marine-management-organisation-chief-executive-awarded-mbe-in-kings-new-year-honours",
     "published_at": "2026-12-31T09:26:26+00:00",
-    "category": "UK News"
-  },
-  {
-    "id": "e8e2ce98303161d977efa087",
-    "title": "Lawyer allegedly murdered by her son 'helped countless women flee the violence of men'",
-    "source": "Sky News",
-    "url": "https://news.sky.com/story/family-of-tennis-club-chair-found-dead-in-her-home-say-she-helped-countless-women-flee-the-violence-of-men-13628574",
-    "published_at": "Wed, 30 Dec 2026 06:37:00 +0000",
     "category": "UK News"
   },
   {
@@ -510,14 +462,6 @@
     "url": "https://www.gov.uk/government/news/mhra-colleague-recognised-in-2027-new-year-honours-for-services-to-public-health",
     "published_at": "2026-12-30T22:40:37+00:00",
     "category": "Health"
-  },
-  {
-    "id": "47005b00e91717a941343167",
-    "title": "Dstl scientists recognised in King's New Year Honours 2026",
-    "source": "GOV.UK",
-    "url": "https://www.gov.uk/government/news/dstl-scientists-recognised-in-kings-new-year-honours-2026",
-    "published_at": "2026-12-30T22:30:01+00:00",
-    "category": "UK News"
   },
   {
     "id": "f107b68996e50f3d2d8543d0",
@@ -568,44 +512,92 @@
     "category": "UK News"
   },
   {
+    "id": "197c1ea54ce17e5e258beab1",
+    "title": "The rising cost of running a marathon",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/athletics/articles/cm9q832ewq2qo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 08:45:41 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "a199537735c2d16f8a795123",
+    "title": "Who am I? Plus today's other quizzes",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cxj00292zr82o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 07:24:19 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "b65d31caaea4fb6534c2c7ec",
+    "title": "Bengals clinch AFC North title as Chase dominates the Ravens",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/nfl/news/12040/13629032/nfl-cincinnati-bengals-win-afc-north-as-jamarr-chase-and-joe-burrow-star-in-overtime-win-over-baltimore-ravens",
+    "published_at": "Fri, 01 Jan 2027 07:12:00 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "0fb416be1d199b2b5ec8dcb3",
+    "title": "Douglas Alexander: 2027 Will Deliver for Scotland",
+    "source": "GOV.UK",
+    "url": "https://www.gov.uk/government/news/douglas-alexander-2027-will-deliver-for-scotland",
+    "published_at": "2026-12-31T00:01:04+00:00",
+    "category": "Local"
+  },
+  {
+    "id": "740f17e95721b21ee8f8d9f0",
+    "title": "Is this really a 'weak ATP era'?",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/tennis/articles/c6rmym3djmvpo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 09:41:17 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "4694a91adbd7f11b5777f22d",
+    "title": "Bengals beat Ravens in overtime to make play-offs",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/american-football/articles/cqwyynl9z030o?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 09:36:22 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "3612cd51143c7ef7d187abd7",
+    "title": "Davis joins Warriors as Green moves to Wizards in blockbuster deal",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/basketball/articles/cwz00d4850kmo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 09:32:49 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "77fcc740d611bb2ea6fe6b0d",
+    "title": "Will 2027 finally see a new name on the Rugby World Cup?",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cmdeen25j8wno?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 08:54:41 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "10ec4548690a35798960836b",
+    "title": "BBC Thrive - your new home for fitness, nutrition and wellbeing content",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/articles/cmd77vznd8eeo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Fri, 01 Jan 2027 08:00:33 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "4c13932cc41f1a0cad4e64b4",
+    "title": "When are F1 teams launching 2027 cars and liveries?",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/f1/news/12040/13625328/f1-2027-car-and-livery-launch-dates-and-schedule-for-new-formula-1-season-including-f1-the-show-in-milan",
+    "published_at": "Fri, 01 Jan 2027 07:00:00 GMT",
+    "category": "Sport"
+  },
+  {
     "id": "d95f00b9b954d738e7624798",
     "title": "Edition 10: Making Tax Digital for Income Tax — software developer newsletter",
     "source": "GOV.UK",
     "url": "https://www.gov.uk/government/publications/edition-10-making-tax-digital-for-income-tax-software-developer-newsletter",
     "published_at": "2026-12-31T09:35:19+00:00",
     "category": "Economy"
-  },
-  {
-    "id": "34598c05a5d6ba8d7ca0f30d",
-    "title": "'Ronnie O'Sullivan of racing' Loughnane caps record year with five-timer",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/horse-racing/articles/c52eewygdg4wo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 21:02:04 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "fe52c80d4807b318547f418a",
-    "title": "Black football pioneer Stacey dies aged 82",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/c9144x2p6jllo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 19:48:17 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "d1a5167d4d5913d6037b87cc",
-    "title": "The men's footballers who could be on the move in January",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/football/articles/cmrllk63201no?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 19:07:30 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "337da8737d9ded5e694f2cb9",
-    "title": "Confusion at Ibrox! Dundee goalkeeper dismissed after drop-ball incident!",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/watch/video/13628796/rangers-vs-dundee-confusion-at-ibrox-dundee-goalkeeper-owen-goodman-dismissed-after-drop-ball-incident",
-    "published_at": "Thu, 31 Dec 2026 00:00:00 GMT",
-    "category": "Sport"
   },
   {
     "id": "980e0cd5bb02620d5d574ae2",
@@ -616,43 +608,19 @@
     "category": "Local"
   },
   {
-    "id": "d34f1ba8a77fbbd31aa360c9",
-    "title": "Quarterly economic commentary: July to September 2026",
-    "source": "ONS",
-    "url": "https://www.ons.gov.uk/releases/quarterlyeconomiccommentaryjulytoseptember2026",
-    "published_at": "Tue, 22 Dec 2026 09:30:00 +0000",
-    "category": "Politics"
-  },
-  {
-    "id": "408d520b03518a4270f31e1a",
-    "title": "Wallace & Gromit's Nick Park, Strictly's Shirley Ballas and F1 star Lando Norris lead New Year Honours list",
-    "source": "BBC News",
-    "url": "https://www.bbc.co.uk/news/articles/cqx22g7npx1go?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 18:12:13 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "64bc0b9caeaa693fbd31f3d8",
-    "title": "Who makes our pundits' Lions women XV?",
+    "id": "d1a5167d4d5913d6037b87cc",
+    "title": "The men's footballers who could be on the move in January",
     "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cwrkknyz7ypxo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 11:55:47 GMT",
+    "url": "https://www.bbc.co.uk/sport/football/articles/cmrllk63201no?at_medium=RSS&at_campaign=rss",
+    "published_at": "Thu, 31 Dec 2026 19:07:30 GMT",
     "category": "Sport"
   },
   {
-    "id": "46e0a6e0ccfafc7e4c263079",
-    "title": "Incredible Loughnane signs off 2026 with five-timer to bring final tally to 312",
+    "id": "6a64979f3081267e4b6d7f45",
+    "title": "Rangers vs Celtic: Manager thoughts, RefCam, key stats, score predictor & more!",
     "source": "Sky Sports",
-    "url": "https://www.skysports.com/racing/news/12040/13628954/billy-loughnane-incredible-champion-jockey-signs-off-record-breaking-2026-with-five-timer-at-lingfield-park",
-    "published_at": "Thu, 31 Dec 2026 16:30:00 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "a0c07a20d1328cf82d1c9955",
-    "title": "'Beautiful!' - Stokes hits his first half-century in Big Bash",
-    "source": "Sky Sports",
-    "url": "https://www.skysports.com/watch/video/13628864/cricket-ben-stokes-hit-his-first-half-century-in-the-big-bash-league",
-    "published_at": "Thu, 31 Dec 2026 10:13:00 GMT",
+    "url": "https://www.skysports.com/football/news/12040/13627098/rangers-vs-celtic-predict-the-score-as-old-firm-meet-in-scottish-premiership-for-the-first-time-in-2027",
+    "published_at": "Thu, 31 Dec 2026 15:30:00 GMT",
     "category": "Sport"
   },
   {
@@ -664,6 +632,22 @@
     "category": "Sport"
   },
   {
+    "id": "a0c07a20d1328cf82d1c9955",
+    "title": "'Beautiful!' - Stokes hits his first half-century in Big Bash",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/watch/video/13628864/cricket-ben-stokes-hit-his-first-half-century-in-the-big-bash-league",
+    "published_at": "Thu, 31 Dec 2026 10:13:00 GMT",
+    "category": "Sport"
+  },
+  {
+    "id": "46e0a6e0ccfafc7e4c263079",
+    "title": "Incredible Loughnane signs off 2026 with five-timer to bring final tally to 312",
+    "source": "Sky Sports",
+    "url": "https://www.skysports.com/racing/news/12040/13628954/billy-loughnane-incredible-champion-jockey-signs-off-record-breaking-2026-with-five-timer-at-lingfield-park",
+    "published_at": "Thu, 31 Dec 2026 16:30:00 GMT",
+    "category": "Sport"
+  },
+  {
     "id": "c19e9218d1f26761d88a5302",
     "title": "Dev's Digest: Team of the Season race heats up",
     "source": "Sky Sports",
@@ -672,24 +656,16 @@
     "category": "Sport"
   },
   {
-    "id": "e3a171d4ba9ee00cc5a0cd99",
-    "title": "Dropped spinner Lyon in Australia plans for India",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/cricket/articles/c370059vk9r2o?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 10:29:16 GMT",
-    "category": "Sport"
-  },
-  {
-    "id": "d2551fea9bf1e5f06cde5f0b",
-    "title": "Can you beat BBC Sport's bumper sports quiz of 2026?",
-    "source": "BBC Sport",
-    "url": "https://www.bbc.co.uk/sport/articles/c6jee25lejkwo?at_medium=RSS&at_campaign=rss",
-    "published_at": "Thu, 31 Dec 2026 09:00:18 GMT",
+    "id": "14c547bd1305feedc7ad5dc1",
+    "title": "Watch: Are Boxing Day sales as popular as they used to be?",
+    "source": "BBC News",
+    "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
+    "published_at": "Sat, 26 Dec 2026 16:45:35 GMT",
     "category": "Sport"
   },
   {
     "id": "598e3c937372a408cde864c8",
-    "title": "January transfer window 2027 - all you need to know ahead of opening",
+    "title": "January transfer window 2027 - all you need to know",
     "source": "Sky Sports",
     "url": "https://www.skysports.com/football/news/12040/13622048/january-transfer-window-2027-when-does-the-window-open-and-when-is-deadline-day-for-premier-league-efl-and-more",
     "published_at": "Fri, 18 Dec 2026 10:00:00 GMT",

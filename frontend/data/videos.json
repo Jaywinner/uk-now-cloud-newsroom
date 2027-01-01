@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-53127026040",
+    "title": "Storm Eric brings snow and strong wind warnings for parts of UK · Short · 1 January 2027, 10:53 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2027-01-01T10:53:07+00:00",
+    "youtube_url": "https://youtu.be/SNg_DJjUzAM",
+    "youtube_id": "SNg_DJjUzAM",
+    "youtube_title": "Storm Eric weather warning: Snow and 80mph winds strike UK | 1 January 2027, 10:53 UTC #Shorts",
+    "youtube_privacy": "public",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLUPv5ZeXLY2E",
+    "youtube_playlist_title": "UK NOW Daily | 1 January 2027",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-53127026040.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=53127026040"
+  },
+  {
     "id": "uk-now-landscape-53097817484",
     "title": "UK headlines: Slough murder investigation, Mary Bell dies, energy price cap jumps 26% · Landscape · 1 January 2027, 06:31 UTC",
     "format": "landscape",
@@ -19,26 +40,5 @@
     "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-53097817484.json",
     "source_summary": "AI-generated draft; review sources and footage before publication.",
     "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-landscape.mp4?v=53097817484"
-  },
-  {
-    "id": "uk-now-vertical-53097817484",
-    "title": "Child killer Mary Bell dies decades after 1968 convictions · Short · 1 January 2027, 06:31 UTC",
-    "format": "vertical",
-    "slot": "6",
-    "status": "pending",
-    "created_at": "2027-01-01T06:31:42+00:00",
-    "youtube_url": "https://youtu.be/TW99hFaLloY",
-    "youtube_id": "TW99hFaLloY",
-    "youtube_title": "UK news: Mary Bell dies, Arsenal target Alex Scott and Slough… | 1 January 2027, 06:31 UTC #Shorts",
-    "youtube_privacy": "public",
-    "youtube_thumbnail_url": "",
-    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLUPv5ZeXLY2E",
-    "youtube_playlist_title": "UK NOW Daily | 1 January 2027",
-    "youtube_series_playlist_url": "",
-    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
-    "youtube_captions": false,
-    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-53097817484.json",
-    "source_summary": "AI-generated draft; review sources and footage before publication.",
-    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/latest/uk-now-vertical.mp4?v=53097817484"
   }
 ]
