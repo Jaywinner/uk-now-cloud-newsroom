@@ -1,5 +1,26 @@
 [
   {
+    "id": "uk-now-vertical-53281041186",
+    "title": "Luke Littler weighs shock Premier League withdrawal · Short · 2 January 2027, 10:01 UTC",
+    "format": "vertical",
+    "slot": "12",
+    "status": "pending",
+    "created_at": "2027-01-02T10:01:08+00:00",
+    "youtube_url": "https://youtu.be/DDpy7aFP3NQ",
+    "youtube_id": "DDpy7aFP3NQ",
+    "youtube_title": "Luke Littler Premier League news: World number one considers… | 2 January 2027, 10:01 UTC #Shorts",
+    "youtube_privacy": "public",
+    "youtube_thumbnail_url": "",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLOz5S4-f4ZOI",
+    "youtube_playlist_title": "UK NOW Daily | 2 January 2027",
+    "youtube_series_playlist_url": "",
+    "youtube_shorts_playlist_url": "https://www.youtube.com/playlist?list=PLJLnlFwPcpLM",
+    "youtube_captions": false,
+    "metadata_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-metadata-53281041186.json",
+    "source_summary": "AI-generated draft; review sources and footage before publication.",
+    "media_url": "https://github.com/Jaywinner/uk-now-cloud-newsroom/releases/download/archive/uk-now-vertical-53281041186.mp4"
+  },
+  {
     "id": "uk-now-landscape-53257422605",
     "title": "UK news: Iran strikes alternative urged, energy bills rise and World Darts semi-final · Landscape · 2 January 2027, 06:33 UTC",
     "format": "landscape",
